@@ -618,7 +618,7 @@ Keep output small: one function's assembly at a time; `funcdiff` without `--full
   reference it: the image's 23 copies) and CARD::init(USHORT inKind, BYTE inNumber = 0xFF) at 553-558 (default a
   guess; BYTE from andi 0xff), getTexNo 561, getTexPos 564. 23 local table copies and the card helpers (_setCard*,
   _makeCardNK, VSME setCard, JiminyMemo getCardData) in 22 units replaced; CardKind.h marker differences 80 -> 1 (Camp
-  setMapCardWin, parked: it keeps _setCardNK). partials.py now skips a header's static const initializer in the
+  setMapCardWin, parked: it kept _setCardNK until 2026-11-19, now CARD::init: 0). partials.py now skips a header's static const initializer in the
   string check. Open (user question, not asked yet): CARD_KIND/CARD_CATEGORY0/1 probably sat in the original's
   CardKind.h below 534; ours in Game/CardKindEnum.h (PARTIAL), the ref puts CARD_KIND in BattleEnemy.h.
 - **Done (cleanup/coord-unify-vu0, merged 2026-11-10, step 4):** the original's System/Graphic/VuCode/vu0.h (no ref
