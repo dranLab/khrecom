@@ -232,7 +232,7 @@ void pppStartVu1ShapeProg(int fog) {
 }
 
 
-/* Parked: 4 of 143 lines (2026-11-10): `or a0,a1,a0` (the call argument) issues before `addiu t6,a1,32` instead of after
+/* Parked: 4 of 143 lines (2026-11-19): `or a0,a1,a0` (the call argument) issues before `addiu t6,a1,32` instead of after
    tag 2's next store, and tag 3's `sb t4,3(t6)` comes after its p[1] store instead of first. With tag 3 written
    id/next/qwc like the others its stores match, but t3/t4 swap: local-alloc (QTY_CMP_PRI on the sched1 order) ranks
    the 0x70 constant (2 refs over 18 insns) above the -16 mask (3 refs over 29), 0x70 takes t3, the mask avoids it
@@ -280,7 +280,12 @@ void pppStartVu1ShapeProg(int fog) {
    tried: tag field orders (all 120 per tag 0-3, tags 0-2 also with tag 3 id-first), six call-argument forms,
    sp = dspa0 + (spaPktSize >> 4) (34 -> 11), pkt++, (int) casts, a shared 0x80000000 local; decomp-permuter 15 min
    on the 11-line form (its base had long128 as int: pycparser drops mode(TI)) and 15 min on this form with a 16-byte
-   struct for long128 in base.c (only 11-line t3/t4 forms); tools/permuter.py 15 min (51574 candidates, none better) */
+   struct for long128 in base.c (only 11-line t3/t4 forms); tools/permuter.py 15 min (51574 candidates, none better).
+   2026-11-19: re-measured 4. sched2 dump re-read: `or a0` (insn 303, priority 7) has only register deps (a1 from the
+   sp add, a0 from the lui, anti on the two earlier `| 0x80000000` readers), is ready from t15 and takes the free ALU
+   slot at t21 next to tag 1's `sw v1,12(t6)`; the original's t24 needs a predecessor at t23/t22 through a0 or a1, so
+   only a hidden insn writing a1 or writing/reading a0 can delay it (a reader of t6/t2 cannot). Neutral (4):
+   `&sh->spvu1[0]` as tag 1's next, `0x80000000 | (u_int)sp` operand order, `(u_short)` on tag 2's qwc. */
 #if 0
 #line 346
 void pppVu1ShapeDraw(OSHAPE_VU1 *sh, OSHAPE_IN_VU1 *vu1shi) {
