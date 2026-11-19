@@ -126,16 +126,6 @@ public:
 using namespace D2;
 
 template <class T> static inline T& _ref(T& v) { return v; }
-
-/* A copy of CARD::init (CardKind.h 553-558) kept for the parked setMapCardWin draft below (#if 0); the
-   matched code calls CARD::init. */
-static inline void _setCardNK(CARD& c, USHORT kind, BYTE num) {
-    c.m_nId = 0;
-    c.m_nNumber2 = num;
-    c.m_nKind2 = kind;
-    c.m_nCategory20 = cardDataTbl[c.m_nKind].nCategory0;
-    c.m_nCategory21 = cardDataTbl[c.m_nKind].nCategory1;
-}
 #line 381
 INT CCamp::m_iWorldRsrc = 0;
 CCamp* CCamp::m_pInstance = NULL;
@@ -4470,63 +4460,38 @@ INT CCamp::setDeckSetWin(INT nSetCmd) {
     return ret;
 }
 
-/* Parked: 23 of 1407 lines (2026-11-13; drop the data block after the INCLUDE_ASM to build the draft): only the spill
-   slots of seven PRE-hoisted values differ (orig 0x74 &m_pMCInfoNumFnt, 0x78 &m_nMapKind, 0x7c i + 1, 0x80 nKind - 161,
-   0x84 &m_pMCCard, 0x88 &m_pMCFnt, 0x8c &m_pMCInfoNumCtrl; ours 0x74 NumCtrl first, i + 1 before MapKind). Slots follow
-   the PRE pseudo numbers = gcse expression-hash bucket order (-dG: raw hash of (plus (reg R) C) = 13258 + R + C, this
-   is r116; bucket = raw % S, S = max_cuid / 2 | 1). Solved (build/camp/solve.py, build/camp/probe.py in the 2026-11-08
-   worker's worktree: S and the PRE order of one variant in about a second): the original needs S = 703 (ours 701:
-   max_cuid 1400, four more insns at gcse give 703, eight give 705) and the outer i of the 2x5 loop as pseudo >= 313
-   (ours 303: ten more pseudos created before that loop); no other S in 681-729 fits. A filler variant matches
-   (V1-V3, stable over rebuilds): four empty asms after the scrollBarSeqTbl line plus ten unused INT locals there;
-   rejected by the user on 2026-11-08 (invented locals are not the original's source). Ruled out as the pseudo
-   source: HeapMan.h's operator new (a block-local UINT nRA without the statement expression: no change; `UINT nRA =
-   RET_ADDR()` +1 pseudo per new, S unchanged, a global header change), CtdMan.h instance() without the reference
-   local (+2 per getText, global), chains p2DSeqCtrl/p2DCard = at the 5731/5753 news (+1 pseudo, +1 insn each:
-   with them two empty asms reach S 703 but i is only 305), `new T()`, the 4-argument vec.set, casts, split chains
-   (-2), member-first chains (S 699). Likely natural source, not yet tested where it counts: the original sets cards
-   with an inline CARD member at CardKind.h:553-558 (.mdebug block "CARD *this; USHORT inKind", line 553 = the this
-   setup), i.e. CARD::init(USHORT inKind, BYTE inNumber = 0xFF), in CardKind.h with cardDataTbl since 2026-11-10; this unit keeps the
-   _setCardNK helper; a probe with the member form in case 9 alone changed nothing (it comes after the loop), so the
-   missing pseudos must come from header inlines used before it (CardKind.h/Card.h forms, operator new, getText).
-   Found 2026-11-08 from the .mdebug block tree (33 -> 23): nColSeq/cardOld/pCampRoomInfo declared in the switch
-   body, scrollBarSeqTbl in the if block, case 9 without braces, one if for the number loop's display test, no `n`
-   local for the scroll ratio, p2DFnt chains at the four m_pMCInfoFnt news and the two m_pMCFnt news, idx = i +
-   m_nMCSelSelectTop. Earlier: permuter 15 min (59 -> 58), shared function-level i/j (256), j only (38). Third pass
-   (2026-11-08), two open shape differences in the .mdebug tree: (1) the original keeps cardOld as a register variable
-   (cardOld/19 = the lw s3,0x160 target); ours has no cardOld symbol: `cardOld = m_pMCInfoCard->m_card` goes through
-   the trivial operator= (ADDRESSOF), loads into a temp and copies, and gcse cprop then replaces the one use (the
-   m_nKind test) and deletes cardOld; `cardOld.m_nId = ...m_card.m_nId` makes the same temp + copy (25); case 9 is past
-   the loop, so it does not supply the missing pseudos anyway. (2) Every operator new block is `{ nRA { } }` in the
-   original, `{ { nRA { } } }` here: System/HeapMan.h written as `{ UINT nRA; { asm } return com_malloc_d(size, msg,
-   nRA); }` (the ref's UINT nRA, lines 150-153) gives the original's tree, but S and the pseudo numbers stay (701,
-   i r303): no help here, and a global header change (not made). 2026-11-09 (-dr dump): the 184 pseudos before the outer
-   i are about 6 per operator new, 4 per new-expression's null check/ctor, 11 per virtual call (vtable load, delta,
-   float constants), 14 per CCtdMan::getText; the 10 missing ones are one such construct's worth with no code of its
-   own (in setTechWin a used but .mdebug-invisible local, pFnt, was the missing piece). 2026-11-10: our max_cuid is
-   exactly 1400 (1-3 empty asms keep S 701, 4 give 703); a wider solve (S 601-1001, this fixed) still allows only
-   S 703 with i in r313..~420 (any nKind). Block trees equal except cardOld and the CARD inline's names. Tested
-   without effect on S/i: CARD::init(USHORT inKind, BYTE inNumber = 0xFF) as a CARD member for both case-9 uses
-   (the .mdebug's "CARD *this; USHORT inKind", CardKind.h:553-558; cardDataTbl is in CardKind.h since 2026-11-10),
-   vec.set with 4 arguments, `= NULL` on the three pointer locals; separate `p2DFnt = new ...; m_pMCInfoFnt[0] =
-   p2DFnt;` gives S 699/i r301 (the chain is +2 pseudos, ~+4 insns), the 5731/5753 chains +1 pseudo each. Original
-   line markers: each C2DFnt new statement ends one line below its "(N)" line (5737-5738, 5740-5741, 5743-5744,
-   5747-5748), 5746/5749 carry no code, and vec.set is an inline at Coord.h:730 (not Vector.h). 2026-11-10 (after
-   the Coord.h unification, re-measured 23, S 701, i r303): all header line markers have the original's counts
-   except CardKind.h 553-558 (54 insns: the CARD::init inline of case 9, ours _setCardNK in this file); probes
-   (build/camp/probe2.py: S and the outer i's pseudo per variant): separate stores for the case-0 chain, the 4-argument
-   vec.set, a p2DSeqCtrl chain at 5731: no change; CtdMan.h instance() without its reference local i r307, plus a
-   reference local in getText r309, S 701 both (header-wide, not kept); cardOld forms: `.m_nId =` S 699,
-   `(CARD)`/`CARD(...)` S 701, none of them keeps cardOld as the register variable the original has (ours: the
-   trivial operator= stores through ADDRESSOF into a copy that gcse cprop deletes; the original loads into cardOld
-   directly). 2026-11-13 (retail, `retail_units.py try --show`): compiled for retail the draft differs from retail's
-   function only in the same spill slots (same size; retail 0x74 this+0x7CC, 0x78 this+0x7F0, 0x7C this+0x808, 0x80
-   i + 1, 0x84 this+0x197C, 0x88 this+0x830; ours i + 1 at 0x7C, 0x830 at 0x84, 0x197C at 0x88). Our retail S is 631
-   (max_cuid 1261, outer i r275); retail needs S 633 (+3..6 insns, i <= r308), 635 (+7..10, i r267..288) or 637
-   (+11..14, i r261..268). Lead (not confirmed): setTechWin's retail order needs 1-4 more insns at gcse too (S 263, its
-   beta 0-2); "+1 insn per `new C2DFnt`" fits all four (setTechWin 2 news: 555/S 277 beta, 525/S 263 retail; here 7:
-   1407/S 703 beta, 1268/S 635 retail, with the outer i needing 10-13 more pseudos in both builds, i.e. about 3 per
-   C2DFnt new before the loop). A `C2DFnt* p = m_pX = new` chain where the source has none adds no insn (setTechWin 5390). */
+/* Parked: 25 of 1407 lines (2026-11-19; drop the data block after the INCLUDE_ASM to build the draft): only the spill
+   slots of seven PRE-hoisted values differ (orig 0x74 &m_pMCInfoNumFnt, 0x78 &m_nMapKind, 0x7c i + 1 of the outer 2x5
+   loop (case 0, `addu v1,s7,1`), 0x80 nKind - 161, 0x84 &m_pMCCard, 0x88 &m_pMCFnt, 0x8c &m_pMCInfoNumCtrl). Slots
+   follow the PRE pseudo numbers = gcse expression-hash bucket order (-dG: raw hash of (plus (reg R) C) = 13258 + R + C,
+   this is r116, nKind r125; bucket = raw % S, S = max_cuid / 2 | 1). The original's order needs S = 703 (no other S in
+   501-1001 fits) and the outer i as pseudo >= 313. 2026-11-19: the .mdebug tree (build/camp/cmptree.sh in the
+   2026-11-19 worktree: original locals vs our stabs) now equals the original's in every block, symbol and register:
+   nColSeq, cardOld and pCampRoomInfo are declared in place in case 9 (the last case, so legal; the ref's order
+   nColSeq, cardOld, pCampRoomInfo is their order there), which makes cardOld the register variable r19 the original
+   has (`CARD cardOld = m_pMCInfoCard->m_card;` initialises it directly; `cardOld = ...` went through the trivial
+   operator= and its ADDRESSOF copy, which cprop deleted; `CARD cardOld(...)` loses it again); case 9 and the 9-loop
+   use CARD::init (CardKind.h 553-558, the .mdebug's "CARD *this; USHORT inKind"), the local _setCardNK copy is gone.
+   That shape gives S 699 (max_cuid exactly 1399: 5-8 more insns give 703) and the outer i r300 (13 pseudos short).
+   Measured: 5 empty asms (filler, not kept) give S 703 and 7 lines (only i + 1 and &m_nMapKind swap slots: the outer
+   i is too low); dead initialisers `= NULL` on p2DSeqCtrl/p2DFnt/p2DCard plus `= 0` on nKind/idx (the ref's locals,
+   +5 insns) give S 703 and the same 7 lines (not kept: no evidence, ask the user). So the original has 5-8 more
+   insns at gcse and 13+ more pseudos before the 2x5 loop than this draft, with the same final code (pseudos without
+   surviving insns: inline parameters/locals, trivially dead sets cse1 deletes). Not it: p2DFnt chains replaced by
+   member reloads (`m_pMCInfoFnt[k] = new ...; addFntShift(..., m_pMCInfoFnt[k], ...)`: S 697), empty asms after
+   each C2DFnt new (scheduling changes, 52). Earlier findings (2026-11-08..13, before the case-9 declarations; S then
+   701, outer i r303): a filler of four empty asms plus ten unused INT locals matched (rejected by the user: invented
+   locals); HeapMan.h `UINT nRA = RET_ADDR()` +1 pseudo per new (S unchanged, header-wide), CtdMan.h instance()
+   without its reference local +4 pseudos (r307), plus a reference local in getText r309 (header-wide, not kept);
+   p2DSeqCtrl/p2DCard chains at 5731/5753 +1 pseudo +1 insn each; separate `p2DFnt = new; m_pMCInfoFnt[0] = p2DFnt;`
+   -2 pseudos; `new T()`, 4-argument vec.set, casts, member-first chains: no gain; permuter 15 min (59 -> 58). The
+   block tree fixes of 2026-11-08 (33 -> 23): scrollBarSeqTbl in the if block, case 9 without braces, one if for the
+   number loop's display test, no `n` for the scroll ratio, p2DFnt chains at the four m_pMCInfoFnt and two m_pMCFnt
+   news, idx = i + m_nMCSelSelectTop. Original line markers: each C2DFnt new statement ends one line below its "(N)"
+   line (5737-5738, 5740-5741, 5743-5744, 5747-5748), 5746/5749 carry no code, vec.set is Coord.h:730. Retail
+   (2026-11-13, before the case-9 change): the same slot differences (retail S 631 ours, 633/635/637 fit). Lead: the
+   missing pseudos must come from header inline forms used before the 2x5 loop (operator new 6x, CCtdMan::getText 2x,
+   C2DSeqCtrl setLayer/enableColorCtrl 4x, vec.set), all shared headers. */
 #if 0
 INT CCamp::setMapCardWin(INT nSetCmd) {
     static char* pStrNum[4] = { "%02d/99", "%02d", "\x81~%02d", "" };
@@ -4548,9 +4513,6 @@ INT CCamp::setMapCardWin(INT nSetCmd) {
 
     ret = 0;
     switch (nSetCmd) {
-        USHORT nColSeq;
-        CARD cardOld;
-        CampRoomInfo* pCampRoomInfo;
     case 0:
         m_nMCSelCateSelect = m_nMCSelSelect = m_nMCSelSelectTop = m_nMCSelNumSelect = 0;
         initCardData(1);
@@ -4674,16 +4636,16 @@ INT CCamp::setMapCardWin(INT nSetCmd) {
         m_pMCSelWinCtrl[2]->replaceSeq(0, m_pSeqName, mcTabSeqTbl[m_nMCSelCateSelect]);
         initCardMapKind(m_nMCSelCateSelect);
     case 9:
-        nColSeq = 0;
+        USHORT nColSeq = 0;
         nKind = 0;
         for (INT i = 3; i > 0; i--) {
             m_pMCInfoCard->destroy(i);
         }
-        cardOld = m_pMCInfoCard->m_card;
+        CARD cardOld = m_pMCInfoCard->m_card;
         if (!m_bCategorySelectMode) {
             if (m_nMapKind[m_nMCSelCateSelect]) {
                 nKind = m_nMapKindTbl[m_nMCSelSelect];
-                _setCardNK(card, nKind, -1);
+                card.init(nKind);
                 m_pMCInfoCard->create(card);
                 if (nKind != cardOld.m_nKind) {
                     m_pMCInfoCard->restart(0, 0.0f);
@@ -4694,7 +4656,7 @@ INT CCamp::setMapCardWin(INT nSetCmd) {
         } else {
             m_pMCInfoFnt[0]->setText(pStrNum[3]);
         }
-        pCampRoomInfo = getRoomInfo(nKind);
+        CampRoomInfo* pCampRoomInfo = getRoomInfo(nKind);
         if (pCampRoomInfo) {
             m_pMCInfoFnt[3]->setText(CCtdMan::getText(pCampRoomInfo->nRoomExplane));
             m_pMCInfoWinCtrl->replaceSeqShift(5, m_pSeqName, pCampRoomInfo->nEnemyVolume + 0x13D, -18.0f, 17.0f);
@@ -4723,7 +4685,7 @@ INT CCamp::setMapCardWin(INT nSetCmd) {
             p2DCard->destroy(2);
             p2DCard->destroy(1);
             if (idx < m_nMapKind[m_nMCSelCateSelect]) {
-                _setCardNK(card, m_nMapKindTbl[idx], -1);
+                card.init(m_nMapKindTbl[idx]);
                 p2DCard->create(card);
                 if (card.m_nCategory20 == 10) {
                     p2DCard->restart(p2DCard->getNumSeq() - 1, m_iFrame60);
