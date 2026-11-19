@@ -4460,38 +4460,38 @@ INT CCamp::setDeckSetWin(INT nSetCmd) {
     return ret;
 }
 
-/* Parked: 25 of 1407 lines (2026-11-19; drop the data block after the INCLUDE_ASM to build the draft): only the spill
-   slots of seven PRE-hoisted values differ (orig 0x74 &m_pMCInfoNumFnt, 0x78 &m_nMapKind, 0x7c i + 1 of the outer 2x5
-   loop (case 0, `addu v1,s7,1`), 0x80 nKind - 161, 0x84 &m_pMCCard, 0x88 &m_pMCFnt, 0x8c &m_pMCInfoNumCtrl). Slots
-   follow the PRE pseudo numbers = gcse expression-hash bucket order (-dG: raw hash of (plus (reg R) C) = 13258 + R + C,
-   this is r116, nKind r125; bucket = raw % S, S = max_cuid / 2 | 1). The original's order needs S = 703 (no other S in
-   501-1001 fits) and the outer i as pseudo >= 313. 2026-11-19: the .mdebug tree (build/camp/cmptree.sh in the
-   2026-11-19 worktree: original locals vs our stabs) now equals the original's in every block, symbol and register:
-   nColSeq, cardOld and pCampRoomInfo are declared in place in case 9 (the last case, so legal; the ref's order
-   nColSeq, cardOld, pCampRoomInfo is their order there), which makes cardOld the register variable r19 the original
-   has (`CARD cardOld = m_pMCInfoCard->m_card;` initialises it directly; `cardOld = ...` went through the trivial
-   operator= and its ADDRESSOF copy, which cprop deleted; `CARD cardOld(...)` loses it again); case 9 and the 9-loop
-   use CARD::init (CardKind.h 553-558, the .mdebug's "CARD *this; USHORT inKind"), the local _setCardNK copy is gone.
-   That shape gives S 699 (max_cuid exactly 1399: 5-8 more insns give 703) and the outer i r300 (13 pseudos short).
-   Measured: 5 empty asms (filler, not kept) give S 703 and 7 lines (only i + 1 and &m_nMapKind swap slots: the outer
-   i is too low); dead initialisers `= NULL` on p2DSeqCtrl/p2DFnt/p2DCard plus `= 0` on nKind/idx (the ref's locals,
-   +5 insns) give S 703 and the same 7 lines (not kept: no evidence, ask the user). So the original has 5-8 more
-   insns at gcse and 13+ more pseudos before the 2x5 loop than this draft, with the same final code (pseudos without
-   surviving insns: inline parameters/locals, trivially dead sets cse1 deletes). Not it: p2DFnt chains replaced by
-   member reloads (`m_pMCInfoFnt[k] = new ...; addFntShift(..., m_pMCInfoFnt[k], ...)`: S 697), empty asms after
-   each C2DFnt new (scheduling changes, 52). Earlier findings (2026-11-08..13, before the case-9 declarations; S then
-   701, outer i r303): a filler of four empty asms plus ten unused INT locals matched (rejected by the user: invented
-   locals); HeapMan.h `UINT nRA = RET_ADDR()` +1 pseudo per new (S unchanged, header-wide), CtdMan.h instance()
-   without its reference local +4 pseudos (r307), plus a reference local in getText r309 (header-wide, not kept);
+/* Parked: 7 of 1407 lines (2026-11-19; drop the data block after the INCLUDE_ASM to build the draft): only two spill
+   slots swap: the PRE register of the outer 2x5 loop's `i + 1` (case 0, `addiu v1,s7,1`: orig 0x7c, ours 0x78) and
+   that of &m_nMapKind (this + 6524: orig 0x78, ours 0x7c). Reload gives the spilled pseudos slots in register-number
+   order; PRE numbers its new registers in expression-hash bucket order (-dG: raw hash of (plus (reg R) C) = 13258 +
+   R + C, bucket = raw % S, S = max_cuid / 2 | 1; this is r116, nKind r125). The five dead initialisers on the ref's
+   locals (user decision 2026-11-19, see the MATCH comment) give the original's S 703 (max_cuid 1399 -> 1404; every
+   subset gives 699 or 701; no other S in 501-1001 fits the original's order) and 25 -> 7 lines. With S 703,
+   &m_nMapKind is bucket 214 and i + 1 bucket (605 + ri) % 703 = 202 for the outer i at r300 (the 3x3 loop's i r462
+   at 364 is not spilled): the original needs ri in 313..665, 13+ more pseudos before line 5761 whose insns are gone
+   by gcse. The initialisers add no pseudo (ri 300 with and without). The .mdebug tree (original locals vs our stabs,
+   build/camp/cmptree.sh) equals the original's in every block, symbol and register, so the missing pseudos have no
+   symbols: expression temporaries or inline parameters. Lead (2026-11-19): the original's line markers put the
+   m_pInstance reload and the _getText call of CCtdMan::getText on CtdMan.h:57 (assert 50); ours are on 55 (51/52
+   code-less), so the original's CtdMan.h differs between instance() and getText; instance() without its reference
+   local gives +2 pseudos per getText (ri 304, header-wide, not kept). Permuter 15 min on this draft: 2279
+   candidates, no gain. Earlier (2026-11-08..19): case 9 declares nColSeq, cardOld, pCampRoomInfo in place (cardOld
+   = r19 as in the original: `CARD cardOld = ...` initialises it directly; `cardOld = ...` goes through operator= and
+   its ADDRESSOF copy; `CARD cardOld(...)` loses it) and uses CARD::init (CardKind.h 553-558). A filler of empty asms
+   plus unused INT locals matched (rejected by the user: invented locals); 5 empty asms alone: S 703, 7 lines.
+   HeapMan.h `UINT nRA = RET_ADDR()` +1 pseudo per new (header-wide), a reference local in getText +2 more;
    p2DSeqCtrl/p2DCard chains at 5731/5753 +1 pseudo +1 insn each; separate `p2DFnt = new; m_pMCInfoFnt[0] = p2DFnt;`
-   -2 pseudos; `new T()`, 4-argument vec.set, casts, member-first chains: no gain; permuter 15 min (59 -> 58). The
-   block tree fixes of 2026-11-08 (33 -> 23): scrollBarSeqTbl in the if block, case 9 without braces, one if for the
+   -2 pseudos; member reloads instead of the p2DFnt chains S 697; `new T()`, 4-argument vec.set, casts,
+   member-first chains, empty asms after each C2DFnt new: no gain; permuter 15 min (59 -> 58, older draft). Block
+   tree fixes of 2026-11-08 (33 -> 23): scrollBarSeqTbl in the if block, case 9 without braces, one if for the
    number loop's display test, no `n` for the scroll ratio, p2DFnt chains at the four m_pMCInfoFnt and two m_pMCFnt
    news, idx = i + m_nMCSelSelectTop. Original line markers: each C2DFnt new statement ends one line below its "(N)"
-   line (5737-5738, 5740-5741, 5743-5744, 5747-5748), 5746/5749 carry no code, vec.set is Coord.h:730. Retail
-   (2026-11-13, before the case-9 change): the same slot differences (retail S 631 ours, 633/635/637 fit). Lead: the
-   missing pseudos must come from header inline forms used before the 2x5 loop (operator new 6x, CCtdMan::getText 2x,
-   C2DSeqCtrl setLayer/enableColorCtrl 4x, vec.set), all shared headers. */
+   line (5737-5738, 5740-5741, 5743-5744, 5747-5748); 5746, 5749, 5758-5759, 5768-5769 carry no code; vec.set is
+   Coord.h:730. Retail (2026-11-13, older draft): the same slot differences (retail S 631 ours, 633/635/637 fit).
+   Remaining suspects for the missing pseudos: header inline forms used before the 2x5 loop (operator new 6x,
+   CCtdMan::getText 2x, C2DSeqCtrl setLayer/enableColorCtrl 4x, vec.set), all in shared headers; a fix there needs
+   the header's original form (evidence) and every includer checked (A0), not a change for this function alone.
+   tried: initialiser subsets, declaration placement (fixed by the ref order and first uses), permuter. */
 #if 0
 INT CCamp::setMapCardWin(INT nSetCmd) {
     static char* pStrNum[4] = { "%02d/99", "%02d", "\x81~%02d", "" };
@@ -4499,16 +4499,16 @@ INT CCamp::setMapCardWin(INT nSetCmd) {
     static unsigned char colSeqTbl[3] = { 116, 95, 75 };
     FVECTOR vec;
     FVECTOR vec2;
-    C2DSeqCtrl* p2DSeqCtrl;
-    C2DFnt* p2DFnt;
-    C2DCard* p2DCard;
+    C2DSeqCtrl* p2DSeqCtrl = NULL; /* MATCH: user decision 2026-11-19: dead initialisers on the ref's locals p2DSeqCtrl, p2DFnt, p2DCard, nKind, idx (no behaviour change: each is assigned before every read: the three pointers in their loops of case 0 and case 9, nKind first thing in case 9, idx in the loops of case 0 and case 9 before its reads); +5 insns give gcse the original's 703 hash buckets */
+    C2DFnt* p2DFnt = NULL; /* MATCH: user decision 2026-11-19, see p2DSeqCtrl */
+    C2DCard* p2DCard = NULL; /* MATCH: user decision 2026-11-19, see p2DSeqCtrl */
     G_RGBA rgba;
     FLOAT fRatioHeight;
     FLOAT fRatioPosY;
     char chrTmp[64];
     CARD card;
-    USHORT nKind;
-    INT idx;
+    USHORT nKind = 0; /* MATCH: user decision 2026-11-19, see p2DSeqCtrl */
+    INT idx = 0; /* MATCH: user decision 2026-11-19, see p2DSeqCtrl */
     INT ret;
 
     ret = 0;
