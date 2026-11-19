@@ -731,7 +731,18 @@ static BOOL chackBBOX(const FVECTOR& vMax, const FVECTOR& vMin, const FVECTOR& v
  * (77): so the original's draw loop was not optimized by loop.c at all, and its 12 was no movable of the outer loop
  * either. Neutral (59): `pPrim = _draw(...)` in the draw and map loops (987's `move s0,v0` has its own line; pPrim and
  * pSMModel are both $16), _draw before nDispNum++ (953 is a code-less marker after 951: nDispNum++ sits in _draw's
- * delay slot), if/else and continue forms of the draw body, goto for the break, while with j++ (59-79). */
+ * delay slot), if/else and continue forms of the draw body, goto for the break, while with j++ (59-79).
+ * 2026-11-19 (59, unchanged): the draft's stabs block tree (locals, homes, nesting) equals the original's but for
+ * inline nesting: _getNextDrawable calls an inline CDrawable::getNextDrawable (both loops), isMap a nested CModel inline
+ * (getMode), getHandle has no wrapper block, delete[]'s parameter is pv one level deeper; the first two tried through
+ * header copies: codegen-neutral. The original's `li 12` before the madd and before the mult are reload
+ * rematerializations of one 12-pseudo that the outer loop hoisted (its own and the draw loop's, matched movables)
+ * and global-alloc spilled: an experimental goto into the draw loop (loop.c skips it) gives exactly that. Then i must
+ * beat hHnd (an experimental asm use of i: i in fp, hHnd spilled), and the original's homes i=s6, vMin=s7, vMax=fp
+ * say i was allocated before vMin/vMax (priority above ~3900; ours 1717 = 15 refs / live 262, vMin 15 / 115), which
+ * no source with the original's seven i insns gives. A dead non-invariant `j = pBuf->nNum` before the break (j no
+ * biv) keeps the mult but puts the 12 in s3. No change from: for/while forms of both loops, pPrim as the draw
+ * loop's model, `pPrim = _draw(rSdw)`, `for (i = 0; pPrim; i++)`, `pSdwBuf[i++]`. */
 #if 0
 class CShadowMapModel : public CFadeModel {
     HANDLE m_hHnd;
