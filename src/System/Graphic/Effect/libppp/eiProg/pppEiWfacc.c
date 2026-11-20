@@ -1,4 +1,5 @@
 #include "pppEiWfacc.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 
 void pppEiWfacc(pppPObject *pobj, PEiWfacc *p, pppCtrlTable *ctbl) {
     VPoint *vp;

@@ -1,4 +1,5 @@
 #include "pppRandChar.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 
 void pppRandChar(pppPObject *pobj, PRandChar *p, pppCtrlTable *ctbl) {
     VRandChar *v;

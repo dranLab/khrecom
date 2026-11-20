@@ -1,4 +1,5 @@
 #include "pppColor.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 
 /* MATCH: one asm per VU0/MMI instruction; the loads, the or and the store are C. max is read back as an int
    from its stack slot (`*(int *)&max`: the swc1/lw pair), and the empty asm with its "m" operand keeps the

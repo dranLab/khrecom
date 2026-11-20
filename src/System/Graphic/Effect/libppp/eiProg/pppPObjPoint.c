@@ -1,4 +1,5 @@
 #include "pppPObjPoint.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 
 void pppPObjPoint(pppPObject *pobj, PPObjPoint *p, pppCtrlTable *ctbl) {
     VPObjPoint *v;
