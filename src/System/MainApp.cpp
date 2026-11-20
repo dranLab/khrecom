@@ -16,7 +16,7 @@
 #include "Game/Atel/AtelCrossFade.h"
 #include "System/MainApp.h"
 #include "System/Debug.h"
-#include "System/DebugProcInfo.h"
+
 #include "System/Graphic/ColorFader.h"
 #include "System/Spad.h"
 #include "System/Rnd.h"

@@ -9,7 +9,7 @@ extern "C" int sprintf(char* buf, const char* fmt, ...);
 
 #include "System/Graphic/PathData.h"
 #include "System/Graphic/Str.h"
-#include "System/DebugProcInfo.h"
+
 #ifndef DEBUGPATHDATA_H_PATH
 #define DEBUGPATHDATA_H_PATH __FILE__
 #endif
