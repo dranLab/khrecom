@@ -2388,7 +2388,7 @@ void CBattleEnemy::playDamageSE(ATK_KIND inDmgKind) {
 }
 BOOL CBattleEnemy::setupDuelCard() {
     static int g_iDuelCardNum[3] = {3, 5, 7};
-    ENEMY_CARD* cards = NULL;
+    ENEMY_HAVE_CARD* cards = NULL;
     BOOL result;
     INT cardNum;
     for (INT i = 0; i < m_pEnemyParam->iCardCount; i++) {
@@ -2398,7 +2398,7 @@ BOOL CBattleEnemy::setupDuelCard() {
         }
     }
     if (cards) {
-        cardNum = cards->bNumber[0];
+        cardNum = cards->byCards[0];
         result = TRUE;
     } else {
         TRACE("warning : \x83" "f\x83\x85\x83G\x83\x8b\x83J\x81[\x83h\x83p\x83\x89\x83\x81\x81[\x83^\x82\xaa\x90\xdd\x92\xe8\x82\xb3\x82\xea\x82\xc4\x82\xa8\x82\xe8\x82\xdc\x82\xb9\x82\xf1\x81" "BID = %d\n", (UINT)getID() % 10000);

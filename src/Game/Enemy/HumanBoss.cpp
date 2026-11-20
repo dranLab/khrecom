@@ -128,17 +128,17 @@ BOOL CHumanBoss::initalize(INT inGroupID, INT inRsrcID, UINT iFlag) {
 INT CHumanBoss::getAttackCardNum(UINT inFlag) const {
     INT cardNum;
     INT i;
-    ENEMY_CARD* card;
+    ENEMY_HAVE_CARD* card;
     INT j;
     cardNum = 0;
     for (i = 0; i < m_pEnemyParam->iCardCount; i++) {
         card = &m_pEnemyParam->pCards[i];
         for (j = 0; j < 10; j++) {
             if ((inFlag & 1) && (UINT)card->iCardKind < 4) {
-                cardNum += card->bNumber[j];
+                cardNum += card->byCards[j];
             }
             if ((inFlag & 2) && (UINT)card->iCardKind - 4 < 4) {
-                cardNum += card->bNumber[j];
+                cardNum += card->byCards[j];
             }
         }
     }
@@ -300,10 +300,10 @@ void CHumanBoss::setupCardRevolver() {
     if (!cardData) return;
     cardNum = 1;
     for (INT i = 0; i < m_pEnemyParam->iCardCount; i++) {
-        ENEMY_CARD* card = &m_pEnemyParam->pCards[i];
+        ENEMY_HAVE_CARD* card = &m_pEnemyParam->pCards[i];
         INT j;
         for (j = 0; j < 10; j++) {
-            if (card->iCardKind != 14) cardNum += card->bNumber[j];
+            if (card->iCardKind != 14) cardNum += card->byCards[j];
         }
     }
     cardNum += m_pEnemyParam->iEnemyCard;
@@ -314,7 +314,7 @@ void CHumanBoss::setupCardRevolver() {
 #line 539
     ASSERT(deck);
     for (INT i = 0; i < m_pEnemyParam->iCardCount; i++) {
-        ENEMY_CARD* card = &m_pEnemyParam->pCards[i];
+        ENEMY_HAVE_CARD* card = &m_pEnemyParam->pCards[i];
         INT cardKind;
         INT j;
         if (card->iCardKind == 14) continue;
@@ -350,7 +350,7 @@ void CHumanBoss::setupCardRevolver() {
         }
         for (j = 0; j < 10; j++) {
             INT k;
-            for (k = 0; k < card->bNumber[j]; k++) {
+            for (k = 0; k < card->byCards[j]; k++) {
                 if (KH_DW(DebugWork::g_dw.enemy.uiFlag) & 0x4000) {
                     cards->init(cardKind, KH_DW(DebugWork::g_dw.enemy.iCardNumber));
                 } else {
@@ -717,7 +717,7 @@ BOOL CHumanBoss::itemCardProc(const CARD* inActiveCard) {
     KH_DEBUG(INT kind[16];)
     INT count;
     INT i;
-    ENEMY_CARD* card;
+    ENEMY_HAVE_CARD* card;
     INT cardKind;
     BOOL find;
 

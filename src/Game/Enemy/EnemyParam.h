@@ -1,4 +1,4 @@
-// PARTIAL: added for Game/Enemy/MapEnemyGround
+// ENEMY_PARAM and its parts: the original's game/enemy/enemyparam.h (its name is in all 16 includers' .rodata)
 #ifndef GAME_ENEMY_ENEMYPARAM_H
 #define GAME_ENEMY_ENEMYPARAM_H
 
@@ -6,34 +6,24 @@
 #include "System/MainApp.h"
 #include <string.h>
 
-// PARTIAL: added for Game/Enemy/EnemyAirpirate (layouts from types.h, only the fields used so far)
-struct ENEMY_ACT {
-    INT iCard[3];     /* 0x00 */
-    INT iAttribute;   /* 0x0c */
-    FLOAT fPower;     /* 0x10 */
-    FLOAT fViewAngle; /* 0x14 */
-    INT iActNo;       /* 0x18 */
-    FLOAT fDistance;  /* 0x1c */
-};
-
-// PARTIAL: added for Game/Enemy/Heartless
-struct ENEMY_CARD {
-    INT iCardKind;      /* 0x00 */
-    BYTE bNumber[10];   /* 0x04 */
-    BYTE pad[2];
-};
-
-
-struct EXTRA_ENEMY_PARAM {
-    char szName[12]; /* 0x0 */
-    FLOAT fValue;    /* 0xc */
-};
+struct ENEMY_ACT; /* the ref defines it in Game/Enemy/BattleEnemy.h */
 
 struct BASIC_ENEMY_PARAM {
     INT iHP;  /* 0x0 */
     INT iAP;  /* 0x4 */
     INT iExp; /* 0x8 */
     INT pad;  /* 0xc */
+};
+
+struct ENEMY_HAVE_CARD {
+    INT iCardKind;             /* 0x0 */
+    unsigned char byCards[10]; /* 0x4 */
+    unsigned char pad[2];      /* 0xe */
+};
+
+struct EXTRA_ENEMY_PARAM {
+    char szName[12]; /* 0x0 */
+    FLOAT fValue;    /* 0xc */
 };
 
 struct ENEMY_PARAM {
@@ -45,7 +35,7 @@ struct ENEMY_PARAM {
     float fAttr[5];              /* 0x14 */
     int iSpecialEffect[7];       /* 0x28 */
     INT iCardCount;      /* 0x44 */
-    struct ENEMY_CARD* pCards; /* 0x48 */
+    ENEMY_HAVE_CARD* pCards;     /* 0x48 */
     INT iActCount;       /* 0x4c */
     ENEMY_ACT* pActs;    /* 0x50 */
     INT iEnemyCard;      /* 0x54 */
