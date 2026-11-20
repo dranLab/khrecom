@@ -34,7 +34,7 @@ inline void _emptyStringPlaceholder1() { /* MATCH: placeholder: an inline functi
 #include "System/TaskMan.h"
 #include "System/HeapMan.h"
 #include "Form/DebugWindow.h"
-#include "Game/Player/DWTPlayer.h"
+#include "Game/Debug/DWTPlayer.h"
 #include "include_asm.h"
 
 extern "C" int sprintf(char* buf, const char* fmt, ...);

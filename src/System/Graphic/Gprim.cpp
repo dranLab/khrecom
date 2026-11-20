@@ -1310,12 +1310,9 @@ KH_DEBUG(void C3DPointLight::makePkt() {)
 KH_DEBUG(})
 /* The original's .mdebug defines math.h's and then System/Math3D.h's types right before calcZ: both included here. */
 #define PI 3.1415927f
-extern "C" {
-float atan2f(float, float);
-float cosf(float);
-float sinf(float);
-}
+#include <math.h>
 #include "System/Math3D.h"
+#line 1319
 KH_DEBUG(FIX4 C3DPointLight2::calcZ() {)
     KH_DEBUG(FIX4 nRet = ((CGPrim&)m_Cl[0]).calcZ();)
     KH_DEBUG(if (m_nType == 1) {)

@@ -150,7 +150,7 @@ public:
     INT getModelCount() const;
     CModel* getModel();
     CModel* getModel() const;
-    inline CModel* getModel(INT inIndex);
+
     // Entity.cpp also emits this out of line (setEntityFlag__7CEntityUiUi): or inSet, then clear inMask.
     // MATCH: changed for Game/Gimmick/GimmickSavePoint - the store goes through a reference (not a struct
     // member access), so the scheduler does not move a following global load above it.

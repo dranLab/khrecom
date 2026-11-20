@@ -1,4 +1,3 @@
-// PARTIAL: added for Game/CardKind
 #ifndef SYSTEM_MAINAPP_H
 #define SYSTEM_MAINAPP_H
 
@@ -14,7 +13,6 @@ extern "C"
 #endif
 void (AssertApp)(char* pszFile, int nLine, char* pszMsg, char* pszExp);
 
-// PARTIAL: added for System/Debug
 extern int g_bTraceOnScreen;
 #ifdef __cplusplus
 extern "C"
@@ -22,6 +20,7 @@ extern "C"
 void addTraceString(CHAR* pszSrc);
 
 #ifdef __cplusplus /* MATCH: C++ only (libppp's C files include this header) */
+/* no ref owner (lost+found); the original .mdebug files its inline isPauseNow under System/MainApp.h (101-102) */
 class CMainApp {
 public:
     static void initialize(BOOL bNTSC);

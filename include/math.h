@@ -9,6 +9,9 @@ extern "C" {
 #endif
 
 double atan(double x);
+float atan2f(float y, float x);
+float cosf(float x);
+float sinf(float x);
 float fmodf(float x, float y);
 
 #ifdef __cplusplus

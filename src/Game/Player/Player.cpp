@@ -75,7 +75,7 @@ inline void _emptyStringPlaceholder0() { /* MATCH: placeholder: an inline functi
 #include "Game/Gimmick/GimmickDoor.h"
 #include "Form/Menu/RoomCreation.h"
 #include "Form/DebugWindow.h"
-#include "Game/Player/DWTPlayer.h"
+#include "Game/Debug/DWTPlayer.h"
 #include "include_asm.h"
 
 void ApplyMatrixXYZ(FVECTOR& v0, const FMATRIX& m0, const FVECTOR& v1); void ApplyMatrix(FVECTOR& v0, const FMATRIX& m0, const FVECTOR& v1);

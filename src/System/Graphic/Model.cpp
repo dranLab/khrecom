@@ -149,7 +149,7 @@ static SHADERDESC g_ShaderDescTbl[11] = {
 };
 CShader* createDummyShader() { return NULL; }
 CModel::CModel(const MODELDATA* pData) {
-    m_pData = pData;
+    m_pData = (MODELDATA*)pData;
     _ZeroInitializer = 0;
     m_iFlag = 0;
     _ZeroInitializer2 = 0;
@@ -289,7 +289,7 @@ INT CModel::assign(CCoords& crds, INT crdidx) {
 }
 void CModel::setModelData(const MODELDATA* pData) {
     releaseData();
-    m_pData = pData;
+    m_pData = (MODELDATA*)pData;
     link(m_pTask);
 }
 INT CModel::link(CTask* p) {

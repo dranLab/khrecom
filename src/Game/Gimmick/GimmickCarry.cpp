@@ -266,7 +266,7 @@ void CGimmickCarry::stateMain() {
                 alpha = 0.3f;
                 m_AlphaStep = 0;
             }
-            getModel(i)->setAlphaScale(alpha);
+            getModel()[i].setAlphaScale(alpha);
         }
         break;
     case 1:
@@ -277,7 +277,7 @@ void CGimmickCarry::stateMain() {
                 alpha = 1.0f;
                 m_AlphaStep = 0;
             }
-            getModel(i)->setAlphaScale(alpha);
+            getModel()[i].setAlphaScale(alpha);
         }
         break;
     }
