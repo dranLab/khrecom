@@ -7,7 +7,7 @@
 #include "Game/Collision/CollUtilA.h"
 #include "Game/Collision/CollUtil.h"
 #include "System/Task.h"
-
+#include "System/Math3D.h" /* the original's .mdebug defines its types between Task.h's and CollObj.h's */
 #include "Game/Collision/CollObj.h"
 #include "Game/Collision/Ride.h"
 
@@ -26,9 +26,9 @@ template <class T> static inline T& _ref(T& v) { return v; }
 
 #define ASSERT(e) KH_DEBUG(if (!(e)) AssertApp(__FILE__, __LINE__, #e, 0))
 
-namespace Math3D {
-FLOAT VectorLength(const FVECTOR& inVector);
-}
+
+
+
 void SubVectorXYZ(FVECTOR& v0, const FVECTOR& v1, const FVECTOR& v2);
 FLOAT InnerProduct(const FVECTOR& v0);
 void OuterProduct(FVECTOR& v0, const FVECTOR& v1, const FVECTOR& v2);
@@ -50,8 +50,8 @@ extern "C" float atan2f(float y, float x);
 
 
 
-
-static inline FLOAT _sqrtf(FLOAT x) {
+/* Not Math3D.h's _sqrtf: the original's sqrt.s in setColmMatrix carries CollDisp.cpp:352 (its own statement line) and its .mdebug has no inline block or inValue there, so the original wrote it in this file (name ours). */
+static inline FLOAT _collSqrtf(FLOAT x) {
     FLOAT ret;
     asm volatile("sqrt.s %0, %1" : "=f"(ret) : "f"(x));
     return ret;
@@ -268,7 +268,7 @@ FLOAT CCollDisp::setColmMatrix(CCoord* inpCrd, const FVECTOR& refPos1, const FVE
     if (!inpCrd) return fHeight;
     vu0UnitMatrix(inpCrd->m_Local);
     if (fHeight > 0.0f) {
-        FLOAT rx = atan2f(_sqrtf(tmp.x * tmp.x + tmp.z * tmp.z), tmp.y);
+        FLOAT rx = atan2f(_collSqrtf(tmp.x * tmp.x + tmp.z * tmp.z), tmp.y);
         FLOAT ry = atan2f(tmp.x, tmp.z);
         RotMatrixX(inpCrd->m_Local, inpCrd->m_Local, rx);
         RotMatrixY(inpCrd->m_Local, inpCrd->m_Local, ry);

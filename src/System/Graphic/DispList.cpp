@@ -637,7 +637,7 @@ void CDispListShadowDraw::_beginDraw() { _startDirectMode(); }
 
 
 
-
+#include "System/Math3D.h" /* the original's .mdebug defines its types right before SHADOWMODELBUF */
 struct SHADOWMODELBUF {
     CShadowModel* pModel;
     HANDLE hHnd;
@@ -723,7 +723,7 @@ static BOOL chackBBOX(const FVECTOR& vMax, const FVECTOR& vMin, const FVECTOR& v
  * local reproduces it), CDrawable::getNextDrawable is an inline at Drawable.h:398, CShadowMapModel's setHandle/getHandle
  * are ShadowModel.h:276/277, HeapMan's delete[] has one more block level. Tried: while/goto/two j++ (layout changes),
  * inline index helper, pointer local, j = 0 / nDispNum = 0 placement, earlier hHnd placement, pSdwBuf[i++]; the draft
- * declares CShadowMapModel and Math3D::VectorMaxMinXYZ itself.
+ * declares CShadowMapModel itself.
  * 2026-11-13: retail's original has the same two differences (draw loop keeps li 12 + mult with _draw inlined, i in a
  * register): the cause is in the source, not in debug code. Experiment (not source): a jump into the draw loop from
  * outside makes loop.c skip it (loop_invalid) and reproduces its code exactly (li 12 + mult each iteration, layout),
@@ -752,7 +752,7 @@ public:
     void setHandle(HANDLE hHnd) { m_hHnd = hHnd; }
     HANDLE getHandle() { return m_hHnd; }
 };
-namespace Math3D { void VectorMaxMinXYZ(FVECTOR& inoutMax, FVECTOR& inoutMin, const FVECTOR& inMax, const FVECTOR& inMin); }
+
 void CDispListShadowDraw::_drawOT(OTtag& inOT) {
     CDispListBase* pListSmp;
     CShadowMapModel* pSMModelFirst;
