@@ -136,7 +136,7 @@ void CGimmickDeceiveEnemy::TresureEnemy() {
     case 0:
         m_pAnim->change(1, 0, FALSE);
         for (INT i = 0; i < getModelCount(); i++) {
-            getModel(i)->setAlphaScale(0.0f);
+            getModel()[i].setAlphaScale(0.0f);
         }
         m_Step = 5;
         break;
@@ -148,7 +148,7 @@ void CGimmickDeceiveEnemy::TresureEnemy() {
                 alpha = 1.0f;
                 m_Step = 10;
             }
-            getModel(i)->setAlphaScale(alpha);
+            getModel()[i].setAlphaScale(alpha);
         }
         break;
     case 10:

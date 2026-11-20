@@ -196,7 +196,7 @@ void CGimmickWallHole::WhipMain() {
                 al = 0.0f;
                 out();
             }
-            getModel(i)->setAlphaScale(al);
+            getModel()[i].setAlphaScale(al);
         }
         break;
     }

@@ -112,7 +112,7 @@ void CGimmickPlantBullet::stateMain() {
                 al = 0.0f;
                 m_Step = 60;
             }
-            getModel(i)->setAlphaScale(al);
+            getModel()[i].setAlphaScale(al);
         }
         break;
     case 60:

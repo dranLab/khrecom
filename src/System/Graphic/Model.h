@@ -108,8 +108,8 @@ public:
     virtual void makePkt();
 };
 
-// PARTIAL: differs from the ref in m_pData (const), m_TexInfo (stand-in struct), the guessed friends and the public
-// 0x030 union
+// PARTIAL: differs from the ref in m_TexInfo (stand-in struct: TexInfoStub's inline asserts are MODELDATA_H_TEXINFO-gated)
+// and the public 0x030 union (direct m_nFlag writes in Prize, Entity, GimmickDominoPillar, MenuModel, JiminyMemo)
 class CModel : public CDrawable {
     friend class CSemiZModel; // MATCH: CSemiZModel::makePkt sets m_ShaderOption, no accessor exists (friends are not in the debug info)
     friend class CSemiModel;  // MATCH: CSemiModel::calcZ reads m_pFadeModel, no accessor exists
@@ -143,7 +143,7 @@ private:
     SHORT m_BoneIdx;             /* 0x050 */
     SHORT m_BoneStart;           /* 0x052 */
     CCoords* m_pCrds;    /* 0x054 */
-    const MODELDATA* m_pData; /* 0x058 */
+    MODELDATA* m_pData;  /* 0x058 */
     USHORT m_Mode;       /* 0x05c */
     USHORT m_ShaderOption; /* 0x05e */
     INT m_BBoxFlag;        /* 0x060 */
@@ -167,21 +167,21 @@ public:
     virtual ~CModel();
     INT link(CTask* p);
     INT link(CTask* p, const MODELDATA& d) {
-        m_pData = &d;
+        m_pData = (MODELDATA*)&d;
         return link(p);
     }
     INT link(CTask* p, const MODELDATA* d) {
-        m_pData = d;
+        m_pData = (MODELDATA*)d;
         return link(p);
     }
     INT link(CTask* p, const CHAR* pName);
     INT link(CCoords& crds);
     INT link(CCoords& crds, const MODELDATA& d) {
-        m_pData = &d;
+        m_pData = (MODELDATA*)&d;
         return link(crds);
     }
     INT link(CCoords& crds, const MODELDATA* d) {
-        m_pData = d;
+        m_pData = (MODELDATA*)d;
         return link(crds);
     }
     INT link(CCoords& crds, const CHAR* pName);
@@ -246,7 +246,7 @@ public:
         KH_DEBUG(if (!(m_pData != NULL)) AssertApp(__FILE__, 262, "m_pData != __null", 0);)
         return &m_pData->m_pBBox[nIndex];
     }
-    MODELDATA* getModelData() { return (MODELDATA*)m_pData; }
+    MODELDATA* getModelData() { return m_pData; }
     void setModelData(const MODELDATA* pData);
     struct TexInfoStub* getTextureInfo(INT nIndex) {
         if (!m_pData || nIndex < 0 || nIndex >= m_pData->m_nTexNum) return NULL;
@@ -437,14 +437,6 @@ public:
     static void resetSendCtrl(INT nMode);
     static void setSendCtrl(INT nMode);
 };
-
-#ifdef GAME_ENTITY_H /* MATCH: only for includers that have CEntity (see below) */
-/* PARTIAL: getModel(INT) is not in the original CEntity (callers use it as getModel()[i]); kept out of Game/Entity,
- * whose key function would emit it. */
-#ifndef GAME_ENTITY_CPP /* MATCH: GAME_ENTITY_CPP gate, only for its own unit (tested 2026-11-02) */
-inline CModel* CEntity::getModel(INT inIndex) { return &m_pModels[inIndex]; }
-#endif
-#endif
 
 class CModelBG : public CModel {
 public:

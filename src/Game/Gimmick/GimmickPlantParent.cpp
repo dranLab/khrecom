@@ -110,7 +110,7 @@ void CGimmickPlantParent::stateMain() {
                 al = 0.0f;
                 m_Step = 2;
             }
-            getModel(i)->setAlphaScale(al);
+            getModel()[i].setAlphaScale(al);
         }
         break;
     case 2:
