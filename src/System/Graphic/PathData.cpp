@@ -48,7 +48,7 @@ void ITOF15Vector(FVECTOR& v0, const IVECTOR& v1);
 
 
 
-// PARTIAL: System/RsrcDB.h would add RsrcData.h's string to .rodata
+
 #include "System/RsrcDB.h"
 
 
