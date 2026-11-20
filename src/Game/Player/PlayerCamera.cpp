@@ -292,7 +292,7 @@ void CPlayerCamera::_initialize() {
     m_fReverseY = !CGameWork::getByte(0, 0x65) ? 1.0f : -1.0f;
     m_fReverseX = !CGameWork::getByte(0, 0x66) ? 1.0f : -1.0f;
     BOOL bIsBattleScene = CSceneInfo::isBattleScene() | CSceneInfo::isMinigameScene();
-    m_fYLimitHi = 3.1415927f;
+    m_fYLimitHi = DEG2RAD(180.0f);
     if (CGame::isRikuGame() && !(bIsBattleScene && (USHORT)(CSceneInfo::getCurrentSceneNum() - 1050) < 149)) {
         KH_DEBUG(DebugWork::g_dw.player.iCamRikuShiftY = 1;)
         m_fRikuShiftY = 0.4f;
@@ -301,8 +301,8 @@ void CPlayerCamera::_initialize() {
         KH_DEBUG(m_fRikuShiftY = 0.0f;)
     KH_DEBUG(})
     if (!bIsBattleScene) {
-        m_fXLimitHi = -0.87266463f;
-        m_fXLimitLow = 0.20943952f;
+        m_fXLimitHi = DEG2RAD(-50.0f);
+        m_fXLimitLow = DEG2RAD(12.0f);
         changeState(STATE_FIELD);
         INT worldID = CSceneInfo::getCurrentWorldID();
         INT roomID = CSceneInfo::getCurrentRoomID();
@@ -312,9 +312,9 @@ void CPlayerCamera::_initialize() {
             initCamera(1, 1, NULL);
         }
     } else {
-        m_fXLimitHi = -0.7853982f;
-        m_fXLimitLow = 0.5235988f;
-        if (g_pCamData[3]->fDistance > 0.0f) m_fXLimitHi = -0.87266463f;
+        m_fXLimitHi = DEG2RAD(-45.0f);
+        m_fXLimitLow = DEG2RAD(30.0f);
+        if (g_pCamData[3]->fDistance > 0.0f) m_fXLimitHi = DEG2RAD(-50.0f);
         changeState(STATE_BATTLE);
         initCamera(3, 0, NULL);
     }
@@ -916,11 +916,11 @@ void CPlayerCamera::procBattleNormal() {
         if (isFlag(0x80A)) {
             FLOAT d = LIMIT_PI(m_vDir.y - r);
             if (isFlag(2)) {
-                m_fYLimitHi = 1.0471976f;
+                m_fYLimitHi = DEG2RAD(60.0f);
             } else if (isFlag(8)) {
-                m_fYLimitHi = 1.5707964f;
+                m_fYLimitHi = DEG2RAD(90.0f);
             } else if (isFlag(0x800)) {
-                m_fYLimitHi = 0.5235988f;
+                m_fYLimitHi = DEG2RAD(30.0f);
             }
             if (d < -m_fYLimitHi) {
                 bTouch = TRUE;
@@ -939,7 +939,7 @@ void CPlayerCamera::procBattleNormal() {
                 break;
             default:
                 setFlag(0, 0x180A);
-                m_fYLimitHi = 3.1415927f;
+                m_fYLimitHi = DEG2RAD(180.0f);
                 break;
             }
         }

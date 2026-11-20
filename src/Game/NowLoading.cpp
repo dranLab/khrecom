@@ -162,10 +162,10 @@ void CNowLoading::setPtn() {
 }
 
 void CNowLoading::animSprite() {
-    TIMEQ nWait = 150; /* a register operand at expand time: slt with 150 in a register */
     m_nTimer += getFrameRate();
-    if (m_nTimer > nWait) {
-        m_nTimer -= nWait;
+    if (m_nTimer > FRAME2TQ(3)) {
+        m_nTimer -= FRAME2TQ(3);
+
         setPtn();
         if (++m_nSpritePtn >= 16) {
             m_nSpritePtn = 0;
@@ -177,9 +177,9 @@ void CNowLoading::sleep(BOOL bRightNow) {
     if (m_nStep != 4) {
         if (bRightNow) {
             m_nStep = 4;
-            m_nSleepTimer = 1500;
+            m_nSleepTimer = FRAME2TQ(30);
         } else {
-            m_nSleepTimer = 1000;
+            m_nSleepTimer = FRAME2TQ(20);
             m_nStep = 3;
         }
     }
@@ -218,7 +218,7 @@ void CNowLoading::halfSleepProc() {
         if (m_nSleepTimer <= 0) {
             sleep(TRUE);
         } else if (m_pSprite) {
-            m_pSprite->m_C0.a = (m_nSleepTimer * 128) / 1000;
+            m_pSprite->m_C0.a = (m_nSleepTimer * 128) / FRAME2TQ(20);
         }
     }
 }

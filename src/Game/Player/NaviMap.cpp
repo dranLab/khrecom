@@ -152,7 +152,7 @@ void CNaviMap::_initialize() {
     if (CGame::isRikuGame()) {
         m_nWorldID += 13;
         if (worldID == 12 && sceneID == 30) {
-            m_fRotOfs = 2.3561945f;
+            m_fRotOfs = DEG2RAD(135.0f);
         }
     }
     LPCSTR file = szNaviMap2DFile[m_nWorldID];
@@ -421,7 +421,7 @@ void CNaviMap::changeLocalWS() {
 }
 
 void CNaviMap::calcDispFlag() {
-    m_uiDispFlag = (m_uiDispFlag & 0x800000) | 1;
+    MODIFY_FLAG(m_uiDispFlag, 0, ~0x800000); MODIFY_FLAG(m_uiDispFlag, 1, 0);
     if (CGame::isSoraGame()) {
         MODIFY_FLAG(m_uiDispFlag, 0x200000, 0);
     } else if (CGame::isRikuGame()) {
