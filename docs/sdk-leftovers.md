@@ -47,6 +47,10 @@ shows a draft's diff after you switch its `#if 0` to `#if 1` (the permuters swit
 
 ## Levers that worked in lib/
 
+- Shared function-level temporaries can fix an issue order that looks like a hidden dependence: drop them and write
+  the expressions out in each block; a constant added inside a larger 64-bit sum is moved outward by fold unless the
+  inner sum is its own expression (an assignment inside the argument) or a cast to another size
+  (`sceGsSetDefDispEnv`, 2026-11-20).
 - A constant in a variable set before the stores it should precede (`_getAllRefs`'s `2`, `at3dec_proc`'s `0xF8`).
 - An early `if (x < 0) return x;` instead of an `if` around the success path (`scePad2CreateSocket`).
 - A stack-passed parameter the original keeps in a late s-register: never reassign it (`cmy = mvy / 2`, not `mvy /= 2`):
@@ -147,16 +151,14 @@ shows a draft's diff after you switch its `#if 0` to `#if 1` (the permuters swit
   blocks, so local-alloc can't tie it to the product); raw trxreg for the TRXREG write = `sp->trxreg.RRW` read
   again (gcse removes the load, not the and); `int` GsGetIMR/GsPutIMR; `rest` before `qwc`; the byte copy through
   a `{u_long128; u_char[16]}` union (sp + i operand order).
-- **graphdev_checkModelVersion** (`sceGsSetDefDispEnv` parked at 21, 2026-11-09; was 96): the 16 extra bytes were a
-  function-level `magh` (a global pseudo: the quotient never tied to it, a `move` after each mflo); magh/sy/sx are
-  block-local in the interlaced arms, function-level in the non-interlaced ones; `magh * w`; the DISPLAY OR order
-  M|V|H|X|Y|W (unique best of all 120; Sony's own X|Y|M|V|W|H gives 127); dispfb psm before fbw. Left: in both
-  non-interlaced blocks the original issues `h - 1` between the div and the off[0] load (sx/DY a1/v1 swapped): an
-  extra dependence in its RTL, not reproduced. On 991111-01 the cross-jump runs after sched2; `-fsched-verbose-9`.
-  2026-11-10: the sched2 dump (build/sched/dump.sh) shows the loads depend only on div_trap; the original's order needs
-  a dependence from `h - 1` to a load that no final register or memory provides: sched2 keeps pre-reload dependence
-  links (haifa-sched.c ~8551 removes only inter-block ones), so it comes from a different pre-reload form of the code.
-  Not statement order (~190k permuter iterations, 20+ variants 22-48, other compilers and flags: loads first).
+- **graphdev_checkModelVersion** (complete: `sceGsSetDefDispEnv` matched 2026-11-20; 96 -> 21 -> 0): magh/sy/sx are
+  block-local in the interlaced arms; the DISPLAY OR order M|V|H|X|Y|W (unique best of all 120; Sony's own
+  X|Y|M|V|W|H gives 127); dispfb psm before fbw. The non-interlaced arms have no temporaries at all: `(w + 0x9ff) / w`
+  written out three times and sy inline in the macro call, with `sx` assigned inside the DX argument,
+  `(sx = (long)off[0] + 0x27c)`, so the add stays a 64-bit `daddiu` of its own right after the load (an inline
+  `(long)off[0] + 0x27c` is reassociated by fold: 23-44 lines; `(long)(off[0] + 0x27c)` is a 32-bit addiu: 2 lines);
+  the never-read `sx` is kept by user decision 2026-11-20. The old note's "pre-reload dependence" was wrong: the
+  function-level maghn/syn/sxn variables (one pseudo each across blocks) gave the issue order.
 - **csc** (matched 2026-11-07, data from source): both "register swaps" were source shape: `*D_STAT = 8;
   EnableDmac(3);` on one line (as moves the volatile store into the jal slot), the `do { } while (0)` around exactly
   the `DIntr() ... if (oldei) EIntr();` critical section, and qwc (`mbnum * 0x40`) in its own local next to rgb.
@@ -222,7 +224,6 @@ Sorted by unit, then size. `instr`: instructions in the original.
 | unit | function | instr | status | what differs |
 |---|---|---:|---|---|
 | `lib/nodebug/snDebugInit` | `snTeq` | 26 | hand-written | trap handler |
-| `lib/graphdev_checkModelVersion` | `sceGsSetDefDispEnv` | 221 | parked | 21 of 232 lines (2026-11-10): only the two non-interlaced blocks differ (NTSC falls into PAL's tail): the original issues h - 1 between the div and the off[0] load (ours loads off[0], off[1] first: their priority 10/9 beats h - 1's 7 in sched2, so in the original the loads cannot have been ready … |
 | `lib/mpc` | `_rix_111` | 72 | hand-written | MMI reference-copy routines (_rix_*: luminance, _ri0_*: chrominance) |
 | `lib/mpc` | `_ri0_111` | 69 | hand-written | MMI reference-copy routines (_rix_*: luminance, _ri0_*: chrominance) |
 | `lib/mpc` | `_ri0_011` | 63 | hand-written | MMI reference-copy routines (_rix_*: luminance, _ri0_*: chrominance) |
@@ -264,7 +265,7 @@ Not listed in the unit's `// SOURCE DATA:` line.
 | unit | sections |
 |---|---|
 
-Totals: 15 units without a source file (0 with code); 7 units with INCLUDE_ASM functions: 5 parked, 0 not attempted, 30 hand-written; 0 units take a data section from assembly.
+Totals: 15 units without a source file (0 with code); 6 units with INCLUDE_ASM functions: 4 parked, 0 not attempted, 30 hand-written; 0 units take a data section from assembly.
 
 Generated by `tools/leftovers.py lib`.
 <!-- leftovers:lib:end -->
