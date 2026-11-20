@@ -1667,7 +1667,7 @@ void CVSM::execInit() {
     _TRACE(m_bTrace, "execInit ActorCount = %d\n", m_ActorCount);
     m_ReadyActorCount = 0;
     m_WinCloseTimer = 0;
-    m_nFlag |= 8;
+    setFlag(8);
     clearReq();
     m_pCurrentActor = m_ActorTbl;
     for (INT i = 0; i < m_ActorCount; i++, m_pCurrentActor++) {

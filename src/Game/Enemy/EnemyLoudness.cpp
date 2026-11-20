@@ -85,7 +85,7 @@ void CEnemyLoudness::beginStateAttack1() {
 void CEnemyLoudness::stateAttack1() {
     switch (m_iStep) {
     case 0:
-        turnToPlayerY(0.17453292f);
+        turnToPlayerY(DEG2RAD(10.0f));
         if (isMotionEnd()) {
             changeMotionFileName(Loudness::FallMotion, 0, FALSE, -1, 0, 0);
             m_pMove->enableGravity(TRUE);

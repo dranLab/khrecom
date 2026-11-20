@@ -78,8 +78,8 @@ void MulMatrix(FMATRIX& m0, const FMATRIX& m1, const FMATRIX& m2);
 
 
 #define CARRY_GRAVITY 0.32666668f
-#define CARRY_HALF_PI 1.5707964f
-#define CARRY_PI 3.1415927f
+
+
 
 CGimmickCarry::CGimmickCarry(CTask* inParent) : CBaseGimmick(inParent) {
     m_Stat = 0;
@@ -307,9 +307,9 @@ void CGimmickCarry::CarryliftStart() {
     FLOAT rotY = calcDirection(g_pPlayer);
     rotY -= getRot().y;
     if (CGame::isSoraGame()) {
-        rotY -= CARRY_HALF_PI;
+        rotY -= DEG2RAD(90.0f);
     } else {
-        rotY -= CARRY_PI;
+        rotY -= DEG2RAD(180.0f);
     }
     rotY = Math3D::LimitPI(rotY);
     v.set(0.0f, 1.0f, 0.0f, 1.0f);
@@ -393,7 +393,7 @@ void CGimmickCarry::CarryThrow() {
     if (CGame::isSoraGame()) {
         rot.y = g_pPlayer->getRot().y;
     } else {
-        FLOAT ofs = -CARRY_HALF_PI;
+        FLOAT ofs = DEG2RAD(-90.0f);
         rot.y = g_pPlayer->getRot().y + ofs;
         rot.y = Math3D::LimitPI(rot.y);
     }
@@ -492,7 +492,7 @@ void CGimmickCarry::CancelCarry() {
     if (CGame::isSoraGame()) {
         rot.y = g_pPlayer->getRot().y;
     } else {
-        FLOAT ofs = -CARRY_HALF_PI;
+        FLOAT ofs = DEG2RAD(-90.0f);
         rot.y = g_pPlayer->getRot().y + ofs;
         rot.y = Math3D::LimitPI(rot.y);
     }

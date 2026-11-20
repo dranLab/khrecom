@@ -206,13 +206,13 @@ void CCameraMan::main() {
                     if (1.0f < r) r = 1.0f;
                     ScaleVector(vec, vec, r);
                     AddVectorXYZ(vec1, vec1, vec);
-                    FLOAT fR0 = vec1.y;
-                    if (fR0 < -3.1415927f) {
-                        fR0 += 6.2831855f;
-                    } else if (3.1415927f < fR0) {
-                        fR0 -= 6.2831855f;
-                    }
-                    vec1.y = fR0;
+                    vec1.y = LIMIT_PI(vec1.y);
+
+
+
+
+
+
                     mat0.init();
                     RotMatrixX(mat0, mat0, vec1.x);
                     RotMatrixY(mat0, mat0, vec1.y);

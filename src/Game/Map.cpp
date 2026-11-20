@@ -1144,9 +1144,9 @@ HANDLE CMap::createMapEffect_(const ZONEPARTS& inParts) {
     }
     INT no = (USHORT)(inParts.effectParam / 100);
     FVECTOR rot;
-    rot.x = inParts.rot.x * 0.1f * 0.017453292f;
-    rot.y = inParts.rot.y * 0.1f * 0.017453292f;
-    rot.z = inParts.rot.z * 0.1f * 0.017453292f;
+    rot.x = DEG2RAD(inParts.rot.x * 0.1f);
+    rot.y = DEG2RAD(inParts.rot.y * 0.1f);
+    rot.z = DEG2RAD(inParts.rot.z * 0.1f);
     rot.w = 1.0f;
     Math3D::LimitPIVector(rot);
     HANDLE handle = 0;

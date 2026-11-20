@@ -89,7 +89,7 @@ void CMapEnemyMushroom::stateMain() {
         changeMapEnemyMotion(1, 0, 0, -1);
         break;
     case 1:
-        if (!m_pMove->turnToTargetY(m_vTarget, 0.17453292f)) {
+        if (!m_pMove->turnToTargetY(m_vTarget, DEG2RAD(10.0f))) {
             setTimer(15000);
             m_iStep = 2;
         }
@@ -99,7 +99,7 @@ void CMapEnemyMushroom::stateMain() {
             changeMapEnemyState(8);
             break;
         }
-        m_pMove->turnToTargetY(m_vTarget, 0.34906584f);
+        m_pMove->turnToTargetY(m_vTarget, DEG2RAD(20.0f));
         m_pMove->calcVelocityXZ(m_fWalkSpeed);
         if (arriveTargetXZ(m_vTarget, m_fWalkSpeed * 2.0f * _frameRate(this)) || !checkGround() || getTimer() <= 0) {
             m_iStep = 0;

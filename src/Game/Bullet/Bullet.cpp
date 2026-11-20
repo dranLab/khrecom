@@ -714,9 +714,9 @@ BOOL CHomingBullet::setup(const BULLET_PARAM& inParam) {
     }
     m_hBoundTarget = inParam.hBoundTarget;
     m_iBoundCount = inParam.iBoundCount;
-    m_vTwist.x = -0.008726646f;
-    m_vTwist.y = 0.008726646f;
-    m_vTwist.z = -0.08726646f;
+    m_vTwist.x = DEG2RAD(-0.5f);
+    m_vTwist.y = DEG2RAD(0.5f);
+    m_vTwist.z = DEG2RAD(-5.0f);
     m_vTwist.w = 1.0f;
     if (KH_DW(DebugWork::g_dw.player.iTemp) == 3) {
         m_vTwist.w = KH_DW(DebugWork::g_dw.player.vTemp.w);

@@ -57,7 +57,7 @@ void CEnemySeaneon::stateAttack1() {
         }
         break;
     }
-    turnToPlayerY(0.08726646f);
+    turnToPlayerY(DEG2RAD(5.0f));
     m_pMove->calcVelocityXZ(m_fAtk1Spd);
     if (isMotionEnd()) {
         endCardBattle(NULL, 6000);

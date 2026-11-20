@@ -472,11 +472,11 @@ void CMinigameManager::enablePauseIdx(INT nIdx, BOOL inSw) {
 void CMinigameManager::_enablePause(INT nIdx, BOOL inSw) {
 #line 543
     KH_DEBUG(if (!(nIdx >= 0 && nIdx < PD_FLAG_IDX_MAX)) AssertApp(__FILE__, __LINE__, "nIdx >= 0 && nIdx < PD_FLAG_IDX_MAX", 0);)
-    if (inSw) {
-        m_uiPauseDisableFlag &= ~(1 << nIdx);
-    } else {
-        m_uiPauseDisableFlag |= 1 << nIdx;
-    }
+
+    if (inSw)
+        MODIFY_FLAG(m_uiPauseDisableFlag, 0, 1 << nIdx);
+    else
+        MODIFY_FLAG(m_uiPauseDisableFlag, 1 << nIdx, 0);
     CGameWork::setFlag(1, 6, m_uiPauseDisableFlag);
 }
 

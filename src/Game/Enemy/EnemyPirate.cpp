@@ -54,7 +54,7 @@ void CEnemyPirate::beginStateAttack1() {
 }
 
 void CEnemyPirate::stateAttack1() {
-    turnToPlayerY(0.17453292f);
+    turnToPlayerY(DEG2RAD(10.0f));
     m_pMove->calcVelocityXZ(getExtraParam("Speed"));
     if (getTimer() <= 0) {
         endCardBattle(NULL, 6000);
@@ -69,7 +69,7 @@ void CEnemyPirate::beginStateAttack2() {
 void CEnemyPirate::stateAttack2() {
     switch (m_iStep) {
     case 0:
-        turnToPlayerY(0.08726646f);
+        turnToPlayerY(DEG2RAD(5.0f));
         if (isMotionEnd()) {
             if (!isBind() && RND::genrand_int31() % 10 == 0) {
                 changeMotionFileName(Pirate::JumpStartMotion, 0, FALSE, -1, 0, 0);

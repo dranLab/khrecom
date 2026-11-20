@@ -57,7 +57,7 @@ void CEnemySoldier::beginStateAttack1() {
 void CEnemySoldier::stateAttack1() {
     switch (m_iStep) {
     case 0:
-        turnToPlayerY(0.17453292f);
+        turnToPlayerY(DEG2RAD(10.0f));
         if (isMotionEnd()) {
             if (!isBind() && RND::genrand_int31() % 10 == 0) {
                 changeMotionFileName(Soldier::JumpStartMotion, 0, FALSE, -1, 0, 0);
@@ -113,13 +113,13 @@ void CEnemySoldier::beginStateAttack2() {
 void CEnemySoldier::stateAttack2() {
     switch (m_iStep) {
     case 0:
-        turnToPlayerY(0.17453292f);
+        turnToPlayerY(DEG2RAD(10.0f));
         if (getMotionCurrentTime() >= 2500) {
             m_iStep = 1;
         }
         break;
     case 1:
-        turnToPlayerY(0.17453292f);
+        turnToPlayerY(DEG2RAD(10.0f));
         m_pMove->calcVelocityXZ(getExtraParam(Soldier::KickSpeedParamName));
         if (isHitAttack() || getMotionCurrentTime() >= 5700) {
             m_iStep = 2;

@@ -239,8 +239,8 @@ void CCardRevolver::_initialize(CARD* inDeck, INT inShortCut) {
     case 1:
         m_iReloadSEID = 0x12;
         if (inDeck) {
-            if (CGame::isRikuGame()) m_uiFlag |= 0x80;
-            else if (CSceneInfo::isMinigameScene()) m_uiFlag |= 0x800;
+            if (CGame::isRikuGame()) MODIFY_FLAG(m_uiFlag, 0x80, 0);
+            else if (CSceneInfo::isMinigameScene()) MODIFY_FLAG(m_uiFlag, 0x800, 0);
             setDeck(inDeck, inShortCut);
         } else if (CGame::isSoraGame()) {
             if (CGameWork::getFlag(1, 0x2C)) {
@@ -261,7 +261,7 @@ void CCardRevolver::_initialize(CARD* inDeck, INT inShortCut) {
                     if (CSceneInfo::isMinigameScene()) {
                         convBtlDeckToCard(g_deckSoraPoo);
                         setDeck((CARD*)g_deckSoraPoo, -1);
-                        m_uiFlag |= 0x800;
+                        MODIFY_FLAG(m_uiFlag, 0x800, 0);
                     } else {
                         convBtlDeckToCard(g_deckSoraStarter);
                         setDeck((CARD*)g_deckSoraStarter, KH_VER(-1, inShortCut)); /* retail: the starter deck takes the shortcut too */
@@ -270,7 +270,7 @@ void CCardRevolver::_initialize(CARD* inDeck, INT inShortCut) {
                 KH_DEBUG(})
             }
         } else {
-            m_uiFlag |= 0x80;
+            MODIFY_FLAG(m_uiFlag, 0x80, 0);
             convBtlDeckToCard(g_deckRikuStarter);
             setDeck((CARD*)g_deckRikuStarter, inShortCut);
         }
@@ -280,7 +280,7 @@ void CCardRevolver::_initialize(CARD* inDeck, INT inShortCut) {
         if (inDeck) setDeck(inDeck, -1);
         break;
     }
-    if (m_uiFlag & 1) return;
+    if (TEST_FLAG(m_uiFlag, 1)) return;
     CARD dummy;
     dummy.init(0xFF, 0);
     setDeck(&dummy, -1);
@@ -356,7 +356,7 @@ void CCardRevolver::exeWait() {
 void CCardRevolver::main() {
     INT i;
     CBattleCard* pBC;
-    m_uiFlag = (INT)m_uiFlag & ~6;
+    MODIFY_FLAG(m_uiFlag, 0, 6);
     KH_DEBUG(if (dbgCheckUser(USR_PROG) && m_uiUser == 1 && dbgButtonDown(USR_SYSTEM, 8, 1)) {)
         KH_DEBUG(TRACE("PLCR: ========================================\n");)
         KH_DEBUG(TRACE("Rev: Mode = MODE_NORMAL\n");)
@@ -403,11 +403,11 @@ void CCardRevolver::main() {
         exeStock();
         return;
     }
-    if (m_hChargeSE > 0 && !(m_uiFlag & 0x20)) {
+    if (m_hChargeSE > 0 && !TEST_FLAG(m_uiFlag, 0x20)) {
         CSound::stopSE(m_hChargeSE, 0x13);
         m_hChargeSE = 0;
     }
-    m_uiFlag &= ~0x10020;
+    MODIFY_FLAG(m_uiFlag, 0, 0x10020);
     exeCounter();
     exeNumEffect();
     exeStock();
@@ -457,11 +457,11 @@ void CCardRevolver::main() {
 }
 void CCardRevolver::exeMain() {
     KH_DEBUG(if (KH_DW(DebugWork::g_dw.player.iDeckDbgDisp)) {)
-        KH_DEBUG(if (!(m_uiFlag & 0x10)) rollDeck(0, 0, 300);)
-        KH_DEBUG(m_uiFlag |= 0x10;)
+        KH_DEBUG(if (!TEST_FLAG(m_uiFlag, 0x10)) rollDeck(0, 0, 300);)
+        KH_DEBUG(MODIFY_FLAG(m_uiFlag, 0x10, 0);)
     KH_DEBUG(} else {)
-        KH_DEBUG(if (m_uiFlag & 0x10) rollDeck(0, 0, 300);)
-        KH_DEBUG(m_uiFlag = (INT)m_uiFlag & ~0x10;)
+        KH_DEBUG(if (TEST_FLAG(m_uiFlag, 0x10)) rollDeck(0, 0, 300);)
+        KH_DEBUG(MODIFY_FLAG(m_uiFlag, 0, 0x10);)
     KH_DEBUG(})
     INT mode = m_iMode;
     INT nActive = m_nActive[mode];
@@ -548,7 +548,7 @@ void CCardRevolver::initHide() {
     m_uiStockState = 0;
     m_uiStockCategory = 0;
     m_pSeqCtrlStock->enableDisp(FALSE);
-    m_uiStockFlag = (INT)m_uiStockFlag & ~1;
+    MODIFY_FLAG(m_uiStockFlag, 0, 1);
     m_pSeqCtrlStock_Num01->enableDisp(0, FALSE);
     m_pSeqCtrlStock_Num10->enableDisp(0, FALSE);
     destroyCounter();
@@ -583,7 +583,7 @@ void CCardRevolver::setDeck(CARD* pDeck, INT inShortCut) {
         snatch = 0;
         PLM::CPlayerManager* pPLM = (PLM::CPlayerManager*)CTaskMan::getSysTask(0x1F);
         if (pPLM && pPLM->isZexionBattle()) {
-            m_uiFlag |= 0x2000;
+            MODIFY_FLAG(m_uiFlag, 0x2000, 0);
             snatch = 0x18;
             TRACE("ENCR:: (ZEXION MODE) snatchCard = %d\n", 0x18);
         }
@@ -604,7 +604,7 @@ void CCardRevolver::setDeck(CARD* pDeck, INT inShortCut) {
             m_nRemain[0]++;
         }
     }
-    if (m_uiFlag & 0x80) m_iChargeCount = -1;
+    if (TEST_FLAG(m_uiFlag, 0x80)) m_iChargeCount = -1;
     else m_iChargeCount = 1;
     card.init(0xA0, m_iChargeCount);
     m_pCards[m_nRemain[0]].setHand(card, m_nRemain[0], m_nTotal[0], 0);
@@ -612,7 +612,7 @@ void CCardRevolver::setDeck(CARD* pDeck, INT inShortCut) {
     m_tqCharge = 0;
     m_nReloadID = m_nRemain[0];
     m_nReloadCard = 1;
-    m_uiFlag |= 1;
+    MODIFY_FLAG(m_uiFlag, 1, 0);
     rollDeck(0, 1, 300);
     if (m_nTotal[1] == 0) {
         m_pCardsE = new KH_AT("(1417)") CBattleCard[1](this, 0, -1, m_uiUser, 2);
@@ -902,21 +902,21 @@ INT CCardRevolver::setPlayCard(INT inFlag, INT inTest) {
     return result;
 }
 INT CCardRevolver::isEnableCharge() {
-    if (m_uiFlag & 0x10000) return 0;
-    if (m_uiFlag & 2) return m_uiFlag & 4;
-    m_uiFlag |= 2;
+    if (TEST_FLAG(m_uiFlag, 0x10000)) return 0;
+    if (TEST_FLAG(m_uiFlag, 2)) return TEST_FLAG(m_uiFlag, 4);
+    MODIFY_FLAG(m_uiFlag, 2, 0);
     if (m_iState != 1) return 0;
     CBattleCard* pCard = getActiveCard();
     if (!pCard) return 0;
     if ((pCard->getCardData()->m_nId & 0xF0000000) != 0x80000000) return 0;
-    m_uiFlag |= 4;
+    MODIFY_FLAG(m_uiFlag, 4, 0);
     return 1;
 }
 INT CCardRevolver::chargeReloadCard(INT inMode) {
     if (CGameWork::getFlag(1, 8)) return -1;
-    if (m_uiFlag & 0x10000) return -1;
+    if (TEST_FLAG(m_uiFlag, 0x10000)) return -1;
     if (!isEnableCharge() && !inMode) return -1;
-    if (m_uiFlag & 0x80) {
+    if (TEST_FLAG(m_uiFlag, 0x80)) {
         if (!inMode) CSound::playSE(0x15, -1, 0x40);
         initReload(inMode);
         return 1;
@@ -950,7 +950,7 @@ INT CCardRevolver::chargeReloadCard(INT inMode) {
         }
     }
     card->updateReload(charge);
-    m_uiFlag |= 0x20;
+    MODIFY_FLAG(m_uiFlag, 0x20, 0);
     if (!m_hChargeSE) m_hChargeSE = CSound::playSE(0x13, -1, 0x40);
     return 0;
 }
@@ -976,19 +976,19 @@ void CCardRevolver::initReload(INT inMode) {
         if (pCard->getHand() != -1) continue;
         if (pCard->getStock() != -1) continue;
         if (pCard->isReloadNG()) continue;
-        if ((m_uiFlag & 0x100) && pCard->isDModeNG()) continue;
+        if (TEST_FLAG(m_uiFlag, 0x100) && pCard->isDModeNG()) continue;
         pCard->setReloadSet();
         m_iMax++;
     }
     m_tqTimer = 400;
-    m_uiFlag = (INT)m_uiFlag & ~8;
+    MODIFY_FLAG(m_uiFlag, 0, 8);
     if (m_hPlaySE > 0) {
         CSound::stopSE(m_hPlaySE, m_iReloadSEID);
         m_hPlaySE = 0;
     }
     m_hPlaySE = CSound::playSE(m_iReloadSEID, -1, 64);
     if (inMode != 2) CCardBattle::decEnchantTime(m_uiUser, 0x29, 0);
-    m_uiFlag &= ~0x20000;
+    MODIFY_FLAG(m_uiFlag, 0, 0x20000);
 }
 void CCardRevolver::exeReload() {
     CBattleCard* card;
@@ -997,7 +997,7 @@ void CCardRevolver::exeReload() {
     INT category;
     m_tqTimer -= getFrameRate();
     if (m_tqTimer > 0) return;
-    if (m_uiFlag & 8) if (m_uiFlag & 0x20000) {
+    if (TEST_FLAG(m_uiFlag, 8)) if (TEST_FLAG(m_uiFlag, 0x20000)) {
         rollDeck(0, 1, 300);
         m_iState = 1;
         m_tqTimer = 0;
@@ -1018,7 +1018,7 @@ void CCardRevolver::exeReload() {
                 case 8:
                     break;
                 case 4:
-                    if (m_uiFlag & 0x100) {
+                    if (TEST_FLAG(m_uiFlag, 0x100)) {
                         n--; /* MATCH: n-- is a body statement (the original's line markers), so the continue needs its own */
                         continue;
                     }
@@ -1034,22 +1034,22 @@ void CCardRevolver::exeReload() {
         n--;
     }
     if (card) card->resetHand(m_iMax - m_nReloadCount, m_iMax);
-    m_uiFlag |= 0x20000;
+    MODIFY_FLAG(m_uiFlag, 0x20000, 0);
     for (i = 0; i < m_nLimit; i++) {
         card = &m_pCards[i];
         if (card) {
             if (card->isReloadSet()) {
-                m_uiFlag &= ~0x20000;
+                MODIFY_FLAG(m_uiFlag, 0, 0x20000);
                 goto check; /* MATCH: not break: a jump to the loop's end label makes expand_end_loop rotate this block to the bottom with the exit test; loop.c moves it out as in the original */
             }
         }
     }
 check:
-    if (m_uiFlag & 0x20000) {
+    if (TEST_FLAG(m_uiFlag, 0x20000)) {
         m_tqTimer = 400;
         TRACE("CCardRevolver::exeReload(); RELOAD complete!\n");
     }
-    m_uiFlag |= 8;
+    MODIFY_FLAG(m_uiFlag, 8, 0);
 }
 INT CCardRevolver::getRemain(INT inMode, INT inKind, INT inCategory) {
     if (inMode < 0) return m_nRemain[m_iMode];
@@ -1147,7 +1147,7 @@ INT CCardRevolver::returnStockCard(INT inFlag) {
         if (m_nRemain[0] > 0 && !m_iMode && !getActiveCard()) bDestroy = TRUE;
         if (CCardBattle::isExecutingCard(m_uiUser)) bDestroy = TRUE;
     }
-    m_uiFlag = (INT)m_uiFlag & ~0x200;
+    MODIFY_FLAG(m_uiFlag, 0, 0x200);
     if (bDestroy) {
         TRACE("CR::returnStockCard DESTROY\n");
         for (i = 0; i < 7; i++) {
@@ -1165,7 +1165,7 @@ INT CCardRevolver::returnStockCard(INT inFlag) {
         m_iState = 3;
         m_tqTimer = 400;
         m_iMax = m_nRemain[0] + m_nReloadCard;
-        m_uiFlag = (INT)m_uiFlag & ~8;
+        MODIFY_FLAG(m_uiFlag, 0, 8);
         m_bActive = FALSE;
     }
     m_iStock = 0;
@@ -1240,14 +1240,14 @@ INT CCardRevolver::calcStockSkill() {
         m_iStockSkill = KH_DW(DebugWork::g_dw.player.iSkillLock);
         goto end;
     }
-    if (m_uiFlag & 0x200) {
+    if (TEST_FLAG(m_uiFlag, 0x200)) {
         m_iStockSkill = CCardBattle::getDuelSkill();
         goto end;
     }
     if (m_iStock == 3) {
         if (nAttack == 3) {
             if (sameCardID == 0x12) {
-                if (m_uiFlag & 0x100) {
+                if (TEST_FLAG(m_uiFlag, 0x100)) {
                     if (nSum == 27) nSkill = 0x61;
                     else if (nSum >= 5 && nSum <= 15) nSkill = 0x5F;
                     else if (nSum >= 16 && nSum <= 25) nSkill = 0x60;
@@ -1399,7 +1399,7 @@ INT CCardRevolver::calcStockSkill() {
                 break;
             case 0x38:
                 nSkill = 0x64;
-                if (m_uiFlag & 0x100) nSkill = 0x65;
+                if (TEST_FLAG(m_uiFlag, 0x100)) nSkill = 0x65;
                 break;
             }
             if (nSkill && CTechnic::canUse(nSkill)) {
@@ -1475,7 +1475,7 @@ INT CCardRevolver::calcStockSkill() {
             goto end;
         }
     }
-    if ((m_uiFlag & 0x800) && nMagic >= 2) {
+    if (TEST_FLAG(m_uiFlag, 0x800) && nMagic >= 2) {
         if ((uiCode & 0xFFFF00) == 0x212200 || (uiCode & 0xFFFF00) == 0x222100) nSkill = 0x57;
         if ((uiCode & 0xFF00FF) == 0x2122 || (uiCode & 0xFF00FF) == 0x2221) nSkill = 0x57;
         if ((uiCode & 0xFFFF) == 0x2122 || (uiCode & 0xFFFF) == 0x2221) nSkill = 0x57;
@@ -1764,7 +1764,7 @@ INT CCardRevolver::setPlayStock(INT inFlag, INT inTest) {
         m_pDataS[i] = NULL;
     }
     m_iStockSum = 0;
-    m_uiFlag = (INT)m_uiFlag & ~0x200;
+    MODIFY_FLAG(m_uiFlag, 0, 0x200);
     m_iStockSkill = 0;
     m_iExtraSkill = 0;
     m_iFirstSkill = 0;
@@ -1776,22 +1776,22 @@ INT CCardRevolver::getHave(INT inCategory, INT inPlay, INT inOwner, INT inReload
     for (INT i = 0; i < m_nLimit; i++) {
         CBattleCard* pCard = &m_pCards[i];
         if (!pCard) continue;
-        UINT uiFlag = pCard->getFlag();
-        if (uiFlag & 0x20) continue;
-        if (uiFlag & 0x200000) continue;
+        if (pCard->isReloadNG()) continue;
+        if (pCard->isDuelStock()) continue;
+
         if (!inOwner && pCard->getCardOwner() != m_uiUser) continue;
         INT cat = pCard->getCardCategory();
         if (inNoGimmick) {
             if (cat == 6) continue;
             if (cat == 14) continue;
         }
-        if (m_uiFlag & 0x100) {
-            if (uiFlag & 0x8000) continue;
+        if (TEST_FLAG(m_uiFlag, 0x100)) {
+            if (pCard->isDModeNG()) continue;
         }
         if (inCategory && cat != inCategory) continue;
         if (!inPlay) {
-            if (uiFlag & 0x40) continue;
-            if (uiFlag & 4) continue;
+            if (pCard->isNowPlaying()) continue;
+            if (pCard->isNowStock()) continue;
         }
         if (!inReload && cat == 8) continue;
         n++;
@@ -1977,14 +1977,14 @@ void CCardRevolver::initAction() {
 void CCardRevolver::exeAction() {
     m_tqTimer -= getFrameRate();
     if (m_tqTimer > 0) return;
-    if (m_uiFlag & 8) {
+    if (TEST_FLAG(m_uiFlag, 8)) {
         rollDeck(0, 1, 300);
         m_tqTimer = 0;
         m_iState = 1;
         TRACE("CCardRevolver::exeAction(); RELOAD end.\n");
     } else {
         m_tqTimer = 200;
-        m_uiFlag |= 8;
+        MODIFY_FLAG(m_uiFlag, 8, 0);
         rollDeck(0, 1, 300);
         m_tqTimer = 400;
         TRACE("CCardRevolver::exeAction(); RELOAD complete!\n");
@@ -1996,7 +1996,7 @@ void CCardRevolver::addCard(CARD* pData, INT inReturn) {
         if (inReturn) {
             m_cardAdd[m_nReturn + 9] = *pData;
             m_nReturn++;
-            m_uiFlag |= 0x4000;
+            MODIFY_FLAG(m_uiFlag, 0x4000, 0);
             return;
         }
         switch ((INT)(pData->m_nId >> 28)) {
@@ -2026,21 +2026,21 @@ void CCardRevolver::addCard(CARD* pData, INT inReturn) {
             }
             break;
         }
-        m_uiFlag |= 0x400;
+        MODIFY_FLAG(m_uiFlag, 0x400, 0);
     } else {
-        if (!(m_uiFlag & 0x2000)) return;
+        if (!TEST_FLAG(m_uiFlag, 0x2000)) return;
         if (m_nAdd >= 24) return;
         m_cardAdd[m_nAdd] = *pData;
         m_nAdd++;
-        m_uiFlag |= 0x400;
+        MODIFY_FLAG(m_uiFlag, 0x400, 0);
     }
 }
 INT CCardRevolver::exeAddCard() {
     INT num;
     INT i;
     INT count;
-    if (!(m_uiFlag & 0x400)) return 0;
-    if (!(m_uiFlag & 0x20000)) return 0;
+    if (!TEST_FLAG(m_uiFlag, 0x400)) return 0;
+    if (!TEST_FLAG(m_uiFlag, 0x20000)) return 0;
     num = -1;
     for (i = 0; i < 39; i++) {
         if (m_cardAdd[i].m_nKind) {
@@ -2049,7 +2049,7 @@ INT CCardRevolver::exeAddCard() {
         }
     }
     if (num < 0) {
-        m_uiFlag = (INT)m_uiFlag & ~0x400;
+        MODIFY_FLAG(m_uiFlag, 0, 0x400);
         return 0;
     }
     if (m_iMode > 0) changeMode(0, 1);
@@ -2061,7 +2061,7 @@ INT CCardRevolver::exeAddCard() {
     if (!m_pCards[count].getCardKind()) m_nTotal[0]++;
     m_pCards[count].setHand(m_cardAdd[num], m_nRemain[0], m_nTotal[0], 0);
     m_pCards[count].resetReloadNG();
-    if (m_uiFlag & 0x2000) m_pCards[count].setCardOwner(1);
+    if (TEST_FLAG(m_uiFlag, 0x2000)) m_pCards[count].setCardOwner(1);
     m_pCards[count].testDisp();
     m_nRemain[0]++;
     m_cardAdd[num].init(0, 0);
@@ -2133,7 +2133,7 @@ void CCardRevolver::exeCounter() {
         if (CGameWork::getInt(1, 0xE2) & 2) {
             m_uiCounterState = 4;
             m_pSeqCtrlCounter->replaceSeq(0, _ref(g_szSeqCockpit), 0x44);
-            m_uiCounterFlag |= 1;
+            MODIFY_FLAG(m_uiCounterFlag, 1, 0);
             m_pSeqCtrlCounter->enableDisp(2, FALSE);
             m_pSeqCtrlCounter_Num01->enableDisp(FALSE);
             m_pSeqCtrlCounter_Num10->enableDisp(FALSE);
@@ -2143,7 +2143,7 @@ void CCardRevolver::exeCounter() {
         if (!(CGameWork::getInt(1, 0xE2) & 2)) {
             m_uiCounterState = 1;
             m_pSeqCtrlCounter->replaceSeq(0, _ref(g_szSeqCockpit), 0x42);
-            m_uiCounterFlag = (INT)m_uiCounterFlag & ~1;
+            MODIFY_FLAG(m_uiCounterFlag, 0, 1);
         }
         break;
     }
@@ -2157,14 +2157,14 @@ void CCardRevolver::exeCounter() {
         if (CGameWork::getInt(1, 0xE2) & 2) {
             m_uiScutState = 5;
             m_pSeqCtrlCounter->replaceSeq(1, _ref(g_szSeqCockpit), 0x40);
-            m_uiCounterFlag |= 2;
+            MODIFY_FLAG(m_uiCounterFlag, 2, 0);
         }
         break;
     case 5:
         if (!(CGameWork::getInt(1, 0xE2) & 2)) {
             m_uiScutState = 1;
             m_pSeqCtrlCounter->replaceSeq(1, _ref(g_szSeqCockpit), 0x3E);
-            m_uiCounterFlag = (INT)m_uiCounterFlag & ~2;
+            MODIFY_FLAG(m_uiCounterFlag, 0, 2);
         }
         break;
     }
@@ -2172,8 +2172,8 @@ void CCardRevolver::exeCounter() {
     case 0:
         break;
     case 1:
-        if ((m_uiCounterFlag & 1) == 0) { // MATCH: == 0 keeps andi/bnez (! folds the bit-0 test into xori)
-            m_uiCounterFlag |= 1;
+        if (!TEST_FLAG(m_uiCounterFlag, 1)) {
+            MODIFY_FLAG(m_uiCounterFlag, 1, 0);
             m_pSeqCtrlCounter->enableDisp(0, TRUE);
         }
         if (m_pSeqCtrlCounter->isEnd(0)) {
@@ -2198,13 +2198,13 @@ void CCardRevolver::exeCounter() {
             m_pSeqCtrlCounter_Num01->changeTexture(0, 0, NULL, &g_uvCRCounterNumTex[ofsID][nRemain % 10], &g_uvCRCounterNumTex[ofsID + 1][nRemain % 10]);
             nRemain /= 10;
             if (nRemain > 0) {
-                if (m_uiCounterFlag & 4) {
-                    m_uiCounterFlag = (INT)m_uiCounterFlag & ~4;
+                if (TEST_FLAG(m_uiCounterFlag, 4)) {
+                    MODIFY_FLAG(m_uiCounterFlag, 0, 4);
                     m_pSeqCtrlCounter_Num10->replaceSeq(0, _ref(g_szSeqCockpit), 0x46);
                 }
                 m_pSeqCtrlCounter_Num10->changeTexture(0, 0, NULL, &g_uvCRCounterNumTex[ofsID][nRemain], &g_uvCRCounterNumTex[ofsID + 1][nRemain]);
             } else {
-                m_uiCounterFlag |= 4;
+                MODIFY_FLAG(m_uiCounterFlag, 4, 0);
                 m_pSeqCtrlCounter_Num10->replaceSeq(0, _ref(g_szSeqCockpit), 0x50);
             }
         }
@@ -2218,9 +2218,9 @@ void CCardRevolver::exeCounter() {
         }
         break;
     case 4:
-        if (m_uiCounterFlag & 1) {
+        if (TEST_FLAG(m_uiCounterFlag, 1)) {
             if (m_pSeqCtrlCounter->isEnd(0)) {
-                m_uiCounterFlag = (INT)m_uiCounterFlag & ~1;
+                MODIFY_FLAG(m_uiCounterFlag, 0, 1);
                 m_pSeqCtrlCounter->enableDisp(0, FALSE);
             }
         }
@@ -2232,27 +2232,27 @@ void CCardRevolver::exeCounter() {
     case 3:
         break;
     case 1:
-        if (!(m_uiCounterFlag & 2)) {
-            m_uiCounterFlag |= 2;
+        if (!TEST_FLAG(m_uiCounterFlag, 2)) {
+            MODIFY_FLAG(m_uiCounterFlag, 2, 0);
             m_pSeqCtrlCounter->enableDisp(1, TRUE);
         }
         if (m_pSeqCtrlCounter->isEnd(1)) {
             m_uiScutState = 2;
-            m_uiCounterFlag |= 2;
+            MODIFY_FLAG(m_uiCounterFlag, 2, 0);
             m_pSeqCtrlCounter->replaceSeq(1, _ref(g_szSeqCockpit), 0x3F);
         }
         break;
     case 4:
         if (m_pSeqCtrlCounter->isEnd(1)) {
             m_uiScutState = 0;
-            m_uiCounterFlag = (INT)m_uiCounterFlag & ~2;
+            MODIFY_FLAG(m_uiCounterFlag, 0, 2);
             m_pSeqCtrlCounter->enableDisp(1, FALSE);
         }
         break;
     case 5:
-        if (m_uiCounterFlag & 2) {
+        if (TEST_FLAG(m_uiCounterFlag, 2)) {
             if (m_pSeqCtrlCounter->isEnd(1)) {
-                m_uiCounterFlag = (INT)m_uiCounterFlag & ~2;
+                MODIFY_FLAG(m_uiCounterFlag, 0, 2);
                 m_pSeqCtrlCounter->enableDisp(1, FALSE);
             }
         }
@@ -2263,13 +2263,13 @@ void CCardRevolver::destroyCounter() {
     if (!m_pSeqCtrlCounter) return;
     m_uiCounterState = 3;
     m_pSeqCtrlCounter->replaceSeq(0, _ref(g_szSeqCockpit), 0x44);
-    m_uiCounterFlag |= 1;
+    MODIFY_FLAG(m_uiCounterFlag, 1, 0);
     m_pSeqCtrlCounter->enableDisp(2, FALSE);
     m_pSeqCtrlCounter_Num01->enableDisp(FALSE);
     m_pSeqCtrlCounter_Num10->enableDisp(FALSE);
     m_uiScutState = 4;
     m_pSeqCtrlCounter->replaceSeq(1, _ref(g_szSeqCockpit), 0x40);
-    m_uiCounterFlag |= 2;
+    MODIFY_FLAG(m_uiCounterFlag, 2, 0);
 }
 void CCardRevolver::deleteCounter() {
     delete m_pSeqCtrlCounter;
@@ -2413,7 +2413,7 @@ void CCardRevolver::exeStock() {
     case 0:
         if (m_iStock > 0 && (CGameWork::getInt(1, 0xE2) & flag)) {
             m_uiStockState = 5;
-            m_uiStockFlag = (INT)m_uiStockFlag & ~1;
+            MODIFY_FLAG(m_uiStockFlag, 0, 1);
             m_pSeqCtrlStock_Num01->enableDisp(0, FALSE);
             m_pSeqCtrlStock_Num10->enableDisp(0, FALSE);
         }
@@ -2424,7 +2424,7 @@ void CCardRevolver::exeStock() {
         if (CGameWork::getInt(1, 0xE2) & flag) {
             m_uiStockState = 5;
             m_pSeqCtrlStock->enableDisp(FALSE);
-            m_uiStockFlag = (INT)m_uiStockFlag & ~1;
+            MODIFY_FLAG(m_uiStockFlag, 0, 1);
             m_uiStockCategory = 0;
             m_pSeqCtrlStock_Num01->enableDisp(0, FALSE);
             m_pSeqCtrlStock_Num10->enableDisp(0, FALSE);
@@ -2434,8 +2434,8 @@ void CCardRevolver::exeStock() {
         if (!(CGameWork::getInt(1, 0xE2) & flag)) setStockInfo();
         break;
     }
-    if (m_iStock == 0 && (m_uiStockFlag & 1)) {
-        m_uiStockFlag = (INT)m_uiStockFlag & ~1;
+    if (m_iStock == 0 && TEST_FLAG(m_uiStockFlag, 1)) {
+        MODIFY_FLAG(m_uiStockFlag, 0, 1);
         m_pSeqCtrlStock_Num10->enableDisp(0, FALSE);
         m_pSeqCtrlStock_Num01->enableDisp(0, FALSE);
     }
@@ -2492,7 +2492,7 @@ void CCardRevolver::setStockInfo() {
             m_pSeqCtrlStock->enableDisp(FALSE);
             m_uiStockState = 0;
             m_uiStockCategory = 0;
-            m_uiStockFlag = (INT)m_uiStockFlag & ~1;
+            MODIFY_FLAG(m_uiStockFlag, 0, 1);
             m_pSeqCtrlStock_Num10->enableDisp(0, FALSE);
             m_pSeqCtrlStock_Num01->enableDisp(0, FALSE);
             return;
@@ -2553,11 +2553,11 @@ void CCardRevolver::setStockInfo() {
         }
         m_pSeqCtrlStock_Num10->enableDisp(0, FALSE);
     }
-    m_uiStockFlag |= 1;
+    MODIFY_FLAG(m_uiStockFlag, 1, 0);
     if (m_iStock > 0) {
         UINT flag = (m_uiUser == 1) ? 2 : 4;
         if (CGameWork::getInt(1, 0xE2) & flag) {
-            m_uiStockFlag = (INT)m_uiStockFlag & ~1;
+            MODIFY_FLAG(m_uiStockFlag, 0, 1);
             m_pSeqCtrlStock_Num01->enableDisp(0, FALSE);
             m_pSeqCtrlStock_Num10->enableDisp(0, FALSE);
         }
@@ -2589,8 +2589,8 @@ void CCardRevolver::setStockInfo() {
 }
 void CCardRevolver::changeDarkMode(HANDLE inHandle, INT inFlag) {
     changeOwner(inHandle);
-    if (inFlag) m_uiFlag |= 0x100;
-    else m_uiFlag = (INT)m_uiFlag & ~0x100;
+    if (inFlag) MODIFY_FLAG(m_uiFlag, 0x100, 0);
+    else MODIFY_FLAG(m_uiFlag, 0, 0x100);
     calcStockSkill();
 }
 INT CCardRevolver::setPlayerDuelCard(INT inTest) {
@@ -2617,7 +2617,7 @@ INT CCardRevolver::setPlayerDuelCard(INT inTest) {
 }
 void CCardRevolver::setPlayerDuelStock(CBattleCard* inCard, UINT inPri) {
     m_iStock = inPri;
-    m_uiFlag |= 0x200;
+    MODIFY_FLAG(m_uiFlag, 0x200, 0);
     m_pCardsS[m_iStock] = inCard;
     m_pDataS[m_iStock] = inCard->getCardData();
     m_iStock++;
@@ -2631,7 +2631,7 @@ INT CCardRevolver::setPlayerDuelPlayStock() {
         m_pDataS[i] = NULL;
     }
     m_iStockSum = 0;
-    m_uiFlag = (INT)m_uiFlag & ~0x200;
+    MODIFY_FLAG(m_uiFlag, 0, 0x200);
     m_iStockSkill = 0;
     m_iExtraSkill = 0;
     m_iFirstSkill = 0;
@@ -2641,13 +2641,13 @@ INT CCardRevolver::setPlayerDuelPlayStock() {
 void CCardRevolver::setSnatch(HANDLE inHandle) {
     m_hSnatch = inHandle;
     m_nSnatchCount++;
-    if (!(m_uiFlag & 0x1000)) {
+    if (!TEST_FLAG(m_uiFlag, 0x1000)) {
         m_tqSnatch = 0;
         if (m_iMode > 0) changeMode(0, 1);
         else m_pEmpty->enableDisp(FALSE);
     }
     if (m_tqSnatch > 0) m_tqSnatch = 100;
-    m_uiFlag |= 0x1000;
+    MODIFY_FLAG(m_uiFlag, 0x1000, 0);
 }
 INT CCardRevolver::exeSnatchCard() {
     if (!(m_uiFlag & 0x1000)) return 0;
@@ -2725,8 +2725,8 @@ INT CCardRevolver::returnSnatchCard(INT inNum) {
         if (card->getHand() != -1) m_nRemain[0]--;
         param.PrizeKind = card->getCardKind();
         param.iNumber = card->getBaseCardNumber();
-        FLOAT rx = (-70.0f - RND::genrand_real1() * 10.0f) * 0.017453292f;
-        FLOAT ry = RND::genrand_real1() * 360.0f * 0.017453292f;
+        FLOAT rx = DEG2RAD(-70.0f - RND::genrand_real1() * 10.0f);
+        FLOAT ry = DEG2RAD(RND::genrand_real1() * 360.0f);
         param.vRot.set(rx, ry, 0.0f);
         Math3D::LimitPIVector(param.vRot);
         CPrize* pPrize = (CPrize*)CEntityFactory::getInstance()->createPrize(param, 0);
@@ -2740,8 +2740,8 @@ INT CCardRevolver::returnSnatchCard(INT inNum) {
     CCardBattle::setGimmickOwner(m_hOwner);
     param.PrizeKind = 0x42;
     param.iNumber = 0;
-    FLOAT rx = (-70.0f - RND::genrand_real1() * 10.0f) * 0.017453292f;
-    FLOAT ry = RND::genrand_real1() * 360.0f * 0.017453292f;
+    FLOAT rx = DEG2RAD(-70.0f - RND::genrand_real1() * 10.0f);
+    FLOAT ry = DEG2RAD(RND::genrand_real1() * 360.0f);
     param.vRot.set(rx, ry, 0.0f);
     Math3D::LimitPIVector(param.vRot);
     CEntityFactory::getInstance()->createPrize(param, 0);
@@ -2857,14 +2857,14 @@ INT CCardRevolver::setPlayerPronounceCard(INT inTest) {
 void CCardRevolver::setDiscard() {
     if (isDiscard()) return;
     discard();
-    m_uiFlag |= 0x8000;
+    MODIFY_FLAG(m_uiFlag, 0x8000, 0);
 }
 INT CCardRevolver::exeDiscard() {
     if (!isDiscard()) return 0;
     m_tqDiscard -= getFrameRate();
     if (m_tqDiscard > 0) return 0;
     m_tqDiscard = 0;
-    m_uiFlag &= ~0x8000;
+    MODIFY_FLAG(m_uiFlag, 0, 0x8000);
     return 1;
 }
 void CCardRevolver::discard() {
@@ -2878,14 +2878,14 @@ void CCardRevolver::discard() {
     else m_pEmpty->enableDisp(0);
     switch (m_iState) {
     case 2:
-        m_uiFlag |= 0x20008;
+        MODIFY_FLAG(m_uiFlag, 0x20008, 0);
         m_nReloadCount = m_iMax;
         rollDeck(0, 1, 300);
         m_tqTimer = 0;
         m_iState = 1;
         break;
     case 3:
-        m_uiFlag |= 0x20008;
+        MODIFY_FLAG(m_uiFlag, 0x20008, 0);
         rollDeck(0, 1, 300);
         m_tqTimer = 0;
         m_iState = 1;
@@ -2919,8 +2919,8 @@ void CCardRevolver::discard() {
             } else {
                 param.PrizeKind = card->getCardKind();
                 param.iNumber = card->getBaseCardNumber();
-                FLOAT rx = (-70.0f - RND::genrand_real1() * 10.0f) * 0.017453292f;
-                FLOAT ry = RND::genrand_real1() * 360.0f * 0.017453292f;
+                FLOAT rx = DEG2RAD(-70.0f - RND::genrand_real1() * 10.0f);
+                FLOAT ry = DEG2RAD(RND::genrand_real1() * 360.0f);
                 param.vRot.set(rx, ry, 0.0f);
                 Math3D::LimitPIVector(param.vRot);
                 CPrize* pPrize = (CPrize*)CEntityFactory::getInstance()->createPrize(param, 0);
@@ -2991,8 +2991,8 @@ void CCardRevolver::dropPlutoMarkCard(const FVECTOR* inPos) {
             CARD* pData = card->getCardData(); /* MATCH: one data pointer for the kind and the TRACE number */
             param.PrizeKind = pData->m_nKind;
             param.iNumber = card->getBaseCardNumber();
-            FLOAT rx = (-70.0f - RND::genrand_real1() * 10.0f) * 0.017453292f;
-            FLOAT ry = RND::genrand_real1() * 360.0f * 0.017453292f;
+            FLOAT rx = DEG2RAD(-70.0f - RND::genrand_real1() * 10.0f);
+            FLOAT ry = DEG2RAD(RND::genrand_real1() * 360.0f);
             param.vRot.set(rx, ry, 0.0f);
             Math3D::LimitPIVector(param.vRot);
             CPrize* pPrize = (CPrize*)CEntityFactory::getInstance()->createPrize(param, 0);
@@ -3228,7 +3228,7 @@ void CStockFolder::destroy() {
     m_iFirstSkill = 0;
     m_uiState = 5;
     m_pSeqCtrl->enableDisp(FALSE);
-    m_uiFlag = (INT)m_uiFlag & ~1;
+    MODIFY_FLAG(m_uiFlag, 0, 1);
     m_uiCategory = 0;
     m_pSeqCtrl_Num01->enableDisp(0, FALSE);
     m_pSeqCtrl_Num10->enableDisp(0, FALSE);
@@ -3279,8 +3279,8 @@ void CStockFolder::exeGauge() {
     case 0:
         if (m_iStock > 0 && (CGameWork::getInt(1, 0xE2) & 4)) {
             m_uiState = 5;
-            if (m_uiFlag & 1) {
-                m_uiFlag = (INT)m_uiFlag & ~1;
+            if (TEST_FLAG(m_uiFlag, 1)) {
+                MODIFY_FLAG(m_uiFlag, 0, 1);
                 m_pSeqCtrl_Num01->enableDisp(0, FALSE);
                 m_pSeqCtrl_Num10->enableDisp(0, FALSE);
             }
@@ -3294,8 +3294,8 @@ void CStockFolder::exeGauge() {
             m_uiState = 5;
             m_pSeqCtrl->enableDisp(FALSE);
             m_uiCategory = 0;
-            if (m_uiFlag & 1) {
-                m_uiFlag = (INT)m_uiFlag & ~1;
+            if (TEST_FLAG(m_uiFlag, 1)) {
+                MODIFY_FLAG(m_uiFlag, 0, 1);
                 m_pSeqCtrl_Num01->enableDisp(0, FALSE);
                 m_pSeqCtrl_Num10->enableDisp(0, FALSE);
             }
@@ -3307,8 +3307,8 @@ void CStockFolder::exeGauge() {
         if (!(CGameWork::getInt(1, 0xE2) & 4)) setStockInfo();
         break;
     }
-    if (m_iStock == 0 && (m_uiFlag & 1)) {
-        m_uiFlag = (INT)m_uiFlag & ~1;
+    if (m_iStock == 0 && TEST_FLAG(m_uiFlag, 1)) {
+        MODIFY_FLAG(m_uiFlag, 0, 1);
         m_pSeqCtrl_Num10->enableDisp(0, FALSE);
         m_pSeqCtrl_Num01->enableDisp(0, FALSE);
     }
@@ -3348,11 +3348,11 @@ void CStockFolder::exeGauge() {
         break;
     case 6:
         if (((CCardBattle*)CTaskMan::getSysTask(0x16))->isPronounceMode()) {
-            if (m_uiFlag & 2) setPlayPronounce();
+            if (TEST_FLAG(m_uiFlag, 2)) setPlayPronounce();
         } else {
             m_uiState = 4;
             m_pSeqCtrl->replaceSeq(0, _ref(g_szSeqCockpit), m_uiCategory + 2);
-            m_uiFlag = (INT)m_uiFlag & ~2;
+            MODIFY_FLAG(m_uiFlag, 0, 2);
             returnStockCard();
         }
         break;
@@ -3393,7 +3393,7 @@ void CStockFolder::setStockInfo() {
         m_pSeqCtrl_Num01->setPos(pos);
         m_pSeqCtrl_Num10->enableDisp(0, FALSE);
     }
-    m_uiFlag |= 1;
+    MODIFY_FLAG(m_uiFlag, 1, 0);
     category = _ref(g_pStockSkillList)[m_iStockSkill].CATEGORY;
     switch (category) {
     case 1:
@@ -3421,7 +3421,7 @@ void CStockFolder::setStockInfo() {
 }
 INT CStockFolder::setStockCard(INT inKind, INT inNumber) {
     if (CGameWork::getFlag(1, 10)) return 0;
-    if (m_uiFlag & 2) return 0;
+    if (TEST_FLAG(m_uiFlag, 2)) return 0;
     CCardBattle* pBattle = (CCardBattle*)CTaskMan::getSysTask(0x16);
     if (!pBattle) return 0;
     if (pBattle->isPlayingCard(m_uiUser)) return 0;
@@ -3548,7 +3548,7 @@ ok:
     if (!pCB->setEnemyPronounceCard(m_hOwner, card)) return 0;
     m_pCards[num] = NULL;
     m_pData[num] = NULL;
-    m_uiFlag |= 2;
+    MODIFY_FLAG(m_uiFlag, 2, 0);
     return 1;
 }
 // SOURCE DATA: .data .rodata

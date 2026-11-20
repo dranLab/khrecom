@@ -89,7 +89,7 @@ void CGimmickFallTomb::stateMain() {
     if ((UINT)getID() % 10000 == 610 && calcDistanceXZ(g_pPlayer) <= m_Distance && m_Step == 0) {
         FLOAT rotY = calcDirection(g_pPlayer) - getRot().y;
         if (rotY < -3.14f) rotY += 6.28f;
-        rotY *= 57.295776f;
+        rotY = RAD2DEG(rotY);
         if (-m_DistRot <= rotY && rotY <= m_DistRot) m_Step = 10;
     }
 
