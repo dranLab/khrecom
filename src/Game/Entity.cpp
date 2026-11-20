@@ -425,10 +425,10 @@ void CEntity::enableNotSemiModel(INT inModel, UINT inFlag) {
         INT n = m_iModelCount;
         for (INT i = 0; i < n; i++) {
             if (inFlag & 1) {
-                INT f = *(USHORT*)((BYTE*)pModel + 0x30);
-                if (inModel) f |= 0x800;
-                else f &= ~0x800;
-                *(USHORT*)((BYTE*)pModel + 0x30) = f;
+                pModel->notSemi(inModel);
+
+
+
             }
             inFlag >>= 1;
             pModel++;
@@ -598,11 +598,11 @@ BOOL CEntity::entityVisible(const CEntity& inTarget, FLOAT inDegX, FLOAT inDegY)
     FLOAT dir0 = dir.y;
     getRot();
     FLOAT fDiff = _fabsf(Math3D::LimitPI(dir0 - getRot().y));
-    if (inDegY * 0.5f * 0.017453292f < fDiff) return FALSE;
+    if (DEG2RAD(inDegY * 0.5f) < fDiff) return FALSE;
     dir0 = dir.x;
     getRot();
     fDiff = _fabsf(Math3D::LimitPI(dir0 - getRot().x));
-    if (inDegX * 0.5f * 0.017453292f < fDiff) return FALSE;
+    if (DEG2RAD(inDegX * 0.5f) < fDiff) return FALSE;
     return TRUE;
 }
 BOOL CEntity::entityVisible(const CEntity* inEntity, FLOAT inAngle, FLOAT inDist) {
@@ -616,7 +616,7 @@ BOOL CEntity::entityVisibleAxisX(const CEntity& inTarget, FLOAT inAngle) {
     FLOAT dir0 = -atan2f(dir.y, _sqrtf(dir.z * dir.z + dir.x * dir.x));
     getRot();
     FLOAT fDiff = _fabsf(Math3D::LimitPI(dir0 - getRot().x));
-    if (inAngle * 0.5f * 0.017453292f < fDiff) return FALSE;
+    if (DEG2RAD(inAngle * 0.5f) < fDiff) return FALSE;
     return TRUE;
 }
 BOOL CEntity::entityVisibleAxisX(const CEntity* inEntity, FLOAT inAngle) {
@@ -627,7 +627,7 @@ BOOL CEntity::entityVisibleAxisY(const CEntity& inEntity, FLOAT inAngle) {
     FLOAT fDir = calcDirection(inEntity);
     getRot();
     FLOAT fDiff = _fabsf(Math3D::LimitPI(fDir - getRot().y));
-    if (inAngle * 0.5f * 0.017453292f < fDiff) return FALSE;
+    if (DEG2RAD(inAngle * 0.5f) < fDiff) return FALSE;
     return TRUE;
 }
 BOOL CEntity::entityVisibleAxisY(const CEntity* inEntity, FLOAT inAngle) {
@@ -911,7 +911,7 @@ BOOL CEntity::initalizeModel(INT inGroup, BOOL bLight) {
             else if (pModelTbl[i]->enableLight()) m_pModels[i].setLightUnit(m_pNLight);
         }
         m_pvModelColor[i] = m_pModels[i].getColorScale();
-        if ((UINT)inGroup / 10000 == 11) m_pModels[i].m_nFlag |= 0x40;
+        if ((UINT)inGroup / 10000 == 11) m_pModels[i].setClampRepeat(TRUE);
     }
     enableFade2Path(TRUE, -1);
     m_pAnim = new KH_AT("(1788)") CAnim;
