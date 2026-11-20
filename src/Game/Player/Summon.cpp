@@ -35,7 +35,7 @@ inline void _emptyStringPlaceholder2() { /* MATCH: placeholder: an inline functi
 #include "Game/Debug/DebugWork.h"
 #include "System/Debug.h"
 #include "include_asm.h"
-
+#include "System/Com.h"
 void ApplyMatrixXYZ(FVECTOR& v0, const FMATRIX& m0, const FVECTOR& v1);
 void AddVectorXYZ(FVECTOR& v0, const FVECTOR& v1, const FVECTOR& v2);
 void SubVectorXYZ(FVECTOR& v0, const FVECTOR& v1, const FVECTOR& v2);
@@ -44,12 +44,12 @@ void Normalize(FVECTOR& v0, const FVECTOR& v1);
 
 namespace Summon {
 
-/* The original's flag updates fold ~inMask at the RTL level (li -3, not lui/ori 0xfffffffd): an inline function. */
-static inline void _setFlag(UINT& ioFlag, UINT inSet, UINT inMask) {
-    UINT flag = ioFlag;
-    ioFlag = (flag | inSet) & ~inMask;
-}
-#define SET_FLAG(inSet, inMask) _setFlag(m_uiFlag, inSet, inMask)
+
+
+
+
+
+
 
 void (CSummon::*CSummon::m_pBeginStateTbl[STATE_MAX])() = {
     &CSummon::beginStateAppear_,  &CSummon::beginStateMain_,    &CSummon::beginStateAction1_,
@@ -148,20 +148,20 @@ BOOL CSummon::initalize() {
 void CSummon::updateBefore() {
     if (m_pAttack) {
         if (m_pAttack->test()) {
-            SET_FLAG(0x802, 0);
+            MODIFY_FLAG(m_uiFlag, 0x802, 0);
         } else {
-            SET_FLAG(0, 2);
+            MODIFY_FLAG(m_uiFlag, 0, 2);
         }
     }
 }
 
 void CSummon::updateAfter() {
-    SET_FLAG(0, 0x20);
+    MODIFY_FLAG(m_uiFlag, 0, 0x20);
     if (m_uiFlag & 0x10) return;
     if (!m_pBodyColl) return;
     FVECTOR result;
     if (m_pBodyColl->collideBody(&result, NULL, NULL)) {
-        SET_FLAG(0x20, 0);
+        MODIFY_FLAG(m_uiFlag, 0x20, 0);
         if (!(m_uiFlag & 8)) {
             FVECTOR pos = getPos();
             setOldPos(pos);
@@ -457,7 +457,7 @@ void CSummon::setLockon(HANDLE inHandle) {
 
 void CSummon::resetLockon() {
     if (g_pPlayer && (m_uiFlag & 0x80)) {
-        SET_FLAG(0, 0x80);
+        MODIFY_FLAG(m_uiFlag, 0, 0x80);
         m_pPlayer->setPlayerFlag(0, 0x10000);
         Gauge::CLockonMarker* pMarker = m_pPlayer->getLockonMarker();
         if (pMarker) {
@@ -499,7 +499,7 @@ INT CSummon::entryChainTrg(INT inMode) {
     if (flag & 0x400) return FALSE;
     if (flag & 0x40000) return FALSE;
     setPushon(inMode);
-    SET_FLAG(0x400, 0x1000);
+    MODIFY_FLAG(m_uiFlag, 0x400, 0x1000);
     return TRUE;
 }
 
