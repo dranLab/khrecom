@@ -56,7 +56,7 @@ static const short s_seqDataActPlateTbl[3][2] = {{99, 96}, {110, 107}, {114, 111
 /* The file's inline helpers, whose strings follow the headers' in .rodata (then CSaveLoadUI::main's): the CTD text with
  * its "" fallback and the memory card slot name (createCheckingMsg, exeCheckSlot). */
 static inline const CHAR* _ctdText(UINT nID) {
-    const CHAR* p = CCtdMan::getText(nID);
+    const CHAR* p = CCtdMan::getStr(nID);
     return p ? p : "";
 }
 static inline void _getSlotName(INT nSlot, CHAR* pszOutStr) {
@@ -1024,7 +1024,7 @@ void CSaveLoadUI::preCheckNoMemory() {
     char szSlot[32];
     _getSlotName(m_nSlot + 1, szSlot);
     char szLine1[128];
-    CCtdMan::getText(0x600201);
+    CCtdMan::getStr(0x600201);
     CHAR* pszLine1 = szLine1;
     const CHAR* pszFmt = _ctdText(0x600201);
     sprintf(pszLine1, pszFmt, _ctdText(0x600000), szSlot);

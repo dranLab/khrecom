@@ -94,16 +94,16 @@ void CSystemMessage::open(SYSMSG_ID id) {
     CHAR* pszFmt;
 
     s_szSysMessage[0] = '\0';
-    pszText = CCtdMan::getText(0x100000);
+    pszText = CCtdMan::getStr(0x100000);
     if (pszText == NULL) pszText = "";
     switch (id) {
     case SYSMSG_ID_NO_PAD:
-        pszFmt = CCtdMan::getText(0x100100);
+        pszFmt = CCtdMan::getStr(0x100100);
         if (pszFmt == NULL) pszFmt = "";
         strcpy(s_szSysMessage, pszFmt);
         break;
     case SYSMSG_ID_OPENTRAY:
-        pszFmt = CCtdMan::getText(0x100101);
+        pszFmt = CCtdMan::getStr(0x100101);
         if (pszFmt == NULL) pszFmt = "";
         sprintf(s_szSysMessage, pszFmt, pszText);
         break;

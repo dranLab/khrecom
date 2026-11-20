@@ -1111,10 +1111,10 @@ void CText::setSelectOut() {
 void CText::changeCursorColor(UINT cursorColor) {}
 
 void CText::setWords(UINT ctdID0, UINT ctdID1, UINT ctdID2, UINT ctdID3) {
-    m_pWord[0] = ((INT)ctdID0 >= 0) ? CCtdMan::getText(ctdID0) : (CHAR*)ctdID0;
-    m_pWord[1] = ((INT)ctdID1 >= 0) ? CCtdMan::getText(ctdID1) : (CHAR*)ctdID1;
-    m_pWord[2] = ((INT)ctdID2 >= 0) ? CCtdMan::getText(ctdID2) : (CHAR*)ctdID2;
-    m_pWord[3] = ((INT)ctdID3 >= 0) ? CCtdMan::getText(ctdID3) : (CHAR*)ctdID3;
+    m_pWord[0] = ((INT)ctdID0 >= 0) ? CCtdMan::getStr(ctdID0) : (CHAR*)ctdID0;
+    m_pWord[1] = ((INT)ctdID1 >= 0) ? CCtdMan::getStr(ctdID1) : (CHAR*)ctdID1;
+    m_pWord[2] = ((INT)ctdID2 >= 0) ? CCtdMan::getStr(ctdID2) : (CHAR*)ctdID2;
+    m_pWord[3] = ((INT)ctdID3 >= 0) ? CCtdMan::getStr(ctdID3) : (CHAR*)ctdID3;
     if (m_pFnt) m_pFnt->setWordList((const CHAR**)m_pWord);
 }
 

@@ -701,7 +701,7 @@ void CMemocaAgent::phaseSaveGameData() {
         strncpy(szMark[1], pHeader->isGameCleared() ? s_pszGameClearMark + 2 : s_pszGameClearMark, 2);
         szMark[1][2] = 0;
         CHAR* pszTitle = m_szTitle;
-        CHAR* pszName = CCtdMan::getText(nPlayerCtd);
+        CHAR* pszName = CCtdMan::getStr(nPlayerCtd);
         sprintf(pszTitle, s_pszBrowserForm, pszName ? pszName : "", nHour, nMinute, szMark[0], szMark[1]);
         if (CMemoca::reqSave(m_nCurrentSlot, szSaveFile, m_bufTmp, MC_DATATYPE_GAME, m_szTitle, 0)) {
             m_nStep++;

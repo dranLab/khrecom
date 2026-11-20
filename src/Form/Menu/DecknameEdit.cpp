@@ -823,11 +823,11 @@ void CDnEditNamePlate::chgDeckNo(INT inIdx) {
         m_pSeq->replaceSeqShift(2, _pszSeqName, _DnEditNamePlateSubPlateAnimNo[1][nNew], fvPos.x, fvPos.y);
     }
     m_pDeckNoBase->m_C0.col = _DnEditNamePlateDeckNoCol[nNew];
-    m_pDeckNoBase->setText(CCtdMan::getText(_DnEditNamePlateDeckNoCtdIdx[m_nDeckNo]));
+    m_pDeckNoBase->setText(CCtdMan::getStr(_DnEditNamePlateDeckNoCtdIdx[m_nDeckNo]));
     if (nNew) {
         m_pDeckEquip->setText(_pszSpace);
     } else {
-        m_pDeckEquip->setText(CCtdMan::getText(_DnEditNamePlateDeckNoCtdIdx[3]));
+        m_pDeckEquip->setText(CCtdMan::getStr(_DnEditNamePlateDeckNoCtdIdx[3]));
     }
 }
 

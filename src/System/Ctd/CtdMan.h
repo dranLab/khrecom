@@ -4,6 +4,7 @@
 #include "khtypes.h"
 #include "System/MainApp.h"
 #include "System/HeapMan.h"
+#include "System/SJoint.h"
 
 /* __FILE__ of this header in the original differs per includer ("System/CTD/CtdMan.h" in most, also
  * "System/Ctd/CtdMan.h" and "c:/KHCOM/MainApp/System/CTD/CtdMan.h"): define CTDMAN_H_PATH before
@@ -57,39 +58,38 @@ public:
     void setup();
     void dispose();
 
+#line 37
     static CCtdMan& initialize() {
-#line 38
         KH_DEBUG(if (m_pInstance != NULL) AssertApp(__FILE__, __LINE__, "__null == m_pInstance", 0);)
         m_pInstance = new KH_AT("(39)") CCtdMan;
         KH_DEBUG(if (!m_pInstance) AssertApp(__FILE__, __LINE__, "m_pInstance", 0);)
         m_pInstance->setup();
         return *m_pInstance;
     }
+
     static void finalize() {
-        delete m_pInstance;
-        m_pInstance = NULL;
+        delete m_pInstance; m_pInstance = NULL;
     }
+
     static CCtdMan& instance() {
-        /* read through a reference (Form/Menu/LevelUp): keeps the load of m_pInstance after preceding member stores */
-        CCtdMan*& pInstance = m_pInstance;
+        CCtdMan*& pInstance = m_pInstance; /* MATCH: read through a reference (RsrcData _setupCTD, LevelUp main: the load stays after preceding stores); its insns are on line 50 in the original */
 #line 50
         KH_DEBUG(if (!pInstance) AssertApp(__FILE__, __LINE__, "m_pInstance", 0);)
         return *pInstance;
     }
     void initializeData(void* pDtHead);
     void disposeData(void* pDtHead);
+
+
     static CHAR* getText(UINT ctdID) { return instance()._getText(ctdID); }
     static CHAR* getStr(UINT ctdID) { return instance()._getText(ctdID); }
     static CtdBlock* getCtdBlock(UINT ctdID, CHAR** pOutText) { return instance()._getCtdBlock(ctdID, pOutText); }
     static INT sprintf(LPSTR inBuf, UINT inBufSize, UINT inSrcCtdID, UINT (&ctdID)[4]) {
-        return instance()._sprintf(inBuf, inBufSize, inSrcCtdID, ctdID);
-    }
+        return instance()._sprintf(inBuf, inBufSize, inSrcCtdID, ctdID); }
     static INT sprintf(LPSTR inBuf, UINT inBufSize, const CHAR* inSrcStr, UINT (&ctdID)[4]) {
-        return instance()._sprintf(inBuf, inBufSize, inSrcStr, ctdID);
-    }
+        return instance()._sprintf(inBuf, inBufSize, inSrcStr, ctdID); }
     static INT sprintf(LPSTR inBuf, UINT inBufSize, const CHAR* inSrcStr, const CHAR* (&pWord)[4], CHAR** outbuf) {
-        return instance()._sprintf(inBuf, inBufSize, inSrcStr, pWord, outbuf);
-    }
+        return instance()._sprintf(inBuf, inBufSize, inSrcStr, pWord, outbuf); }
 
 private:
     CHAR* _getText(UINT ctdID);
@@ -97,6 +97,25 @@ private:
     INT _sprintf(LPSTR inBuf, UINT inBufSize, UINT inSrcCtdID, UINT (&ctdID)[4]);
     INT _sprintf(LPSTR inBuf, UINT inBufSize, const CHAR* inSrcStr, UINT (&ctdID)[4]);
     INT _sprintf(LPSTR inBuf, UINT inBufSize, const CHAR* inSrcStr, const CHAR* (&pWord)[4], CHAR** outBuf);
+};
+
+/* CCtd and CCtdList: the original's line markers put their destructors on CtdMan.h:116 and 130-131 */
+#line 109
+class CCtd : public CSJointT<CCtd> {
+public:
+    INT m_id;
+    INT m_nBlock;
+    INT m_nText;
+    CHAR** m_ppText;
+    CtdBlock* m_pCtdBlock;
+};
+
+#line 128
+class CCtdList : public CSJointListT<CCtd> {
+public:
+    ~CCtdList() {
+        for (CCtd *__p = getHead(), *__pn = __p ? __p->getNext() : NULL; __p != NULL; __p = __pn, __pn = __pn ? __pn->getNext() : NULL) { delete __p; } resetParam();
+    }
 };
 
 #endif /* SYSTEM_CTD_CTDMAN_H */

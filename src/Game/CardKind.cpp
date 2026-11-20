@@ -10,14 +10,12 @@ LPCTSTR CARD::getName() {
     if (m_nKind < 0xDB) {
         return cardDataTbl[m_nKind].pName;
     } else if (m_nKind == 0xDB) {
-        UINT ctdID = CSceneInfo::getCurrentRoomID() + 0xFE;
-        return CCtdMan::getText(ctdID);
+        return CCtdMan::getText(CSceneInfo::getCurrentRoomID() + 0xFE);
     } else {
         if (CSceneInfo::getRoomInfo(-1) == NULL) {
             return "";
         }
-        UINT ctdID = CSceneInfo::getCurrentFloorNumber() * 2 + 0x122 + (CSceneInfo::getCurrentRoomID() != 0);
-        return CCtdMan::getText(ctdID);
+        return CCtdMan::getText(CSceneInfo::getCurrentFloorNumber() * 2 + 0x122 + (CSceneInfo::getCurrentRoomID() != 0));
     }
 }
 

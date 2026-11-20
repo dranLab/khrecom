@@ -196,6 +196,7 @@ CHAR* CJiminyMemoFlag::getCollecterRankName(INT inMode) {
 
 CHAR* CJiminyMemoFlag::getCollecterRankName(INT inMode, FLOAT inPercentage) {
     const FLOAT* pRankTbl;
+    INT rank;
     INT rankNum;
     INT ctNo;
     if (inMode == 0) {
@@ -207,12 +208,10 @@ CHAR* CJiminyMemoFlag::getCollecterRankName(INT inMode, FLOAT inPercentage) {
         pRankTbl = JiminyMemoFlag::RikuRankingTbl;
         rankNum = 5;
     }
-    INT rank;
     for (rank = 0; rank < rankNum; rank++) {
         if (inPercentage < pRankTbl[rank]) break;
     }
-    UINT ctdID = ctNo + rank;
-    return CCtdMan::getText(ctdID);
+    return CCtdMan::getStr(ctNo + rank);
 }
 
 INT CJiminyMemoFlag::getDownHeartlessNum(INT inMode) {
