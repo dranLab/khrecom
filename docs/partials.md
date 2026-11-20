@@ -179,19 +179,22 @@ One row per merge into main (`partials.py --summary` before and after).
 | 2026-11-20 | cleanup/small-headers-4: eObjBit next to eObjType in ObjType.h (adjacent in 186 objects; user decision), PRIZE_PARAM to its ref owner Prize.h, OsdDef.h with the original's type set, CPoolList with types.h's methods on the original's lines (erase) | 59 | 7 | 0 | 646 (0) | 1108 |
 | 2026-11-20 | cleanup/map-structure: CSky and FOGDATA after CMap in Map.h (the original's 9-unit type set), Map.h inlines on the original's lines 28-80, ISVECTOR to Coord.h (its 274-unit set) | 59 | 7 | 0 | 646 (0) | 1108 |
 | 2026-11-20 | cleanup/light-structs-header: POINTLIGHT_OLD..LIGHTDATA in System/Graphic/LightData.h (a header of their own in the original's .mdebug, 73 units; the name is ours, user decision), included by LightUnit.h, Map.h, Gprim.cpp; RsrcData.cpp's local copies on the ref's types | 58 | 7 | 0 | 646 (0) | 1108 |
+| 2026-11-20 | cleanup/com-unify-1: System/Com.h's inlines on the original's lines 59-139 (time, angle, align, flag-bit, LIMIT_RANGE), local copies in 30 files replaced; differing Com.h markers 705 -> 666 (user decision: unify step by step) | 56 | 7 | 0 | 646 (0) | 1105 |
+| 2026-11-20 | cleanup/attack-kind-header: ATK_KIND/ATK_ATTR in Game/AttackKind.h (a header of their own in the original's .mdebug, 160 objects; the name is ours, user decision), BattleEnemy.h's two PARTIAL includes gone | 54 | 7 | 0 | 646 (0) | 1105 |
+| 2026-11-20 | cleanup/str-unify-1: FONTTABLE/CStr/CString in Str.h (includers = the original's 141), CStrPrim/CFnt in StrPrim.h on its lines (CFnt from DebugProcInfo.h, against the ref's DebugWindow.h, user decision); Str.h marker differences 10 -> 0 | 53 | 7 | 0 | 646 (0) | 1105 |
 
 <!-- partials:start -->
 ## Summary
 
 ```
-PARTIAL: 58 (40 in 28 headers, 18 in 12 .cpp); MATCH: 1108
-  by category: method 3, data member 2, type 2, #include 7, changed in place 14, padding 1, gate 3, guessed 3, header-level 12, stand-in 10, other 1
+PARTIAL: 53 (36 in 25 headers, 17 in 11 .cpp); MATCH: 1105
+  by category: method 3, data member 2, type 2, #include 5, changed in place 13, padding 1, gate 3, guessed 3, header-level 10, stand-in 10, other 1
 stand-ins: 7 foreign in 5 files (6 names), 162 unattributed, 174 own
 duplicate class names across headers: 0
 padding: 0 arrays, 0 accessors
-mechanisms: 646 sites (0 untagged); #line: 1440
+mechanisms: 646 sites (0 untagged); #line: 1452
 opt-out defines in .cpp: MAPENEMY_H_NO_COLL_ANIM 2
-classes: complete 1160, superset 14, partial 23, gated 5, missing 6, unattributed 4
+classes: complete 1163, superset 14, partial 23, gated 5, missing 6, unattributed 4
 ```
 
 ## Queue (top 20)
@@ -235,16 +238,16 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 | `Game/Atel/ChatMan.h` | 0 | 0/0/1/0 | 7 |
 | `Game/Atel/CommandAccepter.h` | 1 | 1/0/0/0 | 15 |
 | `Game/Atel/EventTrap.h` | 0 | 1/1/3/0 | 3 |
-| `Game/AttackMotion.h` | 1 | 3/0/0/0 | 154 |
+| `Game/AttackMotion.h` | 1 | 2/0/0/0 | 26 |
 | `Game/Bullet/Bullet.h` | 0 | 4/0/1/0 | 30 |
 | `Game/CardBattle.h` | 1 | 6/0/0/0 | 146 |
 | `Game/CardKindEnum.h` | 1 | 1/0/0/0 | 100 |
-| `Game/Collision/CollInfo.h` | 1 | 1/0/0/0 | 177 |
-| `Game/Collision/CollObj.h` | 2 | 13/0/0/0 | 175 |
+| `Game/Collision/CollInfo.h` | 1 | 1/0/0/0 | 156 |
+| `Game/Collision/CollObj.h` | 2 | 13/0/0/0 | 150 |
 | `Game/Collision/CollUtilA.h` | 1 | 11/0/0/0 | 26 |
 | `Game/Debug/DWTBGM.h` | 1 | 0/0/0/0 | 1 |
 | `Game/Debug/DebugPathData.h` | 0 | 0/0/0/2 | 4 |
-| `Game/Enemy/BattleEnemy.h` | 2 | 2/0/1/0 | 58 |
+| `Game/Enemy/BattleEnemy.h` | 0 | 2/0/1/0 | 58 |
 | `Game/Entity.h` | 2 | 1/0/1/0 | 150 |
 | `Game/Gimmick/GimmickManager.h` | 0 | 6/0/1/0 | 42 |
 | `Game/Map.h` | 0 | 6/0/1/0 | 9 |
@@ -254,7 +257,6 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 | `Game/Player/PlayerCamera.h` | 0 | 3/0/1/0 | 25 |
 | `Game/Player/PlayerManager.h` | 0 | 1/0/1/0 | 22 |
 | `Game/SceneInfo.h` | 1 | 30/0/0/0 | 86 |
-| `System/Com.h` | 1 | 0/0/0/0 | 9 |
 | `System/Component.h` | 0 | 1/0/1/0 | 6 |
 | `System/Coord.h` | 2 | 9/4/0/0 | 266 |
 | `System/Graphic/DeFocus.h` | 0 | 3/0/1/0 | 6 |
@@ -273,13 +275,12 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 | `System/Graphic/Model.h` | 1 | 8/0/0/0 | 70 |
 | `System/Graphic/PathData.h` | 0 | 4/0/2/0 | 8 |
 | `System/Graphic/PathDataCamera.h` | 0 | 0/0/1/0 | 3 |
-| `System/Graphic/Str.h` | 1 | 0/0/0/0 | 141 |
 | `System/Graphic/TexInfo.h` | 1 | 1/0/1/0 | 235 |
 | `System/Graphic/modeldata.h` | 2 | 3/0/0/1 | 82 |
 | `System/MainApp.h` | 0 | 1/0/0/1 | 274 |
 | `System/Movie/MSVideo.h` | 0 | 10/1/0/0 | 4 |
 | `System/RsrcData.h` | 1 | 32/0/1/0 | 29 |
-| `System/Task.h` | 0 | 2/0/1/0 | 240 |
+| `System/Task.h` | 0 | 2/0/1/0 | 239 |
 | `System/Vector.h` | 6 | 0/0/0/0 | 262 |
 
 ## Mechanisms
