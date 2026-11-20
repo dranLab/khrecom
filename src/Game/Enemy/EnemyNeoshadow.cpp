@@ -11,11 +11,6 @@
 #include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
 
-/* MATCH: Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). */
-inline void _enemyNeoshadowEmptyString() {
-    TRACE("");
-}
-
 #include "Game/Enemy/EnemyParam.h"
 #include "Game/Collision/CollMap.h"
 #include "Game/Movement.h"
