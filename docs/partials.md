@@ -193,17 +193,20 @@ One row per merge into main (`partials.py --summary` before and after).
 | 2026-11-20 | cleanup/2d-headers-3: Player.h with the original's 17 includes in its order, in 127 of its 130 original includers (was 72); Game.cpp's empty-string .rdata placeholder gone (CollAttack.h's string via Player.h) | 45 | 4 | 0 | 646 (0) | 1093 |
 | 2026-11-20 | cleanup/playergauge-lines: CLockonMarker's inlines on PlayerGauge.h 181-228 (differing markers 38 -> 0), CPlayerPad's on PlayerControl.h 62-114 (11 -> 3), isTrgSkill as the original's inline wrapper (code identical) | 45 | 4 | 0 | 646 (0) | 1093 |
 | 2026-11-20 | cleanup/2d-headers-4: C2DBaseList in 2DBase.h, 2DMan.h without 2DBase.h/2DSeqObj.h (against the ref's owner, .mdebug evidence, user decision): C2DBase in exactly the original's 12 units (was 167) | 45 | 4 | 0 | 646 (0) | 1093 |
+| 2026-11-20 | cleanup/com-unify-3: Com.h inlines at the remaining Game/ sites (CardRevolver 35 of 39, 26 enemies' DEG2RAD, VSME.h's setters, CModel setters in Prize/Entity/DominoPillar), invented constant locals gone; differing Com.h markers 189 -> 72 | 45 | 4 | 0 | 646 (0) | 1093 |
+| 2026-11-20 | cleanup/player-leftovers: Player.h in EnemyYellowopera/Wyvern/HumanBoss (HumanBoss's COLLOBJ_H_ENUMS_ONLY mechanism gone), 67 empty-string placeholder inlines in 52 files gone (CollAttack.h's string via Player.h), enableControl on PlayerControl.h 113 | 45 | 4 | 0 | 576 (0) | 1022 |
+| 2026-11-20 | cleanup/2d-headers-5: 2DSeqObj.h includes 2DSprObj.h, C2DObjList in 2DObj.h (.mdebug evidence, user decision), 2DSeqObj.h where the original had it; all 10 2D headers' includer sets equal the original's; 2D header line markers 120 -> 27 | 45 | 4 | 0 | 576 (0) | 1022 |
 
 <!-- partials:start -->
 ## Summary
 
 ```
-PARTIAL: 45 (36 in 25 headers, 9 in 8 .cpp); MATCH: 1093
+PARTIAL: 45 (36 in 25 headers, 9 in 8 .cpp); MATCH: 1021
   by category: method 3, data member 2, type 2, #include 5, changed in place 13, padding 1, gate 3, guessed 3, header-level 10, stand-in 2, other 1
 stand-ins: 4 foreign in 3 files (4 names), 160 unattributed, 171 own
 duplicate class names across headers: 0
 padding: 0 arrays, 0 accessors
-mechanisms: 646 sites (0 untagged); #line: 1467
+mechanisms: 576 sites (0 untagged); #line: 1467
 opt-out defines in .cpp: MAPENEMY_H_NO_COLL_ANIM 2
 classes: complete 1171, superset 13, partial 23, gated 5, missing 4, unattributed 4
 ```
@@ -247,7 +250,7 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 | `Game/Atel/CommandAccepter.h` | 1 | 1/0/0/0 | 15 |
 | `Game/Atel/EventTrap.h` | 0 | 1/1/3/0 | 3 |
 | `Game/AttackMotion.h` | 1 | 2/0/0/0 | 26 |
-| `Game/Bullet/Bullet.h` | 0 | 4/0/1/0 | 131 |
+| `Game/Bullet/Bullet.h` | 0 | 4/0/1/0 | 133 |
 | `Game/CardBattle.h` | 1 | 6/0/0/0 | 146 |
 | `Game/CardKindEnum.h` | 1 | 1/0/0/0 | 100 |
 | `Game/Collision/CollInfo.h` | 1 | 1/0/0/0 | 166 |
@@ -262,8 +265,8 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 | `Game/OsdDef.h` | 0 | 6/1/0/0 | 7 |
 | `Game/Player/PlayerAnim.h` | 1 | 1/0/0/0 | 1 |
 | `Game/Player/PlayerAttack.h` | 1 | 1/0/0/0 | 26 |
-| `Game/Player/PlayerCamera.h` | 0 | 3/0/1/0 | 127 |
-| `Game/Player/PlayerManager.h` | 0 | 1/0/1/0 | 127 |
+| `Game/Player/PlayerCamera.h` | 0 | 3/0/1/0 | 130 |
+| `Game/Player/PlayerManager.h` | 0 | 1/0/1/0 | 130 |
 | `Game/SceneInfo.h` | 1 | 30/0/0/0 | 86 |
 | `System/Component.h` | 0 | 1/0/1/0 | 6 |
 | `System/Coord.h` | 2 | 10/4/0/0 | 266 |
@@ -351,51 +354,14 @@ or `untagged`.
 | placeholder | `_collUtilCreate*` | 1 | 1 | placeholder: an inline function's strings, in the original .rodata order |
 | placeholder | `_createEnemyMotionName*` | 1 | 1 | Placeholder: .rodata has "e123_062" after Anim.h's strings (from an unidentified header). |
 | placeholder | `_emptyString*` | 1 | 1 | placeholder: an inline function's strings, in the original .rodata order |
-| placeholder | `_emptyStringPlaceholder*` | 178 | 178 | Placeholder: an empty string follows CardBattle.h's strings in .rodata (an unknown header's inline function). |
-| placeholder | `_emptyStringPlaceholderBattleCard*` | 1 | 1 | placeholder: an empty string follows CollUtil.h's strings in .rodata (as in Game/CardRevolver) |
+| placeholder | `_emptyStringPlaceholder*` | 146 | 146 | Placeholder: an empty string follows CardBattle.h's strings in .rodata (an unknown header's inline function). |
 | placeholder | `_emptyStringPlaceholderCardRevolver*` | 1 | 1 | placeholder: an empty string follows CollUtil.h's strings in .rodata; which header it comes from is not known |
 | placeholder | `_emptyStringPlaceholderDebugPathData*` | 1 | 1 | placeholder: an empty string follows CardBattle.h's strings in .rodata; which header it comes from is not known |
 | placeholder | `_emptyStringPlaceholderPlayerGauge*` | 1 | 1 | placeholder: an empty string follows CollUtil.h's strings in .rodata (as in PlayerManager and CardRevolver) |
 | placeholder | `_emptyTrace*` | 1 | 1 | Placeholder for an unknown header's inline function: its empty string literal follows "System/RsrcData.h(156)" in
  * the original .rodata. |
-| placeholder | `_enemyAirpirateEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyAirsoldierEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyAquatankEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyBanditEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyBarrelspiderEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyBlackfungusEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyBluerhapsodyEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyBouncywildEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyDarkballEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyDefenderEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyFatbanditEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyGargoyleEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyGreenrequiemEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyHeartsoldierEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyLargebodyEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyLoudnessEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyNeoshadowEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyPirateEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyPowerwildEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyRednocturneEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyScrewdiverEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemySearchghostEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyShadowEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemySoldierEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemySpadesoldierEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyTornadostepEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyWightnightEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyWizardEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyWyvernEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_enemyYellowoperaEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
 | placeholder | `_entityEmptyStringPlaceholder*` | 1 | 1 | placeholder (see above) |
-| placeholder | `_heartlessEmptyString*` | 1 | 1 | Placeholder: .rodata has empty string literals after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_humanBossEmptyString*` | 1 | 1 | placeholder - .rodata has an empty string literal after Str.h's strings (from an unidentified header). |
 | placeholder | `_initializeStrings*` | 1 | 1 | placeholder for initialize's .rodata (its allocation messages) |
-| placeholder | `_kisEnemyEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after Str.h's strings (from an unidentified header). |
-| placeholder | `_mapEnemyAirEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_mapEnemyGroundEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
-| placeholder | `_mapEnemyMushroomEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
 | placeholder | `_mcShaderCreate*` | 1 | 1 | placeholder: an inline function's strings, in the original .rodata order |
 | placeholder | `_mcShaderDelete*` | 1 | 1 | placeholder: an inline function's strings, in the original .rodata order |
 | placeholder | `_modelAssertZero*` | 1 | 1 | placeholder: an inline function's strings, in the original .rodata order |
@@ -405,7 +371,6 @@ or `untagged`.
 | placeholder | `_premiumPrizeMessage*` | 12 | 12 | Placeholders for an unknown header's inline functions (prize messages) that come next in .rodata. |
 | placeholder | `_roPh*` | 1 | 1 | placeholder: an inline function's strings, in the original .rodata order |
 | placeholder | `_roulettePrizeMessage*` | 12 | 12 | placeholder: an inline function's strings, in the original .rodata order |
-| placeholder | `_sampleEnemyEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
 | placeholder | `_saveLoadCtrlAlloc*` | 1 | 1 | placeholder: an inline function's strings, in the original .rodata order |
 | placeholder | `_statusEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
 | placeholder | `_vsmeMotionName*` | 1 | 1 | Placeholder: .rodata has "e123_062" after Anim.h's strings (from an unidentified header, as in Game/Enemy/CreateEnemy). |
