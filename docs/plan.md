@@ -611,7 +611,7 @@ Keep output small: one function's assembly at a time; `funcdiff` without `--full
   38 local copies in 37 units replaced (22 units now include Math3D.h, strings unchanged); builtin fabsf calls the
   original attributes to 137 (JiminyMemo, MapEnemy, LockOnManager, Movement Approach, CollAttack: its three reorg
   barrier asms gone) use the inline. Math3D.h marker differences 102 -> 1 (CollUtilO distanceLineO keeps an
-  early-clobber copy with a note). Left: CollDisp's local _sqrtf (its sqrt.s is CollDisp.cpp:352, not the header);
+  early-clobber copy with a note). Left (both done 2026-11-20, cleanup/math3d-locals): CollDisp's local _sqrtf (its sqrt.s is CollDisp.cpp:352, not the header);
   CollDisp, DispList, Gprim still declare `namespace Math3D` locally (strings not checked).
 - **Done (cleanup/cardkind-h, merged 2026-11-10, user request):** Game/CardKind.h on the original's lines: the
   `static const CARD_DATA cardDataTbl[224]` (gcc emits it, with its strings at the end of .rodata, only in units that

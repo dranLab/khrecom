@@ -170,12 +170,14 @@ One row per merge into main (`partials.py --summary` before and after).
 | 2026-11-20 | cleanup/drawable-types: _ALPHA/ALPHA/G_LAYER/CDrawable from Gprim.h into the original's System/Graphic/Drawable.h (.mdebug: 38 objects; inlines on 24-57 and 386-448 via #line), against the ref's owners (user decision); CDrawable::getNextDrawable with its body, called by DispList.h's _getNextDrawable | 124 | 7 | 0 | 652 (0) | 1114 |
 | 2026-11-20 | cleanup/small-headers-1: System/SLContainer.h (SLContainerT as the ref's all-public struct, invented accessors and friend gone), Game/Enemy/EnemyParam.h (ENEMY_HAVE_CARD; ENEMY_ACT to its ref owner BattleEnemy.h), Game/Movement.h (the ref's namespace declarations, includes for its own types) | 113 | 7 | 0 | 652 (0) | 1113 |
 | 2026-11-20 | cleanup/libppp-pppPart: pppPart.h in the ref's form (5 types, externs, prototypes; 14 externs added), declarations moved to pppfunctbl.h, pppAlloc.h, partMng.h, draw/draw.h, draw/global.h, sdk/eekernel.h; 39 .c files include what they use; 4 markers left (ppvMonochrome/ppvDbgTemp) | 92 | 7 | 0 | 652 (0) | 1113 |
+| 2026-11-20 | cleanup/player-followups: CPlayer::m_recvCardInfo as MES_CARD_INFO (the type stays in CardBattle.h: .mdebug namespace CardBattle, 146 units), calcNextEXP's __attribute__((const)) tested and kept with MATCH; ATK_ATTR stays in AttackMotion.h (evidence against Player.h) | 92 | 7 | 0 | 652 (0) | 1114 |
+| 2026-11-20 | cleanup/math3d-locals: System/Math3D.h included in CollDisp, DispList, Gprim instead of local namespace Math3D declarations (at the .mdebug's type positions); CollDisp's own sqrt kept as _collSqrtf (the original's is in CollDisp.cpp:352) | 92 | 7 | 0 | 652 (0) | 1114 |
 
 <!-- partials:start -->
 ## Summary
 
 ```
-PARTIAL: 92 (66 in 40 headers, 26 in 14 .cpp); MATCH: 1113
+PARTIAL: 92 (66 in 40 headers, 26 in 14 .cpp); MATCH: 1114
   by category: method 5, data member 6, type 4, fwd decl 2, #include 10, changed in place 23, padding 2, gate 5, guessed 4, header-level 19, stand-in 10, other 2
 stand-ins: 7 foreign in 5 files (6 names), 164 unattributed, 175 own
 duplicate class names across headers: 0
