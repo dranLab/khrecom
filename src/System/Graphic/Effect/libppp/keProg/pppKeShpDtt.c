@@ -3,6 +3,7 @@
 #include "pppKeDMat.h"
 #include "System/Graphic/Effect/libppp/eiProg/pppColor.h"
 #include "System/Graphic/Effect/libppp/eiProg/pppPoint.h"
+#include "System/Graphic/Effect/libppp/draw/draw.h"
 
 void pppKeShpDtt(pppPObject *pobj, PKeShpDtt *dat, pppCtrlTable *ctbl) {}
 

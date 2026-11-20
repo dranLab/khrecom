@@ -1,5 +1,7 @@
 #include "pppKeMdlTfdUv3.h"
 #include "KeMdl.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
+#include "System/Graphic/Effect/libppp/draw/draw.h"
 
 void pppKeMdlTfdUv3Draw(pppPObject *pobj, PKeMdlTfdUv3 *dat, pppCtrlTable *ctbl) {
     sceGsLoadImage *gli;

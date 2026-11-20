@@ -1,5 +1,6 @@
 #include "KeDttSpr.h"
 #include "System/Graphic/Effect/libppp/draw/draw_w.h"
+#include "System/Graphic/Effect/libppp/draw/global.h"
 
 /* MATCH: one asm per VU0 instruction, the three constants in C (qmtc2 "r" operands; the 64-bit one comes out as the same ori/dsll chain). The two matrix pointers are read once into locals before the sequence (the volatile asms flush cse, so a->VSMat in each operand would reload it); vs pinned to v1 (unpinned it takes v0, which the constants use). "memory" on each lqc2: it reads what C stored */
 void KeDttSpr_MkGifPk_Pre(KeaDttSpr_MkGifPk *a) {

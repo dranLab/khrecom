@@ -1,6 +1,7 @@
 #include "KeMdl.h"
 #include "Ke.h"
 #include "System/Graphic/Effect/libppp/draw/md.h"
+#include "System/Graphic/Effect/libppp/draw/global.h"
 
 void KeMdl_MkTkClut(u_int colBs, u_int colSs, float lv, u_int *pCltBuf) {
     sceVu0FVECTOR fv0;

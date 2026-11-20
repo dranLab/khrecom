@@ -4,6 +4,7 @@
 #include "System/Graphic/Effect/libppp/draw/md0_p3f.h"
 #include "pppKeDMat.h"
 #include "System/Graphic/Effect/libppp/keProg/KeTh.h"
+#include "System/Graphic/Effect/libppp/draw/draw.h"
 
 typedef struct { /* 0x14 */
     u_char r0;
