@@ -3,23 +3,12 @@
 
 #include "khtypes.h"
 #include "System/Vector.h"
+#include "System/Graphic/LightData.h"
 
 class CCoord;
 struct MODELDATA;
-struct LIGHTDATA;
 struct BBOX;
 class CEffectLightMan;
-
-struct POINTLIGHT {
-    FVECTOR pos;
-    FVECTOR col;
-    FLOAT start;
-    FLOAT end;
-    USHORT nType;
-    USHORT nPad;
-    INT inUse;
-    FVECTOR pos1;
-};
 
 struct POINTLIGHTPACKED {
     float m_fX[4];

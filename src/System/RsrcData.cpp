@@ -878,22 +878,6 @@ void CRsrcTXA::_setupTXA() {
     if (p) p->mapping();
 }
 
-struct POINTLIGHT_OLD {
-    FVECTOR pos;
-    FVECTOR col;
-    FLOAT fIn;
-    FLOAT fOut;
-    FLOAT pad[2];
-};
-
-struct POINTLIGHT_NEW {
-    FVECTOR pos;
-    FVECTOR col;
-    FLOAT fIn;
-    FLOAT fOut;
-    FLOAT pad[6];
-};
-
 
 
 
@@ -934,13 +918,13 @@ void CRsrcALF::_setupALF() {
     }
     if (pAlf->point_suu)
     for (INT i = 0; i < pAlf->point_suu; i++) {
-        memset(pDst, 0, sizeof(POINTLIGHT_NEW));
-        ((POINTLIGHT_NEW*)pDst)->pos = ((POINTLIGHT_OLD*)pS)->pos;
-        ((POINTLIGHT_NEW*)pDst)->col = ((POINTLIGHT_OLD*)pS)->col;
-        ((POINTLIGHT_NEW*)pDst)->fIn = ((POINTLIGHT_OLD*)pS)->fIn;
-        ((POINTLIGHT_NEW*)pDst)->fOut = ((POINTLIGHT_OLD*)pS)->fOut;
+        memset(pDst, 0, sizeof(POINTLIGHT));
+        ((POINTLIGHT*)pDst)->pos = ((POINTLIGHT_OLD*)pS)->pos;
+        ((POINTLIGHT*)pDst)->col = ((POINTLIGHT_OLD*)pS)->col;
+        ((POINTLIGHT*)pDst)->start = ((POINTLIGHT_OLD*)pS)->start;
+        ((POINTLIGHT*)pDst)->end = ((POINTLIGHT_OLD*)pS)->end;
         pS += sizeof(POINTLIGHT_OLD);
-        pDst += sizeof(POINTLIGHT_NEW);
+        pDst += sizeof(POINTLIGHT);
     }
     nCopySize = pAlf->spot_suu * 0x20;
     if (nCopySize > 0) {
