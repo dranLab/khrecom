@@ -43,11 +43,11 @@ extern BULLET_EFFECT_INFO g_EffTbl_Skill[67][4]; /* Game/Player/PlayerAttack.h *
 
 
 
-static inline FLOAT _limitPI(FLOAT r) {
-    if (r < -3.1415927f) r += 6.2831855f;
-    else if (r > 3.1415927f) r -= 6.2831855f;
-    return r;
-}
+#include "System/Com.h"
+
+
+
+
 
 namespace Summon {
 
@@ -155,11 +155,11 @@ void CSummonMushu::stateAction1() {
     FLOAT x = getAnalogLX(0) * (1.0f / 4096.0f);
     FLOAT y = -(getAnalogLY(0) * (1.0f / 4096.0f));
     if (_fabsf(x) > 0.25f) {
-        rot.y = _limitPI(rot.y - x * 3.0f * getFrameRateF() * 0.017453292f);
+        rot.y = LIMIT_PI(rot.y - x * 3.0f * getFrameRateF() * 0.017453292f);
     }
     if (_fabsf(y) > 0.25f) {
         y = y * 1.5f * getFrameRateF() * 0.017453292f;
-        rot.x = _limitPI(rot.x - y);
+        rot.x = LIMIT_PI(rot.x - y);
         FLOAT limit = 0.7853982f;
         y = _fabsf(rot.x);
         if (y > limit) {

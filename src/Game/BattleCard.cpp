@@ -123,9 +123,9 @@ CB_LAYOUT g_LayoutData[65] = {
 namespace CardBattle {
 }
 FLOAT RotTransPersClipW(IVECTOR& out_v, const FVECTOR& in_v);
-static inline FLOAT _adjustRad(FLOAT r) {
-    return (r < -3.1415927f) ? r + 6.2831855f : (r > 3.1415927f) ? r - 6.2831855f : r; // MATCH: one ternary (stateSnatch's wrap keeps the sum in the m_vRot.y register)
-}
+
+
+
 
 void CardBattle::initLayoutData() {
     FVECTOR vPos;
@@ -786,7 +786,7 @@ void CBattleCard::stateDestroy() {
             destroy(1);
             return;
         }
-        m_vRot.z = _adjustRad(m_vRot.z + getFrameRateF() * 5.0f * 3.1415927f / 180.0f);
+        m_vRot.z = LIMIT_PI(m_vRot.z + getFrameRateF() * 5.0f * 3.1415927f / 180.0f);
         m_vRot.w = m_tqTimer / 400.0f;
         break;
     case 4: {
@@ -816,8 +816,8 @@ void CBattleCard::stateDestroy() {
         }
         m_Pos.x -= m_tqTimer / 200;
         m_Pos.y += (750 - m_tqTimer) * 60 / 1000;
-        m_vRot.y = _adjustRad(m_vRot.y - getFrameRateF() * 5.0f * 3.1415927f / 180.0f);
-        m_vRot.z = _adjustRad(m_vRot.z - getFrameRateF() * 2.0f * 3.1415927f / 180.0f);
+        m_vRot.y = LIMIT_PI(m_vRot.y - getFrameRateF() * 5.0f * 3.1415927f / 180.0f);
+        m_vRot.z = LIMIT_PI(m_vRot.z - getFrameRateF() * 2.0f * 3.1415927f / 180.0f);
         break;
     case 6:
         m_uiFlag |= 0x2008;
@@ -830,8 +830,8 @@ void CBattleCard::stateDestroy() {
         }
         m_Pos.x -= ((m_iStep & 0xf) + 15) * m_tqTimer / 1200 * (1 - (m_uiUser & 0xfe));
         m_Pos.y += (m_iStep + 80) * (700 - m_tqTimer) / 1200;
-        m_vRot.y = _adjustRad(m_vRot.y - getFrameRateF() * 3.0f * 3.1415927f / 180.0f);
-        m_vRot.z = _adjustRad(m_vRot.z + getFrameRateF() * 30.0f * 3.1415927f / 180.0f);
+        m_vRot.y = LIMIT_PI(m_vRot.y - getFrameRateF() * 3.0f * 3.1415927f / 180.0f);
+        m_vRot.z = LIMIT_PI(m_vRot.z + getFrameRateF() * 30.0f * 3.1415927f / 180.0f);
         break;
     case 7:
         m_uiFlag |= 0x2008;
@@ -1475,8 +1475,8 @@ void CBattleCard::stateSnatch() {
                 else pEntity->attachEffect(g_szDpxZexion2, 11, &pEntity->Crd(1), (const FVECTOR*)NULL, (const FVECTOR*)NULL, 0.0f);
             }
         }
-        m_vRot.y = _adjustRad(m_vRot.y + getFrameRateF() * DEG2RAD((1600 - m_tqTimer) * 0.01f));
-        m_vRot.z = _adjustRad(m_vRot.z + getFrameRateF() * DEG2RAD(m_cardData.m_nNumber * 0.5f));
+        m_vRot.y = LIMIT_PI(m_vRot.y + getFrameRateF() * DEG2RAD((1600 - m_tqTimer) * 0.01f));
+        m_vRot.z = LIMIT_PI(m_vRot.z + getFrameRateF() * DEG2RAD(m_cardData.m_nNumber * 0.5f));
         m_vRot.w = m_tqTimer / 1600.0f;
         if (m_tqTimer <= 0) {
             m_tqTimer = 0;

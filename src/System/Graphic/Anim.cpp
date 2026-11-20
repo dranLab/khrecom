@@ -77,9 +77,9 @@ extern "C" float atan2f(float y, float x);
 
 
 
-static inline FLOAT _limitRot(FLOAT r) {
-    return (r < -3.1415927f) ? r + 6.2831855f : (r > 3.1415927f) ? r - 6.2831855f : r; // MATCH: one ternary (the if/return form keeps the sum in another FP register)
-}
+#include "System/Com.h"
+
+
 
 
 
@@ -734,11 +734,11 @@ void CAnim::_exeRootMove() {
     }
     trs2 = (trs1 - m_vRootMovePreTrs);
     rot2 = rot0 + (rot1 - m_vRootMovePreRot.y);
-    m_vRootMoveRot.y = _limitRot(rot2);
+    m_vRootMoveRot.y = LIMIT_PI(rot2);
     FMATRIX tmp0;
     FMATRIX tmp1;
     UnitMatrix(tmp0);
-    RotMatrixY(tmp1, tmp0, _limitRot(rot0 - m_vRootMovePreRot.y));
+    RotMatrixY(tmp1, tmp0, LIMIT_PI(rot0 - m_vRootMovePreRot.y));
     ApplyMatrix(m_vRootMoveTrs, tmp1, trs2);
     m_vRootMoveTrs += trs0;
     m_vRootMovePreTrs = trs1;

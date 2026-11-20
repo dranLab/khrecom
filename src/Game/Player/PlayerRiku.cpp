@@ -83,9 +83,9 @@ static inline UINT _upKind(INT inType0, INT inType1) {
     return up;
 }
 
-static inline FLOAT _limitPI(FLOAT r) {
-    return (r < -3.1415927f) ? r + 6.2831855f : (r > 3.1415927f) ? r - 6.2831855f : r;
-}
+
+
+
 
 static inline INT _getNowCamMode() {
     return PlayerCamera::CPlayerCamera::getNowCamMode();
@@ -797,7 +797,7 @@ void CPlayerRiku::exeStockSkill() {
         if (m_fAnalogPower >= 0.3f) {
             FVECTOR v;
             speed = m_pAtkData->WORK2 * 0.1f;
-            _limitPI(m_fAnalogViewDir - m_fDir);
+            LIMIT_PI(m_fAnalogViewDir - m_fDir);
             FLOAT d = Movement::Homing(m_fDir, m_fAnalogViewDir, 0.2f, m_fFrameRate);
             FVECTOR tmp = { 0.0f, d, 0.0f, 0.0f };
             setDir(d);
@@ -1409,7 +1409,7 @@ void CPlayerRiku::setMagic(INT inState, INT inCardID, INT inSkillID) {
         param.tqFadeTime = 1000;
         param.vPos = pos;
         param.vRot = getRot();
-        param.vRot.y = _limitPI(calcDirection(pos));
+        param.vRot.y = LIMIT_PI(calcDirection(pos));
         param.pEffectTbl = g_EffTbl_Skill[m_pAtkData->EFFECT];
         param.fCollRadius = m_pAtkData->COLL_START_FRAME * 0.01f;
         pBullet = (CBullet*)CEntityFactory::getInstance()->createBullet(param, this);

@@ -29,16 +29,16 @@ void Normalize(FVECTOR& v0, const FVECTOR& v1);
 
 
 
-static inline FLOAT _limitPI(FLOAT a) {
-    FLOAT r;
-    if (a < -3.1415927f) {
-        r = a + 6.2831855f;
-    } else {
-        r = a;
-        if (3.1415927f < r) r -= 6.2831855f;
-    }
-    return r;
-}
+#include "System/Com.h"
+
+
+
+
+
+
+
+
+
 
 #include "System/Math3D.h"
 
@@ -217,8 +217,8 @@ BOOL CCollAttack::chkGuardSuccess(CCollBody* pBody) {
     FVECTOR vPos = pObj->Crd(0).getWorldMatrix().v[3];
     FVECTOR vDir;
     SubVectorXYZ(vDir, vEnemy, vPos);
-    FLOAT fDir = _limitPI(atan2f(vDir.x, vDir.z));
-    FLOAT fDiff = _limitPI(fDir - pObj->getRot().y);
+    FLOAT fDir = LIMIT_PI(atan2f(vDir.x, vDir.z));
+    FLOAT fDiff = LIMIT_PI(fDir - pObj->getRot().y);
     if (_fabsf(fDiff) > pBody->getGuardDir()) return FALSE;
     return TRUE;
 }
@@ -233,8 +233,8 @@ BOOL CCollAttack::chkMutekiSuccess(CCollBody* pBody) {
     FVECTOR vPos = pObj->Crd(0).getWorldMatrix().v[3];
     FVECTOR vDir;
     SubVectorXYZ(vDir, vEnemy, vPos);
-    FLOAT fDir = _limitPI(atan2f(vDir.x, vDir.z));
-    FLOAT fDiff = _limitPI(fDir - pObj->getRot().y);
+    FLOAT fDir = LIMIT_PI(atan2f(vDir.x, vDir.z));
+    FLOAT fDiff = LIMIT_PI(fDir - pObj->getRot().y);
     if (_fabsf(fDiff) > pBody->getMutekiDir()) return FALSE;
     return TRUE;
 }
@@ -249,8 +249,8 @@ INT CCollAttack::chkBackAttack(CCollBody* pBody) {
     FVECTOR vPos = pObj->Crd(0).getWorldMatrix().v[3];
     FVECTOR vDir;
     SubVectorXYZ(vDir, vEnemy, vPos);
-    FLOAT fDir = _limitPI(atan2f(vDir.x, vDir.z));
-    FLOAT fDiff = _limitPI(fDir - pObj->getRot().y);
+    FLOAT fDir = LIMIT_PI(atan2f(vDir.x, vDir.z));
+    FLOAT fDiff = LIMIT_PI(fDir - pObj->getRot().y);
     if (_fabsf(fDiff) <= 1.5707964f) return 0;
     m_BackAttack = m_Attack;
     return 1;

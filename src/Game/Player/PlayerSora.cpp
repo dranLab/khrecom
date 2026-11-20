@@ -125,29 +125,29 @@ extern "C" void* memset(void* s, int c, unsigned int n);
 
 
 
-/* the angle wrap of Com.h, with a separate result variable (the original's mov.s copy) */
-static inline FLOAT _limitPI2(FLOAT d) {
-    FLOAT r;
-    if (d < -3.1415927f) r = d + 6.2831855f;
-    else {
-        r = d;
-        if (r > 3.1415927f) r -= 6.2831855f;
-    }
-    return r;
-}
-/* the angle difference of Com.h (to - from): in place */
-static inline FLOAT _subAngle(FLOAT from, FLOAT to) {
-    FLOAT r = to - from;
-    if (r < -3.1415927f) r += 6.2831855f;
-    else if (r > 3.1415927f) r -= 6.2831855f;
-    return r;
-}
-/* the angle wrap of Com.h */
-static inline FLOAT _limitPI(FLOAT r) {
-    if (r < -3.1415927f) r += 6.2831855f;
-    else if (r > 3.1415927f) r -= 6.2831855f;
-    return r;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1412,8 +1412,8 @@ void CPlayerSora::exeStockSkill() {
             initMagicBullet();
             for (i = 0; i < max; i++) {
                 FLOAT r = i * 6.2831855f / max;
-                param.vRot.x = _limitPI2(rot.x + sinf(r));
-                param.vRot.y = _limitPI2(rot.y + cosf(r));
+                param.vRot.x = LIMIT_PI(rot.x + sinf(r));
+                param.vRot.y = LIMIT_PI(rot.y + cosf(r));
                 pHB = (CHomingBullet*)CEntityFactory::getInstance()->createBullet(param, this);
                 if (pHB) {
                     m_hMagicBullet[i] = pHB->getHandle();
@@ -2028,7 +2028,7 @@ void CPlayerSora::exeStockSkill() {
         FLOAT speed = 0.0f;
         if (m_fAnalogPower >= 0.3f) {
             speed = m_pAtkData->WORK2 * 0.1f;
-            FLOAT r = _subAngle(getDir(), m_fAnalogViewDir);
+            FLOAT r = LIMIT_PI(m_fAnalogViewDir - getDir());
             FLOAT d0 = Movement::Homing(getDir(), m_fAnalogViewDir, 0.05f, m_fFrameRate);
             FVECTOR v;
             {
@@ -2172,7 +2172,7 @@ void CPlayerSora::exeStockSkill() {
         FLOAT speed = 0.0f;
         if (m_fAnalogPower >= 0.3f) {
             speed = m_pAtkData->WORK2 * 0.1f;
-            FLOAT r = _subAngle(getDir(), m_fAnalogViewDir);
+            FLOAT r = LIMIT_PI(m_fAnalogViewDir - getDir());
             FLOAT d0 = Movement::Homing(getDir(), m_fAnalogViewDir, 0.03f, m_fFrameRate);
             FVECTOR v;
             {
@@ -2748,7 +2748,7 @@ void CPlayerSora::exeStockSkill() {
             break;
         }
         if (m_fAnalogPower >= 0.3f) {
-            FLOAT r = _subAngle(getDir(), m_fAnalogViewDir);
+            FLOAT r = LIMIT_PI(m_fAnalogViewDir - getDir());
             FLOAT d0 = Movement::Homing(getDir(), m_fAnalogViewDir, m_pAtkData->WORK1 * 0.01f, m_fFrameRate);
             FVECTOR v;
             {
@@ -3300,37 +3300,37 @@ void CPlayerSora::setMagic(INT inState, INT inCardID, INT inSkillID) {
         switch (inSkillID) {
         case 0:
             param.pEffectTbl = (BULLET_EFFECT_INFO*)g_EffTbl_Skill[m_pAtkData->EFFECT + 1];
-            param.vRot.y = _limitPI2(rot.y - 0.17467256f);
+            param.vRot.y = LIMIT_PI(rot.y - 0.17467256f);
             CEntityFactory::getInstance()->createBullet(param, this);
-            param.vRot.y = _limitPI2(rot.y + 0.17467256f);
+            param.vRot.y = LIMIT_PI(rot.y + 0.17467256f);
             CEntityFactory::getInstance()->createBullet(param, this);
             break;
         case 0xE:
             param.pEffectTbl = (BULLET_EFFECT_INFO*)g_EffTbl_Skill[m_pAtkData->EFFECT + 1];
-            param.vRot.y = _limitPI2(rot.y - 0.21802653f);
+            param.vRot.y = LIMIT_PI(rot.y - 0.21802653f);
             CEntityFactory::getInstance()->createBullet(param, this);
-            param.vRot.y = _limitPI2(rot.y + 0.21802653f);
+            param.vRot.y = LIMIT_PI(rot.y + 0.21802653f);
             CEntityFactory::getInstance()->createBullet(param, this);
-            param.vRot.x = _limitPI2(rot.x - 0.1781283f);
-            param.vRot.y = _limitPI2(rot.y - 0.10461504f);
+            param.vRot.x = LIMIT_PI(rot.x - 0.1781283f);
+            param.vRot.y = LIMIT_PI(rot.y - 0.10461504f);
             CEntityFactory::getInstance()->createBullet(param, this);
-            param.vRot.y = _limitPI2(rot.y + 0.10461504f);
+            param.vRot.y = LIMIT_PI(rot.y + 0.10461504f);
             CEntityFactory::getInstance()->createBullet(param, this);
             break;
         case 0x15:
             param.pEffectTbl = (BULLET_EFFECT_INFO*)g_EffTbl_Skill[m_pAtkData->EFFECT + 1];
-            param.vRot.y = _limitPI2(rot.y - 0.17467256f);
+            param.vRot.y = LIMIT_PI(rot.y - 0.17467256f);
             CEntityFactory::getInstance()->createBullet(param, this);
-            param.vRot.y = _limitPI2(rot.y + 0.17467256f);
+            param.vRot.y = LIMIT_PI(rot.y + 0.17467256f);
             CEntityFactory::getInstance()->createBullet(param, this);
-            param.vRot.y = _limitPI2(rot.y - 0.29656637f);
+            param.vRot.y = LIMIT_PI(rot.y - 0.29656637f);
             CEntityFactory::getInstance()->createBullet(param, this);
-            param.vRot.y = _limitPI2(rot.y + 0.29656637f);
+            param.vRot.y = LIMIT_PI(rot.y + 0.29656637f);
             CEntityFactory::getInstance()->createBullet(param, this);
-            param.vRot.x = _limitPI2(rot.x - 0.1781283f);
-            param.vRot.y = _limitPI2(rot.y - 0.122207955f);
+            param.vRot.x = LIMIT_PI(rot.x - 0.1781283f);
+            param.vRot.y = LIMIT_PI(rot.y - 0.122207955f);
             CEntityFactory::getInstance()->createBullet(param, this);
-            param.vRot.y = _limitPI2(rot.y + 0.122207955f);
+            param.vRot.y = LIMIT_PI(rot.y + 0.122207955f);
             CEntityFactory::getInstance()->createBullet(param, this);
             break;
         }
@@ -3360,7 +3360,7 @@ void CPlayerSora::setMagic(INT inState, INT inCardID, INT inSkillID) {
         param.fMaxDist = m_pAtkData->WORK0;
         param.tqHomingTime = 800;
         param.vPos = pos;
-        rot.x = _limitPI2(1.5707964f);
+        rot.x = LIMIT_PI(1.5707964f);
         param.vRot = rot;
         param.pEffectTbl = (BULLET_EFFECT_INFO*)g_EffTbl_Skill[m_pAtkData->EFFECT];
         param.fCollRadius = m_pAtkData->COLL_START_FRAME * 0.1f;
@@ -3396,7 +3396,7 @@ void CPlayerSora::setMagic(INT inState, INT inCardID, INT inSkillID) {
         param.fMaxDist = m_pAtkData->WORK0;
         param.tqHomingTime = m_pAtkData->WORK2 * 100;
         param.vPos = pos;
-        rot.x = _limitPI2(1.5707964f);
+        rot.x = LIMIT_PI(1.5707964f);
         param.vRot = rot;
         param.pEffectTbl = (BULLET_EFFECT_INFO*)g_EffTbl_Skill[m_pAtkData->EFFECT];
         param.pRotTbl = g_RotTbl_Magic;
@@ -3453,7 +3453,7 @@ void CPlayerSora::setMagic(INT inState, INT inCardID, INT inSkillID) {
         param.fMaxDist = m_pAtkData->WORK0;
         param.tqHomingTime = m_pAtkData->WORK2 * 100;
         param.vPos = pos;
-        rot.x = _limitPI2(-1.5707964f);
+        rot.x = LIMIT_PI(-1.5707964f);
         param.vRot = rot;
         param.pEffectTbl = (BULLET_EFFECT_INFO*)g_EffTbl_Skill[m_pAtkData->EFFECT];
         param.fCollRadius = m_pAtkData->COLL_START_FRAME * 0.1f;
@@ -3574,8 +3574,8 @@ void CPlayerSora::setMagic(INT inState, INT inCardID, INT inSkillID) {
                 break;
             }
             pos = pBullet->getPos();
-            rot.x = _limitPI2(DEG2RAD(getRandF() * 90.0f - 10.0f));
-            rot.y = _limitPI2(DEG2RAD((m_iCount % 8) * 45.0f + getRandF() * 45.0f));
+            rot.x = LIMIT_PI(DEG2RAD(getRandF() * 90.0f - 10.0f));
+            rot.y = LIMIT_PI(DEG2RAD((m_iCount % 8) * 45.0f + getRandF() * 45.0f));
             rot.z = 0.0f;
             param.init(1, 3);
             param.CollKind = COLL_KIND_PSHOT;
@@ -3615,7 +3615,7 @@ void CPlayerSora::setMagic(INT inState, INT inCardID, INT inSkillID) {
         param.fMaxDist = m_pAtkData->WORK0;
         param.tqHomingTime = m_pAtkData->TRG_FRAME * 50;
         param.vPos = pos;
-        rot.x = _limitPI2(-1.5707964f);
+        rot.x = LIMIT_PI(-1.5707964f);
         param.vRot = rot;
         param.pEffectTbl = (BULLET_EFFECT_INFO*)g_EffTbl_Skill[m_pAtkData->EFFECT];
         param.fCollRadius = m_pAtkData->COLL_START_FRAME * 0.1f;
@@ -3779,7 +3779,7 @@ void CPlayerSora::setMagic(INT inState, INT inCardID, INT inSkillID) {
         param.fMaxDist = m_pAtkData->WORK0;
         param.tqHomingTime = 800;
         param.vPos = pos;
-        rot.x = _limitPI2(1.5707964f);
+        rot.x = LIMIT_PI(1.5707964f);
         param.vRot = rot;
         param.pEffectTbl = (BULLET_EFFECT_INFO*)g_EffTbl_Skill[m_pAtkData->EFFECT];
         param.fCollRadius = m_pAtkData->RADIUS * 0.1f;
@@ -3854,11 +3854,11 @@ void CPlayerSora::setMagic(INT inState, INT inCardID, INT inSkillID) {
                     param.vRot.x = -atan2f(rot.y, _sqrtf(rot.z * rot.z + rot.x * rot.x));
                     param.vRot.y = atan2f(rot.x, rot.z);
                 } else {
-                    param.vRot.x = _limitPI2(rndArea(0.0f, 0.25f) * -3.1415927f);
+                    param.vRot.x = LIMIT_PI(rndArea(0.0f, 0.25f) * -3.1415927f);
                     if (i == 0) {
-                        param.vRot.y = _limitPI2(rndArea(0.0f, 2.0f) * 3.1415927f);
+                        param.vRot.y = LIMIT_PI(rndArea(0.0f, 2.0f) * 3.1415927f);
                     } else {
-                        param.vRot.y = _limitPI2(param.vRot.y + rndArea(0.4f, 0.6f) * 3.1415927f);
+                        param.vRot.y = LIMIT_PI(param.vRot.y + rndArea(0.4f, 0.6f) * 3.1415927f);
                     }
                 }
                 param.vRot.z = 0.0f;
@@ -4144,7 +4144,7 @@ void CPlayerSora::watchTarget(INT inMode) {
     SubVectorXYZ(vec, vec, m_vCenterPos);
     Normalize(vec, vec);
     tmp_dir = atan2f(vec.x, vec.z);
-    fTurn = RAD2DEG(_fabsf(_limitPI2(tmp_dir - getDir())));
+    fTurn = RAD2DEG(_fabsf(LIMIT_PI(tmp_dir - getDir())));
     m_fDir = Movement::Homing(getDir(), tmp_dir, 0.15f, m_fFrameRate);
     vec.set(0.0f, m_fDir, 0.0f);
     m_pMove->setRot(vec);
@@ -4680,8 +4680,8 @@ void CPlayerSora::exeGlide() {
     }
     if (m_pMove->getCollisionFlag() & 0xA) {
         FVECTOR vNormal = m_pMove->getWallNormal();
-        m_fWallDir = _limitPI2(atan2f(vNormal.x, vNormal.z));
-        if (_fabsf(_limitPI2(m_fWallDir - m_fDir)) > 1.5707964f) {
+        m_fWallDir = LIMIT_PI(atan2f(vNormal.x, vNormal.z));
+        if (_fabsf(LIMIT_PI(m_fWallDir - m_fDir)) > 1.5707964f) {
             initFall();
             return;
         }
@@ -4696,7 +4696,7 @@ void CPlayerSora::exeGlide() {
     vel.y = m_fJumpSpdY;
     m_pMove->setVel(vel);
     if (m_fAnalogPower >= 0.3f) {
-        FLOAT d0 = _limitPI2(m_fAnalogViewDir - getDir());
+        FLOAT d0 = LIMIT_PI(m_fAnalogViewDir - getDir());
         FVECTOR v;
         {
             FLOAT dir = Movement::Homing(getDir(), m_fAnalogViewDir, g_fGlideTurnRate, m_fFrameRate);

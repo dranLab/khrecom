@@ -1059,18 +1059,18 @@ void CHomingBullet::exeSpread() {
     KH_DEBUG(})
 }
 
-static inline FLOAT _roundRad(FLOAT in) {
-    FLOAT r;
-    if (in < -3.1415927f) {
-        r = in + 6.2831855f;
-    } else {
-        r = in;
-        if (r > 3.1415927f) {
-            r -= 6.2831855f;
-        }
-    }
-    return r;
-}
+#include "System/Com.h"
+
+
+
+
+
+
+
+
+
+
+
 
 void CHomingBullet::exeTwist() {
     FVECTOR rot;
@@ -1083,12 +1083,12 @@ void CHomingBullet::exeTwist() {
     rot.x = -atan2f(dir.y, _sqrtf(dir.z * dir.z + dir.x * dir.x));
     rot.y = atan2f(dir.x, dir.z);
     rot.z = 0.0f;
-    rot.x = _roundRad(rot.x + m_vTwist.x);
-    rot.y = _roundRad(rot.y + m_vTwist.y);
-    rot.z = _roundRad(rot.z + m_vTwist.z);
+    rot.x = LIMIT_PI(rot.x + m_vTwist.x);
+    rot.y = LIMIT_PI(rot.y + m_vTwist.y);
+    rot.z = LIMIT_PI(rot.z + m_vTwist.z);
     setRot(rot);
     m_pMove->calcVelocity(m_fSpeed);
-    m_vTwist.z = _roundRad(m_vTwist.z * m_vTwist.w);
+    m_vTwist.z = LIMIT_PI(m_vTwist.z * m_vTwist.w);
     if (m_tqHomingTimer > 0) {
         m_tqHomingTimer -= getFrameRate();
         if (m_tqHomingTimer <= 0) {

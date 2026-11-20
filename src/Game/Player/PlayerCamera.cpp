@@ -58,15 +58,15 @@ extern "C" float cosf(float x);
 
 
 
-static inline FLOAT _limitPI(FLOAT inValue) {
-    FLOAT ret;
-    if (inValue < -3.1415927f) ret = inValue + 6.2831855f;
-    else {
-        ret = inValue;
-        if (ret > 3.1415927f) ret -= 6.2831855f;
-    }
-    return ret;
-}
+#include "System/Com.h"
+
+
+
+
+
+
+
+
 
 
 
@@ -384,7 +384,7 @@ void CPlayerCamera::initCamera(INT inMode, INT inReset, FVECTOR* inDir) {
     case 3:
     case 5: {
         FMATRIX mat;
-        FLOAT r = _limitPI(getNowPlayerDir() - 3.1415927f);
+        FLOAT r = LIMIT_PI(getNowPlayerDir() - 3.1415927f);
         UnitMatrix(mat);
         RotMatrixY(mat, mat, r);
         ApplyMatrixXYZ(m_vFinalAim, mat, aim);
@@ -581,8 +581,8 @@ void CPlayerCamera::calcDirection(FVECTOR& outDir, const FVECTOR& inAim, const F
     SubVectorXYZ(vec, inAim, inEye);
     Normalize(vec, vec);
     FLOAT ret = _sqrtf(vec.z * vec.z + vec.x * vec.x);
-    outDir.x = _limitPI(-atan2f(vec.y, ret));
-    outDir.y = _limitPI(atan2f(vec.x, vec.z) - 3.1415927f);
+    outDir.x = LIMIT_PI(-atan2f(vec.y, ret));
+    outDir.y = LIMIT_PI(atan2f(vec.x, vec.z) - 3.1415927f);
     outDir.z = 0.0f;
 }
 
@@ -635,7 +635,7 @@ INT CPlayerCamera::calcMapHit(FVECTOR& outPos, const FVECTOR& inStart, FLOAT inS
 void CPlayerCamera::recalcNearMove() {
     if (!isFlag(0x80)) return;
     FLOAT y = getFrameRateF() * -3.0f;
-    m_vDir.x = _limitPI(m_vDir.x + y * 3.1415927f / 180.0f);
+    m_vDir.x = LIMIT_PI(m_vDir.x + y * 3.1415927f / 180.0f);
     if (m_vDir.x < m_fXLimitHi) m_vDir.x = m_fXLimitHi;
     FMATRIX mat;
     UnitMatrix(mat);
@@ -734,7 +734,7 @@ void CPlayerCamera::procFieldNormal() {
         FLOAT y = -(CPadHandler::getAnalogRY() * (1.0f / 4096.0f)) * m_fReverseY;
         if (_fabsf(x) > 0.25f) {
             x *= getFrameRateF() * 4.0f;
-            m_vDir.y = _limitPI(m_vDir.y + x * 3.1415927f / 180.0f);
+            m_vDir.y = LIMIT_PI(m_vDir.y + x * 3.1415927f / 180.0f);
 #line 1138
             x = _fabsf(m_vDir.y);
             if (x > base) m_vDir.y = (m_vDir.y < 0.0f) ? -base : base;
@@ -743,7 +743,7 @@ void CPlayerCamera::procFieldNormal() {
 #line 1142
         if (_fabsf(y) > 0.25f) {
             y *= getFrameRateF() * 2.0f;
-            m_vDir.x = _limitPI(m_vDir.x + y * 3.1415927f / 180.0f);
+            m_vDir.x = LIMIT_PI(m_vDir.x + y * 3.1415927f / 180.0f);
 #line 1147
             if (m_vDir.x < rot.x - base) {
                 m_vDir.x = rot.x - base;
@@ -882,7 +882,7 @@ void CPlayerCamera::procBattleNormal() {
     FMATRIX mat;
 
 #line 1337
-    FLOAT r = _limitPI(getNowPlayerDir() - 3.1415927f);
+    FLOAT r = LIMIT_PI(getNowPlayerDir() - 3.1415927f);
     UnitMatrix(mat);
     RotMatrixY(mat, mat, r);
     ApplyMatrixXYZ(m_vFinalAim, mat, aim);
@@ -909,12 +909,12 @@ void CPlayerCamera::procBattleNormal() {
         FLOAT y = -(CPadHandler::getAnalogRY() * (1.0f / 4096.0f)) * m_fReverseY;
         if (_fabsf(x) > 0.25f) {
             x *= getFrameRateF() * 3.0f;
-            m_vDir.y = _limitPI(m_vDir.y + x * 3.1415927f / 180.0f);
+            m_vDir.y = LIMIT_PI(m_vDir.y + x * 3.1415927f / 180.0f);
             bTouch = TRUE;
         }
 #line 1376
         if (isFlag(0x80A)) {
-            FLOAT d = _limitPI(m_vDir.y - r);
+            FLOAT d = LIMIT_PI(m_vDir.y - r);
             if (isFlag(2)) {
                 m_fYLimitHi = 1.0471976f;
             } else if (isFlag(8)) {
@@ -924,10 +924,10 @@ void CPlayerCamera::procBattleNormal() {
             }
             if (d < -m_fYLimitHi) {
                 bTouch = TRUE;
-                m_vDir.y = _limitPI(r - m_fYLimitHi);
+                m_vDir.y = LIMIT_PI(r - m_fYLimitHi);
             } else if (d > m_fYLimitHi) {
                 bTouch = TRUE;
-                m_vDir.y = _limitPI(r + m_fYLimitHi);
+                m_vDir.y = LIMIT_PI(r + m_fYLimitHi);
             }
 #line 1416
             switch (m_pPlayer->getPlayerState()) {
@@ -946,7 +946,7 @@ void CPlayerCamera::procBattleNormal() {
 #line 1441
         if (_fabsf(y) > 0.25f) {
             y *= getFrameRateF() * 1.5f;
-            m_vDir.x = _limitPI(m_vDir.x + y * 3.1415927f / 180.0f);
+            m_vDir.x = LIMIT_PI(m_vDir.x + y * 3.1415927f / 180.0f);
             if (m_vDir.x < m_fXLimitHi) {
                 m_vDir.x = m_fXLimitHi;
             } else if (m_vDir.x > m_fXLimitLow) {
@@ -1033,13 +1033,13 @@ void CPlayerCamera::procBattleLockon() {
         FLOAT y = -(CPadHandler::getAnalogRY() * (1.0f / 4096.0f)) * m_fReverseY;
         if (_fabsf(x) > 0.25f) {
             x *= getFrameRateF() * 3.0f;
-            m_vDir.y = _limitPI(m_vDir.y + x * 3.1415927f / 180.0f);
+            m_vDir.y = LIMIT_PI(m_vDir.y + x * 3.1415927f / 180.0f);
             bTouch = TRUE;
         }
 #line 1568
         if (_fabsf(y) > 0.25f) {
             y *= getFrameRateF() * 1.5f;
-            m_vDir.x = _limitPI(m_vDir.x + y * 3.1415927f / 180.0f);
+            m_vDir.x = LIMIT_PI(m_vDir.x + y * 3.1415927f / 180.0f);
             if (m_vDir.x < m_fXLimitHi) {
                 m_vDir.x = m_fXLimitHi;
             } else if (m_vDir.x > m_fXLimitLow) {
