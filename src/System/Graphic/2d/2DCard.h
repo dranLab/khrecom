@@ -1,10 +1,10 @@
 #ifndef SYSTEM_GRAPHIC_2D_2DCARD_H
 #define SYSTEM_GRAPHIC_2D_2DCARD_H
 
-#include "khtypes.h"
-#include "System/Graphic/2d/2DSeqCtrl.h"
+#include "System/Graphic/2d/2DDef.h" /* the original: SeqControl, CARD_*, the RCNORMA types, then C2DSeqCtrl and C2DCard (2DCard, BattleCard, CardBattle, CardRevolver) */
 #include "Game/CardKind.h"
 #include "Game/SceneInfo.h" /* RCNORMA::NormaSrc */
+#include "System/Graphic/2d/2DSeqCtrl.h"
 
 class C2DCard : public D2::C2DSeqCtrl {
 public:
