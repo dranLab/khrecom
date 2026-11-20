@@ -30,14 +30,14 @@ inline void _emptyStringPlaceholder() {
 /* The 100 Acre Wood minigames live in a DLL (../Dlls/Minigame100Acre/). Their headers leave statics in .data/.bss
  * and the strings of their inline functions' asserts in .rodata; the classes themselves are only constructed
  * here (the original calls address 0). */
-template <class T>
-void LIMIT_RANGE(T& a, T min, T max) {
-    if (a > max) {
-        a = max;
-    } else if (a < min) {
-        a = min;
-    }
-}
+#include "System/Com.h"
+
+
+
+
+
+
+
 
 namespace Mini100AcreWildDive {
 static INT MOT_SORA_IDLE = 0;

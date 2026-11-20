@@ -10,7 +10,7 @@
 #include "include_asm.h"
 #include "System/HeapMan.h"
 
-extern INT VSYNC_TIMEQ;
+#include "System/Com.h"
 
 void SubVector(FVECTOR& v0, const FVECTOR& v1, const FVECTOR& v2);
 void AddVector(FVECTOR& v0, const FVECTOR& v1, const FVECTOR& v2);
@@ -63,8 +63,8 @@ INT CAtelFog::onSetFogRGBA_Anim(INT nCmd, void* pParam, INT nID) {
     m_ColorAnim._vTargetColor.y = p[1];
     m_ColorAnim._vTargetColor.z = p[0];
     m_ColorAnim._vTargetColor.w = 0;
-    INT& rVsync = VSYNC_TIMEQ;
-    m_ColorAnim._nColorTimeLimit = ((INT*)pParam)[1] * rVsync;
+
+    m_ColorAnim._nColorTimeLimit = VSYNC2TQ(((INT*)pParam)[1]);
     m_ColorAnim._nColorTimeCount = 0;
     IVECTOR col = CWorldEnv::getFogColor();
     FLOAT fRate = 1.0f / m_ColorAnim._nColorTimeLimit;
@@ -75,7 +75,7 @@ INT CAtelFog::onSetFogRGBA_Anim(INT nCmd, void* pParam, INT nID) {
     SubVector(v, m_ColorAnim._vTargetColor, v);
     ScaleVector(v, v, fRate);
     m_ColorAnim._vColorSpeed = v;
-    m_ColorAnim._nColorTimeLimit += rVsync;
+    m_ColorAnim._nColorTimeLimit += VSYNC2TQ(1);
     return -1;
 }
 
@@ -87,8 +87,8 @@ INT CAtelFog::onSetFogNear(INT nCmd, void* pParam, INT nID) {
 INT CAtelFog::onSetFogNear_Anim(INT nCmd, void* pParam, INT nID) {
     m_nState |= 2;
     m_NearAnim._fTarget = ((FLOAT*)pParam)[0];
-    INT& rVsync = VSYNC_TIMEQ;
-    m_NearAnim._nTimeLimit = ((INT*)pParam)[1] * rVsync;
+
+    m_NearAnim._nTimeLimit = VSYNC2TQ(((INT*)pParam)[1]);
     m_NearAnim._nTimeCount = 0;
     FLOAT fNear = CWorldEnv::getFogNear();
     m_NearAnim._fSpeed = (m_NearAnim._fTarget - fNear) * (1.0f / m_NearAnim._nTimeLimit);
@@ -103,8 +103,8 @@ INT CAtelFog::onSetFogFar(INT nCmd, void* pParam, INT nID) {
 INT CAtelFog::onSetFogFar_Anim(INT nCmd, void* pParam, INT nID) {
     m_nState |= 4;
     m_FarAnim._fTarget = ((FLOAT*)pParam)[0];
-    INT& rVsync = VSYNC_TIMEQ;
-    m_FarAnim._nTimeLimit = ((INT*)pParam)[1] * rVsync;
+
+    m_FarAnim._nTimeLimit = VSYNC2TQ(((INT*)pParam)[1]);
     m_FarAnim._nTimeCount = 0;
     FLOAT fFar = CWorldEnv::getFogFar();
     m_FarAnim._fSpeed = (m_FarAnim._fTarget - fFar) * (1.0f / m_FarAnim._nTimeLimit);
@@ -120,8 +120,8 @@ INT CAtelFog::onSetFogMax(INT nCmd, void* pParam, INT nID) {
 
 INT CAtelFog::onSetFogMax_Anim(INT nCmd, void* pParam, INT nID) {
     m_nState |= 8;
-    INT& rVsync = VSYNC_TIMEQ;
-    m_MaxAnim._nTimeLimit = ((INT*)pParam)[1] * rVsync;
+
+    m_MaxAnim._nTimeLimit = VSYNC2TQ(((INT*)pParam)[1]);
     m_MaxAnim._fcalBuf = m_MaxAnim._fTarget;
     m_MaxAnim._nTimeCount = 0;
     m_MaxAnim._fTarget = ((FLOAT*)pParam)[0];
@@ -138,8 +138,8 @@ INT CAtelFog::onSetFogMin(INT nCmd, void* pParam, INT nID) {
 
 INT CAtelFog::onSetFogMin_Anim(INT nCmd, void* pParam, INT nID) {
     m_nState |= 0x10;
-    INT& rVsync = VSYNC_TIMEQ;
-    m_MinAnim._nTimeLimit = ((INT*)pParam)[1] * rVsync;
+
+    m_MinAnim._nTimeLimit = VSYNC2TQ(((INT*)pParam)[1]);
     m_MinAnim._fcalBuf = m_MinAnim._fTarget;
     m_MinAnim._nTimeCount = 0;
     m_MinAnim._fTarget = ((FLOAT*)pParam)[0];

@@ -7,7 +7,7 @@
 #include "Game/Atel/AtelCrossFade.h"
 
 
-extern INT VSYNC_TIMEQ;
+#include "System/Com.h"
 extern INT SCREEN_HEIGHT;
 
 namespace VRAM { /* System/VramMan.h */
@@ -122,9 +122,9 @@ INT CAtelCrossFade::onSetCrossFadeRGBA(INT nCmd, void* pParam, INT nID) {
     return -1;
 }
 
-/* MATCH: the original's inline at Com.h line 60 (name unknown; the ref's local t is its parameter, the multiply is on
-   its line) reads VSYNC_TIMEQ through a reference: loaded where used, and again after the calls (as TaskMan.h) */
-static inline TIMEQ _VSyncTQ(INT t) { INT& r = VSYNC_TIMEQ; return t * r; }
+
+
+
 INT CAtelCrossFade::onSetCrossFadeRGBA_Anim(INT nCmd, void* pParam, INT nID) {
     FVECTOR v;
     IVECTOR iv;
@@ -134,7 +134,7 @@ INT CAtelCrossFade::onSetCrossFadeRGBA_Anim(INT nCmd, void* pParam, INT nID) {
     m_ColorAnim._vTargetColor.y = ((UBYTE*)pParam)[2];
     m_ColorAnim._vTargetColor.z = ((UBYTE*)pParam)[1];
     m_ColorAnim._vTargetColor.w = ((UBYTE*)pParam)[0];
-    m_ColorAnim._nColorTimeLimit = _VSyncTQ(((INT*)pParam)[1]);
+    m_ColorAnim._nColorTimeLimit = VSYNC2TQ(((INT*)pParam)[1]);
     m_ColorAnim._nColorTimeCount = 0;
     iv = m_Color;
     v.x = iv.x;
@@ -146,7 +146,7 @@ INT CAtelCrossFade::onSetCrossFadeRGBA_Anim(INT nCmd, void* pParam, INT nID) {
     SubVector(v, m_ColorAnim._vTargetColor, v);
     ScaleVector(v, v, fRate);
     m_ColorAnim._vColorSpeed = v;
-    m_ColorAnim._nColorTimeLimit += _VSyncTQ(1);
+    m_ColorAnim._nColorTimeLimit += VSYNC2TQ(1);
     return -1;
 }
 

@@ -44,15 +44,15 @@ static inline BOOL _isCatchable(CBattleEnemy* pTarget) {
     return 1;
 }
 
-static inline FLOAT _adjustRad(FLOAT r) {
-    FLOAT ret = r;
-    if (r < -3.1415927f) {
-        ret = r + 6.2831855f;
-    } else if (ret > 3.1415927f) {
-        ret -= 6.2831855f;
-    }
-    return ret;
-}
+
+
+
+
+
+
+
+
+
 
 CFriendGoofy::CFriendGoofy(CTask* inParent, INT inEx) : CFriend(inParent, 2, inEx) {
     LPCSTR& name = g_szBoneShield;
@@ -180,9 +180,9 @@ INT CFriendGoofy::exeGoofyTornado() {
         break;
     case 2:
         if (m_hTarget == 0) {
-            m_fRotDir = _adjustRad(m_fRotDir - m_pAtkData->WORK0 * 0.01f * getFrameRateF());
+            m_fRotDir = LIMIT_PI(m_fRotDir - m_pAtkData->WORK0 * 0.01f * getFrameRateF());
         } else {
-            m_fRotDir = _adjustRad(m_fRotDir - m_pAtkData->WORK0 * 0.001f * getFrameRateF());
+            m_fRotDir = LIMIT_PI(m_fRotDir - m_pAtkData->WORK0 * 0.001f * getFrameRateF());
         }
         if (!isTargetMoveXZ() || m_tqSubTimer <= 0) {
             if (m_pAttack) m_pAttack->updateAttackID();

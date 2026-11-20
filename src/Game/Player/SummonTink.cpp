@@ -38,11 +38,11 @@ void ScaleVector(FVECTOR& v0, const FVECTOR& v1, FLOAT t);
 #include "Game/Player/PlayerGauge.h"
 
 
-static inline FLOAT _limitPI(FLOAT r) {
-    if (r < -3.1415927f) r += 6.2831855f;
-    else if (r > 3.1415927f) r -= 6.2831855f;
-    return r;
-}
+#include "System/Com.h"
+
+
+
+
 
 namespace Summon {
 
@@ -176,7 +176,7 @@ void CSummonTink::stateAction1() {
     } else {
         endTargetMoveXZ();
         if (m_tqSubTimer <= 0) {
-            m_fDir = _limitPI(m_fDir + rndArea(0.65f, 1.35f) * 3.1415927f);
+            m_fDir = LIMIT_PI(m_fDir + rndArea(0.65f, 1.35f) * 3.1415927f);
             m_tqSubTimer = m_pAtkData->WORK1 * 100;
         }
         FVECTOR ofs = { { 0.0f, 0.0f, m_pAtkData->RADIUS * 0.1f, 1.0f } };

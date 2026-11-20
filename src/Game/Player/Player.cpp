@@ -107,21 +107,21 @@ inline CPlayer*& _instance() { return CPlayer::m_pInstance; } /* MATCH: referenc
 
 
 extern "C" float atan2f(float y, float x); extern "C" int rand();
-static inline FLOAT _limitPI(FLOAT r) {
-    if (r < -3.1415927f) r += 6.2831855f;
-    else if (r > 3.1415927f) r -= 6.2831855f;
-    return r;
-}
-/* the same wrap with a separate result variable (the original's mov.s copy into a second register) */
-static inline FLOAT _limitPI2(FLOAT d) {
-    FLOAT r;
-    if (d < -3.1415927f) r = d + 6.2831855f;
-    else {
-        r = d;
-        if (r > 3.1415927f) r -= 6.2831855f;
-    }
-    return r;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 void ScaleVectorXYZ(FVECTOR& v0, const FVECTOR& v1, FLOAT f);
 
 
@@ -1809,7 +1809,7 @@ void CPlayer::exeWalk() {
     FLOAT dirY = getDir();
     FVECTOR v = { 0.0f, aim_dir, 0.0f, 0.0f };
     m_pMove->setRot(v);
-    m_fMovePower = 1.0f - _fabsf(_limitPI(aim_dir - dirY)) / 3.1415927f;
+    m_fMovePower = 1.0f - _fabsf(LIMIT_PI(aim_dir - dirY)) / 3.1415927f;
     m_fWalkSpeed = m_fWalkSpeed / 60.0f * m_fMovePower;
     m_pMove->calcVelocityXZ(m_fWalkSpeed);
      /* keeps aim_dir live past the wrap: matching lever */
@@ -1957,7 +1957,7 @@ INT CPlayer::chkWall(INT inStep) {
         if (!m_pCollMap->collideMap()) return FALSE;
         vNormal = *m_pCollMap->getDetectNormal();
         if (0.64278764f <= vNormal.y) return FALSE;
-        m_fWallDir = _limitPI2(atan2f(vNormal.x, vNormal.z));
+        m_fWallDir = LIMIT_PI(atan2f(vNormal.x, vNormal.z));
         m_vWallPos = *m_pCollMap->getDetectPos();
         if (!chkWallBottom()) return FALSE;
     } else {
@@ -1967,7 +1967,7 @@ INT CPlayer::chkWall(INT inStep) {
         if (m_pCollMap->collideMap()) {
             vNormal = *m_pCollMap->getDetectNormal();
             if (vNormal.y < 0.64278764f) {
-                m_fWallDir = _limitPI2(atan2f(vNormal.x, vNormal.z));
+                m_fWallDir = LIMIT_PI(atan2f(vNormal.x, vNormal.z));
                 m_vWallPos = *m_pCollMap->getDetectPos();
                 bHit = chkWallBottom() != 0;
             }
@@ -1978,7 +1978,7 @@ INT CPlayer::chkWall(INT inStep) {
             if (m_pCollMap->collideMap()) {
                 vNormal = *m_pCollMap->getDetectNormal();
                 if (vNormal.y < 0.64278764f) {
-                    m_fWallDir = _limitPI2(atan2f(vNormal.x, vNormal.z));
+                    m_fWallDir = LIMIT_PI(atan2f(vNormal.x, vNormal.z));
                     m_vWallPos = *m_pCollMap->getDetectPos();
                     if (chkWallBottom()) bHit = TRUE;
                 }
@@ -1998,7 +1998,7 @@ INT CPlayer::chkWall(INT inStep) {
             if (m_pCollMap->collideMap()) {
                 vNormal = *m_pCollMap->getDetectNormal();
                 if (vNormal.y < 0.64278764f) {
-                    m_fWallDir = _limitPI2(atan2f(vNormal.x, vNormal.z));
+                    m_fWallDir = LIMIT_PI(atan2f(vNormal.x, vNormal.z));
                     m_vWallPos = *m_pCollMap->getDetectPos();
                     if (chkWallBottom()) bHit = TRUE;
                 }
@@ -2018,7 +2018,7 @@ INT CPlayer::chkWall(INT inStep) {
             if (m_pCollMap->collideMap()) {
                 vNormal = *m_pCollMap->getDetectNormal();
                 if (vNormal.y < 0.64278764f) {
-                    m_fWallDir = _limitPI2(atan2f(vNormal.x, vNormal.z));
+                    m_fWallDir = LIMIT_PI(atan2f(vNormal.x, vNormal.z));
                     m_vWallPos = *m_pCollMap->getDetectPos();
                     if (chkWallBottom()) bHit = TRUE;
                 }
@@ -2116,7 +2116,7 @@ void CPlayer::exeWall() {
         m_fDir = d0;
         rot.y = d0;
         setRot(rot);
-        r = _limitPI(m_fWallDir - m_fDir);
+        r = LIMIT_PI(m_fWallDir - m_fDir);
         if (_fabsf(r) < 0.03141593f) {
             m_iSubState = 1;
             m_fDir = m_fWallDir;
@@ -2146,7 +2146,7 @@ void CPlayer::exeWall() {
         warp(m_vWallPos);
         updateCoord();
         coordFix();
-        dir = _limitPI2(m_fAnalogViewDir - getDir() + 3.1415927f);
+        dir = LIMIT_PI(m_fAnalogViewDir - getDir() + 3.1415927f);
         if (m_Houkou != HOUKOU_NUTRAL) {
             if (dir < 0.0f) houkou = HOUKOU_LEFT;
             else houkou = HOUKOU_RIGHT;
@@ -2662,7 +2662,7 @@ void CPlayer::exeJump() {
         v.y = aim_dir;
         m_fDir = d0;
         m_pMove->getRot() = v;
-        r = _limitPI2(aim_dir - d0);
+        r = LIMIT_PI(aim_dir - d0);
         m_fMovePower = 1.0f - _fabsf(r) / 3.1415927f;
         m_fWalkSpeed = m_fWalkSpeed / 60.0f * m_fMovePower * 0.8f;
         if (m_fJumpSpdXZ != m_fWalkSpeed) {
@@ -2842,7 +2842,7 @@ BOOL CPlayer::chkHang() {
     if (info.infoATTR == 1) return FALSE;
     vNormal = *m_pCollMap->getDetectNormal();
     if (vNormal.y >= 0.64278764f) return FALSE;
-    FLOAT fInRot = _limitPI2(atan2f(vNormal.x, vNormal.z) + 3.1415927f);
+    FLOAT fInRot = LIMIT_PI(atan2f(vNormal.x, vNormal.z) + 3.1415927f);
     vec.x = 0.0f;
     vec.y = 0.0f;
     vec.z = 1.0f;
@@ -2970,7 +2970,7 @@ void CPlayer::exeHang() {
                 setAnimForce(0xE, 400, 0, 0, 0, 0);
             }
         }
-        r = _limitPI2(m_fAnalogViewDir - getDir() + 3.1415927f);
+        r = LIMIT_PI(m_fAnalogViewDir - getDir() + 3.1415927f);
         if (getAnalogHoukou()) houkou = getHoukouFromAngle(r);
         else houkou = HOUKOU_NUTRAL;
         if (isTrgFlag(1) || getAnalogHoukou() == HOUKOU_DOWN || houkou == HOUKOU_DOWN) {
@@ -3000,7 +3000,7 @@ void CPlayer::exeHang() {
             if (m_pCollMap->collideRide(0) || m_pCollMap->collideMap()) pos = *m_pCollMap->getDetectPos();
             setPos(pos);
             rot = getRot();
-            r = _limitPI2(dir - 3.1415927f);
+            r = LIMIT_PI(dir - 3.1415927f);
             setDir(r);
             rot.y = r;
             setRot(rot);
@@ -3124,16 +3124,16 @@ INT CPlayer::chkGimmick(UINT inID) {
         break;
     case 0x2003:
         dir = calcDirection(pEntity->getPos());
-        if (_fabsf(_limitPI(dir - m_fDir)) * 57.295776f > 75.0f) return 0;
+        if (_fabsf(LIMIT_PI(dir - m_fDir)) * 57.295776f > 75.0f) return 0;
         if (!((CGimmickCarry*)pEntity)->checkCarryPermission()) return 0;
         procTargetMark();
         result = 0x1E;
         break;
     case 0x2000:
         if (((CGimmickTreasureBox*)pEntity)->isOpenTresureBox()) return 0;
-        if (_fabsf(_limitPI(pEntity->getRot().y - m_fDir)) < 1.5707964f) return 0;
+        if (_fabsf(LIMIT_PI(pEntity->getRot().y - m_fDir)) < 1.5707964f) return 0;
         dir = pEntity->calcDirection(m_vCenterPos);
-        if (_fabsf(_limitPI2(pEntity->getRot().y - dir)) * 57.295776f > 75.0f) return 0;
+        if (_fabsf(LIMIT_PI(pEntity->getRot().y - dir)) * 57.295776f > 75.0f) return 0;
         if (!((CGimmickTreasureBox*)pEntity)->checkOpenTresureBoxPermission()) return 0;
         ((CGimmickTreasureBox*)pEntity)->OpenTreasureBox();
         m_pMarker->holdTarget(8);
@@ -3141,14 +3141,14 @@ INT CPlayer::chkGimmick(UINT inID) {
         break;
     case 0x1006:
         if (CSceneInfo::getRoomInfo(-1)->_doors[((CGimmickDoor*)pEntity)->getDoorID()].canSelectWorld()) {
-            FLOAT r = _limitPI(pEntity->getRot().y - m_fDir);
+            FLOAT r = LIMIT_PI(pEntity->getRot().y - m_fDir);
             if (getHoukouFromAngle(r) == 4) return 0;
             new KH_AT("(5804)") CWorldSelect(CTaskMan::getSysTask(1), handle);
             m_pMarker->holdTarget(8);
             result = 0x15;
         } else {
             if (!CSceneInfo::getRoomInfo(-1)->_doors[((CGimmickDoor*)pEntity)->getDoorID()].canCreateRoom()) return 0;
-            FLOAT r = _limitPI(pEntity->getRot().y - m_fDir);
+            FLOAT r = LIMIT_PI(pEntity->getRot().y - m_fDir);
             if (getHoukouFromAngle(r) == 4) return 0;
             new KH_AT("(5819)") CRoomCreation(CTaskMan::getSysTask(1), handle);
             m_pMarker->holdTarget(8);
@@ -4859,7 +4859,7 @@ BOOL CPlayer::chkDamage() {
     }
     SubVectorXYZ(dpos, dir, getPos());
     dir0 = atan2f(dpos.x, dpos.z);
-    bIsBackHit = _fabsf(_limitPI(dir0 - m_fDir)) < 1.5707964f ? FALSE : TRUE;
+    bIsBackHit = _fabsf(LIMIT_PI(dir0 - m_fDir)) < 1.5707964f ? FALSE : TRUE;
     {
         register UINT uiFlag asm("$3") = m_uiConditionFlag; /* MATCH: isConditionFlag with the word in v1, the mask in v0 */
         old_condition = uiFlag & 0x881803F;

@@ -48,7 +48,7 @@ extern FVECTOR g_RotTbl_Magic[8];
 
 namespace Friend {
 
-#define SET_FLAG(inSet, inMask) _setFlag(m_uiFlag, inSet, inMask)
+
 
 void (CFriend::*CFriend::m_pBeginStateTbl[STATE_MAX])() = {
     &CFriend::beginStateAppear_,  &CFriend::beginStateMain_,    &CFriend::beginStateAction1_,
@@ -158,20 +158,20 @@ BOOL CFriend::initalize() {
 void CFriend::updateBefore() {
     if (m_pAttack) {
         if (m_pAttack->test()) {
-            SET_FLAG(0x802, 0);
+            MODIFY_FLAG(m_uiFlag, 0x802, 0);
         } else {
-            SET_FLAG(0, 2);
+            MODIFY_FLAG(m_uiFlag, 0, 2);
         }
     }
 }
 
 void CFriend::updateAfter() {
-    SET_FLAG(0, 0x20);
+    MODIFY_FLAG(m_uiFlag, 0, 0x20);
     if (m_uiFlag & 0x10) return;
     if (!m_pBodyColl) return;
     FVECTOR result;
     if (m_pBodyColl->collideBody(&result, NULL, NULL)) {
-        SET_FLAG(0x20, 0);
+        MODIFY_FLAG(m_uiFlag, 0x20, 0);
         if (!(m_uiFlag & 8)) {
             FVECTOR pos = getPos();
             setOldPos(pos);
@@ -383,9 +383,9 @@ void CFriend::getWeaponTopPos(FVECTOR& inPos) {
     inPos.w = 1.0f;
 }
 
-static inline FLOAT _limitPI(FLOAT r) {
-    return r < -3.1415927f ? r + 6.2831855f : (r > 3.1415927f ? r - 6.2831855f : r);
-}
+
+
+
 
 static inline INT _getUpBit(INT inType) {
     return inType > 0 ? 1 << (inType - 1) : 0;
@@ -466,37 +466,37 @@ void CFriend::setMagic(INT inID) {
         switch (m_uiLevel) {
         case 0:
             param.pEffectTbl = (BULLET_EFFECT_INFO*)PL::g_EffTbl_Skill[pAtkData->EFFECT + 1];
-            param.vRot.y = _limitPI(rot.y - 0.15707964f);
+            param.vRot.y = LIMIT_PI(rot.y - 0.15707964f);
             CEntityFactory::getInstance()->createBullet(param, this);
-            param.vRot.y = _limitPI(rot.y + 0.15707964f);
+            param.vRot.y = LIMIT_PI(rot.y + 0.15707964f);
             CEntityFactory::getInstance()->createBullet(param, this);
             break;
         case 1:
             param.pEffectTbl = (BULLET_EFFECT_INFO*)PL::g_EffTbl_Skill[pAtkData->EFFECT + 1];
-            param.vRot.y = _limitPI(rot.y - 0.18849556f);
+            param.vRot.y = LIMIT_PI(rot.y - 0.18849556f);
             CEntityFactory::getInstance()->createBullet(param, this);
-            param.vRot.y = _limitPI(rot.y + 0.18849556f);
+            param.vRot.y = LIMIT_PI(rot.y + 0.18849556f);
             CEntityFactory::getInstance()->createBullet(param, this);
-            param.vRot.x = _limitPI(rot.x - 0.15707964f);
-            param.vRot.y = _limitPI(rot.y - 0.09424778f);
+            param.vRot.x = LIMIT_PI(rot.x - 0.15707964f);
+            param.vRot.y = LIMIT_PI(rot.y - 0.09424778f);
             CEntityFactory::getInstance()->createBullet(param, this);
-            param.vRot.y = _limitPI(rot.y + 0.09424778f);
+            param.vRot.y = LIMIT_PI(rot.y + 0.09424778f);
             CEntityFactory::getInstance()->createBullet(param, this);
             break;
         case 2:
             param.pEffectTbl = (BULLET_EFFECT_INFO*)PL::g_EffTbl_Skill[pAtkData->EFFECT + 1];
-            param.vRot.y = _limitPI(rot.y - 0.15707964f);
+            param.vRot.y = LIMIT_PI(rot.y - 0.15707964f);
             CEntityFactory::getInstance()->createBullet(param, this);
-            param.vRot.y = _limitPI(rot.y + 0.15707964f);
+            param.vRot.y = LIMIT_PI(rot.y + 0.15707964f);
             CEntityFactory::getInstance()->createBullet(param, this);
-            param.vRot.y = _limitPI(rot.y - 0.28274336f);
+            param.vRot.y = LIMIT_PI(rot.y - 0.28274336f);
             CEntityFactory::getInstance()->createBullet(param, this);
-            param.vRot.y = _limitPI(rot.y + 0.28274336f);
+            param.vRot.y = LIMIT_PI(rot.y + 0.28274336f);
             CEntityFactory::getInstance()->createBullet(param, this);
-            param.vRot.x = _limitPI(rot.x - 0.15707964f);
-            param.vRot.y = _limitPI(rot.y - 0.15707964f);
+            param.vRot.x = LIMIT_PI(rot.x - 0.15707964f);
+            param.vRot.y = LIMIT_PI(rot.y - 0.15707964f);
             CEntityFactory::getInstance()->createBullet(param, this);
-            param.vRot.y = _limitPI(rot.y + 0.15707964f);
+            param.vRot.y = LIMIT_PI(rot.y + 0.15707964f);
             CEntityFactory::getInstance()->createBullet(param, this);
             break;
         }
@@ -612,7 +612,7 @@ void CFriend::setMagic(INT inID) {
         param.vPos = pos;
         g_pPlayer->getWeaponTopPos(pos);
         param.vRot = getRot();
-        param.vRot.y = _limitPI(g_pPlayer->calcDirection(pos) + 3.1415927f);
+        param.vRot.y = LIMIT_PI(g_pPlayer->calcDirection(pos) + 3.1415927f);
         param.fCollRadius = pAtkData->COLL_START_FRAME * 0.01f;
         param.pEffectTbl = (BULLET_EFFECT_INFO*)PL::g_EffTbl_Skill[pAtkData->EFFECT];
         bullet = (CBullet*)CEntityFactory::getInstance()->createBullet(param, this);
@@ -663,7 +663,7 @@ void CFriend::setLockon(HANDLE inHandle) {
 
 void CFriend::resetLockon() {
     if (g_pPlayer && (m_uiFlag & 0x80)) {
-        SET_FLAG(0, 0x80);
+        MODIFY_FLAG(m_uiFlag, 0, 0x80);
         Gauge::CLockonMarker* pMarker = m_pPlayer->getLockonMarker();
         m_pPlayer->setPlayerFlag(0, 0x10000);
         if (pMarker) {
@@ -705,7 +705,7 @@ INT CFriend::entryChainTrg(INT inMode) {
     if (flag & 0x400) return FALSE;
     if (flag & 0x40000) return FALSE;
     setPushon(inMode);
-    SET_FLAG(0x400, 0x1000);
+    MODIFY_FLAG(m_uiFlag, 0x400, 0x1000);
     return TRUE;
 }
 

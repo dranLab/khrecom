@@ -91,7 +91,7 @@ extern FLOAT g_fDefAttr[18][6];
 
 extern "C" int abs(int);
 template <class T> static inline T& _ref(T& v) { return v; }
-static inline void _setFlag(UINT& ioFlag, UINT inSet, UINT inMask) { ioFlag = (ioFlag | inSet) & ~inMask; }
+#include "System/Com.h"
 
 namespace CardBattle {
 static LPCSTR g_szBinBattleCardList = "BattleCardList";
@@ -361,7 +361,7 @@ void CCardBattle::calcPlayingCard() {
             }
             break;
         case 0x7B:
-            if (i == 0) _setFlag(m_uiFlag, 0x100000, 0);
+            if (i == 0) MODIFY_FLAG(m_uiFlag, 0x100000, 0);
             break;
         }
         if (m_cardData[i][0].m_nCategory20 == 6) m_uiFlag |= 0x100 << i;

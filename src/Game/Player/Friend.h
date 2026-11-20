@@ -7,17 +7,17 @@
 #include "Game/Entity.h"
 #include "System/PadHandler.h"
 #include "System/Fsm.h"
-
+#include "System/Com.h"
 class CPlayer;
 struct PATK_DATA;
 
 namespace Friend {
 
-/* Flag updates fold ~inMask at the RTL level (li -0x4001, not lui/ori 0xffffbfff): an inline function. */
-static inline void _setFlag(UINT& ioFlag, UINT inSet, UINT inMask) {
-    UINT flag = ioFlag;
-    ioFlag = (flag | inSet) & ~inMask;
-}
+
+
+
+
+
 
 class CFriend : public CEntity, public CPadHandler {
 public:
@@ -141,8 +141,8 @@ public:
     virtual INT setSkill(INT inID);
     CEntity* getTarget();
     INT isCombo() { return m_uiFlag & 0x1000; }
-    void setSuccess() { _setFlag(m_uiFlag, 0x4000, 0x8000); }
-    void setFailed() { _setFlag(m_uiFlag, 0x8000, 0x4000); }
+    void setSuccess() { MODIFY_FLAG(m_uiFlag, 0x4000, 0x8000); }
+    void setFailed() { MODIFY_FLAG(m_uiFlag, 0x8000, 0x4000); }
     void setBodyRviseCoefficient(FLOAT inValue) { m_fBodyRviseCoefficient = inValue; }
 };
 

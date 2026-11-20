@@ -65,15 +65,15 @@ unsigned char g_DonaldMagicID[3][4] = {
 
 unsigned char g_DonaldAttackID[4] = { 97, 98, 99, 0 };
 
-static inline FLOAT _adjustRad(FLOAT r) {
-    FLOAT ret = r;
-    if (r < -3.1415927f) {
-        ret = r + 6.2831855f;
-    } else if (ret > 3.1415927f) {
-        ret -= 6.2831855f;
-    }
-    return ret;
-}
+
+
+
+
+
+
+
+
+
 
 CFriendDonald::CFriendDonald(CTask* inParent) : CFriend(inParent, 1, 0) {
     LPCSTR& name = g_szBoneWeaponR;
@@ -254,11 +254,11 @@ void CFriendDonald::beginStateAction2() {
     CEntity* pTarget = (CEntity*)CTaskMan::getTask(m_hTarget);
     FLOAT dir = m_pPlayer->calcDirection(pTarget);
     if (pTarget) {
-        FLOAT r = _adjustRad(m_pPlayer->calcDirection(getPos()) - dir);
+        FLOAT r = LIMIT_PI(m_pPlayer->calcDirection(getPos()) - dir);
         if (r < 0.0f) {
-            dir = _adjustRad(dir - 0.7853982f);
+            dir = LIMIT_PI(dir - 0.7853982f);
         } else {
-            dir = _adjustRad(dir + 0.7853982f);
+            dir = LIMIT_PI(dir + 0.7853982f);
         }
     }
     m_fDist = m_pAtkData->RADIUS * 0.1f;
@@ -462,10 +462,10 @@ void CFriendDonald::setStardust(INT inNo) {
         for (i = 0; i < 3; i++) {
             dir.x = (2 - (i * 2) % 3) * pAtkData->WORK2 * 0.1f * 0.017453292f;
             dir.y = (pAtkData->WORK2 + i * pAtkData->WORK2 * 0.2f) * 0.017453292f;
-            param.vRot.x = _adjustRad(rot.x - dir.x);
-            param.vRot.y = _adjustRad(rot.y + dir.y);
+            param.vRot.x = LIMIT_PI(rot.x - dir.x);
+            param.vRot.y = LIMIT_PI(rot.y + dir.y);
             CEntityFactory::getInstance()->createBullet(param, this);
-            param.vRot.y = _adjustRad(rot.y - dir.y);
+            param.vRot.y = LIMIT_PI(rot.y - dir.y);
             CEntityFactory::getInstance()->createBullet(param, this);
         }
         break;
@@ -475,17 +475,17 @@ void CFriendDonald::setStardust(INT inNo) {
             FLOAT ofs = pAtkData->WORK2 * 0.5f * 0.017453292f;
             dir.x = sinf(dir.w) * pAtkData->WORK2 * 0.01f - ofs;
             dir.y = cosf(dir.w) * pAtkData->WORK2 * 0.01f;
-            param.vRot.x = _adjustRad(rot.x + dir.x);
-            param.vRot.y = _adjustRad(rot.y + dir.y);
+            param.vRot.x = LIMIT_PI(rot.x + dir.x);
+            param.vRot.y = LIMIT_PI(rot.y + dir.y);
             CEntityFactory::getInstance()->createBullet(param, this);
         }
         break;
     case 2:
         for (i = 0; i < 3; i++) {
             dir.y = ((FLOAT)pAtkData->WORK2 + i * pAtkData->WORK2) * 0.017453292f;
-            param.vRot.y = _adjustRad(rot.y + dir.y);
+            param.vRot.y = LIMIT_PI(rot.y + dir.y);
             CEntityFactory::getInstance()->createBullet(param, this);
-            param.vRot.y = _adjustRad(rot.y - dir.y);
+            param.vRot.y = LIMIT_PI(rot.y - dir.y);
             CEntityFactory::getInstance()->createBullet(param, this);
         }
         break;

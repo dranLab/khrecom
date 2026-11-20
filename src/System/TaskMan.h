@@ -34,10 +34,10 @@ enum MAINTASK_CALLMODE {
 };
 
 template <class T> class CVector;
-extern INT VSYNC_TIMEQ;
-/* MATCH: VSYNC_TIMEQ read through a reference, as the original's inline at Com.h line 60 (name unknown) does: the
-   loads in TaskMainParam's constructor wait for the stores before it (CVector::clear in CTaskMan::update) */
-static inline INT& _VSyncTimeQ() { return VSYNC_TIMEQ; }
+#include "System/Com.h"
+
+
+
 struct TaskMainParam {
     CVector<int>& _SecondaryArray;
     TIMEQ _nSysTickCount;
@@ -50,11 +50,11 @@ struct TaskMainParam {
     TaskMainParam(CVector<int>& array, TIMEQ nSysTQ, TIMEQ nSysLag, TIMEQ nLag, INT nRnd, INT nFlag)
         : _SecondaryArray(array), _nSysTickCount(nSysTQ), _nSysLag(nSysLag), _nLag(nLag), _nRnd(nRnd), _nProcLevel(4),
           _nFlag(nFlag) {
-        if (nLag <= _VSyncTimeQ()) {
+        if (nLag <= VSYNC2TQ(1)) {
             _nProcLevel = 1;
-        } else if (nLag <= _VSyncTimeQ() * 2) {
+        } else if (nLag <= VSYNC2TQ(2)) {
             _nProcLevel = 2;
-        } else if (nLag <= _VSyncTimeQ() * 4) {
+        } else if (nLag <= VSYNC2TQ(4)) {
             _nProcLevel = 3;
         }
     }

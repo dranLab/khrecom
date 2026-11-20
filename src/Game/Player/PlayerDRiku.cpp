@@ -87,9 +87,9 @@ static inline UINT _upKind(INT inType0, INT inType1) {
     return (inType0 > 0 ? 1 << (inType0 - 1) : 0) | (inType1 > 0 ? 1 << (inType1 - 1) : 0);
 }
 
-static inline FLOAT _limitPI(FLOAT r) {
-    return (r < -3.1415927f) ? r + 6.2831855f : (r > 3.1415927f) ? r - 6.2831855f : r;
-}
+
+
+
 
 #include "System/Math3D.h"
 
@@ -1290,7 +1290,7 @@ void CPlayerDRiku::exeStockSkill() {
                 }
                 setAnimSkillEx(m_nAttackCount % 3 + 1, -1, 0, 0, 0);
                 setTimer(m_pAtkData->WORK2 * 100);
-                m_fJumpDir = _limitPI(m_fJumpDir + 0.31415927f);
+                m_fJumpDir = LIMIT_PI(m_fJumpDir + 0.31415927f);
                 searchWarpPos(m_fJumpDir);
                 warp(m_vWarpPos[0]);
                 m_iSubState = 0x69b;
@@ -1446,7 +1446,7 @@ void CPlayerDRiku::exeStockSkill() {
             if (m_fAnalogPower >= 0.3f) {
                 FVECTOR v;
                 speed = m_pAtkData->WORK2 * 0.1f;
-                _limitPI(m_fAnalogViewDir - m_fDir);
+                LIMIT_PI(m_fAnalogViewDir - m_fDir);
                 FLOAT d = Movement::Homing(m_fDir, m_fAnalogViewDir, 0.2f, m_fFrameRate);
                 FVECTOR tmp = { 0.0f, d, 0.0f, 0.0f };
                 setDir(d);
@@ -2055,7 +2055,7 @@ void CPlayerDRiku::setMagic(INT inState, INT inCardID, INT inSkillID) {
             param.uiFlag = 0x19000144;
             FVECTOR ofs = {{0.0f, 0.0f, 1.2f, 1.0f}};
             FMATRIX m;
-            FLOAT r = _limitPI(inCardID * -6.2831855f / 7.0f);
+            FLOAT r = LIMIT_PI(inCardID * -6.2831855f / 7.0f);
             UnitMatrix(m);
             RotMatrixY(m, m, r);
             RotMatrixX(m, m, -0.7853982f);
@@ -2114,7 +2114,7 @@ void CPlayerDRiku::setMagic(INT inState, INT inCardID, INT inSkillID) {
         param.tqFadeTime = 1000;
         param.vPos = pos;
         param.vRot = getRot();
-        param.vRot.y = _limitPI(calcDirection(pos));
+        param.vRot.y = LIMIT_PI(calcDirection(pos));
         param.pEffectTbl = g_EffTbl_Skill[m_pAtkData->EFFECT];
         param.fCollRadius = m_pAtkData->COLL_START_FRAME * 0.01f;
         pBullet = (CBullet*)CEntityFactory::getInstance()->createBullet(param, this);

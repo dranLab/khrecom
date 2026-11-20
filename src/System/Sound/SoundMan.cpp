@@ -313,13 +313,13 @@ char s_aUnused[0x80];
 
 static void _setBGMMasterVolume(INT nVol);
 
-static inline void _setFlag(UINT& rFlag, INT nFlag, BOOL bOn) {
-    if (bOn) {
-        rFlag |= nFlag;
-    } else {
-        rFlag &= ~nFlag;
-    }
-}
+#include "System/Com.h"
+
+
+
+
+
+
 
 void CSound::coldReset() {
     TsSdInitDriver();
@@ -872,7 +872,7 @@ void CSound::stopConstEnvSE(INT nTime) {
 }
 
 void CSound::invalidateSE(BOOL bInvalid) {
-    _setFlag(s_nFlagSE, 1, bInvalid);
+    SET_FLAG_BIT(s_nFlagSE, 1, bInvalid);
     if (!bInvalid) {
         CWorldEnv::readyMike(1, 0);
     }
@@ -1370,7 +1370,7 @@ void CSound::setWarningPause(BOOL bPause, BOOL bOnlyBGM) {
     if (bPause) {
         TsSdStrPause(1, 0);
         if (!bOnlyBGM) {
-            _setFlag(s_nFlagSE, 4, ((INT)s_nFlagSE >> 1) & 1);
+            SET_FLAG_BIT(s_nFlagSE, 4, ((INT)s_nFlagSE >> 1) & 1);
             pauseAllSE();
         }
     } else {

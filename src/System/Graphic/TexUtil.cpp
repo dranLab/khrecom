@@ -102,8 +102,8 @@ INT _nTmpTexAddr = 0;
 INT _nTmpClutAddr = 0;
 } // namespace
 
-static inline UINT _align(UINT nValue, UINT align) { return (nValue + (align - 1)) & ~(align - 1); }
-#define ALIGN(x, a) _align(x, a)
+#include "System/Com.h"
+
 
 void CTexUtil::getTransSize(const TIM2_PICTUREHEADER& inData, INT& nOutTexSize, INT& nOutClutSize) {
     switch (inData.ImageType) {
@@ -165,7 +165,7 @@ INT CTexUtil::getTransInfo(const TIM2_PICTUREHEADER& inTim2Head, VTransInfo& out
         nImageSize >>= 2;
         break;
     }
-    outTex._nDistBufW = _align(inTim2Head.ImageWidth, nAlignW) >> 6;
+    outTex._nDistBufW = ALIGN(inTim2Head.ImageWidth, nAlignW) >> 6;
     outTex._qwImage = nImageSize;
     outClut._nDistPos = nInClutPos;
     outClut._nFormat = 0;
@@ -610,7 +610,7 @@ BOOL CTexUtil::setupTexInfo(TexInfo& outInfo, const BYTE* pInTex, INT nWidth, IN
     INT nTexPos;
     INT nClutPos;
 
-    nTexSize = _align(_align(nWidth, 64) / 4 * nHeight, 64) / 64;
+    nTexSize = ALIGN(ALIGN(nWidth, 64) / 4 * nHeight, 64) / 64;
     if (CVramMan::allocTex(nTexSize, 0, nTexPos, nClutPos, 0) < 0) return FALSE;
     VTransInfo& tex = outInfo._TexInfo;
     VTransInfo& clut = outInfo._ClutInfo;
@@ -625,7 +625,7 @@ BOOL CTexUtil::setupTexInfo(TexInfo& outInfo, const BYTE* pInTex, INT nWidth, IN
     tex._nDistH = nHeight;
     tex._nTw = CTexUtil::getBitDepth(nWidth);
     tex._nTh = CTexUtil::getBitDepth(nHeight);
-    tex._nDistBufW = _align(nWidth, nAlignW) >> 6;
+    tex._nDistBufW = ALIGN(nWidth, nAlignW) >> 6;
     tex._qwImage = nImageSize;
     tex._nTransSize = nTexSize;
     clut._nDistPos = 0;
@@ -667,7 +667,7 @@ BOOL CTexUtil::setupTexInfoImd(TexInfo& outInfo, const BYTE* pInImd, INT nAllocT
             outInfo._ClutInfo._nDistH = 16;
             break;
         }
-        nTexSize = _align(_align(tim2Header.ImageWidth, 64) * tim2Header.ImageHeight, 64) / 64;
+        nTexSize = ALIGN(ALIGN(tim2Header.ImageWidth, 64) * tim2Header.ImageHeight, 64) / 64;
     } else {
         tim2Header.ImageType = ((IMD_HEADER*)pInImd)->tex_type;
         tim2Header.ImageWidth = ((IMD_HEADER*)pInImd)->tex_w;

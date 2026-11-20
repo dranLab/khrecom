@@ -167,22 +167,22 @@ template <class T> static inline T& _ref(T& v) {
     return v;
 }
 
-static inline void offFlag(UINT& ioFlag, UINT flag) {
-    ioFlag &= ~flag;
-}
+#include "System/Com.h"
+
+
 
 namespace PL {
 extern FVECTOR g_vFieldPlayerPos;
 }
 
-static inline FLOAT _roundPI(FLOAT inR) {
-    if (inR < -3.1415927f) {
-        inR += 6.2831855f;
-    } else if (3.1415927f < inR) {
-        inR -= 6.2831855f;
-    }
-    return inR;
-}
+
+
+
+
+
+
+
+
 
 void ApplyMatrixXYZ(FVECTOR& outV, const FMATRIX& inM, const FVECTOR& inV);
 
@@ -488,7 +488,7 @@ void CPlayerManager::procPlayerDead() {
                 m_uiFlag |= 0x10;
                 CSound::setBGMVolume(CSound::getCurrentBGMHandle(), 0, 300);
             } else {
-                offFlag(m_uiFlag, 0x10);
+                MODIFY_FLAG(m_uiFlag, 0, 0x10);
                 CSound::fadeoutBGM(CSound::getCurrentBGMHandle(), 300);
             }
         }
@@ -562,7 +562,7 @@ void CPlayerManager::procPlayerDead() {
             pPlayer->notifyDead(1);
             CGame::recoverBGM(1);
             CGameWork::setInt(1, 0xE2, 0);
-            offFlag(m_uiFlag, 4);
+            MODIFY_FLAG(m_uiFlag, 0, 4);
             m_iStep = 13;
         } else {
             FVECTOR vColor;
@@ -1269,12 +1269,12 @@ void CPlayerManager::notifyPlayerDead(INT inFlag) {
         m_tqTimer = 50;
         m_uiFlag |= 4;
         CGameWork::setInt(1, 0xE2, -1);
-        offFlag(m_uiFlag, 8);
+        MODIFY_FLAG(m_uiFlag, 0, 8);
         if (!g_pPlayer->isConditionFlag(0x20000)) m_uiFlag |= 8;
-        offFlag(m_uiFlag, 0x400);
+        MODIFY_FLAG(m_uiFlag, 0, 0x400);
         if (g_pPlayer == m_pPlayerEx) m_uiFlag |= 0x400;
     } else {
-        offFlag(m_uiFlag, 4);
+        MODIFY_FLAG(m_uiFlag, 0, 4);
     }
 }
 
@@ -1302,7 +1302,7 @@ CEntity* CPlayerManager::createFriend(UINT inID, CTask* inParent) {
     m_pFriend = NULL;
     m_pFriendEx = NULL;
     if (inParent) parent = inParent;
-    offFlag(m_uiFlag, 0x42);
+    MODIFY_FLAG(m_uiFlag, 0, 0x42);
     switch (inID) {
     case 1:
         m_pFriend = new KH_AT("(2418)")
@@ -1365,13 +1365,13 @@ void CPlayerManager::notifyFriend(Friend::CFriend* inFriend, INT inFlag, INT inE
         if (m_pFriend == inFriend) {
             if (inFriend->getRCID()) setUseRsrcBlockRCID(inFriend->getRCID(), 0);
             m_pFriend = NULL;
-            offFlag(m_uiFlag, 2);
+            MODIFY_FLAG(m_uiFlag, 0, 2);
         }
     } else {
         if (m_pFriendEx == inFriend) {
             if (m_pFriendEx->getRCID()) setUseRsrcBlockRCID(m_pFriendEx->getRCID(), 0);
             m_pFriendEx = NULL;
-            offFlag(m_uiFlag, 0x40);
+            MODIFY_FLAG(m_uiFlag, 0, 0x40);
         }
     }
 }
@@ -1458,7 +1458,7 @@ CEntity* CPlayerManager::createSummon(UINT inID, CTask* inParent) {
     CTask* parent = this;
     m_pSummon = NULL;
     if (inParent) parent = inParent;
-    offFlag(m_uiFlag, 0x20);
+    MODIFY_FLAG(m_uiFlag, 0, 0x20);
     switch (inID) {
     case 1:
         m_pSummon = new KH_AT("(2687)")
@@ -1500,7 +1500,7 @@ void CPlayerManager::notifySummon(Summon::CSummon* inSummon, INT inFlag) {
     } else if (m_pSummon == inSummon) {
         if (m_pSummon->getRCID()) setUseRsrcBlockRCID(m_pSummon->getRCID(), 0);
         m_pSummon = NULL;
-        offFlag(m_uiFlag, 0x20);
+        MODIFY_FLAG(m_uiFlag, 0, 0x20);
     }
 }
 
@@ -1534,7 +1534,7 @@ UINT CPlayerManager::getSummonID_toSkill(UINT inID) {
 
 void CPlayerManager::enableWind(INT inSet) {
     if (!inSet) {
-        offFlag(m_uiFlag, 0x1000);
+        MODIFY_FLAG(m_uiFlag, 0, 0x1000);
     } else {
         m_uiFlag |= 0x1000;
     }

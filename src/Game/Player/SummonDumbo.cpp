@@ -115,11 +115,11 @@ void CSummonDumbo::beginStateAction1() {
 
 
 
-static inline FLOAT _limitPI(FLOAT r) {
-    if (r < -3.1415927f) r += 6.2831855f;
-    else if (r > 3.1415927f) r -= 6.2831855f;
-    return r;
-}
+#include "System/Com.h"
+
+
+
+
 
 namespace Summon {
 
@@ -146,7 +146,7 @@ void CSummonDumbo::stateAction1() {
     if (_fabsf(x) > 0.25f) {
         if (x < 0.0f) x = (x + 0.25f) * m_pAtkData->WORK0 * 0.1f * getFrameRateF() * 0.017453292f;
         else x = (x - 0.25f) * m_pAtkData->WORK0 * 0.1f * getFrameRateF() * 0.017453292f;
-        rot.y = _limitPI(rot.y - x);
+        rot.y = LIMIT_PI(rot.y - x);
         speed *= 0.5f;
         m_pPlayer->getPlayerCamera()->setFlag(0x800, 0);
     }

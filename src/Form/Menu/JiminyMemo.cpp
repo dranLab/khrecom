@@ -6617,8 +6617,8 @@ namespace JiminyMemo {
 namespace Minigame {
 }
 }
-/* PARTIAL: the original's System/Com.h(59) inline: seconds to time quanta */
-static inline INT _sec2tq(INT inSec) { return inSec * 3000; }
+
+
 void CJiminyMemo::contentMinigame() {
     switch (getContentStep()) {
     case 20: {
@@ -6693,10 +6693,10 @@ void CJiminyMemo::contentMinigame() {
                 sprintf(m_ContentMinigame.strWDive, "%s", pMask);
             }
             if (CJiminyMemoFlag::isContentOpen(0x18C) && bFlag[2] == 1 && eb > 0) {
-                eb_min = eb / _sec2tq(60);
-                eb_sec = (eb - eb_min * _sec2tq(60)) / _sec2tq(1);
+                eb_min = eb / SEC2TQ(60);
+                eb_sec = (eb - eb_min * SEC2TQ(60)) / SEC2TQ(1);
                 sprintf(m_ContentMinigame.strEBee, "%s%d%s%02d%s%02d", pTime, eb_min, pMin, eb_sec, pSec,
-                        (eb - eb_min * _sec2tq(60) - eb_sec * _sec2tq(1)) * 1000 / _sec2tq(1) / 10);
+                        (eb - eb_min * SEC2TQ(60) - eb_sec * SEC2TQ(1)) * 1000 / SEC2TQ(1) / 10);
             } else {
                 sprintf(m_ContentMinigame.strEBee, "%s--%s--%s--", pTime, pMin, pSec);
             }

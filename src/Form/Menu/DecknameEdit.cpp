@@ -34,13 +34,13 @@ void SubVectorXYZ(FVECTOR& v0, const FVECTOR& v1, const FVECTOR& v2);
 
 using namespace D2;
 
-template <class T> void LIMIT_RANGE(T& a, T min, T max) {
-    if (a > max) {
-        a = max;
-    } else if (a < min) {
-        a = min;
-    }
-}
+#include "System/Com.h"
+
+
+
+
+
+
 
 static inline void _setColor(CFntM2* p, const G_RGBA& c) { p->m_C0 = c; }
 

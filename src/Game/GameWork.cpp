@@ -454,16 +454,16 @@ BOOL CBitWork::getFlag(UINT nIndex) const {
     return FALSE;
 }
 
-static inline void setBitFlag(int& flag, INT nBit, BOOL bOn) {
-    if (bOn) flag |= nBit;
-    else flag &= ~nBit;
-}
+#include "System/Com.h"
+
+
+
 void CBitWork::setFlag(UINT nIndex, BOOL bSet) {
     if (isValidIndex(nIndex)) {
         UINT nOutIndex;
         INT nOutBit;
         getWorkOffset(nIndex, nOutIndex, nOutBit);
-        if (getTopPtr()) setBitFlag(getTopPtr()[nOutIndex], nOutBit, bSet);
+        if (getTopPtr()) SET_FLAG_BIT(getTopPtr()[nOutIndex], nOutBit, bSet);
     }
 }
 
