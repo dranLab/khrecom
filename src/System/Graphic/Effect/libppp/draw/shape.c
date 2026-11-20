@@ -4,13 +4,13 @@
 #include "global_w.h"
 #include "System/Graphic/Effect/libppp/keProg/KeTh.h"
 #include "sdk/eekernel.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 
 typedef u_long128 u_qword;
 extern u_long128 ot1_mpg_table[];
 
 void (AssertApp)(char *file, int line, char *exp, int arg);
 void pppSendVu1Prog(int vu1prog);
-void pppSendTagVif1Packet(sceDmaTag *pkt);
 extern u_char ppvVu1SprDbId;
 
 extern u_long128 pppVu1ShapeProg[];
@@ -362,7 +362,7 @@ void pppVu1ShapeDraw(OSHAPE_VU1 *sh, OSHAPE_IN_VU1 *vu1shi) {
     pkt->p[1] = 0x17000000;
 
 
-    pppSendTagVif1Packet((sceDmaTag *)((u_int)sp | 0x80000000));
+    pppSendTagVif1Packet((u_long128 *)((u_int)sp | 0x80000000));
 }
 #else
 /* pppVu1ShapeDraw's strings, for its INCLUDE_ASM; remove with it. */

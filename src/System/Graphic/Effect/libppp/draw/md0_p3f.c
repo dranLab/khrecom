@@ -1,6 +1,7 @@
 #include "md0_p3f.h"
 #include "draw.h"
 #include "global_w.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 
 extern word ot_beki[];
 extern u_long128 ot1_mpg_table[];
