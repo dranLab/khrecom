@@ -2,6 +2,7 @@
 #define CARD_H_PATH "c:/KHCOM/MainApp/Game/Card.h" /* MATCH: this unit names Card.h so (header default "Game/Card.h") */
 #define STATUS_H_PATH "c:/KHCOM/MainApp/Game/Status.h" /* MATCH: this unit names Status.h so (header default "Game/Status.h") */
 #include "Game/Game.h"
+#include "System/Fsm.h" /* before Str.h: CState's destructor is emitted before CFnt's (the original's type order: CGame CState CFSM) */
 #include "System/HeapMan.h"
 #include "System/Graphic/Gprim.h"
 #include "System/Graphic/Anim.h"
@@ -18,12 +19,11 @@ KH_DEBUG(__asm__(".rdata\n.align 3\n.word 0\n.word 0\n");) /* stays in .rdata: g
 
 
 
-
 #include "Form/Menu/TitleReportDllStarter.h"
 #include "Game/SceneInfo.h"
 #include "Game/Card.h"
 #include "Game/Status.h"
-#include "System/Fsm.h"
+
 #include "Game/Atel/Atel.h"
 #include "Game/GameSub.h"
 #include "Game/NowLoading.h"

@@ -2,21 +2,7 @@
 #define SYSTEM_DEBUGPROCINFO_H
 
 #include "khtypes.h"
-#include "System/Graphic/StrPrim.h"
-
-/* CFnt: a CStrPrim with the 0x8000 style bit always set (from the original's font header; its inline functions
- * are emitted where it is used). setStyle is defined after the class: the constructor calls it out of line. */
-class CFnt : public CStrPrim {
-public:
-    CFnt() { setStyle(0); }
-    CFnt(INT nX, INT nY, const G_RGBA* pColor, INT nSize, const CHAR* pszText, UINT nStyle, INT nZ)
-        : CStrPrim(nX, nY, pColor, nSize, pszText, nStyle | 0x8000, nZ) {}
-    virtual ~CFnt() {}
-    void setStyle(UINT nStyle);
-    void deleteStyle(/* parameters unknown */);
-};
-
-inline void CFnt::setStyle(UINT nStyle) { m_Style = nStyle | 0x8000; }
+#include "System/Graphic/StrPrim.h" /* CFnt, for the includers that still reach it through this header */
 
 class CDebugProcInfo {
 public:
