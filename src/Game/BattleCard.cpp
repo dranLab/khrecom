@@ -9,7 +9,7 @@ KH_RELEASE(__asm__(".rdata\n.align 3\n.word 0\n.word 0\n.word 0\n.word 0\n");)
 #include "System/Graphic/2d/2DMan.h"
 #include "Game/CardBattle.h"
 #include "System/Graphic/Anim.h"
-#include "System/Graphic/Str.h"
+#include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
 /* MATCH: placeholder: an empty string follows CollUtil.h's strings in .rodata (as in Game/CardRevolver) */
 inline void _emptyStringPlaceholderBattleCard() { TRACE(""); }

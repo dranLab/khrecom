@@ -8,10 +8,10 @@
 #include "System/Graphic/Anim.h"
 #include "System/Graphic/2d/2DMan.h"
 #include "Game/CardBattle.h"
-#include "System/Graphic/Str.h"
+#include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
-/* placeholder: 8 zero bytes follow CollUtil.h's strings in the original */
-KH_DEBUG(__asm__(".rdata\n.align 3\n.word 0\n.word 0\n");) /* stays in .rdata: gcc has not left it here. MATCH: beta only: if it is a "", retail merges it into Task.h's earlier "" */
+/* the "" after CollUtil.h's strings: CollAttack.h's (through Player.h) */
+
 
 #include "System/TaskMan.h"
 

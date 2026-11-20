@@ -9,7 +9,7 @@
 #include "System/Graphic/Anim.h"
 #include "System/Graphic/2d/2DMan.h"
 #include "Game/CardBattle.h"
-#include "System/Graphic/Str.h"
+#include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
 /* MATCH: Placeholders: two empty strings follow CollUtil.h's strings in .rodata (as in Game/Enemy/MapEnemyShadow); which
  * headers they come from is not known. */
