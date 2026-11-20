@@ -183,6 +183,7 @@ One row per merge into main (`partials.py --summary` before and after).
 | 2026-11-20 | cleanup/attack-kind-header: ATK_KIND/ATK_ATTR in Game/AttackKind.h (a header of their own in the original's .mdebug, 160 objects; the name is ours, user decision), BattleEnemy.h's two PARTIAL includes gone | 54 | 7 | 0 | 646 (0) | 1105 |
 | 2026-11-20 | cleanup/str-unify-1: FONTTABLE/CStr/CString in Str.h (includers = the original's 141), CStrPrim/CFnt in StrPrim.h on its lines (CFnt from DebugProcInfo.h, against the ref's DebugWindow.h, user decision); Str.h marker differences 10 -> 0 | 53 | 7 | 0 | 646 (0) | 1105 |
 | 2026-11-20 | cleanup/cpp-markers-2: CMCSemiModel/CCMCSemiModelList into CollMapCamera.h (Map's stand-ins), CShadowMapModel into ShadowModel.h on its lines, FIVECTOR into Coord.h, tD_CHCR/sceDmaChan in include/sdk/libdma.h (PackMan), CRCFAliasData's ref methods (Rcf) | 45 | 4 | 0 | 646 (0) | 1105 |
+| 2026-11-20 | cleanup/str-unify-2: DebugProcInfo.h only where the original had it (18 -> 2 units), StrPrim.h in all 170 of the original's includers (JMemoFlag.h -> Camp.h -> StrPrim.h, user decision), CFntM2's inlines on Fnt.h 77-126 (differing markers 85 -> 18) | 45 | 4 | 0 | 646 (0) | 1105 |
 
 <!-- partials:start -->
 ## Summary
@@ -193,7 +194,7 @@ PARTIAL: 45 (36 in 25 headers, 9 in 8 .cpp); MATCH: 1105
 stand-ins: 4 foreign in 3 files (4 names), 161 unattributed, 171 own
 duplicate class names across headers: 0
 padding: 0 arrays, 0 accessors
-mechanisms: 646 sites (0 untagged); #line: 1455
+mechanisms: 646 sites (0 untagged); #line: 1456
 opt-out defines in .cpp: MAPENEMY_H_NO_COLL_ANIM 2
 classes: complete 1167, superset 14, partial 23, gated 5, missing 4, unattributed 4
 ```
