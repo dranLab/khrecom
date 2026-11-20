@@ -2,11 +2,11 @@
 #define GPRIM_H_PATH "System/Graphic/GPrim.h" /* MATCH: this unit names Gprim.h so (header default "System/Graphic/Gprim.h") */
 #include "System/Graphic/Gprim.h"
 #include "System/Graphic/2d/2DMan.h"
+#include "System/Graphic/2d/2DSeqObj.h"
 #include "System/Graphic/Anim.h"
 #include "Game/CardBattle.h"
 #include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
-
 /* MATCH: Placeholder: an empty string follows CollUtil.h's strings in .rodata (as in WorldSelect); which header it comes
  * from is not known. */
 inline void _emptyStringPlaceholder() {
@@ -23,7 +23,7 @@ inline void _emptyStringPlaceholder() {
 #include "System/HeapMan.h"
 #include "System/MainApp.h"
 #include "System/Graphic/2d/2DSeqCtrl.h"
-#include "System/Graphic/2d/2DSeqObj.h"
+
 #include "System/Graphic/2d/2DFnt.h"
 #include "System/Graphic/2d/2DCard.h"
 #include "Game/SceneEnv.h"
