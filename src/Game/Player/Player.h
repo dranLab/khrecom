@@ -241,7 +241,15 @@ private:
     FLOAT m_fJumpLandLimit;      /* 0x4d8 */
     HANDLE m_hGimmickJump;       /* 0x4dc */
     FLOAT m_fGimmickJumpPow;     /* 0x4e0 */
-    INT m_JumpState;             /* 0x4e4 */
+    enum {
+        JUMP_STATE_NONE = 0,
+        JUMP_STATE_START = 1,
+        JUMP_STATE_RISE = 2,
+        JUMP_STATE_FALL = 3,
+        JUMP_STATE_GLIDE = 4,
+        JUMP_STATE_2ND = 5,
+        JUMP_STATE_LAND = 6
+    } m_JumpState;               /* 0x4e4 */
     FVECTOR m_vHangHandPos;      /* 0x4f0 */
     FVECTOR m_vHangPos;          /* 0x500 */
     UINT m_uiAttackKind;         /* 0x510 */

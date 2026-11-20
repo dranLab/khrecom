@@ -314,7 +314,7 @@ void CPlayerRiku::initTransform(INT inFlag) {
     m_fJumpGravity = g_fGravity;
     _ref(m_fWalkSpeed) = 0.0f;
     _ref(m_fMoveSpdXZ) = 0.0f;
-    m_JumpState = 3;
+    m_JumpState = JUMP_STATE_FALL;
 }
 
 void CPlayerRiku::exeTransform() {
@@ -386,7 +386,7 @@ void CPlayerRiku::exeTransform() {
         m_fJumpGravity = g_fGravity;
         m_fMoveSpdXZ = 0.0f;
         m_fWalkSpeed = 0.0f;
-        m_JumpState = 3;
+        m_JumpState = JUMP_STATE_FALL;
         FVECTOR pos = m_pDark->getPos();
         warp(pos);
         setRot(m_pDark->getRot());
@@ -534,7 +534,7 @@ void CPlayerRiku::initStockSkill(INT inNo) {
     m_bDmgMuteki = FALSE;
     m_tqCardBreakTime = g_CardBreakTime[7];
     clearSpeed();
-    m_JumpState = 3;
+    m_JumpState = JUMP_STATE_FALL;
     _ref(m_szEffectName) = NULL;
     _ref(m_uiAttackKind) = 8;
     m_fMoveSpdXZ = 0.0f;
@@ -622,7 +622,7 @@ void CPlayerRiku::exeStockSkill() {
         }
         SESeq = getStateSESeq(3);
         m_fJumpSpdY = 0.0f;
-        m_JumpState = 3;
+        m_JumpState = JUMP_STATE_FALL;
         clearSpeed();
         m_hOldLockon = m_hLockon;
         _ref(m_iOldCamMode) = _getNowCamMode();
@@ -1203,7 +1203,7 @@ void CPlayerRiku::initFriend(INT inNo) {
     _ref(m_bDmgMuteki) = FALSE;
     _ref(m_bIsCanCombo) = FALSE;
     _ref(m_fJumpGravity) = g_fGravity;
-    _ref(m_JumpState) = 3;
+    _ref(m_JumpState) = JUMP_STATE_FALL;
     _ref(m_fMoveSpdXZ) = 0.0f;
     m_tqCardBreakTime = g_CardBreakTime[CardBattle::g_pBattleCardList[m_uiCardID].BREAK];
     m_fWalkSpeed = 0.0f;
@@ -1449,7 +1449,7 @@ void CPlayer::initDuel(INT inFlag) {
     m_fMoveSpdXZ = 0.0f;
     m_fJumpGravity = PL::g_fGravity;
     m_fWalkSpeed = 0.0f;
-    m_JumpState = 3;
+    m_JumpState = JUMP_STATE_FALL;
     setPlayerFlag(0, 0x2800000);
     setTrgFlag(0, 0x40000);
     m_pCam->enableRikuShiftY();

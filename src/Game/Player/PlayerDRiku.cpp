@@ -397,7 +397,7 @@ void CPlayerDRiku::initTransform(INT inFlag) {
     m_fJumpGravity = g_fGravity;
     _ref(m_fMoveSpdXZ) = 0.0f;
     _ref(m_fWalkSpeed) = 0.0f;
-    m_JumpState = 3;
+    m_JumpState = JUMP_STATE_FALL;
     setMDFooting(0);
     fadeEffAttack(0);
     if (m_uiTrgFlag & 0x100000) {
@@ -723,7 +723,7 @@ void CPlayerDRiku::initJump2nd() {
     setPlayerFlag(0x80000, 0);
     setAnimForce(0x1b, -1, 0, 1, 0, 0);
     setPlayerFlag(0x2800000, 0);
-    m_JumpState = 2;
+    m_JumpState = JUMP_STATE_RISE;
     setPlayerFlag(0x100000, 0);
     _ref(m_fJumpPow) = m_pParam->JUMP_POWER;
     m_fMoveSpdXZ = m_fJumpSpdXZ;
@@ -826,7 +826,7 @@ void CPlayerDRiku::exeJump2nd() {
         rot.set(0.0f, m_fDir, 0.0f, 1.0f);
         setRot(rot);
         if (isMotionEnd()) {
-            m_JumpState = 3;
+            m_JumpState = JUMP_STATE_FALL;
             setAnimForce(6, -1, 0, 0, 0, 0);
             m_pMarker->holdTarget(0);
         }
@@ -850,7 +850,7 @@ void CPlayerDRiku::exeJump2nd() {
         return;
     }
     if (!isAir()) {
-        m_JumpState = 6;
+        m_JumpState = JUMP_STATE_LAND;
         setAnimForce(7, -1, 0, 0, 0, 0);
         m_fJumpSpdXZ = 0.0f;
         clearSpeed();
@@ -908,7 +908,7 @@ void CPlayerDRiku::initStockSkill(INT inNo) {
     m_tqCardBreakTime = g_CardBreakTime[7];
     m_nAttackCount = 0;
     clearSpeed();
-    m_JumpState = 3;
+    m_JumpState = JUMP_STATE_FALL;
     _ref(m_szEffectName) = NULL;
     _ref(m_uiAttackKind) = 8;
     m_fMoveSpdXZ = 0.0f;
@@ -1030,7 +1030,7 @@ void CPlayerDRiku::exeStockSkill() {
         }
         SESeq = getStateSESeq(3);
         m_fJumpSpdY = 0.0f;
-        m_JumpState = 3;
+        m_JumpState = JUMP_STATE_FALL;
         clearSpeed();
         m_hOldLockon = m_hLockon;
         _ref(m_iOldCamMode) = _getNowCamMode();
@@ -2225,7 +2225,7 @@ void CPlayerDRiku::initFriend(INT inNo) {
     _ref(m_bDmgMuteki) = FALSE;
     _ref(m_bIsCanCombo) = FALSE;
     _ref(m_fJumpGravity) = g_fGravity;
-    _ref(m_JumpState) = 3;
+    _ref(m_JumpState) = JUMP_STATE_FALL;
     _ref(m_fMoveSpdXZ) = 0.0f;
     m_tqCardBreakTime = g_CardBreakTime[CardBattle::g_pBattleCardList[m_uiCardID].BREAK];
     m_fWalkSpeed = 0.0f;
