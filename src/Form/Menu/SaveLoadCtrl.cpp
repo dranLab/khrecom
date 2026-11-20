@@ -189,7 +189,7 @@ void C2DSeqLightMarkAgent::setupSeq(SeqTbl stbl, const CHAR* pszLad, SHORT nUnit
     pCtrl->enableColorCtrl(TRUE);
     C2DSeqAgent::setupSeq(*pCtrl, pszLad, nUnit, 0);
     m_pCtrl = pCtrl;
-    if (bFollow) m_nFlag |= 1; else m_nFlag &= ~1;
+    SET_FLAG_BIT(m_nFlag, 1, bFollow);
 }
 
 void C2DSeqLightMarkAgent::setPos(FVECTOR& vPos) {
@@ -201,7 +201,7 @@ void C2DSeqLightMarkAgent::setPos(FVECTOR& vPos) {
             m_nMoveTime = 0;
         }
     } else {
-        m_nMoveTime = 1500;
+        m_nMoveTime = FRAME2TQ(30);
         m_vTargetPos.set(vPos);
         m_vBasePos.set(m_pCtrl->m_seqControl.vPos);
         m_vBasePos.x += 256.0f;
@@ -214,7 +214,7 @@ void C2DSeqLightMarkAgent::updatePos() {
     m_nMoveTime -= getFrameRate();
     if (m_nMoveTime < 0) m_nMoveTime = 0;
     if (m_pCtrl) {
-        FLOAT fRate = (FLOAT)m_nMoveTime / 1500.0f;
+        FLOAT fRate = (FLOAT)m_nMoveTime / FRAME2TQ(30);
         FVECTOR v;
         InterVectorXYZ(v, m_vBasePos, m_vTargetPos, fRate * fRate);
         m_pCtrl->setPos(v);

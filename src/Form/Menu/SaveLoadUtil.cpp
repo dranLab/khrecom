@@ -301,12 +301,12 @@ BOOL CMemocaAgent::reqGetEntries(CMemocaDataEntries& entries, BOOL bForSave) {
     m_nDataCount = 0;
     _safeFree(m_pDirEntBuf);
     m_pDirEntBuf = NULL;
-    if (bForSave) {
-        m_nFlag |= 1;
-    } else {
-        m_nFlag &= ~1;
-    }
+    SET_FLAG_BIT(m_nFlag, 1, bForSave);
     return TRUE;
+
+
+
+
 }
 
 void CMemocaAgent::phaseGetEntries() {
@@ -519,16 +519,16 @@ void CMemocaAgent::phaseGetEntries() {
                 }
             }
             m_pEntries->m_nDataUnitCount[0] = n;
-            BOOL bOn = FALSE;
-            if (m_pEntries->m_nFreeEntSpace) {
-                if (n < 0x6A) {
-                    goto on;
-                }
-            } else if (n < 0x6B) {
-            on:
-                bOn = TRUE;
-            }
-            m_pEntries->setNoSpace(bOn);
+            SET_FLAG_BIT(m_pEntries->m_nFlag, 1, (m_pEntries->m_nFreeEntSpace && n < 0x6A) || (!m_pEntries->m_nFreeEntSpace && n < 0x6B));
+
+
+
+
+
+
+
+
+
         }
         m_bufTmp.releaseBuf(0);
         _safeFree(m_pDirEntBuf);
@@ -542,12 +542,12 @@ BOOL CMemocaAgent::reqSaveGameData(USHORT nUnitIdx, CMemocaDataEntries& entries,
     if (!isCompleteReq(NULL) || nUnitIdx >= 99) {
         return FALSE;
     }
-    if (bGameClear) {
-        m_nFlag |= 2;
-    } else {
-        m_nFlag &= ~2;
-    }
+    SET_FLAG_BIT(m_nFlag, 2, bGameClear);
     m_nTargetIndex = nUnitIdx;
+
+
+
+
     m_pEntries = &entries;
     m_nPhase = m_nRequest = _REQ_SAVE_GAME_DATA;
     m_nStep = 0;
@@ -556,12 +556,12 @@ BOOL CMemocaAgent::reqSaveGameData(USHORT nUnitIdx, CMemocaDataEntries& entries,
 
 static UINT _getGameDataSizes(UINT* pOutSizeTbl) {
     UINT nSize = 0;
-    pOutSizeTbl[0] = sizeof(GameDataHeader);
-    pOutSizeTbl[1] = ((INT)CGameWork::getIntWorkUnit(0)->getWorkSize() + 15) & ~15;
-    pOutSizeTbl[2] = ((INT)CGameWork::getByteWorkUnit(0)->getWorkSize() + 15) & ~15;
-    pOutSizeTbl[3] = ((INT)CGameWork::getFlagWorkUnit(0)->getWorkSize() + 15) & ~15;
-    pOutSizeTbl[4] = (sizeof(STORAGE::MCWork) + 15) & ~15;
-    pOutSizeTbl[5] = (sizeof(STORAGE::MCWork2) + 15) & ~15;
+    pOutSizeTbl[0] = ALIGN(sizeof(GameDataHeader), 16);
+    pOutSizeTbl[1] = ALIGN(CGameWork::getIntWorkUnit(0)->getWorkSize(), 16);
+    pOutSizeTbl[2] = ALIGN(CGameWork::getByteWorkUnit(0)->getWorkSize(), 16);
+    pOutSizeTbl[3] = ALIGN(CGameWork::getFlagWorkUnit(0)->getWorkSize(), 16);
+    pOutSizeTbl[4] = ALIGN(sizeof(STORAGE::MCWork), 16);
+    pOutSizeTbl[5] = ALIGN(sizeof(STORAGE::MCWork2), 16);
     for (INT i = 0; i < 6; i++) {
         nSize += pOutSizeTbl[i];
     }

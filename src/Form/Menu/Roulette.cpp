@@ -560,11 +560,11 @@ INT CRoulette::menuMain() {
         FLOAT fStartRad;
         FLOAT fRateX;
         if (!m_fgRoulette) {
-            fBaseRad = 0.17453292f;
+            fBaseRad = DEG2RAD(10);
             fStartRad = -fBaseRad;
             fRateX = 1.5f;
         } else {
-            fBaseRad = 0.2617994f;
+            fBaseRad = DEG2RAD(15);
             fStartRad = -0.5235988f;
             fRateX = 1.0f;
         }

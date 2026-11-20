@@ -167,13 +167,7 @@ public:
         if (m_nFlag & 1) m_nMoveTime = -1;
     }
 #endif
-    void setSleep(BOOL bSleep) {
-        if (bSleep) {
-            m_nFlag |= 2;
-        } else {
-            m_nFlag &= ~2;
-        }
-    }
+    void setSleep(BOOL bSleep) { SET_FLAG_BIT(m_nFlag, 2, bSleep); }
     BOOL isSleep();
 
 protected:
