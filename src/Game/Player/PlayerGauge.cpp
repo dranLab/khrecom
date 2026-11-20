@@ -723,11 +723,11 @@ void CLockonMarker::chkLockon(HANDLE& inTarget) {
                 m_iMode = 0;
                 m_hHoldTarget = 0;
             } else if (m_fDist > 7.0f) {
-                m_iDist = 2;
+                setDistance(2);
             } else if (m_fDist > 3.5f) {
-                m_iDist = 1;
+                setDistance(1);
             } else {
-                m_iDist = 0;
+                setDistance(0);
             }
         }
     }
@@ -767,7 +767,7 @@ void CLockonMarker::cancelLockon(HANDLE& ioHandle, INT inFlag) {
 }
 void CLockonMarker::onPush(INT inKind) {
     if (TEST_FLAG(m_uiFlag, 2)) return;
-    if (m_iMode != 1) changeMode();
+    if (getMode() != 1) changeMode();
     m_uiKind = inKind;
     MODIFY_FLAG(m_uiFlag, 2, 0);
     switch (inKind) {
