@@ -8,26 +8,6 @@ extern "C" int sprintf(char*, const char*, ...);
 
 
 
-class CCtd : public CSJointT<CCtd> {
-public:
-    INT m_id;
-    INT m_nBlock;
-    INT m_nText;
-    CHAR** m_ppText;
-    CtdBlock* m_pCtdBlock;
-};
-
-class CCtdList : public CSJointListT<CCtd> {
-public:
-    ~CCtdList() {
-        for (CCtd *__p = getHead(), *__pn = __p ? __p->getNext() : NULL; __p != NULL;
-             __p = __pn, __pn = __pn ? __pn->getNext() : NULL) {
-            delete __p;
-        }
-        resetParam();
-    }
-};
-
 /* Accessing m_pCtdList through a reference keeps it ordered after stores through other pointers, as in the
  * original. */
 template <class T> static inline T& _ref(T& v) { return v; }
