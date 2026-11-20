@@ -75,10 +75,10 @@ void CGimmickDominoPillar::AfterInit() {
             bodyCollOnBody(0);
         }
         CModel* pModel = getModel();
-        pModel[1].m_nFlag |= 0x100;
-        pModel[2].m_nFlag |= 0x100;
-        pModel[3].m_nFlag |= 0x100;
-        pModel[4].m_nFlag |= 0x100;
+        pModel[1].setShadowMap(FALSE);
+        pModel[2].setShadowMap(FALSE);
+        pModel[3].setShadowMap(FALSE);
+        pModel[4].setShadowMap(FALSE);
     }
 }
 
@@ -94,10 +94,10 @@ void CGimmickDominoPillar::stateMain() {
         m_Stat = 2;
         bodyCollOffBody(-1);
         CModel* pModel = getModel();
-        pModel[1].m_nFlag &= ~0x100;
-        pModel[2].m_nFlag &= ~0x100;
-        pModel[3].m_nFlag &= ~0x100;
-        pModel[4].m_nFlag &= ~0x100;
+        pModel[1].setShadowMap(TRUE);
+        pModel[2].setShadowMap(TRUE);
+        pModel[3].setShadowMap(TRUE);
+        pModel[4].setShadowMap(TRUE);
         if (m_ID == 0x13C) {
             rideModelSetAttachMatrix(&Crd(0).getWorldMatrix());
             rideModelEnableChipCollision(1, TRUE);

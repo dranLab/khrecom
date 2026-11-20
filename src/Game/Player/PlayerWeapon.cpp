@@ -67,7 +67,7 @@ CPlayerWeapon::CPlayerWeapon(CTask* inParent, INT inID, INT inBone)
     case 4:
     case 5:
     case 6:
-        m_uiFlag = 4;
+        MODIFY_FLAG(m_uiFlag, 4, 0);
         addCoord(1, &m_pPlayer->Crd(m_iBoneID));
         m_pMove = new KH_AT("(100)") CMovement(this);
         m_nHitEffWall = 19;
@@ -363,11 +363,11 @@ void CPlayerWeapon::setWideAttack(INT inFlag) {
 
 void CPlayerWeapon::setBackAttack(INT inFlag) {
     if (!inFlag) {
-        m_collAttack.setBackAttack(0);
         MODIFY_FLAG(m_uiFlag, 0, 0x10);
+        m_collAttack.setBackAttack(0);
     } else {
-        m_collAttack.setBackAttack(inFlag);
         MODIFY_FLAG(m_uiFlag, 0x10, 0);
+        m_collAttack.setBackAttack(inFlag);
     }
 }
 

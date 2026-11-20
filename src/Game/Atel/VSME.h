@@ -198,8 +198,8 @@ public:
     void setPC(INT nPC) { m_Pctr = nPC; }
     INT getPC() const { return m_Pctr; }
 #ifdef GAME_ATEL_VSME_CPP /* MATCH: Game/Atel/Atel (CAtel::start ...) calls these out of line: inline-called-not-inlined */
-    void clearFlag(INT nFlag) { m_nFlag &= ~nFlag; }
-    void setFlag(INT nFlag) { m_nFlag |= nFlag; }
+    void clearFlag(INT nFlag) { SET_FLAG_BIT(m_nFlag, nFlag, FALSE); }
+    void setFlag(INT nFlag) { SET_FLAG_BIT(m_nFlag, nFlag, TRUE); }
     BOOL isFlagOn(INT nFlag) const { return (m_nFlag & nFlag) == nFlag; }
 #else
     void clearFlag(INT nFlag);
