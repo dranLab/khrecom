@@ -582,7 +582,7 @@ Keep output small: one function's assembly at a time; `funcdiff` without `--full
   line layout from CGPrim on (`#line 72` before it; GprimFull.h and the #pragma interface/implementation pair gone: the
   image doesn't need them), the original's free MMI/VU0 inlines at 752-1055 (names ours, bodies and lines from the
   .mdebug: _makeQW at 969, _getHi64/_getX.._getW, _colToVec/_vecToCol, _vecToXYZ, _oneVector, _packWord, _screenClamp,
-  _mulCol), 37 unit-local stand-ins replaced. Next: CDrawable/ALPHA/G_LAYER belong to DispList.h per the ref (DispList.h
+  _mulCol), 37 unit-local stand-ins replaced. Next (done 2026-11-20 as the original's System/Graphic/Drawable.h, cleanup/drawable-types, user decision): CDrawable/ALPHA/G_LAYER belong to DispList.h per the ref (DispList.h
   includes Gprim.h: a type move), FrecFont's parked makePkt can use _colToVec/_mulCol/_vecToCol, Gprim.h:827 unplaced.
 - **Done (cleanup/coord-unify-types, merged 2026-11-10, user decision):** FVECTOR/IVECTOR/FMATRIX, F_UL/G_* and
   CCoord (against the ref's Camera.h: line markers 1009-1072) live in System/Coord.h on the original's lines; Vector.h
