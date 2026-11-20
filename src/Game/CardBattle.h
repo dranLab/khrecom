@@ -5,7 +5,8 @@
 #include "khtypes.h"
 #include "System/MainApp.h"
 #include "Game/AttackKind.h"
-
+#include "System/Graphic/2d/2DSeqCtrl.h" /* the original's CardBattle.h includes it (System/Graphic/2D/2DSeqCtrl.h): SeqControl, C2DSeqCtrl before MSG_LIST in 123 units */
+#include "Game/MessageManager.h" /* the original's next include: MSG_LIST, CMessageManager right after C2DSeqCtrl */
 #include "System/Vector.h"
 #include "Game/CardKind.h"
 #include "System/Task.h"
