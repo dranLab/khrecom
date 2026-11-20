@@ -1,10 +1,9 @@
 #define COLLUTIL_H_PATH "c:/KHCOM/MainApp/Game/Collision/CollUtil.h" /* MATCH: this unit names CollUtil.h so (header default "Game/Collision/CollUtil.h") */
+#include "System/HeapMan.h" /* the original: CHeapMan is the first type after khtypes.h; CCMCSemiModelList's inline dtor needs its operator delete */
 #include "Game/Collision/CollMapCamera.h"
 #include "Game/Collision/CollUtilA.h"
 #include "Game/Collision/CollUtil.h"
-#include "System/HeapMan.h"
 #include <string.h>
-
 
 
 
@@ -26,20 +25,20 @@
 
 
 
-class CMCSemiModel : public CSJointT<CMCSemiModel> {
-public:
-    FVECTOR center;     /* 0x10 */
-    FLOAT transparency; /* 0x20 */
-    INT flag;           /* 0x24 */
-};
 
-class CCMCSemiModelList : public CSJointListT<CMCSemiModel> {
-public:
-    virtual ~CCMCSemiModelList() {
-        SJ_FOREACH(CMCSemiModel, __p, *this) delete __p;
-        resetParam();
-    }
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #line 15 "c:/KHCOM/MainApp/Game/Collision/CollMapCamera.cpp"
 CCMCSemiModelList* CCollMapCamera::m_pSemiModelList = NULL;
