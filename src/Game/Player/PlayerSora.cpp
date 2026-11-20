@@ -683,7 +683,7 @@ void CPlayerSora::exeStockSkill() {
             setAnimForce(0x2e, -1, 1, 0, SESeq, 0);
             setCastEffect(g_szDpxFriend, 0, &Crd(0), NULL);
             calcAppearPosFS_toAttackID();
-            if ((m_pAtkData->FLAG & 0x20) && m_pPLM->isCompleteLoad(m_iStockSkill) != 1) {
+            if (TEST_FLAG(m_pAtkData->FLAG, 0x20) && m_pPLM->isCompleteLoad(m_iStockSkill) != 1) {
                 setObjStop(1);
                 m_pCam->changeCamMode(5, 0);
             }
@@ -698,7 +698,7 @@ void CPlayerSora::exeStockSkill() {
             setAnimForce(0x2e, -1, 1, 0, SESeq, 0);
             setCastEffect(g_szDpxSummon, 1, &Crd(0), NULL);
             calcAppearPosFS_toAttackID();
-            if ((m_pAtkData->FLAG & 0x20) && m_pPLM->isCompleteLoad(m_iStockSkill) != 1) {
+            if (TEST_FLAG(m_pAtkData->FLAG, 0x20) && m_pPLM->isCompleteLoad(m_iStockSkill) != 1) {
                 setObjStop(1);
                 m_pCam->changeCamMode(5, 0);
             }
@@ -710,7 +710,7 @@ void CPlayerSora::exeStockSkill() {
             m_fJumpGravity = g_fGravity * 0.16f;
         }
         m_uiStep = 0;
-        if (m_pAtkData->FLAG & 0x20) {
+        if (TEST_FLAG(m_pAtkData->FLAG, 0x20)) {
             switch (m_uiAttackID * 10) {
             case 310:
                 setBGFade(g_vBGFadeColor[5], 20.0f, 0);
@@ -792,7 +792,7 @@ void CPlayerSora::exeStockSkill() {
             setBGFade(g_vBGFadeColor[5], 20.0f, 0);
             break;
         }
-        if (!(m_pAtkData->FLAG & 0x40)) {
+        if (!TEST_FLAG(m_pAtkData->FLAG, 0x40)) {
             setAnimForce(m_pAtkData->ANIM_ID + m_iAerialAnimShift, 0, 1, m_pAtkData->ANIM_ESQ, SESeq, 0);
         } else {
             setAnimSkillEx(m_pAtkData->ANIM_ID + m_iAerialAnimShift, 0, 1, m_pAtkData->ANIM_ESQ, SESeq);
@@ -830,7 +830,7 @@ void CPlayerSora::exeStockSkill() {
         m_pCam->changeCamMode(-1, 0);
         SESeq = getStateSESeq(3);
         m_iSubState = m_uiAttackID * 10;
-        if (!(m_pAtkData->FLAG & 0x40)) {
+        if (!TEST_FLAG(m_pAtkData->FLAG, 0x40)) {
             setAnimForce(m_pAtkData->ANIM_ID + m_iAerialAnimShift, 0, 1, m_pAtkData->ANIM_ESQ, SESeq, 0);
         } else {
             setAnimSkillEx(m_pAtkData->ANIM_ID + m_iAerialAnimShift, 0, 1, m_pAtkData->ANIM_ESQ, SESeq);
@@ -4014,7 +4014,7 @@ void CPlayerSora::exeFriend() {
         calcAppearPosFS_toAttackID();
         _ref(m_hOldLockon) = m_hLockon;
         _ref(m_iOldCamMode) = PlayerCamera::CPlayerCamera::getNowCamMode();
-        if ((m_pAtkData->FLAG & 0x20) && m_pPLM->isCompleteLoadCard(m_uiCardID) != 1) {
+        if (TEST_FLAG(m_pAtkData->FLAG, 0x20) && m_pPLM->isCompleteLoadCard(m_uiCardID) != 1) {
             setObjStop(1);
             m_pCam->changeCamMode(5, 0);
         }
@@ -4237,7 +4237,7 @@ void CPlayerSora::setAttack_inFriend(INT inID, INT inStock, HANDLE inTarget) {
         calcEnchant_AttackPoint(m_iAttackPower, m_AtkKind, m_AtkAttr, up);
     }
     m_fDistXZ = m_fDistY = 0.0f;
-    if (m_pAtkData->FLAG & 8) {
+    if (TEST_FLAG(m_pAtkData->FLAG, 8)) {
         setPlayerFlag(0x2800000, 0);
     } else {
         setPlayerFlag(0, 0x2800000);
@@ -4255,7 +4255,7 @@ INT CPlayerSora::exeAttack_inFriend() {
         procAttackMove(frame, 1.0f, 4.0f, 2, 1.0f);
     } else {
         FLOAT rate = 0.0f;
-        if (frame < 6 && (m_pAtkData->FLAG & 8)) {
+        if (frame < 6 && TEST_FLAG(m_pAtkData->FLAG, 8)) {
             procTargetMark();
             rate = 1.0f;
         }
@@ -4402,7 +4402,7 @@ void CPlayerSora::exeSummon() {
         calcAppearPosFS_toAttackID();
         _ref(m_hOldLockon) = m_hLockon;
         _ref(m_iOldCamMode) = PlayerCamera::CPlayerCamera::getNowCamMode();
-        if ((m_pAtkData->FLAG & 0x20) && m_pPLM->isCompleteLoadCard(m_uiCardID) != 1) {
+        if (TEST_FLAG(m_pAtkData->FLAG, 0x20) && m_pPLM->isCompleteLoadCard(m_uiCardID) != 1) {
             setObjStop(1);
             m_pCam->changeCamMode(5, 0);
         }

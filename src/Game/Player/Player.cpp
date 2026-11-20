@@ -275,14 +275,14 @@ INT CPlayer::getNowTotalMP() {
 void CPlayer::enablePadControl(INT inFlag) {
     if (m_pInstance) {
         UINT bit = 1;
-        m_pInstance->m_uiPadFlag = (m_pInstance->m_uiPadFlag | inFlag) & ~(inFlag ^ bit);
+        MODIFY_FLAG(m_pInstance->m_uiPadFlag, inFlag, inFlag ^ bit);
     }
 }
 KH_DEBUG(void CPlayer::enableDbgPadControl(INT inFlag) {)
     KH_DEBUG(if (m_pInstance) {)
         KH_DEBUG(UINT bit = 2;)
         KH_DEBUG(inFlag <<= 1;)
-        KH_DEBUG(m_pInstance->m_uiPadFlag = (m_pInstance->m_uiPadFlag | inFlag) & ~(inFlag ^ bit);)
+        KH_DEBUG(MODIFY_FLAG(m_pInstance->m_uiPadFlag, inFlag, inFlag ^ bit);)
     KH_DEBUG(})
 KH_DEBUG(})
 KH_DEBUG(__asm__(".rdata\n");)
@@ -569,7 +569,7 @@ void CPlayer::initStartPos() {
     if (!m_bIsBattleScene) {
         if (m_pPLM) m_pPLM->calcFieldStartPos();
         m_vStartPos.set(PL::g_vFieldPlayerPos.x, PL::g_vFieldPlayerPos.y, PL::g_vFieldPlayerPos.z);
-        m_fStartDir = PL::g_vFieldPlayerPos.w * 0.017453292f;
+        m_fStartDir = DEG2RAD(PL::g_vFieldPlayerPos.w);
         setOldPos(m_vStartPos);
         setPos(m_vStartPos);
         m_fDir = m_fStartDir;
@@ -581,7 +581,7 @@ void CPlayer::initStartPos() {
             m_fStartDir = -1.2217305f;
         } else {
             m_vStartPos.set(PL::g_vBattlePlayerPos.x, PL::g_vBattlePlayerPos.y, PL::g_vBattlePlayerPos.z);
-            m_fStartDir = PL::g_vBattlePlayerPos.w * 0.017453292f;
+            m_fStartDir = DEG2RAD(PL::g_vBattlePlayerPos.w);
         }
         setOldPos(m_vStartPos);
         setPos(m_vStartPos);
@@ -878,8 +878,8 @@ void CPlayer::getCaskPos(FVECTOR& inVec) {
 }
 void CPlayer::updateBodyColl() {
     updateBodyCollPos();
-    m_collBody.m_uiFlag = (INT)m_collBody.m_uiFlag & ~8;
-    m_collBody.m_uiFlag = (INT)m_collBody.m_uiFlag & ~0x20;
+    MODIFY_FLAG(m_collBody.m_uiFlag, 0, 8);
+    MODIFY_FLAG(m_collBody.m_uiFlag, 0, 0x20);
     CCollBody& body = m_collBody;
     if (isPlayerFlag(1)) body.CCollBody::off();
     else body.CCollBody::on();
@@ -1049,7 +1049,7 @@ INT CPlayer::chkAtelHide(INT inFlag) {
 void CPlayer::chkAtelControl() {
     if (CGameWork::getFlag(1, 5)) {
         if (isControl()) {
-            m_uiPadFlag = (INT)m_uiPadFlag & ~1;
+            MODIFY_FLAG(m_uiPadFlag, 0, 1);
             m_pCam->setFlag(1, 0);
         }
     } else {
@@ -1206,7 +1206,7 @@ void CPlayer::stateField() {
             KH_DEBUG(param.uiFlag = 0;)
             KH_DEBUG(param.uiPrizeFlag = 0;)
             KH_DEBUG(param.iNumber = rand() % 10;)
-            KH_DEBUG(param.vRot.set((-70.0f - RND::genrand_real1() * 10.0f) * 0.017453292f, RND::genrand_real1() * 360.0f * 0.017453292f, 0.0f);)
+            KH_DEBUG(param.vRot.set(DEG2RAD(-70.0f - RND::genrand_real1() * 10.0f), DEG2RAD(RND::genrand_real1() * 360.0f), 0.0f);)
             KH_DEBUG(Math3D::LimitPIVector(param.vRot);)
             KH_DEBUG(CEntityFactory::getInstance()->createPrize(param, NULL);)
         KH_DEBUG(})
@@ -1579,13 +1579,7 @@ FLOAT CPlayer::getFrontAirHeight(FVECTOR* inPos, FLOAT inLength, FLOAT inHeight,
     }
     FLOAT fHeight = inHeight;
     FVECTOR ofs = {{ 0.0f, 0.0f, inLength, 1.0f }};
-    FLOAT d = m_fDir + inDir;
-    FLOAT r;
-    if (d < -3.1415927f) r = d + 6.2831855f;
-    else {
-        r = d;
-        if (r > 3.1415927f) r -= 6.2831855f;
-    }
+    FLOAT r = LIMIT_PI(m_fDir + inDir);
     FMATRIX m;
     UnitMatrix(m);
     RotMatrixY(m, m, r);
@@ -1610,6 +1604,12 @@ FLOAT CPlayer::getFrontAirHeight(FVECTOR* inPos, FLOAT inLength, FLOAT inHeight,
     if (pos.y + fHeight <= m_fJumpLandLimit) fHeight = pos.y - m_fJumpLandLimit;
     return fHeight;
 }
+
+
+
+
+
+
 void CPlayer::exeAttackTimer() {
     m_tqAttackTimer -= m_tqFrameRate;
     if (m_tqAttackTimer < 0) m_tqAttackTimer = 0;
@@ -1628,7 +1628,7 @@ void CPlayer::initStartWait() {
     setPlayerFlag(0x400001, 0);
     offAttack();
     m_WalkMode = WALKMODE_STAND;
-    m_uiPadFlag = (INT)m_uiPadFlag & ~1;
+    MODIFY_FLAG(m_uiPadFlag, 0, 1);
     m_hTarget = 0;
     m_hLockon = 0;
     m_hGimmick = 0;
@@ -2247,9 +2247,7 @@ INT CPlayer::chkLadderStepNow(BOOL inAir) {
     dif.w = 1.0f;
     if (Math3D::VectorLength(dif) > 0.75f) return -1;
     setPlayerFlag(0x2000, 0);
-    FLOAT r = atan2f(nor->x, nor->z) - m_fDir;
-    if (r < -3.1415927f) r += 6.2831855f;
-    else if (r > 3.1415927f) r -= 6.2831855f;
+    FLOAT r = LIMIT_PI(atan2f(nor->x, nor->z) - m_fDir);
     if (getHoukouFromAngle(r) != 1) return -1;
     step = (INT)((getPos().y - pos->y) / 0.375f);
     max = (INT)(m_pMove->getLadderHeight() / 0.375f) - 4;
@@ -2257,6 +2255,8 @@ INT CPlayer::chkLadderStepNow(BOOL inAir) {
     dbgCheckUser(KKIKUCHI);
     return step;
 }
+
+
 INT CPlayer::getLadderStepNow(FLOAT inHeight) {
     return (INT)((inHeight - m_vLadderPos.y + 0.0035f) / 0.375f);
 }
@@ -2271,15 +2271,8 @@ void CPlayer::initLadder(INT inStep) {
     m_pLadderPos = (FVECTOR*)m_pMove->getLadderPos();
     m_pLadderNormal = (FVECTOR*)m_pMove->getLadderNormal();
     m_iLadderStep = inStep;
-    FLOAT d = atan2f(m_pLadderNormal->x, m_pLadderNormal->z) + 3.1415927f;
-    FLOAT r;
-    if (d < -3.1415927f) r = d + 6.2831855f;
-    else {
-        r = d;
-        if (r > 3.1415927f) r -= 6.2831855f;
-    }
-    m_fLadderDir = r;
-    m_fDir = r;
+    m_fLadderDir = LIMIT_PI(atan2f(m_pLadderNormal->x, m_pLadderNormal->z) + 3.1415927f);
+    m_fDir = m_fLadderDir;
     v = getRot();
     v.y = m_fLadderDir;
     setRot(v);
@@ -2308,6 +2301,13 @@ void CPlayer::initLadder(INT inStep) {
     m_pMove->setFlag(0, 0x40);
     m_pCam->setFlag(8, 0);
 }
+
+
+
+
+
+
+
 void CPlayer::exeLadder() {
     setPlayerFlag(0x400000, 0);
     m_iLadderStep = getLadderStepNow(getPos().y);
@@ -2420,10 +2420,7 @@ INT CPlayer::isStartLadderJump() {
     setPos(pos);
     {
         FVECTOR rot = getRot();
-        FLOAT r = dir - 3.1415927f;
-        if (r < -3.1415927f) r += 6.2831855f;
-        else if (r > 3.1415927f) r -= 6.2831855f;
-        dir = r;
+        dir = LIMIT_PI(dir - 3.1415927f);
         m_fDir = dir;
         rot.y = dir;
         setRot(rot);
@@ -2441,6 +2438,9 @@ INT CPlayer::isStartLadderJump() {
     m_pMove->setFlag(0x40, 0); // partial CMovement: (flag, on)
     return TRUE;
 }
+
+
+
 INT CPlayer::getJumpState() const {
     switch (m_PlayerState) {
     case 6:
@@ -3124,7 +3124,7 @@ INT CPlayer::chkGimmick(UINT inID) {
         break;
     case 0x2003:
         dir = calcDirection(pEntity->getPos());
-        if (_fabsf(LIMIT_PI(dir - m_fDir)) * 57.295776f > 75.0f) return 0;
+        if (RAD2DEG(_fabsf(LIMIT_PI(dir - m_fDir))) > 75.0f) return 0;
         if (!((CGimmickCarry*)pEntity)->checkCarryPermission()) return 0;
         procTargetMark();
         result = 0x1E;
@@ -3133,7 +3133,7 @@ INT CPlayer::chkGimmick(UINT inID) {
         if (((CGimmickTreasureBox*)pEntity)->isOpenTresureBox()) return 0;
         if (_fabsf(LIMIT_PI(pEntity->getRot().y - m_fDir)) < 1.5707964f) return 0;
         dir = pEntity->calcDirection(m_vCenterPos);
-        if (_fabsf(LIMIT_PI(pEntity->getRot().y - dir)) * 57.295776f > 75.0f) return 0;
+        if (RAD2DEG(_fabsf(LIMIT_PI(pEntity->getRot().y - dir))) > 75.0f) return 0;
         if (!((CGimmickTreasureBox*)pEntity)->checkOpenTresureBoxPermission()) return 0;
         ((CGimmickTreasureBox*)pEntity)->OpenTreasureBox();
         m_pMarker->holdTarget(8);
@@ -3174,14 +3174,7 @@ void CPlayer::initTreasureBox() {
     setAnimRsrcEx(0xFDC, 0, 0, 0, 0, 0, 1);
     m_bDmgMuteki = TRUE;
     pTarget = (CEntity*)CTaskMan::getTask(m_hGimmick);
-    FLOAT d = pTarget->getRot().y + 3.1415927f;
-    FLOAT r;
-    if (d < -3.1415927f) r = d + 6.2831855f;
-    else {
-        r = d;
-        if (r > 3.1415927f) r -= 6.2831855f;
-    }
-    m_fDir = r;
+    m_fDir = LIMIT_PI(pTarget->getRot().y + 3.1415927f);
     rot = getRot();
     rot.y = m_fDir;
     setRot(rot);
@@ -3196,6 +3189,13 @@ void CPlayer::initTreasureBox() {
     setPos(pos);
     setOldPos(pos);
 }
+
+
+
+
+
+
+
 void CPlayer::exeTreasureBox() {
     setPlayerFlag(0x400000, 0);
     if (isMotionEnd()) {
@@ -3221,14 +3221,7 @@ void CPlayer::initRoomCreation() {
     m_pMarker->off();
     setAnimForce(1, -1, 0, 0, 0, 0);
     pTarget = (CEntity*)CTaskMan::getTask(m_hGimmick);
-    FLOAT d = pTarget->getRot().y + 3.1415927f;
-    FLOAT r;
-    if (d < -3.1415927f) r = d + 6.2831855f;
-    else {
-        r = d;
-        if (r > 3.1415927f) r -= 6.2831855f;
-    }
-    m_fDir = r;
+    m_fDir = LIMIT_PI(pTarget->getRot().y + 3.1415927f);
     rot = getRot();
     rot.y = m_fDir;
     setRot(rot);
@@ -3246,6 +3239,13 @@ void CPlayer::initRoomCreation() {
     m_pCam->initCamera(1, 1, NULL);
     m_pCam->setFlag(1, 0);
 }
+
+
+
+
+
+
+
 void CPlayer::exeRoomCreation() {
     setPlayerFlag(0x400000, 0);
     switch (m_iSubState) {
@@ -3306,14 +3306,7 @@ void CPlayer::initWorldSelect() {
     m_pMarker->off();
     setAnimForce(1, -1, 0, 0, 0, 0);
     pTarget = (CEntity*)CTaskMan::getTask(m_hGimmick);
-    FLOAT d = pTarget->getRot().y + 3.1415927f;
-    FLOAT r;
-    if (d < -3.1415927f) r = d + 6.2831855f;
-    else {
-        r = d;
-        if (r > 3.1415927f) r -= 6.2831855f;
-    }
-    m_fDir = r;
+    m_fDir = LIMIT_PI(pTarget->getRot().y + 3.1415927f);
     rot = getRot();
     rot.y = m_fDir;
     setRot(rot);
@@ -3330,6 +3323,13 @@ void CPlayer::initWorldSelect() {
     m_pCam->initCamera(1, 1, NULL);
     m_pCam->setFlag(1, 0);
 }
+
+
+
+
+
+
+
 void CPlayer::exeWorldSelect() {
     setPlayerFlag(0x400000, 0);
     switch (m_iSubState) {
@@ -3650,7 +3650,7 @@ void CPlayer::initAttackField(INT inNo) {
     m_fJumpSpdY = 0.0f;
     setAttack();
     m_fDistXZ = m_fDistY = 0.0f;
-    if (m_pAtkData->FLAG & 8) {
+    if (TEST_FLAG(m_pAtkData->FLAG, 8)) {
         setPlayerFlag(0x2800000, 0);
     } else {
         setPlayerFlag(0, 0x2800000);
@@ -3667,7 +3667,7 @@ void CPlayer::exeAttackField() {
         procAttackMove(frame, 1.0f, 4.0f, 2, 1.0f);
     } else {
         FLOAT rate = 0.0f;
-        if (frame < 6 && (m_pAtkData->FLAG & 8)) {
+        if (frame < 6 && TEST_FLAG(m_pAtkData->FLAG, 8)) {
             procTargetMark();
             rate = 1.0f;
         }
@@ -4290,7 +4290,7 @@ void CPlayer::initAttack(INT inNo) {
     m_iComboBoost = isConditionFlag(0x40000000) ? m_iComboBoost + 20 : 0;
     setAttack();
     m_fDistXZ = m_fDistY = 0.0f;
-    if (m_pAtkData->FLAG & 8) {
+    if (TEST_FLAG(m_pAtkData->FLAG, 8)) {
         setPlayerFlag(0x2800000, 0);
     } else {
         setPlayerFlag(0, 0x2800000);
@@ -4425,7 +4425,7 @@ void CPlayer::setAttack() {
         UINT up = _upKind((*(BC_PARAM**)&CardBattle::g_pBattleCardList)[m_uiCardID].UP_TYPE0, (*(BC_PARAM**)&CardBattle::g_pBattleCardList)[m_uiCardID].UP_TYPE1);
         calcEnchant_AttackPoint(m_iAttackPower, m_AtkKind, m_AtkAttr, up);
     }
-    m_bIsCanCombo = m_pAtkData->FLAG & 1;
+    m_bIsCanCombo = TEST_FLAG(m_pAtkData->FLAG, 1);
     m_uiPreAttackKind = m_uiAttackKind;
     rate = m_fAnimSpeed * 100.0f;
     m_tqAttackTimer = m_pAnim->getTotalTqCrd() * 100 / (INT)rate + 1000;
@@ -4442,7 +4442,7 @@ void CPlayer::exeAttack() {
             procAttackMove(frame, 1.0f, 4.0f, 2, 1.0f);
         } else {
             FLOAT rate = 0.0f;
-            if (frame < 6 && (m_pAtkData->FLAG & 8)) {
+            if (frame < 6 && TEST_FLAG(m_pAtkData->FLAG, 8)) {
                 procTargetMark();
                 rate = 1.0f;
             }
@@ -4573,16 +4573,16 @@ void CPlayer::procAttackMove(TIMEQ inNowFrame, FLOAT inRadius, FLOAT inMaxSpeed,
         m_pMove->getRot() = vec;
         if (inHomingFlag != 2 && inNowFrame >= m_pAtkData->MOVE_START_FRAME && inNowFrame < m_pAtkData->MOVE_END_FRAME) {
             if (inRadius < m_fDistXZ) speed = inMaxSpeed / 60.0f;
-            else if (m_pAtkData->FLAG & 4) m_hMark = 0;
+            else if (TEST_FLAG(m_pAtkData->FLAG, 4)) m_hMark = 0;
         }
     }
-    if ((m_pAtkData->FLAG & 0x10) && inNowFrame < m_pAtkData->MOVE_END_FRAME) {
+    if (TEST_FLAG(m_pAtkData->FLAG, 0x10) && inNowFrame < m_pAtkData->MOVE_END_FRAME) {
         speed += (SBYTE)m_pAtkData->WORK0 / 60.0f;
     }
     if (isPlayerFlag(0x800000)) {
         if (speed > 0.0f) m_fMoveSpdXZ = Movement::Approach(m_fMoveSpdXZ, speed, 0.2f, m_fFrameRate);
         else m_fMoveSpdXZ = Movement::Approach(m_fMoveSpdXZ, speed, 0.1f, m_fFrameRate);
-    } else if (m_pAtkData->FLAG & 4) {
+    } else if (TEST_FLAG(m_pAtkData->FLAG, 4)) {
         if (speed > 0.0f) m_fMoveSpdXZ = Movement::Approach(m_fMoveSpdXZ, speed, 0.2f, m_fFrameRate);
         else m_fMoveSpdXZ = Movement::Approach(m_fMoveSpdXZ, speed, 0.05f, m_fFrameRate);
     } else {
@@ -5808,7 +5808,7 @@ void CPlayer::setConfuse(INT inFlag, TIMEQ inTime) {
     if (!inFlag) {
         setConditionFlag(0, 8);
         m_tqConfuse = 0;
-        m_uiPadFlag = (INT)m_uiPadFlag & ~4;
+        MODIFY_FLAG(m_uiPadFlag, 0, 4);
         fadeEffect(m_hEffBad, 0);
     } else if (m_tqConfuse <= 0) {
         /* MATCH: the barriers and the two register locals keep the original's issue order and registers. */
@@ -6165,14 +6165,7 @@ INT CPlayer::chkEscape() {
     vNormal = m_pMove->getEscapeNormal();
     if (_fabsf(vNormal.x) > _fabsf(vNormal.z)) vNormal.z = 0.0f;
     else vNormal.x = 0.0f;
-    FLOAT d = atan2f(vNormal.x, vNormal.z) + 3.1415927f;
-    FLOAT r;
-    if (d < -3.1415927f) r = d + 6.2831855f;
-    else {
-        r = d;
-        if (r > 3.1415927f) r -= 6.2831855f;
-    }
-    m_fWallDir = r;
+    m_fWallDir = LIMIT_PI(atan2f(vNormal.x, vNormal.z) + 3.1415927f);
     m_tqEscape += m_tqFrameRate;
     if (m_tqEscape < 6000) {
         FLOAT charge = m_tqEscape * 100.0f / 6000.0f;
@@ -6185,6 +6178,13 @@ INT CPlayer::chkEscape() {
     initEscape();
     return TRUE;
 }
+
+
+
+
+
+
+
 void CPlayer::initEscape() {
     FVECTOR rot;
     setPlayerState(PL::ESCAPE);
@@ -6316,10 +6316,10 @@ void CPlayer::setReflectGuard(INT inFlag) {
     if (!inFlag) {
         setConditionFlag(0, 0x200);
         m_collBody.m_GuardAttrFlag = 0;
-        m_collBody.m_uiFlag = (INT)m_collBody.m_uiFlag & ~2;
+        MODIFY_FLAG(m_collBody.m_uiFlag, 0, 2);
     } else {
         setConditionFlag(0x200, 0);
-        m_collBody.m_uiFlag |= 2;
+        MODIFY_FLAG(m_collBody.m_uiFlag, 2, 0);
         CCollBody& body = m_collBody;
         body.setGuardDir(1.5707964f);
         body.m_GuardAttrFlag |= 1;
@@ -6327,23 +6327,23 @@ void CPlayer::setReflectGuard(INT inFlag) {
 }
 void CPlayer::setQuickBarrier(INT inFlag) {
     if (m_tqBarrier > 0) {
-        m_collBody.m_uiFlag = (INT)m_collBody.m_uiFlag & ~2;
+        MODIFY_FLAG(m_collBody.m_uiFlag, 0, 2);
         m_tqBarrier = 0;
         m_collBody.m_GuardAttrFlag = 0;
     } else {
         m_tqBarrier = 6000;
         CCollBody& body = m_collBody;
-        m_collBody.m_uiFlag |= 2;
+        MODIFY_FLAG(m_collBody.m_uiFlag, 2, 0);
         body.m_GuardAttrFlag |= 1;
-        m_collBody.m_uiFlag |= 2;
+        MODIFY_FLAG(m_collBody.m_uiFlag, 2, 0);
         body.m_GuardAttrFlag |= 2;
-        m_collBody.m_uiFlag |= 2;
+        MODIFY_FLAG(m_collBody.m_uiFlag, 2, 0);
         body.m_GuardAttrFlag |= 4;
-        m_collBody.m_uiFlag |= 2;
+        MODIFY_FLAG(m_collBody.m_uiFlag, 2, 0);
         body.m_GuardAttrFlag |= 8;
-        m_collBody.m_uiFlag |= 2;
+        MODIFY_FLAG(m_collBody.m_uiFlag, 2, 0);
         body.m_GuardAttrFlag |= 0x10;
-        m_collBody.m_uiFlag |= 2;
+        MODIFY_FLAG(m_collBody.m_uiFlag, 2, 0);
         body.setGuardDir(3.1415927f);
         body.m_GuardAttrFlag |= 0x20;
     }
@@ -6352,7 +6352,7 @@ void CPlayer::exeQuickBarrier() {
     if (m_tqBarrier) {
         m_tqBarrier -= m_tqFrameRate;
         if (m_tqBarrier <= 0) {
-            m_collBody.m_uiFlag = (INT)m_collBody.m_uiFlag & ~2;
+            MODIFY_FLAG(m_collBody.m_uiFlag, 0, 2);
             m_tqBarrier = 0;
             m_collBody.m_GuardAttrFlag = 0;
         }
@@ -6948,7 +6948,7 @@ void CPlayer::procDropMP() {
             param.PrizeKind = 0;
         }
         if (param.PrizeKind) {
-            param.vRot.set((-50.0f - RND::genrand_real1() * 10.0f) * 0.017453292f, RND::genrand_real1() * 360.0f * 0.017453292f, 0.0f);
+            param.vRot.set(DEG2RAD(-50.0f - RND::genrand_real1() * 10.0f), DEG2RAD(RND::genrand_real1() * 360.0f), 0.0f);
             Math3D::LimitPIVector(param.vRot);
             CEntityFactory::getInstance()->createPrize(param, NULL);
         }
@@ -7199,7 +7199,6 @@ void CPlayer::exeFooting() {
     FVECTOR v;
     FLOAT speed;
     FLOAT d0;
-    FLOAT r;
     CEntity* pEntity = m_hFooting > 0 ? (CEntity*)CTaskMan::getTask(m_hFooting) : NULL;
     switch (m_iSubState) {
     case 0:
@@ -7282,9 +7281,7 @@ void CPlayer::exeFooting() {
         if (m_fAnalogPower >= 0.3f) {
             speed = 8.0f;
             d0 = m_fDir;
-            r = m_fAnalogViewDir - d0;
-            if (r < -3.1415927f) r += 6.2831855f;
-            else if (r > 3.1415927f) r -= 6.2831855f;
+            LIMIT_PI(m_fAnalogViewDir - d0);
             d0 = m_fDir;
             FLOAT nd = Movement::Homing(d0, m_fAnalogViewDir, 0.1f, m_fFrameRate);
             {
@@ -7300,6 +7297,9 @@ void CPlayer::exeFooting() {
         m_pMove->calcVelocityXZ(m_fWalkSpeed);
     }
 }
+
+
+
 void CPlayer::updateFooting() {
     if (isConditionFlag(0x10000000)) {
         CEntity* pEntity = m_hFooting > 0 ? (CEntity*)CTaskMan::getTask(m_hFooting) : NULL;

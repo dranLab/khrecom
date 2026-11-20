@@ -115,7 +115,7 @@ void CCollDisp::main() {
     if (CWorldEnv::getActiveCamera() && CWorldEnv::getActiveCamera()->getLook()) {
         m_fvLookPos = *CWorldEnv::getActiveCamera()->getLook();
     }
-    if (!(DebugWork::g_dw.collision.uiFlag & 4)) {
+    if (!TEST_FLAG(DebugWork::g_dw.collision.uiFlag, 4)) {
         CTask* pPlayer = getSysTask(3);
         if (pPlayer && pPlayer->getCoordNum() && !CGameWork::getFlag(1, 0)) {
             m_fvLookPos = pPlayer->Crd(0).getWorldMatrix().getTrans();
@@ -222,14 +222,14 @@ void CCollDisp::setBodyLines(CCollisionList* pList) {
 
 BOOL CCollDisp::checkRange(const FVECTOR& refPos) {
     FVECTOR tmp;
-    unsigned int flag = DebugWork::g_dw.collision.uiFlag;
-    if (!(flag & 2)) {
+    if (!TEST_FLAG(DebugWork::g_dw.collision.uiFlag, 2)) {
         SubVectorXYZ(tmp, refPos, m_fvLookPos);
         tmp.y = 0.0f;
         if (InnerProduct(tmp) > 100.0f) return FALSE;
     }
     return TRUE;
 }
+
 
 void CCollDisp::setBBMatrix(CCoord* inpCrd, const FVECTOR& inrefPos, FLOAT infShiftY) {
     FVECTOR tmp;

@@ -292,7 +292,7 @@ void CPlayerDRiku::onWeapon(INT inEffect) {
             FVECTOR tmp;
             tmp.x = 0.0f;
             tmp.y = 0.0f;
-            tmp.z = -1.5707964f;
+            tmp.z = LIMIT_PI(-1.5707964f);
             tmp.w = 1.0f;
             rot = tmp;
             attachEffect(g_szDpxSEAppear, 0, &Crd(m_iBoneWeapon), NULL, &rot, 0.0f);
@@ -710,7 +710,7 @@ void CPlayerDRiku::setAttack() {
         UINT up = _upKind((*(BC_PARAM**)&CardBattle::g_pBattleCardList)[m_uiCardID].UP_TYPE0, (*(BC_PARAM**)&CardBattle::g_pBattleCardList)[m_uiCardID].UP_TYPE1);
         calcEnchant_AttackPoint(m_iAttackPower, m_AtkKind, m_AtkAttr, up);
     }
-    m_bIsCanCombo = m_pAtkData->FLAG & 1;
+    m_bIsCanCombo = TEST_FLAG(m_pAtkData->FLAG, 1);
     m_uiPreAttackKind = m_uiAttackKind;
     rate = m_fAnimSpeed * 100.0f;
     m_tqAttackTimer = m_pAnim->getTotalTqCrd() * 100 / (INT)rate + 1000;
@@ -747,19 +747,19 @@ void CPlayerDRiku::initJump2nd() {
         m_hMark = 0;
         m_vMarkPos = m_vAppearPos;
         m_fJumpDir = rot.y;
-        FLOAT r = rot.y + 3.1415927f;
-        FLOAT d;
-        if (r < -3.1415927f) d = r + 6.2831855f;
-        else {
-            d = r;
-            if (d > 3.1415927f) d -= 6.2831855f;
-        }
-        m_fDir = d;
+        m_fDir = LIMIT_PI(rot.y + 3.1415927f);
     }
     setRot(rot);
     m_fDistXZ = m_fDistY = 0.0f;
     m_fJumpSpdY = g_fAntiGravity * m_fJumpPow;
 }
+
+
+
+
+
+
+
 void CPlayerDRiku::exeJump2nd() {
     TIMEQ frame = getMotionCurrentTime() / 50;
     FVECTOR vel = m_pMove->getVel();
@@ -811,7 +811,7 @@ void CPlayerDRiku::exeJump2nd() {
         vec.set(0.0f, m_fJumpDir, 0.0f, 1.0f);
         setRot(vec);
         if (frame < m_pAtkData->MOVE_END_FRAME && m_pAtkData->RADIUS * 0.1f < m_fDistXZ) speed = m_pAtkData->MAX_SPEED / 60.0f;
-        if ((m_pAtkData->FLAG & 0x10) && frame < m_pAtkData->MOVE_END_FRAME) speed += m_pAtkData->WORK0 / 60.0f;
+        if (TEST_FLAG(m_pAtkData->FLAG, 0x10) && frame < m_pAtkData->MOVE_END_FRAME) speed += m_pAtkData->WORK0 / 60.0f;
         if (speed > 0.0f) m_fMoveSpdXZ = Movement::Approach(m_fMoveSpdXZ, speed, 0.2f, m_fFrameRate);
         else m_fMoveSpdXZ = Movement::Approach(m_fMoveSpdXZ, speed, 0.4f, m_fFrameRate);
         FMATRIX m;
@@ -1039,7 +1039,7 @@ void CPlayerDRiku::exeStockSkill() {
             setAnimForce(0x2e, -1, 1, 0, SESeq, 0);
             setCastEffect(g_szDpxFriend, 0, &Crd(0), NULL);
             calcAppearPosFS_toAttackID();
-            if ((m_pAtkData->FLAG & 0x20) && m_pPLM->isCompleteLoad(m_iStockSkill) != 1) {
+            if (TEST_FLAG(m_pAtkData->FLAG, 0x20) && m_pPLM->isCompleteLoad(m_iStockSkill) != 1) {
                 setObjStop(1);
                 m_pCam->changeCamMode(5, 0);
             }
@@ -1060,7 +1060,7 @@ void CPlayerDRiku::exeStockSkill() {
             m_iSubState = 0x4ab;
             return;
         }
-        if (m_pAtkData->FLAG & 0x20) {
+        if (TEST_FLAG(m_pAtkData->FLAG, 0x20)) {
             switch (m_uiAttackID * 10) {
             case 0x690:
             case 0x6ae:
@@ -1080,7 +1080,7 @@ void CPlayerDRiku::exeStockSkill() {
             setUseRsrcBlock(1);
         }
         m_iSubState = m_uiAttackID * 10;
-        if (!(m_pAtkData->FLAG & 0x40)) {
+        if (!TEST_FLAG(m_pAtkData->FLAG, 0x40)) {
             setAnimForce(m_pAtkData->ANIM_ID + m_iAerialAnimShift, 0, 1, m_pAtkData->ANIM_ESQ, SESeq, 0);
         } else {
             setAnimSkillEx(m_pAtkData->ANIM_ID + m_iAerialAnimShift, 0, 1, m_pAtkData->ANIM_ESQ, SESeq);
@@ -1098,7 +1098,7 @@ void CPlayerDRiku::exeStockSkill() {
         m_pCam->changeCamMode(-1, 0);
         SESeq = getStateSESeq(3);
         m_iSubState = m_uiAttackID * 10;
-        if (!(m_pAtkData->FLAG & 0x40)) {
+        if (!TEST_FLAG(m_pAtkData->FLAG, 0x40)) {
             setAnimForce(m_pAtkData->ANIM_ID + m_iAerialAnimShift, 0, 1, m_pAtkData->ANIM_ESQ, SESeq, 0);
         } else {
             setAnimSkillEx(m_pAtkData->ANIM_ID + m_iAerialAnimShift, 0, 1, m_pAtkData->ANIM_ESQ, SESeq);
@@ -1942,7 +1942,7 @@ void CPlayerDRiku::setMagic(INT inState, INT inCardID, INT inSkillID) {
             param.fCollRadius = m_pAtkData->RADIUS * 0.01f;
             param.fShiftY = param.fCollRadius;
             r = RND::genrand_real1() * (m_pAtkData->COLL_START_FRAME * 0.1f);
-            theta = Math3D::LimitPI(RND::genrand_real1() * 360.0f * 0.017453292f);
+            theta = Math3D::LimitPI(DEG2RAD(RND::genrand_real1() * 360.0f));
             param.vPos = getPos();
             m_pCollMap->setType(COLL_TYPE_SPHERE);
             m_pCollMap->enableSliding(0);
@@ -1985,7 +1985,7 @@ void CPlayerDRiku::setMagic(INT inState, INT inCardID, INT inSkillID) {
             m_vJumpStartPos = param.vPos;
             m_hEffCast = setEffect(_ref(g_szDpxImpals), 6, &m_vJumpStartPos, NULL, 0.0f);
             param.vRot = getRot();
-            param.vRot.x = -1.5707964f;
+            param.vRot.x = LIMIT_PI(-1.5707964f);
             param.pEffectTbl = g_EffTbl_Skill[54];
             param.tqCollAtkTime = 600;
             param.tqHomingTime = 600;
@@ -2260,7 +2260,7 @@ void CPlayerDRiku::exeFriend() {
         calcAppearPosFS_toAttackID();
         m_hOldLockon = m_hLockon;
         m_iOldCamMode = _getNowCamMode();
-        if ((m_pAtkData->FLAG & 0x20) && m_pPLM->isCompleteLoadCard(m_uiCardID) != 1) {
+        if (TEST_FLAG(m_pAtkData->FLAG, 0x20) && m_pPLM->isCompleteLoadCard(m_uiCardID) != 1) {
             setObjStop(1);
             m_pCam->changeCamMode(5, 0);
         }

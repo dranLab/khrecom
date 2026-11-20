@@ -165,7 +165,7 @@ void CPlayerRiku::beginStateBattle() {
         m_pDark = (CPlayerDRiku*)PLM::createPlayer(m_uiCharaID + 2, this, 1);
     }
     if (m_pCB) {
-        m_pCB->m_uiFlag = (m_pCB->m_uiFlag | 0) & ~0x400000;
+        MODIFY_FLAG(m_pCB->m_uiFlag, 0, 0x400000);
     }
 }
 
@@ -216,7 +216,7 @@ void CPlayerRiku::onWeapon(INT inEffect) {
             FVECTOR tmp;
             tmp.x = 0.0f;
             tmp.y = 0.0f;
-            tmp.z = -1.5707964f;
+            tmp.z = LIMIT_PI(-1.5707964f);
             tmp.w = 1.0f;
             rot = tmp;
             attachEffect(g_szDpxSEAppear, 0, &Crd(m_iBoneWeapon), NULL, &rot, 0.0f);
@@ -631,7 +631,7 @@ void CPlayerRiku::exeStockSkill() {
             setAnimForce(0x2e, -1, 1, 0, SESeq, 0);
             setCastEffect(g_szDpxFriend, 0, &Crd(0), NULL);
             calcAppearPosFS_toAttackID();
-            if ((m_pAtkData->FLAG & 0x20) && m_pPLM->isCompleteLoad(m_iStockSkill) != 1) {
+            if (TEST_FLAG(m_pAtkData->FLAG, 0x20) && m_pPLM->isCompleteLoad(m_iStockSkill) != 1) {
                 setObjStop(1);
                 m_pCam->changeCamMode(5, 0);
             }
@@ -652,7 +652,7 @@ void CPlayerRiku::exeStockSkill() {
             m_iSubState = 0x4a1;
             return;
         }
-        if (m_pAtkData->FLAG & 0x20) {
+        if (TEST_FLAG(m_pAtkData->FLAG, 0x20)) {
             setBGFade(g_vBGFadeColor[0], 20.0f, 0);
             if (m_pPLM->isCompleteLoad(m_iStockSkill) != 1) {
                 setAnimForce(0x2e, -1, 1, 0, 0, 0);
@@ -664,7 +664,7 @@ void CPlayerRiku::exeStockSkill() {
             setUseRsrcBlock(1);
         }
         m_iSubState = m_uiAttackID * 10;
-        if (!(m_pAtkData->FLAG & 0x40)) {
+        if (!TEST_FLAG(m_pAtkData->FLAG, 0x40)) {
             setAnimForce(m_pAtkData->ANIM_ID + m_iAerialAnimShift, 0, 1, m_pAtkData->ANIM_ESQ, SESeq, 0);
         } else {
             setAnimSkillEx(m_pAtkData->ANIM_ID + m_iAerialAnimShift, 0, 1, m_pAtkData->ANIM_ESQ, SESeq);
@@ -682,7 +682,7 @@ void CPlayerRiku::exeStockSkill() {
         m_pCam->changeCamMode(-1, 0);
         SESeq = getStateSESeq(3);
         m_iSubState = m_uiAttackID * 10;
-        if (!(m_pAtkData->FLAG & 0x40)) {
+        if (!TEST_FLAG(m_pAtkData->FLAG, 0x40)) {
             setAnimForce(m_pAtkData->ANIM_ID + m_iAerialAnimShift, 0, 1, m_pAtkData->ANIM_ESQ, SESeq, 0);
         } else {
             setAnimSkillEx(m_pAtkData->ANIM_ID + m_iAerialAnimShift, 0, 1, m_pAtkData->ANIM_ESQ, SESeq);
@@ -1238,7 +1238,7 @@ void CPlayerRiku::exeFriend() {
         calcAppearPosFS_toAttackID();
         m_hOldLockon = m_hLockon;
         m_iOldCamMode = _getNowCamMode();
-        if ((m_pAtkData->FLAG & 0x20) && m_pPLM->isCompleteLoadCard(m_uiCardID) != 1) {
+        if (TEST_FLAG(m_pAtkData->FLAG, 0x20) && m_pPLM->isCompleteLoadCard(m_uiCardID) != 1) {
             setObjStop(1);
             m_pCam->changeCamMode(5, 0);
         }
@@ -1316,7 +1316,7 @@ void CPlayerRiku::setMagic(INT inState, INT inCardID, INT inSkillID) {
             m_vJumpStartPos = param.vPos;
             m_hEffCast = setEffect(_ref(g_szDpxImpals), 2, &m_vJumpStartPos, NULL, 0.0f);
             param.vRot = getRot();
-            param.vRot.x = -1.5707964f;
+            param.vRot.x = LIMIT_PI(-1.5707964f);
             param.pEffectTbl = g_EffTbl_Skill[52];
             param.tqCollAtkTime = 600;
             param.tqHomingTime = 600;

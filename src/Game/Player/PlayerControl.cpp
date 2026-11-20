@@ -69,14 +69,14 @@ void CPlayerPad::getPadInfo() {
     m_fPreDirR = m_fDirR;
     m_fPrePowerR = m_fPowerR;
     m_PreHoukouR = m_HoukouR;
-    if ((m_uiPadFlag & 1) == 0) {
+    if (TEST_FLAG(m_uiPadFlag, 1) == 0) {
         clearPadInfo();
         return;
     }
 
     x = getAnalogLX(0) * (1.0f / 4096.0f);
     y = getAnalogLY(0) * (1.0f / 4096.0f);
-    if (m_uiPadFlag & 4) {
+    if (TEST_FLAG(m_uiPadFlag, 4)) {
         x = -x;
         y = -y;
     }
@@ -124,22 +124,22 @@ Houkou CPlayerPad::getHoukouFromAngle(FLOAT inAngle) {
 
 FLOAT CPlayerPad::convViewDir(FLOAT pad_dir) {
     FVECTOR view_vec;
-    FLOAT r;
-
     CWorldEnv::getViewVector(view_vec);
     Normalize(view_vec, view_vec);
-    FLOAT x = atan2f(view_vec.x, view_vec.z) + pad_dir - 3.1415927f;
-    /* separate result variable: the original copies x in the branch delay slot */
-    if (x < -3.1415927f) {
-        r = x + 6.2831855f;
-    } else {
-        r = x;
-        if (r > 3.1415927f) {
-            r -= 6.2831855f;
-        }
-    }
-    return r;
+    return LIMIT_PI(atan2f(view_vec.x, view_vec.z) + pad_dir - 3.1415927f);
 }
+
+
+
+
+
+
+
+
+
+
+
+
 
 void CPlayerPad::clearPadInfo() {
     m_fDir = 0.0f;
@@ -151,7 +151,7 @@ void CPlayerPad::clearPadInfo() {
 }
 
 BOOL CPlayerPad::isTrgAnyPad() {
-    if (m_uiPadFlag & 1) {
+    if (TEST_FLAG(m_uiPadFlag, 1)) {
         if (isButtonTrg(0x80) || isButtonTrg(0x40) || isButtonTrg(0x20) || isButtonTrg(0x10)) {
             return TRUE;
         }
@@ -168,102 +168,102 @@ BOOL CPlayerPad::isTrgAnyPad() {
 }
 
 BOOL CPlayerPad::isTrgJump() {
-    return isButtonTrg(0x20) * (m_uiPadFlag & 1);
+    return isButtonTrg(0x20) * (TEST_FLAG(m_uiPadFlag, 1));
 }
 
 BOOL CPlayerPad::isTrgDefense() {
-    return isButtonTrg(0x80) * (m_uiPadFlag & 1);
+    return isButtonTrg(0x80) * (TEST_FLAG(m_uiPadFlag, 1));
 }
 
 BOOL CPlayerPad::isTrgAttack() {
     if (KH_DW(DebugWork::g_dw.player.iTrgAuto) > 0) {
-        return isButtonDown(0x40) * (m_uiPadFlag & 1);
+        return isButtonDown(0x40) * (TEST_FLAG(m_uiPadFlag, 1));
     } else {
-        return isButtonTrg(0x40) * (m_uiPadFlag & 1);
+        return isButtonTrg(0x40) * (TEST_FLAG(m_uiPadFlag, 1));
     }
 }
 
 BOOL CPlayerPad::isTrgLockon() {
-    return isButtonTrg(m_padRB) * (m_uiPadFlag & 1);
+    return isButtonTrg(m_padRB) * (TEST_FLAG(m_uiPadFlag, 1));
 }
 
 BOOL CPlayerPad::isRTrgLockon() {
     INT ret = isButtonRTrg(m_padRB);
-    UINT flag = m_uiPadFlag & 1;
-    return ret | (flag == 0);
+    return ret | (TEST_FLAG(m_uiPadFlag, 1) == 0);
 }
 
+
 BOOL CPlayerPad::isDownLockon() {
-    return isButtonDown(m_padRB) * (m_uiPadFlag & 1);
+    return isButtonDown(m_padRB) * (TEST_FLAG(m_uiPadFlag, 1));
 }
 
 BOOL CPlayerPad::isTrgStock() {
-    return isButtonTrg(0x10) * (m_uiPadFlag & 1);
+    return isButtonTrg(0x10) * (TEST_FLAG(m_uiPadFlag, 1));
 }
 
 BOOL CPlayerPad::isTrgStockSkill() {
-    UINT flag = m_uiPadFlag & 1;
-    return (isButtonDown(m_padLA) && isButtonDown(m_padRA)) * flag;
+    return (isButtonDown(m_padLA) && isButtonDown(m_padRA)) * TEST_FLAG(m_uiPadFlag, 1);
 }
+
 
 BOOL CPlayerPad::isRTrgJump() {
     INT ret = isButtonRTrg(0x20);
-    UINT flag = m_uiPadFlag & 1;
-    return ret | (flag == 0);
+    return ret | (TEST_FLAG(m_uiPadFlag, 1) == 0);
 }
 
+
 BOOL CPlayerPad::isDownJump() {
-    return isButtonDown(0x20) * (m_uiPadFlag & 1);
+    return isButtonDown(0x20) * (TEST_FLAG(m_uiPadFlag, 1));
 }
 
 BOOL CPlayerPad::isRTrgAvoid() {
     INT ret = isButtonRTrg(0x80);
-    UINT flag = m_uiPadFlag & 1;
-    return ret | (flag == 0);
+    return ret | (TEST_FLAG(m_uiPadFlag, 1) == 0);
 }
 
+
 BOOL CPlayerPad::isTrgRollDeckR() {
-    return isButtonTrg(m_padLA | 0x8000) * (m_uiPadFlag & 1);
+    return isButtonTrg(m_padLA | 0x8000) * (TEST_FLAG(m_uiPadFlag, 1));
 }
 
 BOOL CPlayerPad::isTrgRollDeckL() {
-    return isButtonTrg(m_padRA | 0x2000) * (m_uiPadFlag & 1);
+    return isButtonTrg(m_padRA | 0x2000) * (TEST_FLAG(m_uiPadFlag, 1));
 }
 
 BOOL CPlayerPad::isTrgChangeDeck() {
-    return isButtonTrg(0x100) * (m_uiPadFlag & 1);
+    return isButtonTrg(0x100) * (TEST_FLAG(m_uiPadFlag, 1));
 }
 
 BOOL CPlayerPad::isDownReloadDeck() {
-    return isButtonDown(0x40) * (m_uiPadFlag & 1);
+    return isButtonDown(0x40) * (TEST_FLAG(m_uiPadFlag, 1));
 }
 
 BOOL CPlayerPad::isTrgReloadDeck() {
-    return isButtonTrg(0x40) * (m_uiPadFlag & 1);
+    return isButtonTrg(0x40) * (TEST_FLAG(m_uiPadFlag, 1));
 }
 
 BOOL CPlayerPad::isDownRollDeckR() {
-    return (isButtonDown(m_padLA) | isButtonDown(0x8000)) * (m_uiPadFlag & 1);
+    return (isButtonDown(m_padLA) | isButtonDown(0x8000)) * (TEST_FLAG(m_uiPadFlag, 1));
 }
 
 BOOL CPlayerPad::isDownRollDeckL() {
-    return (isButtonDown(m_padRA) | isButtonDown(0x2000)) * (m_uiPadFlag & 1);
+    return (isButtonDown(m_padRA) | isButtonDown(0x2000)) * (TEST_FLAG(m_uiPadFlag, 1));
 }
 
 BOOL CPlayerPad::isTrgShortCutReload() {
-    return isButtonTrg(0x1000) * (m_uiPadFlag & 1);
+    return isButtonTrg(0x1000) * (TEST_FLAG(m_uiPadFlag, 1));
 }
 
 BOOL CPlayerPad::isTrgShortCutCard() {
-    return isButtonTrg(0x4000) * (m_uiPadFlag & 1);
+    return isButtonTrg(0x4000) * (TEST_FLAG(m_uiPadFlag, 1));
 }
 
 BOOL CPlayerPad::isTrgCancelStock() {
-    return isButtonTrg(m_padLB) * (m_uiPadFlag & 1);
+    return isButtonTrg(m_padLB) * (TEST_FLAG(m_uiPadFlag, 1));
 }
 
 BOOL CPlayerPad::isChangeHoukouR() {
-    if ((m_uiPadFlag & 1) == 0) {
+    if (TEST_FLAG(m_uiPadFlag, 1) == 0) {
         return FALSE;
     }
     if (m_fPowerR > 0.0f && m_HoukouR != m_PreHoukouR) {
@@ -273,11 +273,11 @@ BOOL CPlayerPad::isChangeHoukouR() {
 }
 
 KH_DEBUG(BOOL CPlayerPad::dbgIsTrgCommonInput(UINT b, UINT pad) {)
-    KH_DEBUG(return isButtonTrg(b, pad) * (m_uiPadFlag & 2);)
+    KH_DEBUG(return isButtonTrg(b, pad) * (TEST_FLAG(m_uiPadFlag, 2));)
 KH_DEBUG(})
 
 KH_DEBUG(BOOL CPlayerPad::dbgIsDownCommonInput(UINT b, UINT pad) {)
-    KH_DEBUG(return isButtonDown(b, pad) * (m_uiPadFlag & 2);)
+    KH_DEBUG(return isButtonDown(b, pad) * (TEST_FLAG(m_uiPadFlag, 2));)
 KH_DEBUG(})
 
 KH_DEBUG(BOOL CPlayerPad::isTrgBattleChange() {)
