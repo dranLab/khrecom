@@ -259,7 +259,7 @@ void CCardBattle::init() {
     m_uiFlag = 0;
     m_iPointBreak = 0;
     m_iPointBonus = 0;
-    if (CGame::isRikuGame()) m_uiFlag |= 0x20000;
+    if (CGame::isRikuGame()) MODIFY_FLAG(m_uiFlag, 0x20000, 0);
     INT cardID = 0;
     INT cardNum = 0;
     RoomInfo* pRoom = CSceneInfo::getRoomInfo(-1);
@@ -277,16 +277,15 @@ void CCardBattle::init() {
     setDuelBreakCount(0, 0);
     m_pDuelGauge = NULL;
     m_iDuelSkill = 0;
-    UINT flag = 0x20000;
-    if (m_uiFlag & flag) {
+    if (TEST_FLAG(m_uiFlag, 0x20000)) {
         if (CGameWork::getInt(0, 0x24) & 0x20) m_uiDuelState = 1;
         m_pDuelGauge = new KH_AT("(265)") CDuelGauge(this);
     }
 }
+
 void CCardBattle::main() {
     TIMEQ tqFrameRate = getFrameRate();
-    UINT flag = 0x20000;
-    if ((m_uiFlag & flag) && (CGameWork::getInt(0, 0x24) & 0x20)) {
+    if (TEST_FLAG(m_uiFlag, 0x20000) && (CGameWork::getInt(0, 0x24) & 0x20)) {
         if (CGameWork::getFlag(1, 0x2A)) {
             if (m_uiDuelState == 1) m_uiDuelState = 0;
         } else {
@@ -303,6 +302,7 @@ void CCardBattle::main() {
     dispPlayingEnemy();
     dispCardBreak();
 }
+
 void CCardBattle::disp() {}
 void CCardBattle::calcPlayingCard() {
     INT i;
@@ -321,8 +321,7 @@ void CCardBattle::calcPlayingCard() {
         m_mesCardInfo[i].m_nExtra = m_iExtra[i];
         m_mesCardInfo[i].m_nFirst = m_iFirst[i];
     }
-    UINT flag = 0x20000;
-    if (m_uiFlag & flag) {
+    if (TEST_FLAG(m_uiFlag, 0x20000)) {
         if (m_iCount[1] > 0) {
             m_iPointBreak = calcPointBreak(m_iPoint[0], m_iPoint[1]);
         } else {
@@ -367,6 +366,7 @@ void CCardBattle::calcPlayingCard() {
         if (m_cardData[i][0].m_nCategory20 == 6) m_uiFlag |= 0x100 << i;
     }
 }
+
 void CCardBattle::exePlaying(INT inUser) {
     KH_DEBUG(if (!(inUser)) AssertApp(__FILE__, 440, "inUser", 0);)
     UINT _PLAYER = inUser - 1;
@@ -392,13 +392,13 @@ void CCardBattle::exePlaying(INT inUser) {
     INT n;
     INT nSEID = 0;
     INT iStart = 0;
-    INT iVeil = m_uiFlag & (0x100 << _PLAYER);
-    INT iVeilE = m_uiFlag & (0x100 << _ENEMY);
+    INT iVeil = TEST_FLAG(m_uiFlag, 0x100 << _PLAYER);
+    INT iVeilE = TEST_FLAG(m_uiFlag, 0x100 << _ENEMY);
     INT iZantetsuken = m_iStock[_ENEMY] == 7;
-    INT iDark = m_uiFlag & 0x80000;
-    INT iAllBreak = (m_uiFlag & 0x100000) ? inUser : 0;
+    INT iDark = TEST_FLAG(m_uiFlag, 0x80000);
+    INT iAllBreak = TEST_FLAG(m_uiFlag, 0x100000) ? inUser : 0;
     KH_DEBUG(INT iDuelNG = 0;)
-    INT iTrg = m_uiFlag & 0x600000; KH_RELEASE(INT iDuelNG = 0;)
+    INT iTrg = TEST_FLAG(m_uiFlag, 0x600000); KH_RELEASE(INT iDuelNG = 0;)
     switch (uiState) {
     case 0:
         m_tqPlayTimer[_PLAYER] = 0;
@@ -930,9 +930,9 @@ INT CCardBattle::testPlayingCard(UINT inPlayer) {
     if (m_cardEnchant[_PLAYER].m_nKind == 0x7B) return 1;
     if (m_cardData[_PLAYER][0].m_nCategory20 == 6) return 1;
     INT iDuelOK = FALSE;
-    if (inPlayer == 0 && m_uiDuelState == 1 && !(m_uiFlag & 0x600000)) iDuelOK = TRUE;
-    if (iDuelOK && (m_uiFlag & 0x80000)) return 1;
-    if (m_uiFlag & (0x100 << _ENEMY)) return 4;
+    if (inPlayer == 0 && m_uiDuelState == 1 && !TEST_FLAG(m_uiFlag, 0x600000)) iDuelOK = TRUE;
+    if (iDuelOK && TEST_FLAG(m_uiFlag, 0x80000)) return 1;
+    if (TEST_FLAG(m_uiFlag, 0x100 << _ENEMY)) return 4;
     if (iPoint > 0 && iPoint < iPointE) return 4;
     INT r = 1;
     if (iPoint == iPointE) {
@@ -964,9 +964,9 @@ INT CCardBattle::testBreakingCard(UINT inPlayer) {
     if (m_cardEnchant[_ENEMY].m_nKind == 0x7B) return 0;
     if (m_cardData[_PLAYER][0].m_nCategory20 == 6) return 0;
     INT iDuelOK = FALSE;
-    if (_PLAYER == 0 && m_uiDuelState == 1 && !(m_uiFlag & 0x600000)) iDuelOK = TRUE;
-    if (iDuelOK && (m_uiFlag & 0x80000)) return 0;
-    if (m_uiFlag & (0x100 << _PLAYER)) {
+    if (_PLAYER == 0 && m_uiDuelState == 1 && !TEST_FLAG(m_uiFlag, 0x600000)) iDuelOK = TRUE;
+    if (iDuelOK && TEST_FLAG(m_uiFlag, 0x80000)) return 0;
+    if (TEST_FLAG(m_uiFlag, 0x100 << _PLAYER)) {
         TRACE("CCardBattle::testBreakingCard \x81\xa6pCB->isPlayingCardStandNow==OK! \x81\xa6No.2779 \x91\xce\x8f\x88" "3\n");
         return 2;
     }
@@ -1068,17 +1068,16 @@ INT CCardBattle::setEnchantCard(HANDLE inHandle, INT inUser, CBattleCard* inCard
     UINT _ENEMY = _PLAYER ^ 1;
     switch (m_cardEnchant[_PLAYER].m_nKind) {
     case 0x55:
-        m_uiFlag |= 0x4000;
+        MODIFY_FLAG(m_uiFlag, 0x4000, 0);
         break;
     case 0x5D: {
-        UINT flag = 0x1000 << _ENEMY;
-        m_uiFlag |= flag;
+        MODIFY_FLAG(m_uiFlag, 0x1000 << _ENEMY, 0);
         m_tqEnchantTimer[_ENEMY] = 0;
         break;
     }
     case 0x5F: {
         INT kind = m_cardEnchant[_PLAYER].m_nKind;
-        while (kind == 0x5F || kind == 0x66 || (kind == 0x59 && !(m_uiFlag & 0x20000))) {
+        while (kind == 0x5F || kind == 0x66 || (kind == 0x59 && !TEST_FLAG(m_uiFlag, 0x20000))) {
             if (CGameWork::getInt(0, 0x2D)) {
                 kind = RND::genrand_int31() % 0x39 + 0x44;
             } else {
@@ -1104,8 +1103,7 @@ INT CCardBattle::setEnchantCard(HANDLE inHandle, INT inUser, CBattleCard* inCard
         }
         break;
     case 0x6A: {
-        UINT flag = 0x400 << _PLAYER;
-        m_uiFlag |= flag;
+        MODIFY_FLAG(m_uiFlag, 0x400 << _PLAYER, 0);
         m_tqEnchantTimer[_PLAYER] = 0;
         break;
     }
@@ -1114,7 +1112,7 @@ INT CCardBattle::setEnchantCard(HANDLE inHandle, INT inUser, CBattleCard* inCard
         inCard->getRevolver()->rollDeck(0, 1, 300);
         return 1;
     case 0x59:
-        if (CGame::isRikuGame()) m_uiFlag |= 0x80000;
+        if (CGame::isRikuGame()) MODIFY_FLAG(m_uiFlag, 0x80000, 0);
         break;
     case 0x5C:
         if (inCard->getRevolver()) {
@@ -1130,6 +1128,8 @@ INT CCardBattle::setEnchantCard(HANDLE inHandle, INT inUser, CBattleCard* inCard
     }
     return 1;
 }
+
+
 void CCardBattle::decEnchantTime(INT inUser, INT inPart, INT inKind) {
     KH_DEBUG(if (!(inUser)) AssertApp(__FILE__, 1977, "inUser", 0);)
     UINT _PLAYER = inUser - 1;
@@ -1158,7 +1158,7 @@ void CCardBattle::resetNowPlaying(INT inUser) {
             CGameWork::setFlag(1, 0x14, TRUE);
         }
         m_cardGimmick.init(0, 0);
-        m_uiFlag &= ~0x8000;
+        MODIFY_FLAG(m_uiFlag, 0, 0x8000);
     }
     if (m_iStock[_PLAYER] > 0) decEnchantTime(inUser, 0x2A, 0);
     m_uiResult[_PLAYER] = 0;
@@ -1180,11 +1180,11 @@ void CCardBattle::resetEnchantCard(INT inUser) {
     UINT _PLAYER = inUser - 1;
     if (!_PLAYER) {
         resetPlayerEnchant(m_cardEnchant[0].m_nKind);
-        m_uiFlag &= ~0x80000;
-        m_uiFlag = (INT)m_uiFlag & ~0x4000;
+        MODIFY_FLAG(m_uiFlag, 0, 0x80000);
+        MODIFY_FLAG(m_uiFlag, 0, 0x4000);
     }
-    m_uiFlag &= ~(0x400 << _PLAYER);
-    m_uiFlag &= ~(0x1000 << (_PLAYER ^ 1));
+    MODIFY_FLAG(m_uiFlag, 0, 0x400 << _PLAYER);
+    MODIFY_FLAG(m_uiFlag, 0, 0x1000 << (_PLAYER ^ 1));
     m_cardEnchant[_PLAYER].init(0, 0);
     m_nEnchantTime[_PLAYER] = 0;
     if (m_pEnchantGauge[_PLAYER]) m_pEnchantGauge[_PLAYER]->destroy();
@@ -1348,7 +1348,7 @@ HANDLE CCardBattle::getGimmickOwner() {
 void CCardBattle::notifyMakeGimmick(CARD* inData, INT inFlag) {
     if (!m_pInstance) return;
     if (inData) m_pInstance->m_cardGimmick = *inData;
-    _ref(m_pInstance)->m_uiFlag |= 0x8000;
+    MODIFY_FLAG(_ref(m_pInstance)->m_uiFlag, 0x8000, 0);
     if (inFlag) return;
     CCardBattle* p = _ref(m_pInstance);
     if (!p->m_hGimmickOwner) return;
@@ -1365,7 +1365,7 @@ void CCardBattle::notifyCompleteGimmick() {
     if (m_pInstance) {
         TRACE("CB:: notifyCompleteGimmick() =%d,\n", m_pInstance->m_cardGimmick.m_nKind);
         m_pInstance->m_cardGimmick.init(0, 0);
-        _ref(m_pInstance)->m_uiFlag &= ~0x8000;
+        MODIFY_FLAG(_ref(m_pInstance)->m_uiFlag, 0, 0x8000);
     }
 }
 BOOL CCardBattle::isPlayingGimmickCard() {
@@ -1373,7 +1373,7 @@ BOOL CCardBattle::isPlayingGimmickCard() {
     return m_pInstance->m_cardGimmick.m_nKind;
 }
 void CCardBattle::initPlayingEnemy(HANDLE inHandle) {
-    m_uiFlag |= 1;
+    MODIFY_FLAG(m_uiFlag, 1, 0);
     m_pSeqCtrlEnemy->destroy();
     m_pSeqCtrlEnemy->setLayer(2);
     m_pSeqCtrlEnemy->addSeq(g_szSeqCockpit, 100);
@@ -1382,12 +1382,11 @@ void CCardBattle::initPlayingEnemy(HANDLE inHandle) {
     m_pSeqCtrlEnemy->setPos(pos);
 }
 void CCardBattle::dispPlayingEnemy() {
-    UINT flag = 1;
-    if (m_uiFlag & flag) {
+    if (TEST_FLAG(m_uiFlag, 1)) {
         CEntity* pEntity;
         if (m_pSeqCtrlEnemy->isEnd(0) || CGameWork::getInt(1, 0xE2) || !m_hOwner[1] ||
             !(pEntity = (CEntity*)CTaskMan::getTask(m_hOwner[1]))) {
-            m_uiFlag = (INT)m_uiFlag & ~1;
+            MODIFY_FLAG(m_uiFlag, 0, 1);
             m_pSeqCtrlEnemy->destroy();
         } else {
             FVECTOR pos;
@@ -1396,6 +1395,7 @@ void CCardBattle::dispPlayingEnemy() {
         }
     }
 }
+
 void CCardBattle::initCardBreak(HANDLE inHandle, UINT inUser) {
     m_vBreakPos.init();
     if (!inHandle) {
@@ -1404,8 +1404,7 @@ void CCardBattle::initCardBreak(HANDLE inHandle, UINT inUser) {
             m_pSeqCtrlBreak = new KH_AT("(2598)") D2::C2DSeqCtrl(2);
             m_pSeqCtrlBreak->setLayer(7);
             m_pSeqCtrlBreak->addSeq(g_szSeqCockpit, 1);
-            UINT flag = 0x20000;
-            if (m_uiFlag & flag) {
+            if (TEST_FLAG(m_uiFlag, 0x20000)) {
                 m_pSeqCtrlBreak->addSeq(g_szSeqCockpit, 2);
                 m_pSeqCtrlBreak->enableColorCtrl(TRUE);
             }
@@ -1416,8 +1415,7 @@ void CCardBattle::initCardBreak(HANDLE inHandle, UINT inUser) {
         m_hSpeed = 0;
         if (!m_pSeqCtrlSpeed) {
             m_pSeqCtrlSpeed = new KH_AT("(2616)") D2::C2DSeqCtrl(2);
-            UINT flag = 0x20000;
-            if (m_uiFlag & flag) {
+            if (TEST_FLAG(m_uiFlag, 0x20000)) {
                 m_pSeqCtrlSpeed->setLayer(7);
                 m_pSeqCtrlSpeed->addSeq(g_szSeqCockpit, 0x95);
                 m_pSeqCtrlSpeed->addSeqShift(g_szSeqCockpit, 2, 60.0f, 0.0f);
@@ -1457,6 +1455,8 @@ void CCardBattle::initCardBreak(HANDLE inHandle, UINT inUser) {
         m_iPointBonus = 0;
     }
 }
+
+
 void CCardBattle::dispCardBreak() {
     if (m_hBreak > 0) {
         if (m_pSeqCtrlBreak->isEnd(0)) {
@@ -1482,8 +1482,8 @@ INT CCardBattle::calcPointBreak(INT a, INT b) {
     return d < 10 ? d : 9;
 }
 INT CCardBattle::setEnemyCard(HANDLE inEnemy, INT inKind, INT inNumber) {
-    if (m_uiFlag & 0xC0000000) return 0;
-    if (m_uiFlag & 0xC0000004) return 0;
+    if (TEST_FLAG(m_uiFlag, 0xC0000000)) return 0;
+    if (TEST_FLAG(m_uiFlag, 0xC0000004)) return 0;
     if (m_cardGimmick.m_nKind) return 0;
     if (m_uiDuelState >= 2) return 0;
     CARD card;
@@ -1513,7 +1513,7 @@ CCardRevolver* CCardBattle::getRevolver(INT inSide) {
 }
 void CCardBattle::setBattleEnd() {
     if (m_pInstance) {
-        _ref(m_pInstance->m_uiFlag) |= 0xC0000004;
+        MODIFY_FLAG(_ref(m_pInstance->m_uiFlag), 0xC0000004, 0);
         m_pInstance->initCardBreak(0, 0);
         m_pInstance->destroyPlayCard(1, 0);
         m_pInstance->resetEnchantCard(1);
@@ -1526,34 +1526,34 @@ void CCardBattle::setBattleEnd() {
 }
 BOOL CCardBattle::isBattleEnd() {
     if (!m_pInstance) return TRUE;
-    return (m_pInstance->m_uiFlag & 0xc0000004) != 0;
+    return TEST_FLAG(m_pInstance->m_uiFlag, 0xc0000004) != 0;
 }
 void CCardBattle::setSuspend(BOOL b) {
     if (m_pInstance) {
-        if (b) m_pInstance->m_uiFlag |= 0x10000;
-        else m_pInstance->m_uiFlag &= ~0x10000;
+        if (b) MODIFY_FLAG(m_pInstance->m_uiFlag, 0x10000, 0);
+        else MODIFY_FLAG(m_pInstance->m_uiFlag, 0, 0x10000);
     }
 }
 BOOL CCardBattle::isSuspend() {
     if (!m_pInstance) return FALSE;
     UINT uiMask = 0x10000;
-    return (m_pInstance->m_uiFlag & uiMask) != 0;
+    return TEST_FLAG(m_pInstance->m_uiFlag, uiMask) != 0;
 }
 BOOL CCardBattle::isLevitate() {
     if (!m_pInstance) return FALSE;
     UINT uiMask = 0x4000;
-    return (m_pInstance->m_uiFlag & uiMask) != 0;
+    return TEST_FLAG(m_pInstance->m_uiFlag, uiMask) != 0;
 }
 void CCardBattle::setBlack(BOOL b) {
     if (m_pInstance) {
-        if (b) m_pInstance->m_uiFlag |= 0x40000;
-        else m_pInstance->m_uiFlag &= ~0x40000;
+        if (b) MODIFY_FLAG(m_pInstance->m_uiFlag, 0x40000, 0);
+        else MODIFY_FLAG(m_pInstance->m_uiFlag, 0, 0x40000);
     }
 }
 BOOL CCardBattle::isBlack() {
     if (!m_pInstance) return FALSE;
     UINT uiMask = 0x40000;
-    return (m_pInstance->m_uiFlag & uiMask) != 0;
+    return TEST_FLAG(m_pInstance->m_uiFlag, uiMask) != 0;
 }
 CStockFolder* CCardBattle::setStockFolder(::CTask* pParent, INT inUser) {
     if (!m_pInstance) return NULL;
@@ -1829,8 +1829,7 @@ void CCardBattle::transferPlayerEnchant(CPlayer* inPL) {
     }
 }
 void CCardBattle::exeRegeneration() {
-    UINT flag = 0x400;
-    if (m_uiFlag & flag) {
+    if (TEST_FLAG(m_uiFlag, 0x400)) {
         m_tqEnchantTimer[0] += getFrameRate();
         if (m_tqEnchantTimer[0] >= 6000) {
             if (g_pPlayer) {
@@ -1845,8 +1844,7 @@ void CCardBattle::exeRegeneration() {
             }
         }
     }
-    flag = 0x800;
-    if (m_uiFlag & flag) {
+    if (TEST_FLAG(m_uiFlag, 0x800)) {
         m_tqEnchantTimer[1] += getFrameRate();
         if (m_tqEnchantTimer[1] >= 6000) {
             decEnchantTime(2, 40, 39);
@@ -1854,14 +1852,14 @@ void CCardBattle::exeRegeneration() {
         }
     }
 }
+
+
 void CCardBattle::exeBio() {
-    UINT flag = 0x1000;
-    if (m_uiFlag & flag) {
+    if (TEST_FLAG(m_uiFlag, 0x1000)) {
         m_tqEnchantTimer[0] += getFrameRate();
         if (m_tqEnchantTimer[0] >= 1000) m_tqEnchantTimer[0] = 0;
     }
-    flag = 0x2000;
-    if (m_uiFlag & flag) {
+    if (TEST_FLAG(m_uiFlag, 0x2000)) {
         m_tqEnchantTimer[1] += getFrameRate();
         if (m_tqEnchantTimer[1] >= 1000) {
             CBattleEnemyManager* pBEM = (CBattleEnemyManager*)CTaskMan::getSysTask(0x19);
@@ -1876,6 +1874,8 @@ void CCardBattle::exeBio() {
         }
     }
 }
+
+
 void CardBattle::getDropFriendCard(CARD& outData, INT inRate) {
     outData.init(0, 0);
     if (getDropPlutoCard(outData)) return;
@@ -1977,16 +1977,16 @@ void CCardBattle::exeDuel() {
     case 0:
         break;
     case 1:
-        if (m_uiFlag & 0x400000) {
-            m_uiFlag |= 0x200000;
+        if (TEST_FLAG(m_uiFlag, 0x400000)) {
+            MODIFY_FLAG(m_uiFlag, 0x200000, 0);
         } else {
             if (!g_pPlayer) return;
             CCardRevolver* pRV = m_pRevolver[0];
             if (!pRV) break;
             if (pRV->getHave(0, 1, 0, 0, 1) < 8) {
-                m_uiFlag |= 0x200000;
+                MODIFY_FLAG(m_uiFlag, 0x200000, 0);
             } else {
-                m_uiFlag &= ~0x200000;
+                MODIFY_FLAG(m_uiFlag, 0, 0x200000);
             }
         }
         break;
@@ -2542,7 +2542,7 @@ void CDuelGauge::changeCount(UINT inCount, UINT inMax) {
 void CDuelGauge::setDuelNG() {
     D2::C2DSeqCtrl* pSeq = &m_pSeqCtrls[11];
     if (pSeq) {
-        m_uiFlag |= 1;
+        MODIFY_FLAG(m_uiFlag, 1, 0);
         pSeq->destroy();
         pSeq->setLayer(8);
         pSeq->addSeq(g_szSeqCockpit, 0x97);
@@ -2552,15 +2552,15 @@ void CDuelGauge::setDuelNG() {
     }
 }
 void CDuelGauge::exeDuelNG() {
-    UINT flag = 1;
-    if (m_uiFlag & flag) {
+    if (TEST_FLAG(m_uiFlag, 1)) {
         D2::C2DSeqCtrl* pSeq = &m_pSeqCtrls[11];
         if (pSeq && pSeq->isEnd(0)) {
             pSeq->destroy();
-            m_uiFlag &= ~flag;
+            MODIFY_FLAG(m_uiFlag, 0, 1);
         }
     }
 }
+
 INT CCardBattle::setPronounceStart(INT inFlag) {
     if (inFlag) {
         if (m_uiDuelState != 9) return 0;
@@ -2568,7 +2568,7 @@ INT CCardBattle::setPronounceStart(INT inFlag) {
         m_pMesage->sendMessage(0, getHandle(), m_hDuelEnemy, 13, &m_mesCardInfo[1]);
         return 1;
     }
-    m_uiFlag |= 0xC0000000;
+    disablePlayCard(0xC0000000);
     m_uiDuelState = 9;
     for (INT i = 0; i < m_iCount[0]; i++) {
         if (m_pCard[0][i]) m_pCard[0][i]->setBreak(0);

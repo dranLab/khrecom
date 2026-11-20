@@ -171,14 +171,14 @@ CardBattle::CBattleCard::CBattleCard(CTask* pParent, INT inIndex, INT inNumber, 
         m_Pos.set(0, SCREEN_HEIGHT + 0x60);
         m_vRot.set(0.0f, 0.0f, 0.0f, 1.0f);
         m_fBright = 1.0f;
-        m_uiFlag |= 0x20;
+        MODIFY_FLAG(m_uiFlag, 0x20, 0);
         changeState(2);
     } else {
         _initialize();
     }
     {
         struct _bits { u_long b0 : 28; u_long cat1 : 4; };
-        if (((_bits*)&m_cardData)->cat1 == 4) m_uiFlag |= 0x8000;
+        if (((_bits*)&m_cardData)->cat1 == 4) MODIFY_FLAG(m_uiFlag, 0x8000, 0);
     }
 }
 CBattleCard::~CBattleCard() {
@@ -197,7 +197,7 @@ void CBattleCard::_initialize() {
     m_pCard->create(m_cardData);
     FVECTOR pos = {{m_Pos.x, m_Pos.y, 0.0f, 1.0f}};
     m_pCard->setPos(pos);
-    m_uiFlag = (INT)m_uiFlag & ~0x80;
+    MODIFY_FLAG(m_uiFlag, 0, 0x80);
     m_pCard->enableDisp(FALSE);
 }
 void CBattleCard::changeData(CARD& inData) {
@@ -205,12 +205,12 @@ void CBattleCard::changeData(CARD& inData) {
         m_cardData = inData;
         m_pCard->destroy();
         if (!m_cardData.m_nKind) {
-            m_uiFlag = (INT)m_uiFlag & ~0x80;
+            MODIFY_FLAG(m_uiFlag, 0, 0x80);
         } else {
             m_pCard->create(m_cardData);
             FVECTOR pos = {{m_Pos.x, m_Pos.y, 0.0f, 1.0f}};
             m_pCard->setPos(pos);
-            m_uiFlag = (INT)m_uiFlag & ~0x20;
+            MODIFY_FLAG(m_uiFlag, 0, 0x20);
             setRoomEffect(NULL);
         }
     }
@@ -224,19 +224,19 @@ void CBattleCard::main() {
             if (m_fBright > 0.0f) {
                 m_fBright -= getFrameRateF() * 0.05f;
                 if (m_fBright < 0.0f) m_fBright = 0.0f;
-                m_uiFlag |= 0x4000;
+                MODIFY_FLAG(m_uiFlag, 0x4000, 0);
             }
-        } else if ((m_uiFlag & 0x80000) && m_iState == 2) {
+        } else if (TEST_FLAG(m_uiFlag, 0x80000) && m_iState == 2) {
             if (m_fBright > 0.4f) {
                 m_fBright -= getFrameRateF() * 0.05f;
                 if (m_fBright < 0.4f) m_fBright = 0.4f;
-                m_uiFlag |= 0x4000;
+                MODIFY_FLAG(m_uiFlag, 0x4000, 0);
             }
         } else {
             if (m_fBright < 1.0f) {
                 m_fBright += getFrameRateF() * 0.05f;
                 if (m_fBright > 1.0f) m_fBright = 1.0f;
-                m_uiFlag |= 0x4000;
+                MODIFY_FLAG(m_uiFlag, 0x4000, 0);
             }
         }
     }
@@ -261,32 +261,32 @@ void CBattleCard::dispCard() {
     } else {
         FVECTOR pos = {{m_Pos.x, m_Pos.y, 0.0f, 1.0f}};
         m_pCard->setPos(pos);
-        if (m_uiFlag & 0x8) {
+        if (TEST_FLAG(m_uiFlag, 0x8)) {
             FVECTOR rot = {{m_vRot.x, m_vRot.y, m_vRot.z, 1.0f}};
-            m_uiFlag = (INT)m_uiFlag & ~0x8;
+            MODIFY_FLAG(m_uiFlag, 0, 0x8);
             m_pCard->setRot(rot);
             m_pCard->setScl(m_vRot.w);
         }
-        if (m_uiFlag & 0x2000) {
-            m_uiFlag = (INT)m_uiFlag & ~0x2000;
+        if (TEST_FLAG(m_uiFlag, 0x2000)) {
+            MODIFY_FLAG(m_uiFlag, 0, 0x2000);
             m_pCard->setScl(m_vRot.w);
         }
-        if (m_uiFlag & 0x4000) {
+        if (TEST_FLAG(m_uiFlag, 0x4000)) {
             FVECTOR col = {{m_fBright, m_fBright, m_fBright, 1.0f}};
-            m_uiFlag = (INT)m_uiFlag & ~0x4000;
+            MODIFY_FLAG(m_uiFlag, 0, 0x4000);
             m_pCard->enableColorCtrl(TRUE);
             m_pCard->setCol(col);
         }
     }
 end:
     if (!disp) {
-        if (m_uiFlag & 0x80) {
-            m_uiFlag = (INT)m_uiFlag & ~0x80;
+        if (TEST_FLAG(m_uiFlag, 0x80)) {
+            MODIFY_FLAG(m_uiFlag, 0, 0x80);
             m_pCard->enableDisp(FALSE);
         }
     } else {
-        if (!(m_uiFlag & 0x80)) {
-            m_uiFlag |= 0x80;
+        if (!TEST_FLAG(m_uiFlag, 0x80)) {
+            MODIFY_FLAG(m_uiFlag, 0x80, 0);
             m_pCard->enableDisp(TRUE);
         }
     }
@@ -294,15 +294,15 @@ end:
 void CBattleCard::testDisp() {
     if (m_pCard) {
         if (CGameWork::getInt(1, 0xe2)) {
-            m_uiFlag = (INT)m_uiFlag & ~0x80;
+            MODIFY_FLAG(m_uiFlag, 0, 0x80);
             if (m_cardData.m_nKind) m_pCard->enableDisp(FALSE);
         } else {
-            m_uiFlag |= 0x2008;
-            if (m_uiFlag & 0x1) {
-                m_uiFlag |= 0x80;
+            MODIFY_FLAG(m_uiFlag, 0x2008, 0);
+            if (TEST_FLAG(m_uiFlag, 0x1)) {
+                MODIFY_FLAG(m_uiFlag, 0x80, 0);
                 if (m_cardData.m_nKind) m_pCard->enableDisp(TRUE);
             } else {
-                m_uiFlag = (INT)m_uiFlag & ~0x80;
+                MODIFY_FLAG(m_uiFlag, 0, 0x80);
                 if (m_cardData.m_nKind) m_pCard->enableDisp(FALSE);
             }
         }
@@ -316,7 +316,7 @@ void CBattleCard::setPlayCard() {
     changeState(0);
     m_uiMode = 1;
     m_iHand = -1;
-    m_uiFlag = (INT)(m_uiFlag | 0x40) & ~0x2;
+    MODIFY_FLAG(m_uiFlag, 0x40, 0x2);
 }
 void CBattleCard::setUseEnd() { setPlayEnd(); }
 void CBattleCard::setPlayEnd() {
@@ -328,14 +328,14 @@ void CBattleCard::setPlayEnd() {
         changeState(3);
         m_uiMode = 3;
         m_tqTimer = 400;
-        m_uiFlag = (INT)m_uiFlag & ~0x2;
+        MODIFY_FLAG(m_uiFlag, 0, 0x2);
         break;
     }
 }
 void CBattleCard::preStateUse() {
     CB_LAYOUT* pLayout;
     m_iState = 0;
-    m_uiFlag |= 0x1;
+    MODIFY_FLAG(m_uiFlag, 0x1, 0);
     switch (m_uiUser) {
     case 1: pLayout = &g_LayoutData[7]; break;
     case 2: pLayout = &g_LayoutData[16]; break;
@@ -365,7 +365,7 @@ void CBattleCard::stateUse() {
         m_Pos.x = m_EndPos.x - dx;
         m_Pos.y = m_EndPos.y - dy;
         if (!isSet()) {
-            if (abs(dx) <= 64) m_uiFlag |= 0x2;
+            if (abs(dx) <= 64) MODIFY_FLAG(m_uiFlag, 0x2, 0);
         } else if (!m_tqTimer) {
             m_uiMode = 2;
             struct _bits { u_long b0 : 28; u_long cat1 : 4; };
@@ -399,15 +399,15 @@ void CBattleCard::setRefrect() {
     changeState(3);
     if (m_uiMode == 16) m_iState = 8;
     m_uiMode = 4;
-    m_uiFlag = (INT)m_uiFlag & ~0x2;
-    if (m_iStock && m_cardData.m_nCategory1 == 4) m_uiFlag = (INT)m_uiFlag & ~0x20;
+    MODIFY_FLAG(m_uiFlag, 0, 0x2);
+    if (m_iStock && m_cardData.m_nCategory1 == 4) MODIFY_FLAG(m_uiFlag, 0, 0x20);
 }
 void CBattleCard::setBreak(INT inFlag) {
     changeState(3);
     m_uiMode = 6;
     m_tqTimer = 1200;
-    m_uiFlag = (INT)m_uiFlag & ~0x2;
-    if (inFlag > 0) m_uiFlag |= 0x20;
+    MODIFY_FLAG(m_uiFlag, 0, 0x2);
+    if (inFlag > 0) MODIFY_FLAG(m_uiFlag, 0x20, 0);
 }
 void CBattleCard::destroy(INT inFlag) {
     if (m_uiMode < 8) {
@@ -415,19 +415,19 @@ void CBattleCard::destroy(INT inFlag) {
     }
     if (m_pRevolver) {
         TRACE("BC::destroy(); handle=%d\n", getHandle());
-        m_uiFlag = (INT)m_uiFlag & ~0x1;
-        m_uiFlag = (INT)m_uiFlag & ~0x2;
-        m_uiFlag = (INT)m_uiFlag & ~0x4;
-        m_uiFlag = (INT)m_uiFlag & ~0x40;
-        m_uiFlag &= ~0x10000;
-        m_uiFlag &= ~0x200000;
-        m_uiFlag = (INT)m_uiFlag & ~0x10;
+        MODIFY_FLAG(m_uiFlag, 0, 0x1);
+        MODIFY_FLAG(m_uiFlag, 0, 0x2);
+        MODIFY_FLAG(m_uiFlag, 0, 0x4);
+        MODIFY_FLAG(m_uiFlag, 0, 0x40);
+        MODIFY_FLAG(m_uiFlag, 0, 0x10000);
+        MODIFY_FLAG(m_uiFlag, 0, 0x200000);
+        MODIFY_FLAG(m_uiFlag, 0, 0x10);
         m_uiMode = 0xe;
         m_iHand = -1;
         m_iStock = -1;
         m_pCard->enableColorCtrl(FALSE);
         m_vRot.set(0.0f, 0.0f, 0.0f, 1.0f);
-        m_uiFlag = (INT)m_uiFlag & ~0x2008;
+        MODIFY_FLAG(m_uiFlag, 0, 0x2008);
         changeState(2);
         resetEnchantEffect(0);
         if (KH_DW(DebugWork::g_dw.player.iCardSpend)) return;
@@ -447,7 +447,7 @@ void CBattleCard::destroy(INT inFlag) {
         default:
             return;
         }
-        m_uiFlag |= 0x20;
+        MODIFY_FLAG(m_uiFlag, 0x20, 0);
     } else {
         out();
     }
@@ -463,7 +463,7 @@ void CBattleCard::setStock(UINT inPri) {
     m_iStock = inPri;
     m_uiMode = 8;
     m_iHand = -1;
-    m_uiFlag = (INT)m_uiFlag & ~0x2;
+    MODIFY_FLAG(m_uiFlag, 0, 0x2);
     setEnchantEffect(0x44, 0);
     setEnchantEffect(0x52, 0);
     setEnchantEffect(0x53, 0);
@@ -491,9 +491,9 @@ void CBattleCard::setPlayStock(INT inCount) {
     m_vRot.w = m_fStartScale;
     m_iLayer = pLayout->layer;
     m_pCard->changeLayer(m_iLayer);
-    m_uiFlag = (INT)(m_uiFlag | 0x40) & ~0x2;
-    if (m_uiFlag & 0x10) {
-        m_uiFlag = (INT)m_uiFlag & ~0x10;
+    MODIFY_FLAG(m_uiFlag, 0x40, 0x2);
+    if (TEST_FLAG(m_uiFlag, 0x10)) {
+        MODIFY_FLAG(m_uiFlag, 0, 0x10);
         m_pCard->enableColorCtrl(FALSE);
     }
     if (m_pRevolver) {
@@ -513,12 +513,12 @@ void CBattleCard::setPlayStock(INT inCount) {
             if (getCardCategory() < 4) return;
         }
     }
-    m_uiFlag |= 0x20;
+    MODIFY_FLAG(m_uiFlag, 0x20, 0);
 }
 void CBattleCard::preStateStock() {
     CB_LAYOUT* pLayout;
     m_iState = 1;
-    m_uiFlag |= 0x1;
+    MODIFY_FLAG(m_uiFlag, 0x1, 0);
     switch (m_uiUser) {
     case 1:
         pLayout = &g_LayoutData[7];
@@ -552,11 +552,11 @@ void CBattleCard::stateStock() {
     case 2:
         break;
     case 8:
-        m_uiFlag |= 0x2008;
+        MODIFY_FLAG(m_uiFlag, 0x2008, 0);
         m_tqTimer -= getFrameRate();
         if (m_tqTimer <= 0) {
             m_uiMode = 9;
-            m_uiFlag |= 0x4;
+            MODIFY_FLAG(m_uiFlag, 0x4, 0);
             m_tqTimer = 0;
             m_Pos = m_EndPos;
             m_vRot.w = m_fEndScale;
@@ -581,8 +581,8 @@ void CBattleCard::stateStock() {
             CCardBattle* pCB = (CCardBattle*)CTaskMan::getSysTask(0x16);
             INT enchant = pCB->getEnchantKind(m_uiUser);
             if (enchant == 0x31) {
-                if (!(m_uiFlag & 0x10)) {
-                    m_uiFlag |= 0x10;
+                if (!TEST_FLAG(m_uiFlag, 0x10)) {
+                    MODIFY_FLAG(m_uiFlag, 0x10, 0);
                     if (m_pRevolver) m_pRevolver->setStockInfo();
                     else CCardBattle::setStockFolderStockInfo(2);
                     FVECTOR col;
@@ -591,8 +591,8 @@ void CBattleCard::stateStock() {
                     m_pCard->enableColorCtrl(TRUE);
                     m_pCard->setCol(col);
                 }
-            } else if (m_uiFlag & 0x10) {
-                m_uiFlag = (INT)m_uiFlag & ~0x10;
+            } else if (TEST_FLAG(m_uiFlag, 0x10)) {
+                MODIFY_FLAG(m_uiFlag, 0, 0x10);
                 if (m_pRevolver) m_pRevolver->setStockInfo();
                 else CCardBattle::setStockFolderStockInfo(2);
                 m_pCard->enableColorCtrl(FALSE);
@@ -612,7 +612,7 @@ void CBattleCard::stateStock() {
         }
         break;
     case 1: {
-        m_uiFlag |= 0x2008;
+        MODIFY_FLAG(m_uiFlag, 0x2008, 0);
         m_tqTimer -= getFrameRate();
         if (m_tqTimer <= 0) m_tqTimer = 0;
         INT dx = (m_EndPos.x - m_StartPos.x) * m_tqTimer / 400;
@@ -622,7 +622,7 @@ void CBattleCard::stateStock() {
         m_Pos.y = m_EndPos.y - dy;
         m_Pos.x = m_EndPos.x - dx;
         if (!isSet()) {
-            if (abs(dx) <= 64 && abs(dy) <= 64) m_uiFlag |= 0x2;
+            if (abs(dx) <= 64 && abs(dy) <= 64) MODIFY_FLAG(m_uiFlag, 0x2, 0);
         } else if (!m_tqTimer) {
             m_uiMode = 2;
         }
@@ -642,7 +642,7 @@ void CBattleCard::stateHand() {
         break;
     }
     case 12:
-        m_uiFlag |= 0x2008;
+        MODIFY_FLAG(m_uiFlag, 0x2008, 0);
         m_tqTimer -= getFrameRate();
         if (m_tqTimer <= 0) {
             m_tqTimer = (RND::genrand_int31() % 100) * 100;
@@ -653,7 +653,7 @@ void CBattleCard::stateHand() {
             if (m_iHand != m_iHandMax - 1) {
                 m_tqTimer = 0;
                 m_uiMode = 10;
-                if (!KH_DW_ON(DebugWork::g_dw.player.iDeckDbgDisp)) m_uiFlag = (INT)m_uiFlag & ~0x1;
+                if (!KH_DW_ON(DebugWork::g_dw.player.iDeckDbgDisp)) MODIFY_FLAG(m_uiFlag, 0, 0x1);
             }
         hand_ok1:
             m_Pos = m_EndPos;
@@ -666,11 +666,11 @@ void CBattleCard::stateHand() {
         m_tqTimer -= getFrameRate();
         if (m_tqTimer <= 0) {
             m_tqTimer = 0;
-            m_uiFlag = (INT)m_uiFlag & ~0x1;
+            MODIFY_FLAG(m_uiFlag, 0, 0x1);
             m_uiMode = 10;
             m_Pos = m_EndPos;
             m_vRot.set(0.0f, m_fEndDir, 0.0f, m_fEndScale);
-            m_uiFlag |= 0x2008;
+            MODIFY_FLAG(m_uiFlag, 0x2008, 0);
         } else {
             moveCard(400, 0);
         }
@@ -680,18 +680,18 @@ void CBattleCard::stateHand() {
     case 15:
         if (m_iHand < 4) {
             if (m_iHand >= 0) {
-                m_uiFlag |= 0x2008;
+                MODIFY_FLAG(m_uiFlag, 0x2008, 0);
                 goto timer;
             }
         }
-        m_uiFlag |= 0x2008;
-        if (m_iHand != m_iHandMax - 2 && m_iHand != m_iHandMax - 1 && !(m_uiFlag & 0x100000)) {
-            m_uiFlag |= 0x100000;
+        MODIFY_FLAG(m_uiFlag, 0x2008, 0);
+        if (m_iHand != m_iHandMax - 2 && m_iHand != m_iHandMax - 1 && !TEST_FLAG(m_uiFlag, 0x100000)) {
+            MODIFY_FLAG(m_uiFlag, 0x100000, 0);
             m_uiMode = 10;
             m_tqTimer = 0;
             if (!KH_DW_ON(DebugWork::g_dw.player.iDeckDbgDisp)) {
-                m_uiFlag = (INT)m_uiFlag & ~0x1;
-                m_uiFlag = (INT)m_uiFlag & ~0x2008;
+                MODIFY_FLAG(m_uiFlag, 0, 0x1);
+                MODIFY_FLAG(m_uiFlag, 0, 0x2008);
             }
         }
     timer:
@@ -707,7 +707,7 @@ void CBattleCard::stateHand() {
                 if (m_iHand != m_iHandMax - 1) {
                     m_tqTimer = 0;
                     m_uiMode = 10;
-                    if (!KH_DW_ON(DebugWork::g_dw.player.iDeckDbgDisp)) m_uiFlag = (INT)m_uiFlag & ~0x1;
+                    if (!KH_DW_ON(DebugWork::g_dw.player.iDeckDbgDisp)) MODIFY_FLAG(m_uiFlag, 0, 0x1);
                 }
         hand_ok2:
                 m_Pos = m_EndPos;
@@ -771,14 +771,14 @@ void CBattleCard::preStateDestroy() {
         m_pCard->changeLayer(m_iLayer);
     }
     m_iState = 3;
-    m_uiFlag |= 0x1;
+    MODIFY_FLAG(m_uiFlag, 0x1, 0);
     m_iStock = -1;
     m_iStep = RND::genrand_int31() % 100;
 }
 void CBattleCard::stateDestroy() {
     switch (m_uiMode) {
     case 3:
-        m_uiFlag |= 0x2008;
+        MODIFY_FLAG(m_uiFlag, 0x2008, 0);
         m_tqTimer -= getFrameRate();
         if (m_tqTimer <= 0) {
             m_tqTimer = 0;
@@ -790,7 +790,7 @@ void CBattleCard::stateDestroy() {
         m_vRot.w = m_tqTimer / 400.0f;
         break;
     case 4: {
-        m_uiFlag |= 0x2008;
+        MODIFY_FLAG(m_uiFlag, 0x2008, 0);
         m_tqTimer -= getFrameRate();
         if (m_tqTimer <= 0) m_tqTimer = 0;
         INT dx = (m_EndPos.x - m_StartPos.x) * m_tqTimer / 400;
@@ -806,7 +806,7 @@ void CBattleCard::stateDestroy() {
         break;
     }
     case 5:
-        m_uiFlag |= 0x2008;
+        MODIFY_FLAG(m_uiFlag, 0x2008, 0);
         m_tqTimer -= getFrameRate();
         if (m_tqTimer <= 0) {
             m_tqTimer = 0;
@@ -820,7 +820,7 @@ void CBattleCard::stateDestroy() {
         m_vRot.z = LIMIT_PI(m_vRot.z - getFrameRateF() * 2.0f * 3.1415927f / 180.0f);
         break;
     case 6:
-        m_uiFlag |= 0x2008;
+        MODIFY_FLAG(m_uiFlag, 0x2008, 0);
         m_tqTimer -= getFrameRate();
         if (m_tqTimer <= 0) {
             m_tqTimer = 0;
@@ -834,7 +834,7 @@ void CBattleCard::stateDestroy() {
         m_vRot.z = LIMIT_PI(m_vRot.z + getFrameRateF() * 30.0f * 3.1415927f / 180.0f);
         break;
     case 7:
-        m_uiFlag |= 0x2008;
+        MODIFY_FLAG(m_uiFlag, 0x2008, 0);
         m_tqTimer -= getFrameRate();
         if (m_tqTimer <= 0) {
             m_vRot.w = 0.0f;
@@ -874,12 +874,12 @@ void CBattleCard::setHand(const CARD& inData, INT inNum, INT inMax, INT inMode) 
     } else {
         m_pCard->destroy();
         if (!inData.m_nKind) {
-            m_uiFlag |= 0x20;
+            MODIFY_FLAG(m_uiFlag, 0x20, 0);
             m_pCard->enableDisp(FALSE);
             m_cardData = inData;
             m_iHandMax = 0;
             m_iHand = -1;
-            m_uiFlag = (INT)m_uiFlag & ~0x1;
+            MODIFY_FLAG(m_uiFlag, 0, 0x1);
             m_uiMode = 10;
             return;
         }
@@ -887,14 +887,14 @@ void CBattleCard::setHand(const CARD& inData, INT inNum, INT inMax, INT inMode) 
         FVECTOR pos = {{m_Pos.x, m_Pos.y, 0.0f, 1.0f}};
         m_pCard->setPos(pos);
         m_pCard->enableDisp(FALSE);
-        m_uiFlag = (INT)m_uiFlag & ~0x20;
+        MODIFY_FLAG(m_uiFlag, 0, 0x20);
         if (inData.m_nKind == 0xa0) m_pCard->changeTime(0);
     }
     m_cardData = inData;
-    if (!inMode && !(m_uiFlag & 0x1e00)) m_nNumber = m_cardData.m_nNumber;
+    if (!inMode && !TEST_FLAG(m_uiFlag, 0x1e00)) m_nNumber = m_cardData.m_nNumber;
     m_iHand = inNum;
     m_iHandMax = inMax;
-    m_uiFlag |= 0x1;
+    MODIFY_FLAG(m_uiFlag, 0x1, 0);
     m_uiMode = 0xb;
     setHandLocate(m_iHand, m_iHandMax);
     if (inMode) {
@@ -916,7 +916,7 @@ void CBattleCard::setHand(const CARD& inData, INT inNum, INT inMax, INT inMode) 
     {
         /* MATCH: 64-bit bit-field category read, see updateNumberEffect */
         struct _bits { u_long b0 : 28; u_long cat1 : 4; };
-        if (((_bits*)&m_cardData)->cat1 == 4) m_uiFlag |= 0x8000;
+        if (((_bits*)&m_cardData)->cat1 == 4) MODIFY_FLAG(m_uiFlag, 0x8000, 0);
     }
 }
 void CBattleCard::setHandLocate(INT inNum, INT inMax) {
@@ -938,7 +938,7 @@ void CBattleCard::setHandLocate(INT inNum, INT inMax) {
                 n = inNum * 25;
                 pLayout = &g_LayoutData[15];
             } else {
-                m_uiFlag = (INT)m_uiFlag & ~0x1;
+                MODIFY_FLAG(m_uiFlag, 0, 0x1);
                 if (inNum == inMax - 2) pLayout = &g_LayoutData[12];
                 else pLayout = &g_LayoutData[13];
             }
@@ -976,7 +976,7 @@ void CBattleCard::setHandLocate(INT inNum, INT inMax) {
                 n = inNum * 35;
                 pLayout = &g_LayoutData[23];
             } else {
-                m_uiFlag = (INT)m_uiFlag & ~0x1;
+                MODIFY_FLAG(m_uiFlag, 0, 0x1);
                 pLayout = &g_LayoutData[21];
             }
             m_vRot.y = 0.0f;
@@ -991,7 +991,7 @@ void CBattleCard::setHandLocate(INT inNum, INT inMax) {
     }
     m_EndPos = m_Pos;
     m_pCard->changeLayer(m_iLayer);
-    m_uiFlag |= 0x2008;
+    MODIFY_FLAG(m_uiFlag, 0x2008, 0);
 }
 void CBattleCard::hideHand() {
     m_uiMode = 13;
@@ -1005,8 +1005,8 @@ void CBattleCard::hideHand() {
 void CBattleCard::outHand() {
     m_uiMode = 14;
     m_iHand = -1;
-    m_uiFlag = (INT)m_uiFlag & ~0x1;
-    m_uiFlag = (INT)m_uiFlag & ~0x2008;
+    MODIFY_FLAG(m_uiFlag, 0, 0x1);
+    MODIFY_FLAG(m_uiFlag, 0, 0x2008);
 }
 void CBattleCard::updateReload(INT inNum) {
     if (m_cardData.m_nKind == 0xa0) m_pCard->changeTime(inNum);
@@ -1039,9 +1039,9 @@ void CBattleCard::resetHand(INT inNum, INT inMax) {
     m_pCard->changeLayer(m_iLayer);
     m_uiMode = 0xf;
     m_iStep = 0;
-    m_uiFlag = (m_uiFlag | 1) & ~0x210044;
+    MODIFY_FLAG(m_uiFlag, 1, 0x210044);
     testDisp();
-    m_uiFlag = ((INT)m_uiFlag | 0x4000) & ~0x10;
+    MODIFY_FLAG(m_uiFlag, 0x4000, 0x10);
     m_pCard->enableColorCtrl(FALSE);
     resetEnchantEffect(0);
 }
@@ -1064,8 +1064,8 @@ void CBattleCard::setRoomEffect(const CARD* inData) {
         if (cat != 7) return;
         if (m_cardData.m_nNumber == -1) return;
     }
-    if (m_uiFlag & 0x100) return;
-    if (!(m_uiFlag & 0x1e00)) m_nNumber = m_cardData.m_nNumber;
+    if (TEST_FLAG(m_uiFlag, 0x100)) return;
+    if (!TEST_FLAG(m_uiFlag, 0x1e00)) m_nNumber = m_cardData.m_nNumber;
     m_nNumberR = -1;
     pRoom = inData;
     if (!pRoom) {
@@ -1109,7 +1109,7 @@ void CBattleCard::setRoomEffect(const CARD* inData) {
     if (m_nNumberR != -1) {
         m_cardData.m_nNumber = m_nNumberR;
         m_pCard->replaceNumberBlue(m_nNumberR);
-        m_uiFlag |= 0x100;
+        MODIFY_FLAG(m_uiFlag, 0x100, 0);
     }
 }
 void CBattleCard::setEnchantEffect(INT inKind, UINT inFlag) {
@@ -1132,41 +1132,41 @@ void CBattleCard::setEnchantEffect(INT inKind, UINT inFlag) {
         if (m_pRevolver) m_pRevolver->setNumberEffect(0x44);
         m_nNumberE = m_cardData.m_nNumber;
         m_pCard->replaceNumberBlue(m_nNumberE);
-        m_uiFlag |= 0x200;
+        MODIFY_FLAG(m_uiFlag, 0x200, 0);
         break;
     case 0x53:
         if (m_cardData.m_nNumber > 0) m_cardData.m_nNumber--;
         if (m_pRevolver) m_pRevolver->setNumberEffect(0x53);
         m_nNumberE = m_cardData.m_nNumber;
         m_pCard->replaceNumberBlue(m_nNumberE);
-        m_uiFlag |= 0x200;
+        MODIFY_FLAG(m_uiFlag, 0x200, 0);
         break;
     case 0x52:
         if (!inFlag) {
             m_nNumberE = RND::genrand_int31() % 10;
             m_cardData.m_nNumber = m_nNumberE;
             m_pCard->replaceNumberBlue(m_nNumberE);
-            m_uiFlag = ((INT)m_uiFlag & ~0x400) | 0x200;
+            MODIFY_FLAG(m_uiFlag, 0, 0x400); MODIFY_FLAG(m_uiFlag, 0x200, 0);
         } else {
-            if (m_uiFlag & 0x400) break;
+            if (TEST_FLAG(m_uiFlag, 0x400)) break;
             m_pCard->replaceNumberRoulette();
-            m_uiFlag |= 0x400;
+            MODIFY_FLAG(m_uiFlag, 0x400, 0);
         }
         break;
     case 0x4b: {
-        if (m_uiFlag & 0x800) break;
+        if (TEST_FLAG(m_uiFlag, 0x800)) break;
         m_nNumberE = (10 - m_nNumber) % 10;
         m_cardData.m_nNumber = m_nNumberE;
         m_pCard->replaceNumberBlue(m_nNumberE);
-        m_uiFlag |= 0x800;
+        MODIFY_FLAG(m_uiFlag, 0x800, 0);
         break;
     }
     case 0x57:
-        if (m_uiFlag & 0x1000) break;
+        if (TEST_FLAG(m_uiFlag, 0x1000)) break;
         m_cardData.m_nNumber = 0;
         m_nNumberE = 0;
         m_pCard->replaceNumberBlue(0);
-        m_uiFlag |= 0x1000;
+        MODIFY_FLAG(m_uiFlag, 0x1000, 0);
         break;        break;
     case 0x65:
         break;
@@ -1181,15 +1181,15 @@ void CBattleCard::resetEnchantEffect(INT inKind) {
     case 0: uiMask = 0x1e00; break;
     default: uiMask = 0x200; break;
     }
-    if (m_uiFlag & uiMask) {
-        if (!(m_uiFlag & 0x100)) {
+    if (TEST_FLAG(m_uiFlag, uiMask)) {
+        if (!TEST_FLAG(m_uiFlag, 0x100)) {
             m_cardData.m_nNumber = m_nNumber;
             m_pCard->replaceNumberNormal(m_nNumber);
         } else {
             m_cardData.m_nNumber = m_nNumberR;
             m_pCard->replaceNumberBlue(m_nNumberR);
         }
-        m_uiFlag &= ~uiMask;
+        MODIFY_FLAG(m_uiFlag, 0, uiMask);
     }
 }
 void CBattleCard::setNumberBreak(INT inNum) {
@@ -1197,10 +1197,10 @@ void CBattleCard::setNumberBreak(INT inNum) {
     if (m_cardData.m_nNumber < 0) m_cardData.m_nNumber = 0;
     m_nNumberE = m_cardData.m_nNumber;
     m_pCard->replaceNumberBlue(m_nNumberE);
-    m_uiFlag |= 0x200;
+    MODIFY_FLAG(m_uiFlag, 0x200, 0);
 }
 void CBattleCard::updateNumberEffect() {
-    if (!(m_uiFlag & 0x100)) {
+    if (!TEST_FLAG(m_uiFlag, 0x100)) {
         m_cardData.m_nNumber = m_nNumber;
         m_pCard->replaceNumberNormal(m_nNumber);
     } else {
@@ -1222,7 +1222,7 @@ void CBattleCard::updateNumberEffect() {
         /* MATCH: the category is read through a 64-bit bit-field over m_cardData (ld + mask); getCardCategory()'s
            BYTE bit-field gives lbu, and the header form changes Game/CardRevolver */
         struct _bits { u_long b0 : 28; u_long cat1 : 4; };
-        if (((_bits*)&m_cardData)->cat1 == 4) m_uiFlag |= 0x8000;
+        if (((_bits*)&m_cardData)->cat1 == 4) MODIFY_FLAG(m_uiFlag, 0x8000, 0);
     }
 }
 void CBattleCard::setDuel(INT inMode) {
@@ -1233,8 +1233,8 @@ void CBattleCard::setDuelRefrect() {
     changeState(3);
     m_tqTimer = 1000;
     m_uiMode = 5;
-    m_uiFlag = (INT)m_uiFlag & ~0x2;
-    if (m_iStock && m_cardData.m_nCategory1 == 4) m_uiFlag = (INT)m_uiFlag & ~0x20;
+    MODIFY_FLAG(m_uiFlag, 0, 0x2);
+    if (m_iStock && m_cardData.m_nCategory1 == 4) MODIFY_FLAG(m_uiFlag, 0, 0x20);
 }
 void CBattleCard::setDuelStock(UINT inPri) {
     if (m_pRevolver) {
@@ -1242,7 +1242,7 @@ void CBattleCard::setDuelStock(UINT inPri) {
         m_iStock = inPri;
         m_uiMode = 8;
         m_iHand = -1;
-        m_uiFlag = (INT)(m_uiFlag | 0x200000) & ~0x2;
+        MODIFY_FLAG(m_uiFlag, 0x200000, 0x2);
         m_pRevolver->setPlayerDuelStock(this, m_iStock);
     }
 }
@@ -1266,12 +1266,12 @@ void CBattleCard::setPlayDuelStock(INT inCount) {
     m_vRot.w = m_fStartScale;
     m_iLayer = pLayout->layer;
     m_pCard->changeLayer(m_iLayer);
-    m_uiFlag = (INT)(m_uiFlag | 0x40) & ~0x2;
-    if (m_uiFlag & 0x10) {
-        m_uiFlag = (INT)m_uiFlag & ~0x10;
+    MODIFY_FLAG(m_uiFlag, 0x40, 0x2);
+    if (TEST_FLAG(m_uiFlag, 0x10)) {
+        MODIFY_FLAG(m_uiFlag, 0, 0x10);
         m_pCard->enableColorCtrl(FALSE);
     }
-    m_uiFlag &= ~0x200000;
+    MODIFY_FLAG(m_uiFlag, 0, 0x200000);
 }
 void CBattleCard::preStateDuel() {
     CB_LAYOUT* pLayout;
@@ -1310,10 +1310,10 @@ void CBattleCard::preStateDuel() {
         m_iLayer = pLayout->layer;
         m_pCard->changeLayer(m_iLayer);
         m_iStock = -1;
-        m_uiFlag |= 0x40;
+        MODIFY_FLAG(m_uiFlag, 0x40, 0);
         break;
     case 8:
-        m_uiFlag |= 0x1;
+        MODIFY_FLAG(m_uiFlag, 0x1, 0);
         pLayout = &g_LayoutData[1];
         m_StartPos.set(pLayout->x, pLayout->y);
         m_fStartScale = pLayout->scale * 0.01f;
@@ -1328,16 +1328,16 @@ void CBattleCard::preStateDuel() {
         break;
     }
     m_iState = 4;
-    m_uiFlag |= 0x1;
-    if (m_uiFlag & 0x10) {
-        m_uiFlag = (INT)m_uiFlag & ~0x10;
+    MODIFY_FLAG(m_uiFlag, 0x1, 0);
+    if (TEST_FLAG(m_uiFlag, 0x10)) {
+        MODIFY_FLAG(m_uiFlag, 0, 0x10);
         m_pCard->enableColorCtrl(FALSE);
     }
 }
 void CBattleCard::stateDuel() {
     switch (m_uiMode) {
     case 16: {
-        m_uiFlag |= 0x2008;
+        MODIFY_FLAG(m_uiFlag, 0x2008, 0);
         m_tqTimer -= getFrameRate();
         if (m_tqTimer <= 0) m_tqTimer = 3000;
         INT tq = abs(m_tqTimer - 1500);
@@ -1349,11 +1349,11 @@ void CBattleCard::stateDuel() {
         break;
     }
     case 8:
-        m_uiFlag |= 0x2008;
+        MODIFY_FLAG(m_uiFlag, 0x2008, 0);
         m_tqTimer -= getFrameRate();
         if (m_tqTimer <= 0) {
             m_uiMode = 9;
-            m_uiFlag |= 0x4;
+            MODIFY_FLAG(m_uiFlag, 0x4, 0);
             m_tqTimer = 0;
             m_Pos = m_EndPos;
             m_vRot.w = m_fEndScale;
@@ -1373,7 +1373,7 @@ void CBattleCard::stateDuel() {
         break;
     }
     case 1: {
-        m_uiFlag |= 0x2008;
+        MODIFY_FLAG(m_uiFlag, 0x2008, 0);
         m_tqTimer -= getFrameRate();
         if (m_tqTimer <= 0) m_tqTimer = 0;
         INT dx = (m_EndPos.x - m_StartPos.x) * m_tqTimer / 400;
@@ -1383,7 +1383,7 @@ void CBattleCard::stateDuel() {
         m_Pos.y = m_EndPos.y - dy;
         m_Pos.x = m_EndPos.x - dx;
         if (!isSet()) {
-            if (abs(dx) <= 64 && abs(dy) <= 64) m_uiFlag |= 0x2;
+            if (abs(dx) <= 64 && abs(dy) <= 64) MODIFY_FLAG(m_uiFlag, 0x2, 0);
         } else if (!m_tqTimer) {
             m_uiMode = 2;
         }
@@ -1399,29 +1399,29 @@ void CBattleCard::setSnatch(HANDLE inHandle) {
     m_hTarget = inHandle;
     m_tqTimer = 800;
     m_iHand = -1;
-    m_uiFlag |= 0x20;
+    MODIFY_FLAG(m_uiFlag, 0x20, 0);
 }
 void CBattleCard::resetSnatch() {
     m_uiOwner = 2;
     m_cardData.init(0, 0xff);
-    m_uiFlag |= 0x20;
-    m_uiFlag = (INT)m_uiFlag & ~0x1;
-    m_uiFlag = (INT)m_uiFlag & ~0x2;
-    m_uiFlag = (INT)m_uiFlag & ~0x4;
-    m_uiFlag = (INT)m_uiFlag & ~0x40;
+    MODIFY_FLAG(m_uiFlag, 0x20, 0);
+    MODIFY_FLAG(m_uiFlag, 0, 0x1);
+    MODIFY_FLAG(m_uiFlag, 0, 0x2);
+    MODIFY_FLAG(m_uiFlag, 0, 0x4);
+    MODIFY_FLAG(m_uiFlag, 0, 0x40);
     m_iHand = -1;
     m_uiMode = 0xe;
     m_iStock = -1;
-    m_uiFlag &= ~0x10000;
+    MODIFY_FLAG(m_uiFlag, 0, 0x10000);
     m_iHandMax = 0;
     m_vRot.set(0.0f, 0.0f, 0.0f, 1.0f);
-    m_uiFlag = (INT)m_uiFlag & ~0x2008;
+    MODIFY_FLAG(m_uiFlag, 0, 0x2008);
     changeState(2);
     resetEnchantEffect(0);
 }
 void CBattleCard::preStateSnatch() {
     m_iState = 5;
-    m_uiFlag |= 0x1;
+    MODIFY_FLAG(m_uiFlag, 0x1, 0);
     CB_LAYOUT& lay = g_LayoutData[7];
     m_StartPos.set(lay.x, lay.y);
     m_fStartScale = lay.scale * 0.01f;
@@ -1436,7 +1436,7 @@ void CBattleCard::preStateSnatch() {
 void CBattleCard::stateSnatch() {
     switch (m_uiMode) {
     case 0x11:
-        m_uiFlag |= 0x2008;
+        MODIFY_FLAG(m_uiFlag, 0x2008, 0);
         m_tqTimer -= getFrameRate();
         if (m_tqTimer <= 0) {
             m_tqTimer = 1600;
@@ -1452,7 +1452,7 @@ void CBattleCard::stateSnatch() {
         }
         break;
     case 0x12: {
-        m_uiFlag |= 0x2008;
+        MODIFY_FLAG(m_uiFlag, 0x2008, 0);
         m_tqTimer -= getFrameRate();
         CEntity* pEntity = (CEntity*)CTaskMan::getTask(m_hTarget);
         if (pEntity) {
@@ -1499,7 +1499,7 @@ void CBattleCard::setPronounce(UINT inPri) {
     m_uiMode = 8;
     m_iStock = inPri;
     m_iHand = -1;
-    m_uiFlag = (INT)m_uiFlag & ~0x2;
+    MODIFY_FLAG(m_uiFlag, 0, 0x2);
 }
 void CBattleCard::setPlayPronounce() {
     m_uiMode = 1;
@@ -1509,17 +1509,17 @@ void CBattleCard::setPlayPronounce() {
     m_EndPos.set(lay.x, lay.y);
     m_fEndScale = lay.scale * 0.01f;
     m_tqTimer = 400;
-    m_uiFlag = (INT)(m_uiFlag | 0x40) & ~0x2;
-    if (m_uiFlag & 0x10) {
-        m_uiFlag = (INT)m_uiFlag & ~0x10;
+    MODIFY_FLAG(m_uiFlag, 0x40, 0x2);
+    if (TEST_FLAG(m_uiFlag, 0x10)) {
+        MODIFY_FLAG(m_uiFlag, 0, 0x10);
         m_pCard->m_seqControl.fgColor = 0;
     }
-    m_uiFlag |= 0x20020;
+    MODIFY_FLAG(m_uiFlag, 0x20020, 0);
 }
 void CBattleCard::preStatePronounce() {
     CB_LAYOUT* pLayout;
     m_iState = 6;
-    m_uiFlag |= 0x1;
+    MODIFY_FLAG(m_uiFlag, 0x1, 0);
     pLayout = &g_LayoutData[16];
     m_StartPos.set(pLayout->x, pLayout->y);
     m_fStartScale = pLayout->scale * 0.01f;
@@ -1532,9 +1532,9 @@ void CBattleCard::preStatePronounce() {
     m_iLayer = pLayout->layer;
     m_pCard->changeLayer(m_iLayer);
     if (m_iStock > 0) m_vRot.y = 3.1415927f;
-    m_uiFlag |= 0x2008;
-    if (m_uiFlag & 0x10) {
-        m_uiFlag = (INT)m_uiFlag & ~0x10;
+    MODIFY_FLAG(m_uiFlag, 0x2008, 0);
+    if (TEST_FLAG(m_uiFlag, 0x10)) {
+        MODIFY_FLAG(m_uiFlag, 0, 0x10);
         m_pCard->enableColorCtrl(FALSE);
     }
 }
@@ -1543,11 +1543,11 @@ void CBattleCard::statePronounce() {
     case 2:
         break;
     case 8:
-        m_uiFlag |= 0x2008;
+        MODIFY_FLAG(m_uiFlag, 0x2008, 0);
         m_tqTimer -= getFrameRate();
         if (m_tqTimer <= 0) {
             m_uiMode = 9;
-            m_uiFlag |= 0x4;
+            MODIFY_FLAG(m_uiFlag, 0x4, 0);
             m_tqTimer = 0;
             m_Pos = m_EndPos;
             m_vRot.w = m_fEndScale;
@@ -1561,7 +1561,7 @@ void CBattleCard::statePronounce() {
         }
         break;
     case 1: {
-        m_uiFlag |= 0x2008;
+        MODIFY_FLAG(m_uiFlag, 0x2008, 0);
         m_tqTimer -= getFrameRate();
         if (m_tqTimer <= 0) m_tqTimer = 0;
         INT dx = (m_EndPos.x - m_StartPos.x) * m_tqTimer / 400;
@@ -1572,7 +1572,7 @@ void CBattleCard::statePronounce() {
         m_Pos.x = m_EndPos.x - dx;
         if (m_iStock > 0) m_vRot.y = 3.1415927f - 3.1415927f * m_tqTimer / 400.0f;
         if (!isSet()) {
-            if (abs(dx) <= 64 && abs(dy) <= 64) m_uiFlag |= 0x2;
+            if (abs(dx) <= 64 && abs(dy) <= 64) MODIFY_FLAG(m_uiFlag, 0x2, 0);
         } else if (!m_tqTimer) {
             m_uiMode = 2;
             m_vRot.y = 0.0f;
@@ -1585,7 +1585,7 @@ void CBattleCard::setDiscard(INT inFlag) {
     m_uiMode = 20;
     if (inFlag) {
         m_uiOwner = 2;
-        m_uiFlag |= 0x20;
+        MODIFY_FLAG(m_uiFlag, 0x20, 0);
         destroy(0);
     } else {
         outHand();

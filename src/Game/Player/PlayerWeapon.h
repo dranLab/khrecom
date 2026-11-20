@@ -20,7 +20,7 @@ private:
     CCollAttack m_collAttack;  /* 0x1e0 */
     CCollMap* m_pCollMap;      /* 0x250 */
     INT m_iHit;                /* 0x254 */
-    INT m_uiFlag;              /* 0x258 (UINT in the original; signed masks match) */
+    UINT m_uiFlag;             /* 0x258 */
     UINT m_nHitEffWall;        /* 0x25c */
     FVECTOR m_vFreePos;        /* 0x260 */
     HANDLE m_hEnemyHandle;     /* 0x270 */

@@ -73,7 +73,7 @@ CPlayerWeapon::CPlayerWeapon(CTask* inParent, INT inID, INT inBone)
         m_nHitEffWall = 19;
         break;
     default:
-        m_uiFlag |= 4;
+        MODIFY_FLAG(m_uiFlag, 4, 0);
         addCoord(1, &m_pPlayer->Crd(m_iBoneID));
         m_pMove = new KH_AT("(106)") CMovement(this);
         m_nHitEffWall = 0;
@@ -84,7 +84,7 @@ CPlayerWeapon::CPlayerWeapon(CTask* inParent, INT inID, INT inBone)
     m_collAttack.off();
     m_pMove->setFlag(1, 0);
     if (CSceneInfo::isFieldScene()) {
-        m_uiFlag |= 0x40;
+        MODIFY_FLAG(m_uiFlag, 0x40, 0);
         m_pCollMap = m_pMove->getMapCollision();
         m_pCollMap->setKind(COLL_KIND_SHOT);
         m_pCollMap->setType(COLL_TYPE_POINT);
@@ -117,7 +117,7 @@ void CPlayerWeapon::updateAfter() {
 
     if (!m_uiAttackID) return;
 
-    if (m_uiFlag & 8) {
+    if (TEST_FLAG(m_uiFlag, 8)) {
         old = getPos();
         old.x = Movement::Approach(old.x, m_vFreePos.x, 0.1f, getFrameRateF());
         old.y = Movement::Approach(old.y, m_vFreePos.y, 0.1f, getFrameRateF());
@@ -129,7 +129,7 @@ void CPlayerWeapon::updateAfter() {
     m_collAttack.setStartPos(old);
     ofs = g_fWeaponTopOffset;
     m = getMatrixWep0();
-    if (m_uiFlag & 1) ofs.x = -1.2f;
+    if (TEST_FLAG(m_uiFlag, 1)) ofs.x = -1.2f;
 
     switch (m_uiAttackID) {
     case 115:
@@ -235,7 +235,7 @@ void CPlayerWeapon::updateAfter() {
     switch (m_iHit) {
     case 0:
         if (!m_pCollMap) return;
-        if (!(m_uiFlag & 2)) return;
+        if (!TEST_FLAG(m_uiFlag, 2)) return;
         setCollMapPos_toAttackID();
         if (m_pCollMap->collideRide(0) || m_pCollMap->collideMap()) {
             if (m_pCollMap->getDetectNormal()->y < 0.64278764f) {
@@ -252,13 +252,13 @@ void CPlayerWeapon::updateAfter() {
         return;
     case 1:
         pos = *m_collAttack.getDetectPos();
-        m_uiFlag &= ~2;
+        MODIFY_FLAG(m_uiFlag, 0, 2);
         m_hEnemyHandle = m_collAttack.getEnemyHandle();
         m_pPlayer->setStateSE(1, 0);
         break;
     case 2:
         pos = *m_collAttack.getDetectPos();
-        m_uiFlag &= ~2;
+        MODIFY_FLAG(m_uiFlag, 0, 2);
         m_hEnemyHandle = m_collAttack.getEnemyHandle();
         break;
     case 3:
@@ -268,7 +268,7 @@ void CPlayerWeapon::updateAfter() {
     case 4:
         break;
     }
-    if (m_uiFlag & 0x20) setDoubleHit(0, &pos);
+    if (TEST_FLAG(m_uiFlag, 0x20)) setDoubleHit(0, &pos);
     if (pAtkData->EFFECT == 12) {
         pos.y = m_pPlayer->getJumpStartPos().y;
         setEffect(PL::g_EffTbl_HitMark[13].pEffectName, PL::g_EffTbl_HitMark[13].iNo, &pos, 0, 0.0f);
@@ -276,7 +276,7 @@ void CPlayerWeapon::updateAfter() {
 }
 
 FMATRIX& CPlayerWeapon::getMatrixWep0() {
-    if (m_uiFlag & 4) return m_pPlayer->Crd(m_iBoneID).getWorldMatrix();
+    if (TEST_FLAG(m_uiFlag, 4)) return m_pPlayer->Crd(m_iBoneID).getWorldMatrix();
     return Crd(2).getWorldMatrix();
 }
 
@@ -305,7 +305,7 @@ void CPlayerWeapon::onAttack(INT inID, INT inAP, INT inKind, INT inAttr) {
         m_collAttack.setHitEffectParam(info->pEffectName, info->iNo, (ObjType::eObjType)getEntityType());
     }
     m_iHit = 0;
-    if (m_uiFlag & 0x40) m_uiFlag |= 2;
+    if (TEST_FLAG(m_uiFlag, 0x40)) MODIFY_FLAG(m_uiFlag, 2, 0);
 }
 
 void CPlayerWeapon::updateAttackID() {
@@ -323,16 +323,16 @@ void CPlayerWeapon::setCollAttackID(UINT inID) {
 void CPlayerWeapon::offAttack() {
     m_uiAttackID = 0;
     m_iHit = 0;
-    m_uiFlag &= ~2;
+    MODIFY_FLAG(m_uiFlag, 0, 2);
     m_collAttack.off();
     setFreeMode(0, 0, 0, 0);
-    m_uiFlag &= ~1;
-    m_uiFlag &= ~0x10;
-    m_uiFlag &= ~0x20;
+    MODIFY_FLAG(m_uiFlag, 0, 1);
+    MODIFY_FLAG(m_uiFlag, 0, 0x10);
+    MODIFY_FLAG(m_uiFlag, 0, 0x20);
 }
 
 void CPlayerWeapon::onWeapon(INT inEffect) {
-    if (m_uiFlag & 4) return;
+    if (TEST_FLAG(m_uiFlag, 4)) return;
     if (!isDispOFF()) return;
     setEntityFlag(0, 1);
     if (inEffect) {
@@ -345,17 +345,17 @@ void CPlayerWeapon::onWeapon(INT inEffect) {
 }
 
 void CPlayerWeapon::offWeapon() {
-    if (m_uiFlag & 4) return;
+    if (TEST_FLAG(m_uiFlag, 4)) return;
     setEntityFlag(1, 0);
 }
 
 void CPlayerWeapon::setWideAttack(INT inFlag) {
     if (!inFlag) {
-        m_uiFlag &= ~1;
+        MODIFY_FLAG(m_uiFlag, 0, 1);
         m_collAttack.setRadius(0.5f);
         m_collAttack.setShiftY(0.0f);
     } else {
-        m_uiFlag |= 1;
+        MODIFY_FLAG(m_uiFlag, 1, 0);
         m_collAttack.setRadius(1.0f);
         m_collAttack.setShiftY(0.0f);
     }
@@ -364,10 +364,10 @@ void CPlayerWeapon::setWideAttack(INT inFlag) {
 void CPlayerWeapon::setBackAttack(INT inFlag) {
     if (!inFlag) {
         m_collAttack.setBackAttack(0);
-        m_uiFlag &= ~0x10;
+        MODIFY_FLAG(m_uiFlag, 0, 0x10);
     } else {
         m_collAttack.setBackAttack(inFlag);
-        m_uiFlag |= 0x10;
+        MODIFY_FLAG(m_uiFlag, 0x10, 0);
     }
 }
 
@@ -402,7 +402,7 @@ void CPlayerWeapon::getEnemyPos(FVECTOR& outPos) {
 
 void CPlayerWeapon::setFreeMode(INT inFlag, INT inAnim, FVECTOR* inPos, FVECTOR* inRot) {
     if (inFlag) {
-        m_uiFlag |= 8;
+        MODIFY_FLAG(m_uiFlag, 8, 0);
         if (!inPos) inPos = &Crd(2).getWorldMatrix().v[3];
         m_vFreePos = *inPos;
         Crd(0).setParent(0);
@@ -411,8 +411,8 @@ void CPlayerWeapon::setFreeMode(INT inFlag, INT inAnim, FVECTOR* inPos, FVECTOR*
         setPos(m_vFreePos);
         if (inRot) setRot(*inRot);
         if (inAnim > 0) changeMotion(inAnim, 0, 0, 0, 0, 0);
-    } else if (m_uiFlag & 8) {
-        m_uiFlag &= ~8;
+    } else if (TEST_FLAG(m_uiFlag, 8)) {
+        MODIFY_FLAG(m_uiFlag, 0, 8);
         m_vFreePos.init();
         setPos(m_vFreePos);
         setRot(m_vFreePos);
@@ -427,7 +427,7 @@ void CPlayerWeapon::setDoubleHit(INT inFlag, const FVECTOR* inPos) {
     PATK_DATA* pAtkData;
 
     if (inFlag) {
-        m_uiFlag |= 0x20;
+        MODIFY_FLAG(m_uiFlag, 0x20, 0);
         m_uiDoubleAttackID = m_collAttack.getAttackID();
         m_collAttack.updateAttackID();
         return;
@@ -444,7 +444,7 @@ void CPlayerWeapon::setDoubleHit(INT inFlag, const FVECTOR* inPos) {
     param.vPos = *inPos;
     param.fMaxDist = 0.0f;
     param.vRot = g_pPlayer->getRot();
-    param.vRot.x = 1.5707964f;
+    param.vRot.x = LIMIT_PI(1.5707964f);
     param.fCollRadius = m_collAttack.getRadius();
     param.uiAttackID = m_uiDoubleAttackID;
     param.tqFadeTime = 1000;

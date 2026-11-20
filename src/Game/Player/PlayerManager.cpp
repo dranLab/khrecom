@@ -338,37 +338,37 @@ void CPlayerManager::init() {
     nScene = CSceneInfo::getCurrentSceneNum();
     switch (worldID) {
     case 1:
-        if (roomID != 0 && roomID != 99 && nScene != 11 && nScene != 14) m_uiFlag |= 0x80;
+        if (roomID != 0 && roomID != 99 && nScene != 11 && nScene != 14) MODIFY_FLAG(m_uiFlag, 0x80, 0);
         break;
     case 2:
-        if (nScene == 1050 || nScene == 1150) m_uiFlag |= 0x2000;
+        if (nScene == 1050 || nScene == 1150) MODIFY_FLAG(m_uiFlag, 0x2000, 0);
         break;
     case 4:
-        if (nScene == 1050 || nScene == 1150) m_uiFlag |= 0x10000;
+        if (nScene == 1050 || nScene == 1150) MODIFY_FLAG(m_uiFlag, 0x10000, 0);
         break;
     case 6:
-        if (roomID != 0 && roomID != 99) m_uiFlag |= 0x100;
+        if (roomID != 0 && roomID != 99) MODIFY_FLAG(m_uiFlag, 0x100, 0);
         break;
     case 8:
-        if (nScene == 1050 || nScene == 1150) m_uiFlag |= 0x4000;
+        if (nScene == 1050 || nScene == 1150) MODIFY_FLAG(m_uiFlag, 0x4000, 0);
         break;
     case 10:
-        m_uiFlag |= 0x200;
+        MODIFY_FLAG(m_uiFlag, 0x200, 0);
         break;
     case 12:
-        if (CGame::isRikuGame() && nScene == 1151) m_uiFlag |= 0x800;
+        if (CGame::isRikuGame() && nScene == 1151) MODIFY_FLAG(m_uiFlag, 0x800, 0);
         break;
     case 13:
-        if (CGame::isSoraGame() && nScene == 1053) m_uiFlag |= 0x8000;
+        if (CGame::isSoraGame() && nScene == 1053) MODIFY_FLAG(m_uiFlag, 0x8000, 0);
         break;
     KH_DEBUG(case 22:)
-        KH_DEBUG(if (nScene == 1025) m_uiFlag |= 0x8000;)
-        KH_DEBUG(if (nScene == 1016) m_uiFlag |= 0x2000;)
-        KH_DEBUG(if (CGame::isRikuGame() && nScene == 1023) m_uiFlag |= 0x800;)
+        KH_DEBUG(if (nScene == 1025) MODIFY_FLAG(m_uiFlag, 0x8000, 0);)
+        KH_DEBUG(if (nScene == 1016) MODIFY_FLAG(m_uiFlag, 0x2000, 0);)
+        KH_DEBUG(if (CGame::isRikuGame() && nScene == 1023) MODIFY_FLAG(m_uiFlag, 0x800, 0);)
         KH_DEBUG(break;)
     }
     if (CSceneInfo::isBattleScene() || CSceneInfo::isMinigameScene()) {
-        m_uiFlag |= 1;
+        MODIFY_FLAG(m_uiFlag, 1, 0);
         mallocBattleRsrcBuffer(TRUE);
         m_pRsrcCurrent = (BYTE*)_ref(g_pRsrcFirst);
         m_pRsrcEnd = (BYTE*)_ref(g_pRsrcFirst) + _ref(g_uiRsrcSizeTotal);
@@ -388,8 +388,8 @@ void CPlayerManager::init() {
 
 void CPlayerManager::main() {
     INT i;
-    if (m_uiFlag & 1) stateBattle();
-    if (m_uiFlag & 4) procPlayerDead();
+    if (TEST_FLAG(m_uiFlag, 1)) stateBattle();
+    if (TEST_FLAG(m_uiFlag, 4)) procPlayerDead();
     exeWind();
     m_tqTimer -= getFrameRate();
     KH_DEBUG(if (KH_DW(DebugWork::g_dw.player.iBlockInfo)) {)
@@ -459,7 +459,7 @@ namespace PLM {
 
 void CPlayerManager::procPlayerDead() {
     CPlayer* pPlayer;
-    if (m_uiFlag & 0x400) {
+    if (TEST_FLAG(m_uiFlag, 0x400)) {
         pPlayer = m_pPlayerEx;
     } else {
         pPlayer = m_pPlayer;
@@ -485,7 +485,7 @@ void CPlayerManager::procPlayerDead() {
         {
             CTask* pCB = CTaskMan::getSysTask(0x16);
             if ((pCB && _getEnchantKind(pCB) == 0x2E) || (dbgCheckUser(KKIKUCHI) && dbgButtonDown(USR_SYSTEM, 0x20, 1))) {
-                m_uiFlag |= 0x10;
+                MODIFY_FLAG(m_uiFlag, 0x10, 0);
                 CSound::setBGMVolume(CSound::getCurrentBGMHandle(), 0, 300);
             } else {
                 MODIFY_FLAG(m_uiFlag, 0, 0x10);
@@ -524,7 +524,7 @@ void CPlayerManager::procPlayerDead() {
         if (!CGame::isFadeDone()) break;
         CGame::reqWhiteFadeOut(100);
         m_iStep = 10;
-        if (m_uiFlag & 0x10) {
+        if (TEST_FLAG(m_uiFlag, 0x10)) {
             m_pCollMapCamera->off();
             m_pPathCamera->out();
             m_pPathCamera = NULL;
@@ -539,7 +539,7 @@ void CPlayerManager::procPlayerDead() {
             pPlayer->setDir(rot.y);
             m_pPathCamera->setLocal(FALSE);
             m_pPathCamera->setPos(((const CPlayer*)pPlayer)->getPos());
-            if (m_uiFlag & 8) {
+            if (TEST_FLAG(m_uiFlag, 8)) {
                 m_pPathCamera->init(g_szCamPDead002, TRUE, FALSE, 0xC0);
             } else {
                 m_pPathCamera->init(g_szCamPDead001, TRUE, FALSE, 0xC0);
@@ -556,7 +556,7 @@ void CPlayerManager::procPlayerDead() {
         CPlaySpeedCtrl::setPlaySpeed(1.0f);
         CSound::invalidateSE(0);
         CSceneEnv::setStop((ObjType::eObjBit)0);
-        if (m_uiFlag & 0x10) {
+        if (TEST_FLAG(m_uiFlag, 0x10)) {
             CGameWork::setFlag(1, 0x21, 0);
             CGameWork::setFlag(1, 6, 0);
             pPlayer->notifyDead(1);
@@ -593,7 +593,7 @@ void CPlayerManager::procPlayerDead() {
         CGameWork::setFlag(1, 6, 0);
         CGameWork::setFlag(1, 0xA, 0);
         CGameWork::setFlag(1, 0xB, 0);
-        if (m_uiFlag & 8) {
+        if (TEST_FLAG(m_uiFlag, 8)) {
             CGame::reqGameOver(0);
         } else {
             CGame::reqGameOver(1);
@@ -622,7 +622,7 @@ void CPlayerManager::calcFieldStartPos() {
         pos._ui[1] = CGameWork::getInt(0, 13);
         pos._ui[2] = CGameWork::getInt(0, 14);
         w.ul = CGameWork::getInt(0, 15);
-        pos.w = w.f * 57.295776f;
+        pos.w = RAD2DEG(w.f);
         CGameWork::setInt(0, 10, 0);
         return;
     }
@@ -785,14 +785,14 @@ void CPlayerManager::setReserveLoad() {
 UINT CPlayerManager::getRCData_toCard(UINT inID) {
     INT result = 0;
     switch (inID) {
-    case 49: result = isHalloweenTown() ? 44 : 28; break;
-    case 50: result = isHalloweenTown() ? 45 : 29; break;
+    case 49: result = TEST_FLAG(m_uiFlag, 0x100) ? 44 : 28; break;
+    case 50: result = TEST_FLAG(m_uiFlag, 0x100) ? 45 : 29; break;
     case 51: result = 30; break;
     case 53: result = 32; break;
     case 52: result = 31; break;
     case 54: result = 33; break;
     case 55: result = 34; break;
-    case 56: result = isHalloweenTown() ? 46 : 35; break;
+    case 56: result = TEST_FLAG(m_uiFlag, 0x100) ? 46 : 35; break;
     case 57: result = 36; break;
     case 35: result = 37; break;
     case 38: result = 40; break;
@@ -835,14 +835,14 @@ UINT CPlayerManager::getRCData_toSkill(UINT inID) {
     case 97: result = 9; break;
     case 100: result = 10; break;
     case 101: result = 11; break;
-    case 68: case 69: case 70: result = isHalloweenTown() ? 44 : 28; break;
-    case 71: case 72: case 73: result = isHalloweenTown() ? 45 : 29; break;
+    case 68: case 69: case 70: result = TEST_FLAG(m_uiFlag, 0x100) ? 44 : 28; break;
+    case 71: case 72: case 73: result = TEST_FLAG(m_uiFlag, 0x100) ? 45 : 29; break;
     case 75: case 76: result = 30; break;
     case 77: case 78: result = 32; break;
     case 79: case 80: result = 31; break;
     case 81: case 82: result = 33; break;
     case 83: case 84: result = 34; break;
-    case 98: case 99: result = isHalloweenTown() ? 46 : 35; break;
+    case 98: case 99: result = TEST_FLAG(m_uiFlag, 0x100) ? 46 : 35; break;
     case 85: case 86: result = 36; break;
     case 52: case 53: result = 37; break;
     case 54: case 55: result = 40; break;
@@ -895,17 +895,17 @@ UINT CPlayerManager::getRCID_toRCData(UINT inID) {
     case 9: result = 1089; break;
     case 10: result = 1092; break;
     case 11: result = 1093; break;
-    case 28: result = isHalloweenTown() ? 451 : 401; break;
-    case 29: result = isHalloweenTown() ? 452 : 402; break;
+    case 28: result = TEST_FLAG(m_uiFlag, 0x100) ? 451 : 401; break;
+    case 29: result = TEST_FLAG(m_uiFlag, 0x100) ? 452 : 402; break;
     case 30: result = 403; break;
     case 31: result = 404; break;
     case 32: result = 405; break;
     case 33: result = 406; break;
     case 34: result = 407; break;
     case 36: result = 409; break;
-    case 44: result = isHalloweenTown() ? 451 : 401; break;
-    case 45: result = isHalloweenTown() ? 452 : 402; break;
-    case 35: case 46: result = isHalloweenTown() ? 458 : 408; break;
+    case 44: result = TEST_FLAG(m_uiFlag, 0x100) ? 451 : 401; break;
+    case 45: result = TEST_FLAG(m_uiFlag, 0x100) ? 452 : 402; break;
+    case 35: case 46: result = TEST_FLAG(m_uiFlag, 0x100) ? 458 : 408; break;
     case 37: result = 301; break;
     case 38: result = 305; break;
     case 39: result = 303; break;
@@ -1267,12 +1267,12 @@ void CPlayerManager::notifyPlayerDead(INT inFlag) {
     if (inFlag) {
         m_iStep = 7;
         m_tqTimer = 50;
-        m_uiFlag |= 4;
+        MODIFY_FLAG(m_uiFlag, 4, 0);
         CGameWork::setInt(1, 0xE2, -1);
         MODIFY_FLAG(m_uiFlag, 0, 8);
-        if (!g_pPlayer->isConditionFlag(0x20000)) m_uiFlag |= 8;
+        if (!g_pPlayer->isConditionFlag(0x20000)) MODIFY_FLAG(m_uiFlag, 8, 0);
         MODIFY_FLAG(m_uiFlag, 0, 0x400);
-        if (g_pPlayer == m_pPlayerEx) m_uiFlag |= 0x400;
+        if (g_pPlayer == m_pPlayerEx) MODIFY_FLAG(m_uiFlag, 0x400, 0);
     } else {
         MODIFY_FLAG(m_uiFlag, 0, 4);
     }
@@ -1356,10 +1356,10 @@ void CPlayerManager::notifyFriend(Friend::CFriend* inFriend, INT inFlag, INT inE
     if (inFlag) {
         if (!inEx) {
             m_pFriend = inFriend;
-            m_uiFlag |= 2;
+            MODIFY_FLAG(m_uiFlag, 2, 0);
         } else {
             m_pFriendEx = inFriend;
-            m_uiFlag |= 0x40;
+            MODIFY_FLAG(m_uiFlag, 0x40, 0);
         }
     } else if (!inEx) {
         if (m_pFriend == inFriend) {
@@ -1496,7 +1496,7 @@ CEntity* CPlayerManager::createSummon(UINT inID, CTask* inParent) {
 void CPlayerManager::notifySummon(Summon::CSummon* inSummon, INT inFlag) {
     if (inFlag) {
         m_pSummon = inSummon;
-        m_uiFlag |= 0x20;
+        MODIFY_FLAG(m_uiFlag, 0x20, 0);
     } else if (m_pSummon == inSummon) {
         if (m_pSummon->getRCID()) setUseRsrcBlockRCID(m_pSummon->getRCID(), 0);
         m_pSummon = NULL;
@@ -1536,7 +1536,7 @@ void CPlayerManager::enableWind(INT inSet) {
     if (!inSet) {
         MODIFY_FLAG(m_uiFlag, 0, 0x1000);
     } else {
-        m_uiFlag |= 0x1000;
+        MODIFY_FLAG(m_uiFlag, 0x1000, 0);
     }
     m_vWind.init();
 }
@@ -1552,7 +1552,7 @@ void CPlayerManager::exeWind() {
 }
 
 void CPlayerManager::setWind(FVECTOR* inVel) {
-    m_uiFlag |= 0x1000;
+    MODIFY_FLAG(m_uiFlag, 0x1000, 0);
     m_vWind = *inVel;
 }
 

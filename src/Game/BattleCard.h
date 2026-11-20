@@ -82,7 +82,7 @@ private:
 public:
     UINT getMode() { return m_uiMode; }
     INT getLayer() { return m_iLayer; }
-    INT isDisp() { return m_uiFlag & 0x1; }
+    INT isDisp() { return TEST_FLAG(m_uiFlag, 0x1); }
     void testDisp();
     void setPlayCard();
     void setPlayStock(INT inCount);
@@ -91,9 +91,9 @@ public:
     void setRefrect();
     void setBreak(INT inFlag);
     void destroy(INT inFlag);
-    INT isSet() { return m_uiFlag & 0x2; }
+    INT isSet() { return TEST_FLAG(m_uiFlag, 0x2); }
     void setStock(UINT inPri);
-    INT isNowStock() { return m_uiFlag & 0x4; }
+    INT isNowStock() { return TEST_FLAG(m_uiFlag, 0x4); }
     void exeStock();
     void setEnchant();
     void setHand(const CARD& inData, INT inNum, INT inMax, INT inMode);
@@ -110,27 +110,27 @@ public:
     void outHand();
     void updateReload(INT inNum);
     void resetHand(INT inNum, INT inMax);
-    BOOL isReloadNG() { return m_uiFlag & 0x20; }
-    void setReloadNG() { m_uiFlag |= 0x20; }
-    void resetReloadNG() { m_uiFlag = (INT)m_uiFlag & ~0x20; } // MATCH: li -33 (the original's weak copy and CardRevolver exeAddCard)
-    BOOL isNowPlaying() { return m_uiFlag & 0x40; }
-    BOOL isNowReloadNG() { return m_uiFlag & 0x60; }
-    INT isDModeNG() { return m_uiFlag & 0x8000; }
-    // MATCH: masks in an `unsigned int flag` local (the callers' ref locals list it): the constant gets its own
-    // pseudo, which loop.c hoists (CardRevolver exeWait, dropPlutoMarkCard); resetPlutoON keeps the plain form
-    BOOL isPlutoON() { unsigned int flag = 0x40000; return m_uiFlag & flag; }
-    void setPlutoON() { m_uiFlag |= 0x40000; }
-    void resetPlutoON() { m_uiFlag &= ~0x40000; }
-    BOOL isPlayNG() { unsigned int flag = 0x80000; return m_uiFlag & flag; }
-    void setPlayNG() { m_uiFlag |= 0x80000; }
-    void resetPlayNG() { m_uiFlag &= ~0x80000; }
-    BOOL isReloadSet() { unsigned int flag = 0x80000000; return m_uiFlag & flag; }
-    void setReloadSet() { unsigned int flag = 0x80000000; m_uiFlag |= flag; }
-    void resetReloadSet() { unsigned int flag = 0x80000000; m_uiFlag &= ~flag; }
-    void setStartIn() { m_uiFlag |= 0x100000; }
-    BOOL isFolderON() { unsigned int flag = 0x40000000; return m_uiFlag & flag; }
-    void setFolderON() { m_uiFlag |= 0x40000000; }
-    BOOL isDuelStock() { unsigned int flag = 0x200000; return m_uiFlag & flag; }
+    BOOL isReloadNG() { return TEST_FLAG(m_uiFlag, 0x20); }
+    void setReloadNG() { MODIFY_FLAG(m_uiFlag, 0x20, 0); }
+    void resetReloadNG() { MODIFY_FLAG(m_uiFlag, 0, 0x20); }
+    BOOL isNowPlaying() { return TEST_FLAG(m_uiFlag, 0x40); }
+    BOOL isNowReloadNG() { return TEST_FLAG(m_uiFlag, 0x60); }
+    INT isDModeNG() { return TEST_FLAG(m_uiFlag, 0x8000); }
+    // Flag tests and sets: Com.h's TEST_FLAG/MODIFY_FLAG (the ref's `unsigned int flag` locals of the callers are
+    // TEST_FLAG's parameter: the loaded m_uiFlag, on Com.h:127)
+    BOOL isPlutoON() { return TEST_FLAG(m_uiFlag, 0x40000); }
+    void setPlutoON() { MODIFY_FLAG(m_uiFlag, 0x40000, 0); }
+    void resetPlutoON() { MODIFY_FLAG(m_uiFlag, 0, 0x40000); }
+    BOOL isPlayNG() { return TEST_FLAG(m_uiFlag, 0x80000); }
+    void setPlayNG() { MODIFY_FLAG(m_uiFlag, 0x80000, 0); }
+    void resetPlayNG() { MODIFY_FLAG(m_uiFlag, 0, 0x80000); }
+    BOOL isReloadSet() { return TEST_FLAG(m_uiFlag, 0x80000000); }
+    void setReloadSet() { MODIFY_FLAG(m_uiFlag, 0x80000000, 0); }
+    void resetReloadSet() { MODIFY_FLAG(m_uiFlag, 0, 0x80000000); }
+    void setStartIn() { MODIFY_FLAG(m_uiFlag, 0x100000, 0); }
+    BOOL isFolderON() { return TEST_FLAG(m_uiFlag, 0x40000000); }
+    void setFolderON() { MODIFY_FLAG(m_uiFlag, 0x40000000, 0); }
+    BOOL isDuelStock() { return TEST_FLAG(m_uiFlag, 0x200000); }
     CCardRevolver* getRevolver() const { return m_pRevolver; }
     INT getCardKind() const { return m_cardData.m_nKind; }
     INT getCardCategory() const { return m_cardData.m_nCategory1; }
@@ -144,8 +144,8 @@ public:
     void setNumberBreak(INT inNum);
     void updateNumberEffect();
     void setDuel(INT inMode);
-    void setFlagDuelPlay() { m_uiFlag |= 0x10000; }
-    INT isFlagDuelPlay() { unsigned int flag = 0x10000; return m_uiFlag & flag; }
+    void setFlagDuelPlay() { MODIFY_FLAG(m_uiFlag, 0x10000, 0); }
+    INT isFlagDuelPlay() { return TEST_FLAG(m_uiFlag, 0x10000); }
     void setDuelRefrect();
     void setDuelStock(UINT inPri);
     void setPlayDuelStock(INT inCount);
@@ -154,8 +154,8 @@ public:
     void setSnatch(HANDLE inHandle);
     void resetSnatch();
     void setPronounce(UINT inPri);
-    void setFlagPronouncePlay() { m_uiFlag |= 0x20000; }
-    INT isFlagPronouncePlay() { unsigned int flag = 0x20000; return m_uiFlag & flag; }
+    void setFlagPronouncePlay() { MODIFY_FLAG(m_uiFlag, 0x20000, 0); }
+    INT isFlagPronouncePlay() { return TEST_FLAG(m_uiFlag, 0x20000); }
     void setPlayPronounce();
     void setDiscard(INT inFlag);
 };
