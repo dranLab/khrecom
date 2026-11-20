@@ -1555,7 +1555,7 @@ HANDLE CEntity::setBadStatusEffect(const CHAR* inEffectName, INT inBadStatus, FL
     ApplyMatrix(pos, *(FMATRIX*)((BYTE*)&Crd(other->BadStatusPos.iBoneIndex) + 0x90), pos);
     HANDLE handle = setEffect(inEffectName, inBadStatus, &pos, NULL, 0.0f);
     CEffect* effect = CEffectMan::getEffect(handle);
-    if (effect) effect->setScale(other->fBadStatusScale, other->fBadStatusScale, other->fBadStatusScale);
+    if (effect) effect->scale().set(other->fBadStatusScale, other->fBadStatusScale, other->fBadStatusScale);
     return handle;
 }
 HANDLE CEntity::setRecoverEffect(const CHAR* inName, INT inNo) {

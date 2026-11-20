@@ -825,7 +825,7 @@ void CPrize::attachCardEffect_() {
     pos.init();
     m_hEffectHandle = attachEffect("rec_card_work", 0, &Crd(0), &pos, NULL, 0.0f);
     CEffect* effect = CEffectMan::getEffect(m_hEffectHandle);
-    if (effect) effect->setScale(5.0f, 5.0f, 5.0f);
+    if (effect) effect->scale().set(5.0f, 5.0f, 5.0f);
 }
 
 void CPrize::playBoundSE_() {

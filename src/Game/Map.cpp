@@ -695,7 +695,7 @@ void CMap::_exclusiveSetup(BOOL bUseMapUnit) {
                 if (pEff) {
                     pEff->setDrawFirst(priTbl[i]);
                     if (m_nRsrcGrpID == 0x979FA) {
-                        pEff->setScale(2.0f, 2.0f, 2.0f);
+                        pEff->scale().set(2.0f, 2.0f, 2.0f);
                     }
                 }
             }

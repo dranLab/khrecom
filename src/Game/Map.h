@@ -1,9 +1,8 @@
-// PARTIAL: added for Game/MapUnitTable
 #ifndef GAME_MAP_H_STRUCTS
 #define GAME_MAP_H_STRUCTS
 
 #include "khtypes.h"
-#include "System/Vector.h" // PARTIAL: added for System/Graphic/LightUnit
+#include "System/Coord.h" /* FVECTOR, IVECTOR: the structs' members */
 
 union ISVECTOR {
     short int v[4];
@@ -132,7 +131,6 @@ public:
     INT getGridID() { return m_nGridID; }
     void setGridID(INT nInID) { m_nGridID = nInID; }
     INT m_nGridID; /* 0x120 */
-    INT _pad[3];   /* PARTIAL: the original CModel is 16-byte aligned (size 0x130) */
 };
 
 class CMap : public CTask {

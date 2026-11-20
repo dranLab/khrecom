@@ -1589,7 +1589,7 @@ void CPlayer::exeDuel() {
             m_iSubState = 9004;
             fadeEffect(m_hEffCast, 1);
             setPlayerFlag(0, 0x10000);
-            m_pMarker->setMode(1);
+            m_pMarker->changeMode(1);
             m_pMarker->chkLockon(m_hTarget);
             m_hLockon = m_hTarget;
             m_pMarker->holdTarget(8);

@@ -1336,7 +1336,7 @@ void CPlayerSora::exeStockSkill() {
             m_hEffAttack[0] = attachEffect("limit4", 2, &Crd(m_iBoneWeapon), &pos, NULL, 0.0f);
             effect = CEffectMan::getEffect(m_hEffAttack[0]);
             if (effect) {
-                effect->setScale(0.0f, 0.0f, 0.0f);
+                effect->scale().set(0.0f, 0.0f, 0.0f);
             }
             if (m_hMark > 0) {
                 m_pCam->changeNowPlayer(getHandle(), m_hMark);
@@ -1427,13 +1427,13 @@ void CPlayerSora::exeStockSkill() {
                 effect = CEffectMan::getEffect(m_hEffAttack[0]);
                 if (effect) {
                     scale = frame / 20.0f * 0.5f;
-                    effect->setScale(scale, scale, scale);
+                    effect->scale().set(scale, scale, scale);
                 }
             } else {
                 effect = CEffectMan::getEffect(m_hEffAttack[0]);
                 if (effect) {
                     scale = (frame - 20.0f) / 100.0f * 1.5f + 0.5f;
-                    effect->setScale(scale, scale, scale);
+                    effect->scale().set(scale, scale, scale);
                 }
             }
             FLOAT speed = 0.0f;
@@ -2221,7 +2221,7 @@ void CPlayerSora::exeStockSkill() {
             if (effect) {
                 scale = (frame - m_pAtkData->COLL_START_FRAME) * 0.0625f;
                 if (scale > 1.0f) scale = 1.0f;
-                effect->setScale(scale, scale, scale);
+                effect->scale().set(scale, scale, scale);
             }
         }
         if (frame >= m_pAtkData->TRG_FRAME) {
@@ -2264,7 +2264,7 @@ void CPlayerSora::exeStockSkill() {
                 m_bNextTrg = FALSE;
             }
             scale = (16.0f - frame) * 0.0625f;
-            effect->setScale(scale, scale, scale);
+            effect->scale().set(scale, scale, scale);
             break;
         }
         fadeEffAttack(0);

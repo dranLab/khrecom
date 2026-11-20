@@ -1178,7 +1178,7 @@ void CBattleEnemy::stateDuel() {
                 if (!isFly()) m_hSpotLight[1] = setEffect(BattleEnemy::DuelEffectName, 3, &getPos(), NULL, 0.0f);
                 for (INT i = 0; i < 2; i++) {
                     CEffect* effect = CEffectMan::getEffect(m_hSpotLight[i]);
-                    if (effect) effect->setScale(scale, scale, scale);
+                    if (effect) effect->scale().set(scale, scale, scale);
                 }
             }
             m_iSysStep++;
@@ -3604,8 +3604,8 @@ void CBattleEnemy::updateSpotLight_() {
     FVECTOR pos = getPos();
     pos.w = 1.0f;
     m.setTrans(pos);
-    effect->getCoords()->Crd(0).m_Local = m;
-    effect->getCoords()->Crd(0).touch();
+    effect->Crd(0).m_Local = m;
+    effect->Crd(0).touch();
 }
 BOOL CBattleEnemy::canCreateEnemyCard_() {
     if (CGame::isRikuGame()) return FALSE;
