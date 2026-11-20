@@ -66,7 +66,7 @@ namespace Heartsoldier {
 static CHAR* IdlingMotion = "e104_001";
 static CHAR* MoveMotion = "e104_002";
 static CHAR* AttackMotion = "e104_050";
-static FVECTOR g_vDeadDemoPlayerPos = _deadDemoPlayerPos(-0.7853982f);
+static FVECTOR g_vDeadDemoPlayerPos = _deadDemoPlayerPos(DEG2RAD(-45.0f));
 }
 
 CEnemyHeartsoldier::CEnemyHeartsoldier(CTask* inParent) : CHeartless(inParent, 0, 0) {}
@@ -111,7 +111,7 @@ void CEnemyHeartsoldier::beginStateAttack1() {
 }
 
 void CEnemyHeartsoldier::stateAttack1() {
-    turnToPlayerY(0.06981317f);
+    turnToPlayerY(DEG2RAD(4.0f));
     if (getMotionCurrentTime() >= 1900) {
         m_pMove->calcVelocityXZ(0.025f);
     }

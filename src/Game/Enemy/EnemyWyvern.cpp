@@ -165,7 +165,7 @@ void CEnemyWyvern::stateAttack1() {
     FVECTOR vPos;
     switch (m_iStep) {
     case 0:
-        turnToPlayerY(0.08726646f);
+        turnToPlayerY(DEG2RAD(5.0f));
         if (isMotionEnd()) {
             changeMotionFileName(Wyvern::MoveLoopMotion, 0, FALSE, -1, 0, 0);
             m_iStep++;
@@ -174,7 +174,7 @@ void CEnemyWyvern::stateAttack1() {
     case 1:
         getPlayerPosition(vPos);
         vPos.y += 0.5f;
-        m_pMove->turnToTarget(vPos, 0.17453292f);
+        m_pMove->turnToTarget(vPos, DEG2RAD(10.0f));
         m_pMove->calcVelocity(0.3f);
         if (calcDistanceXZSq(vPos) <= 1.0f) {
             m_tqAtkTimer = 500;
@@ -191,7 +191,7 @@ void CEnemyWyvern::stateAttack1() {
         }
         m_pMove->calcVelocity(0.075f);
     case 3:
-        turnToPlayerY(0.08726646f);
+        turnToPlayerY(DEG2RAD(5.0f));
         if (isMotionEnd()) {
             endCardBattle(NULL, 6000);
         }
@@ -210,7 +210,7 @@ void CEnemyWyvern::stateAttack2() {
     FVECTOR vPos;
     switch (m_iStep) {
     case 0:
-        turnToPlayerY(0.17453292f);
+        turnToPlayerY(DEG2RAD(10.0f));
         if (isMotionEnd()) {
             changeMotionFileName(Wyvern::RushAttackLoopMotion, 0, FALSE, -1, 0, 0);
             setTimer(750);

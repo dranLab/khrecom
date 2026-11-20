@@ -87,7 +87,7 @@ void CEnemyBarrelspider::beginStateAttack2() {
 void CEnemyBarrelspider::stateAttack2() {
     switch (m_iStep) {
     case 0:
-        turnToPlayerY(0.17453292f);
+        turnToPlayerY(DEG2RAD(10.0f));
         if (getMotionCurrentTime() >= 1750) m_iStep = 1;
     case 1:
         if (isMotionEnd()) {
@@ -97,7 +97,7 @@ void CEnemyBarrelspider::stateAttack2() {
         }
         break;
     case 2:
-        turnToPlayerY(0.17453292f);
+        turnToPlayerY(DEG2RAD(10.0f));
         m_pMove->calcVelocityXZ(m_fSpeed * 3.0f);
         if (isHitAttack()) {
             changeMotionFileName(Barrelspider::BarrelMotion, 0, FALSE, -1, 0, 0);

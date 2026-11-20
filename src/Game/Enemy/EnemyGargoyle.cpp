@@ -61,7 +61,7 @@ void CEnemyGargoyle::beginStateAttack1() {
 }
 
 void CEnemyGargoyle::stateAttack1() {
-    turnToPlayerY(0.17453292f);
+    turnToPlayerY(DEG2RAD(10.0f));
     if (isMotionEnd()) {
         endCardBattle(NULL, 6000);
     }
@@ -81,7 +81,7 @@ void CEnemyGargoyle::stateAttack2() {
     };
 
     if (m_iStep == 0) {
-        turnToPlayerY(0.17453292f);
+        turnToPlayerY(DEG2RAD(10.0f));
         if (getMotionCurrentTime() >= 3150) {
             BULLET_PARAM param;
             FVECTOR pos;

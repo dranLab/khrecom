@@ -48,7 +48,7 @@ void ScaleVector(FVECTOR& v0, const FVECTOR& v1, FLOAT f);
 template <class T> static inline T& _ref(T& v) { return v; }
 
 #define ASSERT(e) KH_DEBUG(if (!(e)) AssertApp(__FILE__, __LINE__, #e, 0))
-#define DEG2RAD 0.017453292f
+
 
 namespace Heartless {
 static CHAR* SpeedParamName = "Speed";
@@ -172,7 +172,7 @@ void CHeartless::commonMove() {
         }
         if (m_pMove->getCollisionFlag() & 0xA) {
             if (m_iCount <= 0) {
-                FLOAT rot = Math3D::LimitPI(m_pMove->getRot().y + 3.1415927f);
+                FLOAT rot = Math3D::LimitPI(m_pMove->getRot().y + DEG2RAD(180.0f));
                 FLOAT len = m_fRandMax * 2.0f + rndArea(-m_fRandMax, m_fRandMax);
                 m_vAimPos.x = len * sinf(rot);
                 m_vAimPos.y = 0.0f;
@@ -203,7 +203,7 @@ void CHeartless::commonMove() {
                 changeIdlingState_();
                 break;
             }
-            m_pMove->turnToTargetY(pos, m_fHomingDeg * DEG2RAD);
+            m_pMove->turnToTargetY(pos, DEG2RAD(m_fHomingDeg));
             m_pMove->calcVelocityXZ(m_fSpeed);
             break;
         }
@@ -319,7 +319,7 @@ void CHeartless::commonFly() {
             changeIdlingState_();
             break;
         }
-        m_pMove->turnToTarget(m_vAimPos, m_fHomingDeg * DEG2RAD);
+        m_pMove->turnToTarget(m_vAimPos, DEG2RAD(m_fHomingDeg));
         m_pMove->calcVelocity(m_fSpeed);
         break;
     case 3:
@@ -385,7 +385,7 @@ void CHeartless::commonFlyEnd() {
 }
 
 void CHeartless::randAimPos(FVECTOR& outPos, FLOAT inRange) {
-    FLOAT rot = Math3D::LimitPI(RND::genrand_real1() * 360.0f * DEG2RAD);
+    FLOAT rot = Math3D::LimitPI(DEG2RAD(RND::genrand_real1() * 360.0f));
     FLOAT len = inRange * 2.0f + rndArea(-inRange, inRange);
     outPos.x = len * sinf(rot);
     outPos.y = 0.0f;
@@ -393,7 +393,7 @@ void CHeartless::randAimPos(FVECTOR& outPos, FLOAT inRange) {
 }
 
 void CHeartless::randAimPosForFly() {
-    FLOAT rot = Math3D::LimitPI(RND::genrand_real1() * 360.0f * DEG2RAD);
+    FLOAT rot = Math3D::LimitPI(DEG2RAD(RND::genrand_real1() * 360.0f));
     FLOAT len = rndArea(1.0f, 4.0f);
     m_vAimPos = getPlayerPos(FALSE);
     m_vAimPos.x += len * sinf(rot);
@@ -415,7 +415,7 @@ void CHeartless::computeRotMoveVelocity(FVECTOR& outVel, FLOAT inRot) {
         return;
     }
     FLOAT dir = g_pPlayer->calcDirection(this);
-    FLOAT newDir = Math3D::LimitPI(dir + inRot * DEG2RAD);
+    FLOAT newDir = Math3D::LimitPI(dir + DEG2RAD(inRot));
     FLOAT dist = calcDistanceXZ(g_pPlayer);
     FVECTOR v1;
     FVECTOR v2;

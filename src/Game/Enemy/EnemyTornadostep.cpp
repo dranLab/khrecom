@@ -103,7 +103,7 @@ void CEnemyTornadostep::beginStateAttack1() {
 }
 
 void CEnemyTornadostep::stateAttack1() {
-    turnToPlayerY(0.17453292f);
+    turnToPlayerY(DEG2RAD(10.0f));
     if (isMotionEnd()) {
         endCardBattle(NULL, 6000);
     }
@@ -121,7 +121,7 @@ void CEnemyTornadostep::beginStateAttack2() {
 
 void CEnemyTornadostep::stateAttack2() {
     if (m_iStep == 0) {
-        turnToPlayerY(0.17453292f);
+        turnToPlayerY(DEG2RAD(10.0f));
         if (getMotionCurrentTime() >= 500) {
             m_iStep++;
         }

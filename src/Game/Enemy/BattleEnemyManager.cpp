@@ -40,7 +40,7 @@ inline void _emptyStringPlaceholder0() {
 #define CLASS_TYPE_CBATTLE_ENEMY 0x1004
 #define CLASS_TYPE_CPRIZE 0x1008
 #define OBJ_GROUP_MAX 16U
-#define DEG2RAD 0.017453292f
+
 template <class T> static inline T& _ref(T& v) { return v; }
 
 #include "Game/Player/Player.h"
@@ -478,7 +478,7 @@ CEntity* CBattleEnemyManager::createPremiumPrize(const FVECTOR& inPos, INT inEne
     param.PrizeKind = 0xd6;
     param.uiPrizeFlag = 0;
     param.iNumber = 0;
-    param.vRot.set((-70.0f - RND::genrand_real1() * 10.0f) * DEG2RAD, RND::genrand_real1() * 360.0f * DEG2RAD, 0.0f);
+    param.vRot.set(DEG2RAD(-70.0f - RND::genrand_real1() * 10.0f), DEG2RAD(RND::genrand_real1() * 360.0f), 0.0f);
     Math3D::LimitPIVector(param.vRot);
     return CEntityFactory::getInstance()->createPrize(param, NULL);
 }
@@ -502,7 +502,7 @@ CEntity* CBattleEnemyManager::createRoulettePrize(const FVECTOR& inPos) {
     param.PrizeKind = 0xd7;
     param.uiPrizeFlag = 0;
     param.iNumber = 0;
-    param.vRot.set((-70.0f - RND::genrand_real1() * 10.0f) * DEG2RAD, RND::genrand_real1() * 360.0f * DEG2RAD, 0.0f);
+    param.vRot.set(DEG2RAD(-70.0f - RND::genrand_real1() * 10.0f), DEG2RAD(RND::genrand_real1() * 360.0f), 0.0f);
     Math3D::LimitPIVector(param.vRot);
     return CEntityFactory::getInstance()->createPrize(param, NULL);
 }

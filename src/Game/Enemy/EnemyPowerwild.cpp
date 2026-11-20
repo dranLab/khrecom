@@ -86,7 +86,7 @@ void CEnemyPowerwild::beginStateAttack2() {
 void CEnemyPowerwild::stateAttack2() {
     switch (m_iStep) {
     case 0:
-        turnToPlayerY(0.17453292f);
+        turnToPlayerY(DEG2RAD(10.0f));
         if (isMotionEnd()) {
             if (!isBind() && RND::genrand_int31() % 10 == 0) {
                 changeMotionFileName(Powerwild::JumpStartMotion, 0, FALSE, -1, 0, 0);

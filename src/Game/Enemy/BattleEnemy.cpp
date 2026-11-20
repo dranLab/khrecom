@@ -1634,7 +1634,7 @@ void CBattleEnemy::stateTornado() {
             m_iSysStep++;
             break;
         }
-        getRot().y += 0.34906584f;
+        getRot().y += DEG2RAD(20.0f);
         getRot().y = Math3D::LimitPI(getRot().y);
         FVECTOR pos = tornado->getPos();
         FLOAT r = RND::genrand_real1();

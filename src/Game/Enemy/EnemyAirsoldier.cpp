@@ -66,7 +66,7 @@ void CEnemyAirsoldier::stateAttack1() {
     switch (m_iStep) {
     case 0:
         if (calcDistanceXZSq(g_pPlayer) > 1.0f) {
-            turnToPlayerY(0.17453292f);
+            turnToPlayerY(DEG2RAD(10.0f));
             m_pMove->calcVelocityXZ(0.025f);
         }
         if (getMotionCurrentTime() >= 1600) {
@@ -94,7 +94,7 @@ void CEnemyAirsoldier::beginStateAttack2() {
 void CEnemyAirsoldier::stateAttack2() {
     switch (m_iStep) {
     case 0:
-        turnToPlayerY(0.17453292f);
+        turnToPlayerY(DEG2RAD(10.0f));
         m_pMove->calcVelocityXZ(0.05f);
         if (getMotionCurrentTime() >= 1500) {
             m_iStep++;

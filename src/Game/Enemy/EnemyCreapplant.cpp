@@ -155,7 +155,7 @@ void CEnemyCreapplant::stateAttack1() {
         {NULL, 0, -1, 0}, {"m_ex750", 6, -1, 0}, {"m_ex750", 7, -1, 0}, {"m_ex750", 5, -1, 0}};
     static const FVECTOR g_vOffset = {{0.0f, 0.5f, 1.31f, 1.0f}};
     if (m_iStep == 0) {
-        turnToPlayerY(0.06981317f);
+        turnToPlayerY(DEG2RAD(4.0f));
         if (getMotionCurrentTime() >= 2750) {
             BULLET_PARAM param;
             param.init(1, 3);
@@ -168,9 +168,9 @@ void CEnemyCreapplant::stateAttack1() {
             ApplyMatrix(param.vPos, Crd(0).getWorldMatrix(), g_vOffset);
             param.vRot.set(0.0f, getRot().y, 0.0f);
             CEntityFactory::getInstance()->createBullet(param, this);
-            param.vRot.set(0.0f, Math3D::LimitPI(getRot().y + 0.34906584f), 0.0f);
+            param.vRot.set(0.0f, Math3D::LimitPI(getRot().y + DEG2RAD(20.0f)), 0.0f);
             CEntityFactory::getInstance()->createBullet(param, this);
-            param.vRot.set(0.0f, Math3D::LimitPI(getRot().y - 0.34906584f), 0.0f);
+            param.vRot.set(0.0f, Math3D::LimitPI(getRot().y - DEG2RAD(20.0f)), 0.0f);
             CEntityFactory::getInstance()->createBullet(param, this);
             m_iStep++;
         }
@@ -190,7 +190,7 @@ void CEnemyCreapplant::beginStateAttack2() {
 #line 275
 void CEnemyCreapplant::stateAttack2() {
     if (m_iStep == 0) {
-        turnToPlayerY(0.06981317f);
+        turnToPlayerY(DEG2RAD(4.0f));
         if (getMotionCurrentTime() >= 5000) {
             CRootNeedle* pNeedle;
             pNeedle = new KH_AT("(284)") CRootNeedle(this);

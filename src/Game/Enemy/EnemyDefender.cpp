@@ -62,7 +62,7 @@ void CEnemyDefender::beginStateAttack1() {
 
 void CEnemyDefender::stateAttack1() {
     if (m_iStep == 0) {
-        turnToPlayerY(0.17453292f);
+        turnToPlayerY(DEG2RAD(10.0f));
         if (getMotionCurrentTime() >= 500) {
             m_iStep++;
         }
@@ -89,14 +89,14 @@ void CEnemyDefender::stateAttack2() {
 
     switch (m_iStep) {
     case 0:
-        turnToPlayerY(0.17453292f);
+        turnToPlayerY(DEG2RAD(10.0f));
         if (isMotionEnd()) {
             changeMotionFileName(Defender::Figa2Motion, 0, FALSE, -1, 0, 0);
             m_iStep = 1;
         }
         break;
     case 1:
-        turnToPlayerY(0.17453292f);
+        turnToPlayerY(DEG2RAD(10.0f));
         if (getMotionCurrentTime() >= 150) {
             BULLET_PARAM param;
             FVECTOR pos;

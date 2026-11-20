@@ -62,14 +62,14 @@ void CEnemyBouncywild::stateAttack1() {
 
     switch (m_iStep) {
     case 0:
-        turnToPlayerY(0.17453292f);
+        turnToPlayerY(DEG2RAD(10.0f));
         if (isMotionEnd()) {
             changeMotionFileName(Bouncywild::Pachinko2Motion, 0, FALSE, -1, 0, 0);
             m_iStep++;
         }
         break;
     case 1:
-        turnToPlayerY(0.17453292f);
+        turnToPlayerY(DEG2RAD(10.0f));
         if (isMotionEnd()) {
             changeMotionFileName(Bouncywild::Pachinko3Motion, 0, FALSE, -1, 0, 0);
             m_iStep++;
@@ -118,10 +118,10 @@ void CEnemyBouncywild::stateAttack2() {
 
     switch (m_iStep) {
     case 0:
-        turnToPlayerY(0.17453292f);
+        turnToPlayerY(DEG2RAD(10.0f));
         if (getMotionCurrentTime() >= 3800) {
             BULLET_PARAM param;
-            FLOAT rotX = -0.5235988f;
+
             param.init(1, 3);
             param.CollKind = 2;
             param.AtkAttr = getAttackAttr(1);
@@ -135,7 +135,7 @@ void CEnemyBouncywild::stateAttack2() {
             param.fShiftY = 0.4f;
             param.uiFlag |= 0x5D;
             param.tqHomingTime = 15000;
-            param.vRot.set(rotX, getRot().y, 0.0f);
+            param.vRot.set(DEG2RAD(-30.0f), getRot().y, 0.0f);
             CEntityFactory::getInstance()->createBullet(param, this);
             m_iStep = 1;
         }

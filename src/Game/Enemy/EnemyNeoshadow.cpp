@@ -150,7 +150,7 @@ void CEnemyNeoshadow::stateMain() {
         break;
     case 1:
         if (m_pMove->isWall() && m_iCount <= 0) {
-            FLOAT rot = Math3D::LimitPI(m_pMove->getRot().y + 3.1415927f);
+            FLOAT rot = Math3D::LimitPI(m_pMove->getRot().y + DEG2RAD(180.0f));
             FLOAT len = m_fRandMax + m_fRandMax + rndArea(-m_fRandMax, m_fRandMax);
             m_vAimPos.x = len * sinf(rot);
             m_vAimPos.y = 0;
@@ -224,7 +224,7 @@ void CEnemyNeoshadow::beginStateAttack1() {
 
 void CEnemyNeoshadow::stateAttack1() {
     if (m_iStep == 0) {
-        turnToPlayerY(0.06981317f);
+        turnToPlayerY(DEG2RAD(4.0f));
         if (getMotionCurrentTime() >= 1700) m_iStep++;
     }
     if (isMotionEnd()) endCardBattle(NULL, 6000);
@@ -275,7 +275,7 @@ void CEnemyNeoshadow::stateAttack2() {
         if (getMotionCurrentTime() >= 2000) m_iStep++;
         break;
     case 3:
-        turnToPlayerY(0.08726646f);
+        turnToPlayerY(DEG2RAD(5.0f));
         m_pMove->calcVelocityXZ(0.125f);
         if (isHitAttack() || getTimer() <= 0) {
             changeMotionFileName(Neoshadow::ShadowOut3Motion, 0, FALSE, -1, 0, 0);
