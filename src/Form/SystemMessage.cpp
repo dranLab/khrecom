@@ -149,7 +149,7 @@ static void _createWindow() {
     s_pSysWindowCtrl->changeLayer(25);
     rgba.col = 0x80707070;
     pFnt = new KH_AT("(220)") D2::C2DFnt(0, 0, &rgba, 15, s_szSysMessage, 0x46);
-    pFnt->m_Space.set(0, 0x30);
+    pFnt->setSpace(0, 0x30);
 
     s_szSysMessage[0] = '\0';
     s_pSysWindowCtrl->addFntShift(s_pszSysWndSeq, pFnt, 0.0f, -8.0f);

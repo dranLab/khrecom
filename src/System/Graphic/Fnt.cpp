@@ -15,12 +15,12 @@ CFntM2::CFntM2(INT nInX, INT nInY, const G_RGBA* pInColor, INT nInSize, const CH
     : m_pText(NULL) {
     initialize();
     setText(lpszInText);
-    m_P0.set(nInX << 4, nInY << 4, 0xFFFF280);
-    m_Size = nInSize << 4;
+    setPosition(nInX, nInY, 0xFFFF28);
+    setSize(nInSize);
     if (pInColor) {
-        m_C0 = *pInColor;
+        setColor(*pInColor);
     } else {
-        m_C0.set(0x80, 0x80, 0x80, 0x80);
+        setColor(0x80, 0x80, 0x80, 0x80);
     }
     m_Style = nInStyle;
 }

@@ -3,7 +3,7 @@
 
 #include "System/Graphic/Gprim.h"
 
-extern INT SCREEN_HEIGHT;
+#include "System/Graphic/GraphDef.h"
 
 /* All inline members are emitted (weak) in Fnt.cpp, in declaration order: keep the order. */
 class CFntM2 : public CGPrim {
@@ -42,7 +42,7 @@ public:
 
     void setPositionF(FLOAT x, FLOAT y) { m_P0.set((FIX4)x, (FIX4)y, 0xFFFF280); }
 
-    void setScreenPosition(INT x, INT y, INT z) { setPosition(x - 256, y - SCREEN_HEIGHT / 2, z); }
+    void setScreenPosition(INT x, INT y, INT z) { setPosition(toCenterX(x), toCenterY(y), z); }
 
     void setColor(UBYTE r, UBYTE g, UBYTE b) { m_C0.set(r, g, b); }
 

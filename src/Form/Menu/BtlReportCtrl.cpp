@@ -65,7 +65,7 @@ void C2DSeqStrings::dispose() {
 }
 
 void C2DSeqStrings::setStyle(INT in_Style) {
-    if (m_pFnt) m_pFnt->m_Style = in_Style;
+    if (m_pFnt) m_pFnt->setStyle(in_Style);
 }
 
 void C2DSeqStrings::setDisp(BOOL in_Flag) {

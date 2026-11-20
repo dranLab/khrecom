@@ -794,11 +794,11 @@ BOOL CMoviePlayerDummy::open(const CHAR* pszFile) {
     }
     CStrPrim* pPrim = m_pInfoPrim;
     _setXYZ(pPrim->m_P0, 0, (UINT)-256, 0xFFFF280);
-    pPrim->m_C0.set(0x80, 0x80, 0x40);
-    pPrim->m_Size = 0x100;
+    pPrim->setColor(0x80, 0x80, 0x40);
+    pPrim->setSize(16);
     pPrim->setText(m_szInfo);
     pPrim->setLayerFG(10);
-    pPrim->m_Style = 0x8042;
+    pPrim->setStyle(0x8042);
     if (!pszFile) {
         pszFile = "NONAME";
     } else {
@@ -812,12 +812,12 @@ BOOL CMoviePlayerDummy::open(const CHAR* pszFile) {
     sprintf(m_szInfo, "MOVIE \"%s\" IS PLAYING...", pszFile);
     pPrim = m_pInfoPrim;
     _setXYZ(pPrim[1].m_P0, 0, 0x80, 0xFFFF280);
-    pPrim[1].m_C0.set(0x80, 0x80, 0x40);
+    pPrim[1].setColor(0x80, 0x80, 0x40);
     pPrim++;
-    pPrim->m_Size = 0x100;
+    pPrim->setSize(16);
     pPrim->allocText("PUSH \"\x81\x9b\" BUTTON TO EXIT");
     pPrim->setLayerFG(10);
-    pPrim->m_Style = 0x8042;
+    pPrim->setStyle(0x8042);
     m_nStatus = MOVIE_STATUS_OPENED;
     return TRUE;
 }

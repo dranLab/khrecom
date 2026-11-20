@@ -195,7 +195,7 @@ void CDebugProcInfo::changeProcCounterColor(BYTE r, BYTE g, BYTE b) {
     KH_DEBUG(INT i;)
     KH_DEBUG(for (i = 0; i < 10; i++) {)
         KH_DEBUG(CFnt* pStr = _pStr[i];)
-        KH_DEBUG(if (pStr) pStr->m_C0.set(r, g, b);)
+        KH_DEBUG(if (pStr) pStr->setColor(r, g, b);)
     KH_DEBUG(})
 }
 
