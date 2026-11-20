@@ -706,12 +706,11 @@ static void _makePkt_SaveScreen() {
     *qp++ = _makeQW(5, 8);
     *qp++ = _makeQW(0x116, 0);
     for (INT i = 0; i < 16; i++) {
-        INT v = i + 1;
-        *qp++ = _makeQW((i * 32) | ((u_long)(v * 32 - 1) << 16) | ((u_long)(SCREEN_HEIGHT - 1) << 48), 0x40);
-        *qp++ = _makeQW(0x80008, 3);
-        *qp++ = _makeQW(((u_long)(0x8000 - (SCREEN_HEIGHT >> 1) * 16) << 16) | 0x7000, 5);
-        *qp++ = _makeQW(((u_long)(UINT)(SCREEN_HEIGHT * 16 + 8) << 16) | 0x2008, 3);
-        *qp++ = _makeQW(((u_long)((SCREEN_HEIGHT >> 1) * 16 + 0x8000) << 16) | 0x9000, 5);
+        *qp++ = _makeQW((i * 32) | ((u_long)((i + 1) * 32 - 1) << 16) | ((u_long)(SCREEN_HEIGHT - 1) << 48), 0x40);
+        *qp++ = _makeQW((u_long)_gsU(0) | ((u_long)_gsV(0) << 16), 3);
+        *qp++ = _makeQW((u_long)_gsX(-0x1000) | ((u_long)_gsY(-((SCREEN_HEIGHT >> 1) << 4)) << 16), 5);
+        *qp++ = _makeQW((u_long)_gsU(0x200) | ((u_long)_gsV(SCREEN_HEIGHT) << 16), 3);
+        *qp++ = _makeQW((u_long)_gsX(0x1000) | ((u_long)_gsY((SCREEN_HEIGHT >> 1) << 4) << 16), 5);
     }
     *qp++ = _makeQW((VRAM::_FRAME0_START / 32) | 0x80000, 0x4c);
     *qp++ = _makeQW((VRAM::_ZBUF_START / 32) | 0x31000000, 0x4e);
@@ -745,12 +744,11 @@ static u_long128* _makePkt_StillScreen(u_long128* qp) {
     *qp++ = _makeQW(5, 8);
     *qp++ = _makeQW(0x116, 0);
     for (INT i = 0; i < 16; i++) {
-        INT v = i + 1;
-        *qp++ = _makeQW((i * 32) | ((u_long)(v * 32 - 1) << 16) | ((u_long)(SCREEN_HEIGHT - 1) << 48), 0x40);
-        *qp++ = _makeQW(0x80008, 3);
-        *qp++ = _makeQW(((u_long)(0x8000 - (SCREEN_HEIGHT >> 1) * 16) << 16) | 0x7000, 5);
-        *qp++ = _makeQW(((u_long)(UINT)(SCREEN_HEIGHT * 16 + 8) << 16) | 0x2008, 3);
-        *qp++ = _makeQW(((u_long)((SCREEN_HEIGHT >> 1) * 16 + 0x8000) << 16) | 0x9000, 5);
+        *qp++ = _makeQW((i * 32) | ((u_long)((i + 1) * 32 - 1) << 16) | ((u_long)(SCREEN_HEIGHT - 1) << 48), 0x40);
+        *qp++ = _makeQW((u_long)_gsU(0) | ((u_long)_gsV(0) << 16), 3);
+        *qp++ = _makeQW((u_long)_gsX(-0x1000) | ((u_long)_gsY(-((SCREEN_HEIGHT >> 1) << 4)) << 16), 5);
+        *qp++ = _makeQW((u_long)_gsU(0x200) | ((u_long)_gsV(SCREEN_HEIGHT) << 16), 3);
+        *qp++ = _makeQW((u_long)_gsX(0x1000) | ((u_long)_gsY((SCREEN_HEIGHT >> 1) << 4) << 16), 5);
     }
     *qp++ = _makeQW(CPackMan::getDefaultTEST(), 0x47);
     *qp++ = _makeQW(((u_long)(SCREEN_HEIGHT - 1) << 48) | 0x1ff0000, 0x40);
@@ -942,17 +940,11 @@ static void _initFramePacket(INT transKind) {
     qp[6] = _makeQW(0x116, 0);
     qp += 7;
     for (INT i = 0; i < 16; i++) {
-        INT v = i + 1;
-        qp[0] = _makeQW((i * 32) | ((u_long)(v * 32 - 1) << 16) | ((u_long)(DISP_HEIGHT - 1) << 48), 0x40);
-        qp[1] = _makeQW(0x80008, 3);
-        /* MATCH: constants in locals - kept unfolded (X and Z ORed separately) and hoisted in the original order */
-        INT ofs = 0x8000;
-        u_long x0 = 0x7000;
-        ULONGLONG z = (u_long)0xfffff << 32;
-        qp[2] = _makeQW(((u_long)((-(DISP_HEIGHT / 2) + 32) * 16 + ofs) << 16) | x0 | z, 5);
-        qp[3] = _makeQW(((u_long)(UINT)(SCREEN_HEIGHT * 16 + 8) << 16) | 0x2008, 3);
-        u_long x1 = 0x9000;
-        qp[4] = _makeQW(((u_long)((DISP_HEIGHT / 2 + 32) * 16 + ofs) << 16) | x1 | z, 5);
+        qp[0] = _makeQW((i * 32) | ((u_long)((i + 1) * 32 - 1) << 16) | ((u_long)(DISP_HEIGHT - 1) << 48), 0x40);
+        qp[1] = _makeQW((u_long)_gsU(0) | ((u_long)_gsV(0) << 16), 3);
+        qp[2] = _makeQW((u_long)_gsX(-0x1000) | ((u_long)_gsY((-(DISP_HEIGHT / 2) + 32) << 4) << 16) | ((u_long)_gsZ(0xFFFFF0) << 32), 5);
+        qp[3] = _makeQW((u_long)_gsU(0x200) | ((u_long)_gsV(SCREEN_HEIGHT) << 16), 3);
+        qp[4] = _makeQW((u_long)_gsX(0x1000) | ((u_long)_gsY((DISP_HEIGHT / 2 + 32) << 4) << 16) | ((u_long)_gsZ(0xFFFFF0) << 32), 5);
         qp += 5;
     }
     *qp++ = _makeQW((VRAM::_ZBUF_START / 32) | 0x31000000, 0x4e);
@@ -992,16 +984,11 @@ static void _initFramePacketForMovie(INT nAlpha) {
     qp[1] = _makeQW(x2, 1);
     qp += 2;
     for (INT i = 0; i < 16; i++) {
-        INT v = i + 1;
-        qp[0] = _makeQW((i * 32) | ((u_long)(v * 32 - 1) << 16) | ((u_long)(DISP_HEIGHT - 1) << 48), 0x40);
-        INT ofs = 0x8000;
-        u_long x0 = 0x7000;
-        ULONGLONG z = (u_long)0xfffff << 32;
-        u_long x1 = 0x9000;
-        qp[1] = _makeQW(((u_long)((-(DISP_HEIGHT / 2) + 32) * 16 + ofs) << 16) | x0 | z, 5);
-        qp[2] = _makeQW(((u_long)((-(INT)(nDstH / 2) + 32) * 16 + ofs) << 16) | x1 | z, 5);
-        qp[3] = _makeQW(((u_long)(((INT)(nDstH / 2) + 32) * 16 + ofs) << 16) | x0 | z, 5);
-        qp[4] = _makeQW(((u_long)((DISP_HEIGHT / 2 + 32) * 16 + ofs) << 16) | x1 | z, 5);
+        qp[0] = _makeQW((i * 32) | ((u_long)((i + 1) * 32 - 1) << 16) | ((u_long)(DISP_HEIGHT - 1) << 48), 0x40);
+        qp[1] = _makeQW((u_long)_gsX(-0x1000) | ((u_long)_gsY((-(DISP_HEIGHT / 2) + 32) << 4) << 16) | ((u_long)_gsZ(0xFFFFF0) << 32), 5);
+        qp[2] = _makeQW((u_long)_gsX(0x1000) | ((u_long)_gsY((-(INT)(nDstH / 2) + 32) << 4) << 16) | ((u_long)_gsZ(0xFFFFF0) << 32), 5);
+        qp[3] = _makeQW((u_long)_gsX(-0x1000) | ((u_long)_gsY(((INT)(nDstH / 2) + 32) << 4) << 16) | ((u_long)_gsZ(0xFFFFF0) << 32), 5);
+        qp[4] = _makeQW((u_long)_gsX(0x1000) | ((u_long)_gsY((DISP_HEIGHT / 2 + 32) << 4) << 16) | ((u_long)_gsZ(0xFFFFF0) << 32), 5);
         qp += 5;
     }
     qp[0] = _makeQW(VRAM::_TEX_PREFIX_START | ((u_long)(NMSVIDEO_MAX_WIDTH / 64) << 14) | 0x20000006a8000000, 6);
@@ -1009,17 +996,12 @@ static void _initFramePacketForMovie(INT nAlpha) {
     qp[1] = _makeQW(a | (a << 8) | (a << 16) | 0x80000000, 1);
     qp[2] = _makeQW(0x116, 0);
     qp += 3;
-    INT hw = nDstW / 2;
-    INT nhw = -hw; /* MATCH: the negation in its own local keeps negu before the shift (no CSE with hw * 16) */
     for (INT i = 0; i < 16; i++) {
-        INT v = i + 1;
-        qp[0] = _makeQW((i * 32) | ((u_long)(v * 32 - 1) << 16) | ((u_long)(DISP_HEIGHT - 1) << 48), 0x40);
-        qp[1] = _makeQW(0x80008, 3);
-        INT ofs = 0x8000;
-        ULONGLONG z = (u_long)0xfffff << 32;
-        qp[2] = _makeQW((u_long)(nhw * 16 + ofs) | ((u_long)((-(INT)(nDstH / 2) + 32) * 16 + ofs) << 16) | z, 5);
-        qp[3] = _makeQW((u_long)(UINT)((nSrcW - 1) * 16 + 8) | ((u_long)(UINT)(nSrcH * 16 + 8) << 16), 3);
-        qp[4] = _makeQW((u_long)(hw * 16 + ofs) | ((u_long)(((INT)(nDstH / 2) + 32) * 16 + ofs) << 16) | z, 5);
+        qp[0] = _makeQW((i * 32) | ((u_long)((i + 1) * 32 - 1) << 16) | ((u_long)(DISP_HEIGHT - 1) << 48), 0x40);
+        qp[1] = _makeQW((u_long)_gsU(0) | ((u_long)_gsV(0) << 16), 3);
+        qp[2] = _makeQW((u_long)_gsX(-(INT)(nDstW / 2) << 4) | ((u_long)_gsY((-(INT)(nDstH / 2) + 32) << 4) << 16) | ((u_long)_gsZ(0xFFFFF0) << 32), 5);
+        qp[3] = _makeQW((u_long)_gsU(nSrcW - 1) | ((u_long)_gsV(nSrcH) << 16), 3);
+        qp[4] = _makeQW((u_long)_gsX((INT)(nDstW / 2) << 4) | ((u_long)_gsY(((INT)(nDstH / 2) + 32) << 4) << 16) | ((u_long)_gsZ(0xFFFFF0) << 32), 5);
         qp += 5;
     }
     qp[0] = _makeQW(0x3000d, 0x47);
@@ -1027,16 +1009,11 @@ static void _initFramePacketForMovie(INT nAlpha) {
     qp[2] = _makeQW(0x116, 0);
     qp += 3;
     for (INT i = 0; i < 16; i++) {
-        INT v = i + 1;
-        qp[0] = _makeQW((i * 32) | ((u_long)(v * 32 - 1) << 16) | ((u_long)(DISP_HEIGHT - 1) << 48), 0x40);
-        qp[1] = _makeQW(0x80008, 3);
-        INT ofs = 0x8000;
-        u_long x0 = 0x7000;
-        ULONGLONG z = (u_long)0xfffff << 32;
-        qp[2] = _makeQW(((u_long)((-(DISP_HEIGHT >> 1) + 32) * 16 + ofs) << 16) | x0 | z, 5);
-        qp[3] = _makeQW(((u_long)(UINT)(SCREEN_HEIGHT * 16 + 8) << 16) | 0x2008, 3);
-        u_long x1 = 0x9000;
-        qp[4] = _makeQW(((u_long)(((DISP_HEIGHT >> 1) + 32) * 16 + ofs) << 16) | x1 | z, 5);
+        qp[0] = _makeQW((i * 32) | ((u_long)((i + 1) * 32 - 1) << 16) | ((u_long)(DISP_HEIGHT - 1) << 48), 0x40);
+        qp[1] = _makeQW((u_long)_gsU(0) | ((u_long)_gsV(0) << 16), 3);
+        qp[2] = _makeQW((u_long)_gsX(-0x1000) | ((u_long)_gsY((-(DISP_HEIGHT >> 1) + 32) << 4) << 16) | ((u_long)_gsZ(0xFFFFF0) << 32), 5);
+        qp[3] = _makeQW((u_long)_gsU(0x200) | ((u_long)_gsV(SCREEN_HEIGHT) << 16), 3);
+        qp[4] = _makeQW((u_long)_gsX(0x1000) | ((u_long)_gsY(((DISP_HEIGHT >> 1) + 32) << 4) << 16) | ((u_long)_gsZ(0xFFFFF0) << 32), 5);
         qp += 5;
     }
     *qp++ = _makeQW((VRAM::_ZBUF_START / 32) | 0x31000000, 0x4e);
@@ -1071,16 +1048,11 @@ static void _initFrameEffPacket(INT transKind, INT in_Xofs, INT in_Yofs, INT in_
         qp[5] = _makeQW(0x60808080, 1);
         qp += 6;
         for (INT i = 0; i < 16; i++) {
-            INT v = i + 1;
-            qp[0] = _makeQW((i * 32) | ((u_long)(v * 32 - 1) << 16) | ((u_long)(SCREEN_HEIGHT - 1) << 48), 0x40);
-            qp[1] = _makeQW(0x80008, 3);
-            INT ofs = 0x8000;
-            u_long x0 = 0x7000;
-            ULONGLONG z = (u_long)0xfffff << 32;
-            qp[2] = _makeQW(((u_long)(ofs - (SCREEN_HEIGHT / 2) * 16) << 16) | x0 | z, 5);
-            qp[3] = _makeQW(((u_long)(UINT)(DISP_HEIGHT * 16 + 8) << 16) | 0x2008, 3);
-            u_long x1 = 0x9000;
-            qp[4] = _makeQW(((u_long)((SCREEN_HEIGHT / 2) * 16 + ofs) << 16) | x1 | z, 5);
+            qp[0] = _makeQW((i * 32) | ((u_long)((i + 1) * 32 - 1) << 16) | ((u_long)(SCREEN_HEIGHT - 1) << 48), 0x40);
+            qp[1] = _makeQW((u_long)_gsU(0) | ((u_long)_gsV(0) << 16), 3);
+            qp[2] = _makeQW((u_long)_gsX(-0x1000) | ((u_long)_gsY(-((SCREEN_HEIGHT / 2) << 4)) << 16) | ((u_long)_gsZ(0xFFFFF0) << 32), 5);
+            qp[3] = _makeQW((u_long)_gsU(0x200) | ((u_long)_gsV(DISP_HEIGHT) << 16), 3);
+            qp[4] = _makeQW((u_long)_gsX(0x1000) | ((u_long)_gsY((SCREEN_HEIGHT / 2) << 4) << 16) | ((u_long)_gsZ(0xFFFFF0) << 32), 5);
             qp += 5;
         }
         break;
@@ -1093,19 +1065,13 @@ static void _initFrameEffPacket(INT transKind, INT in_Xofs, INT in_Yofs, INT in_
         qp[5] = _makeQW(0x40808080, 1);
         qp += 6;
         {
-            INT h = (12 + 0x200) / 2; /* case 3 with offsets 12: x0 from h, not a constant, keeps X first in the OR (cse) */
-            INT nh = -h;
+            INT h = (12 + 0x200) / 2; /* MATCH: case 3 with offsets 12; h in a local, not a constant, keeps X first in the OR (cse) */
             for (INT i = 0; i < 16; i++) {
-                INT v = i + 1;
-                qp[0] = _makeQW((i * 32) | ((u_long)(v * 32 - 1) << 16) | ((u_long)(SCREEN_HEIGHT - 1) << 48), 0x40);
-                qp[1] = _makeQW(0x80008, 3);
-                INT ofs = 0x8000;
-                u_long x0 = nh * 16 + ofs;
-                ULONGLONG z = (u_long)0xfffff << 32;
-                qp[2] = _makeQW(x0 | ((u_long)(ofs - ((SCREEN_HEIGHT + 12) / 2) * 16) << 16) | z, 5);
-                qp[3] = _makeQW(((u_long)(UINT)(DISP_HEIGHT * 16 + 8) << 16) | 0x2008, 3);
-                u_long x1 = h * 16 + ofs;
-                qp[4] = _makeQW(x1 | ((u_long)(((SCREEN_HEIGHT + 12) / 2) * 16 + ofs) << 16) | z, 5);
+                qp[0] = _makeQW((i * 32) | ((u_long)((i + 1) * 32 - 1) << 16) | ((u_long)(SCREEN_HEIGHT - 1) << 48), 0x40);
+                qp[1] = _makeQW((u_long)_gsU(0) | ((u_long)_gsV(0) << 16), 3);
+                qp[2] = _makeQW((u_long)_gsX(-h << 4) | ((u_long)_gsY(-(((SCREEN_HEIGHT + 12) / 2) << 4)) << 16) | ((u_long)_gsZ(0xFFFFF0) << 32), 5);
+                qp[3] = _makeQW((u_long)_gsU(0x200) | ((u_long)_gsV(DISP_HEIGHT) << 16), 3);
+                qp[4] = _makeQW((u_long)_gsX(h << 4) | ((u_long)_gsY(((SCREEN_HEIGHT + 12) / 2) << 4) << 16) | ((u_long)_gsZ(0xFFFFF0) << 32), 5);
                 qp += 5;
             }
         }
@@ -1118,22 +1084,13 @@ static void _initFrameEffPacket(INT transKind, INT in_Xofs, INT in_Yofs, INT in_
         qp[4] = _makeQW(0x156, 0);
         qp[5] = _makeQW(((u_long)in_Alpha << 24) | 0x808080, 1);
         qp += 6;
-        {
-            INT h = (in_Xofs + 0x200) / 2;
-            INT nh = -h;
-            for (INT i = 0; i < 16; i++) {
-                INT v = i + 1;
-                qp[0] = _makeQW((i * 32) | ((u_long)(v * 32 - 1) << 16) | ((u_long)(SCREEN_HEIGHT - 1) << 48), 0x40);
-                qp[1] = _makeQW(0x80008, 3);
-                INT ofs = 0x8000;
-                u_long x0 = nh * 16 + ofs;
-                u_long x1 = h * 16 + ofs;
-                ULONGLONG z = (u_long)0xfffff << 32;
-                qp[2] = _makeQW(x0 | ((u_long)(ofs - ((SCREEN_HEIGHT + in_Yofs) / 2) * 16) << 16) | z, 5);
-                qp[3] = _makeQW(((u_long)(UINT)(DISP_HEIGHT * 16 + 8) << 16) | 0x2008, 3);
-                qp[4] = _makeQW(x1 | ((u_long)(((SCREEN_HEIGHT + in_Yofs) / 2) * 16 + ofs) << 16) | z, 5);
-                qp += 5;
-            }
+        for (INT i = 0; i < 16; i++) {
+            qp[0] = _makeQW((i * 32) | ((u_long)((i + 1) * 32 - 1) << 16) | ((u_long)(SCREEN_HEIGHT - 1) << 48), 0x40);
+            qp[1] = _makeQW((u_long)_gsU(0) | ((u_long)_gsV(0) << 16), 3);
+            qp[2] = _makeQW((u_long)_gsX(-((in_Xofs + 0x200) / 2) << 4) | ((u_long)_gsY(-(((SCREEN_HEIGHT + in_Yofs) / 2) << 4)) << 16) | ((u_long)_gsZ(0xFFFFF0) << 32), 5);
+            qp[3] = _makeQW((u_long)_gsU(0x200) | ((u_long)_gsV(DISP_HEIGHT) << 16), 3);
+            qp[4] = _makeQW((u_long)_gsX(((in_Xofs + 0x200) / 2) << 4) | ((u_long)_gsY(((SCREEN_HEIGHT + in_Yofs) / 2) << 4) << 16) | ((u_long)_gsZ(0xFFFFF0) << 32), 5);
+            qp += 5;
         }
         break;
     }
