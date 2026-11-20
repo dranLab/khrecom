@@ -6,6 +6,7 @@ KH_RELEASE(__asm__(".rdata\n.align 3\n.word 0\n.word 0\n.word 0\n.word 0\n");)
 #include "System/TaskMan.h"
 #include "System/Task.h"
 #include "System/Graphic/Gprim.h"
+#include "System/Graphic/2d/2DCard.h"
 #include "System/Graphic/2d/2DMan.h"
 #include "Game/CardBattle.h"
 #include "System/Graphic/Anim.h"
@@ -20,7 +21,6 @@ KH_RELEASE(__asm__(".rdata\n.align 3\n.word 0\n.word 0\n.word 0\n.word 0\n");)
 #include "Game/Entity.h"
 #include "include_asm.h"
 #include "System/HeapMan.h"
-
 extern "C" int abs(int);
 extern "C" float sinf(float);
 

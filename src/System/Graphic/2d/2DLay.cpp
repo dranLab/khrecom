@@ -94,7 +94,7 @@ HANDLE C2DLay::create(UINT inNo) {
     UINT nPos = pLayout->pos;
     UINT nMax = pLayout->max;
     C2DLayObj* p2DLayObj = new KH_AT("(84)") C2DLayObj;
-    HANDLE handle = p2DLayObj->create(m_hBase, nMax, &m_pLayScreen[nPos], m_pSeqHandle);
+    HANDLE handle = p2DLayObj->create(getBaseHandle(), nMax, &m_pLayScreen[nPos], m_pSeqHandle);
     if (!handle && p2DLayObj) delete p2DLayObj;
     return handle;
 }

@@ -18,8 +18,8 @@ inline void _emptyStringPlaceholder1() { /* MATCH: placeholder: an inline functi
 
 #include "System/Vector.h"
 
-#include "Game/Atel/AtelTutorial.h"
 #include "Game/Player/Player.h"
+#include "Game/Atel/AtelTutorial.h"
 #include "Game/GameWork.h"
 #include "System/HeapMan.h"
 
