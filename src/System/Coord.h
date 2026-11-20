@@ -123,6 +123,11 @@ union FMATRIX {
     operator _FMATRIX&() const;
 };
 
+union FIVECTOR {
+    FVECTOR f;
+    IVECTOR i;
+};
+
 union FVECTOR2 {
     float v[2];
     struct {

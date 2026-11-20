@@ -34,13 +34,13 @@
     for (T *pEntry = (list).getHead(), *__pn = pEntry ? pEntry->getNext() : NULL; pEntry; \
          pEntry = __pn, __pn = __pn ? __pn->getNext() : NULL)
 
-class CMCSemiModel : public CSJointT<CMCSemiModel> { /* PARTIAL: stand-in for Game/Collision/CollMapCamera CMCSemiModel: the class sits in CollMapCamera.cpp; in the header CCMCSemiModelList's inline dtor is emitted in another unit (2026-11-07) (defined in CollMapCamera.cpp; ref: lost+found) */
-public:
-    FVECTOR center;
-    FLOAT transparency;
-    INT flag;
-};
-class CCMCSemiModelList : public CSJointListT<CMCSemiModel> {}; /* PARTIAL: stand-in for Game/Collision/CollMapCamera CCMCSemiModelList: owner not written */
+
+
+
+
+
+
+
 
 
 void ApplyMatrix(FVECTOR& v0, const FMATRIX& m0, const FVECTOR& v1);

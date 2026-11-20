@@ -19,7 +19,7 @@
 #include "include_asm.h"
 
 class CRsrcData;
-/* PARTIAL: stand-in for System/RsrcDB NAME_CASE: strings: RsrcData.h brings "System/RsrcData.h(156)", not in the original (queue: RsrcDB partition) */
+
 
 #include "System/RsrcDB.h"
 
@@ -65,19 +65,19 @@ static void getApplyMatrixBBox(FVECTOR& vOutMax, FVECTOR& vOutMin, const FMATRIX
 
 inline void* operator new[](size_t, void* p) throw() { return p; }
 extern "C" int strncmp(const char*, const char*, unsigned int);
-class CShadowMapModel : public CFadeModel { /* PARTIAL: stand-in for CShadowMapModel: owner not written */
-    HANDLE m_hHnd; /* 0x28 */
-public:
-    CShadowMapModel() {
-        CDrawable::setSemiTrans(ALPHA_BLEND);
-        setTestFlag(0x5000D);
-        setLayer(0x18, 0);
-        m_SemiDraw = FALSE;
-        m_hHnd = 0;
-    }
-    virtual void changeLayerExt(BOOL bOn, INT nDepth) { setLayer(0x18, 0); }
-    virtual FIX4 calcZ() { return 0; }
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
 namespace Mad {
 struct MODEL_ATTACH_DATA {
     char szBoneName[16]; /* 0x00 */
@@ -97,10 +97,10 @@ INT getModelAttachData(const MODEL_ATTACH_DATA** outMad, INT iRId);
 
 
 
-union FIVECTOR { /* PARTIAL: stand-in for FIVECTOR: owner not written */
-    FVECTOR f;
-    IVECTOR i;
-};
+
+
+
+
 extern "C" int strcmp(const char*, const char*);
 extern "C" int strncasecmp(const char*, const char*, unsigned int);
 struct TexInfo;
