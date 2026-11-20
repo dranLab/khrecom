@@ -1689,8 +1689,8 @@ void CMemo3DObj::main() {
                 }
                 for (INT i = 0; i < m_iModelCount; i++) {
                     m_pModels[i].link(this, pModelTbl[i]);
-                    if (m_bFade2PathFlag) m_pModels[i].m_nFlag |= 0x20;
-                    if (m_bNotSemiFlag) m_pModels[i].m_nFlag |= 0x800;
+                    if (m_bFade2PathFlag) m_pModels[i].fade2Path(TRUE);
+                    if (m_bNotSemiFlag) m_pModels[i].notSemi(TRUE);
                     if (isLightOff()) m_pModels[i].setColorScale(0.0f, 0.0f, 0.0f, 0.0f);
                     if (m_pTexAnim) m_pModels[i].linkTexAnm(m_pTexAnim, m_iTexAnimNum);
                 }

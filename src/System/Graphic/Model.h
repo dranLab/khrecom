@@ -8,6 +8,7 @@
 #include "System/Debug.h"
 #include "System/Graphic/modeldata.h"
 #include "System/Vector.h"
+#include "System/Com.h"
 #include "System/Graphic/Gprim.h"
 
 /* MATCH: path override MODEL_H_PATH for System/VramMan, whose original includes it as "System/Graphic/model.h" */
@@ -271,20 +272,11 @@ public:
     }
     INT getTransTextureNum() const { return m_TransTexCount; }
     void addTexture(const CHAR* texName, INT idx);
-    void fade2Path(BOOL bOn) {
-        if (bOn) m_nFlag |= 0x20;
-        else m_nFlag &= ~0x20;
-    }
+    void fade2Path(BOOL bOn) { SET_FLAG_BIT(m_nFlag, 0x20, bOn); }
     BOOL isFade2Path() const { return m_nFlag & 0x20; }
-    void notSemi(BOOL bOn) {
-        if (bOn) m_nFlag |= 0x800;
-        else m_nFlag &= ~0x800;
-    }
+    void notSemi(BOOL bOn) { SET_FLAG_BIT(m_nFlag, 0x800, bOn); }
     BOOL isNotSemi() const { return (USHORT)m_nFlag & 0x800; }
-    void dispOff(BOOL bOn) {
-        if (bOn) m_nFlag |= 0x4000;
-        else m_nFlag &= ~0x4000;
-    }
+    void dispOff(BOOL bOn) { SET_FLAG_BIT(m_nFlag, 0x4000, bOn); }
     BOOL isDispOff() const { return (USHORT)m_nFlag & 0x4000; }
     BOOL isDisp() const { return m_nFlag & 8; }
     void setBeforeDirect(const u_long128* pDirect, INT nQNum) {
@@ -317,10 +309,7 @@ public:
     void setLocal(INT index);
     FVECTOR& getColorScale() { return m_ColorScale; }
     FLOAT getAlphaScale() { return m_ColorScale.w; }
-    void dispWireframe(BOOL bOn) {
-        if (bOn) m_nFlag |= 4;
-        else m_nFlag &= ~4;
-    }
+    void dispWireframe(BOOL bOn) { SET_FLAG_BIT(m_nFlag, 4, bOn); }
     BOOL isDispWireframe() const { return m_nFlag & 0x4; }
     void setWorldScreenMatrix(const FMATRIX* pWSMat) { m_pWSMat = (FMATRIX*)pWSMat; }
     void setShadowMapModel();
@@ -338,25 +327,13 @@ public:
     void* getExtendClut(INT nTex, INT nType);
     void getChangeClut(INT inIdx, INT nInType);
     BOOL isClampRepeat() const { return m_nFlag & 0x40; }
-    void setClampRepeat(BOOL bOn) {
-        if (bOn) m_nFlag |= 0x40;
-        else m_nFlag &= ~0x40;
-    }
+    void setClampRepeat(BOOL bOn) { SET_FLAG_BIT(m_nFlag, 0x40, bOn); }
     BOOL isShadowMap() const { return !((USHORT)m_nFlag & 0x100); }
-    void setShadowMap(BOOL bOn) {
-        if (!bOn) m_nFlag |= 0x100;
-        else m_nFlag &= ~0x100;
-    }
+    void setShadowMap(BOOL bOn) { SET_FLAG_BIT(m_nFlag, 0x100, !bOn); }
     BOOL isAutoEffSemiSort() const { return !((USHORT)m_nFlag & 0x1000); }
-    void setAutoEffSemiSort(BOOL bOn) {
-        if (!bOn) m_nFlag |= 0x1000;
-        else m_nFlag &= ~0x1000;
-    }
+    void setAutoEffSemiSort(BOOL bOn) { SET_FLAG_BIT(m_nFlag, 0x1000, !bOn); }
     BOOL isRootZSort() const { return (USHORT)m_nFlag & 0x2000; }
-    void setRootZSort(BOOL bOn) {
-        if (bOn) m_nFlag |= 0x2000;
-        else m_nFlag &= ~0x2000;
-    }
+    void setRootZSort(BOOL bOn) { SET_FLAG_BIT(m_nFlag, 0x2000, bOn); }
     BOOL isShadow() const {
         if (m_pData) return m_pData->isShadow();
         return FALSE;
@@ -386,24 +363,12 @@ protected:
     void disp0(INT semikind, u_long nInTest, INT iFlags);
     virtual CSemiModel* createSemiModel() { return new KH_AT("(569)") CSemiModel; }
     BOOL isManagedSemiModel() const { return m_nFlag & 1; }
-    void manageSemiModel(BOOL bOn) {
-        if (bOn) m_nFlag |= 1;
-        else m_nFlag &= ~1;
-    }
+    void manageSemiModel(BOOL bOn) { SET_FLAG_BIT(m_nFlag, 1, bOn); }
     BOOL isAvailableSemiModel() const { return m_nFlag & 2; }
-    void availableSemiModel(BOOL bOn) {
-        if (bOn) m_nFlag |= 2;
-        else m_nFlag &= ~2;
-    }
-    void setDispFlag(BOOL bOn) {
-        if (bOn) m_nFlag |= 8;
-        else m_nFlag &= ~8;
-    }
+    void availableSemiModel(BOOL bOn) { SET_FLAG_BIT(m_nFlag, 2, bOn); }
+    void setDispFlag(BOOL bOn) { SET_FLAG_BIT(m_nFlag, 8, bOn); }
     BOOL isOTZFlag() const { return m_nFlag & 0x10; }
-    void setOTZFlag(BOOL bOn) {
-        if (bOn) m_nFlag |= 0x10;
-        else m_nFlag &= ~0x10;
-    }
+    void setOTZFlag(BOOL bOn) { SET_FLAG_BIT(m_nFlag, 0x10, bOn); }
     void updateOTZ(FIX4 nZ) { m_iOTZ = nZ; }
     /* MATCH: the weak copy loads the flag byte into one register and shifts it into another (dsrl: 64-bit) */
     u_long isUVScroll() const {
@@ -414,23 +379,15 @@ protected:
         }
         return b;
     }
-    void setUVScroll(BOOL bOn) {
-        if (bOn) m_nFlag |= 0x80;
-        else m_nFlag &= ~0x80;
-    }
+    void setUVScroll(BOOL bOn) { SET_FLAG_BIT(m_nFlag, 0x80, bOn); }
     void updateUVScroll(FLOAT fR);
     void setupUVScroll(INT n);
     void setUVScrollOffset(INT nNum, FLOAT fU, FLOAT fV);
     BOOL isWBBox() const { return (USHORT)m_nFlag & 0x200; }
-    void setWBBox(BOOL bOn) {
-        if (bOn) m_nFlag |= 0x200;
-        else m_nFlag &= ~0x200;
-    }
+    void setWBBox(BOOL bOn) { SET_FLAG_BIT(m_nFlag, 0x200, bOn); }
     BOOL isSemiSortFlag() const { return (USHORT)m_nFlag & 0x400; }
-    void setSemiSortFlag(BOOL bOn) {
-        if (bOn) m_nFlag |= 0x400;
-        else m_nFlag &= ~0x400;
-    }
+    void setSemiSortFlag(BOOL bOn) { SET_FLAG_BIT(m_nFlag, 0x400, bOn); }
+#line 436 MODEL_H_PATH
 public:
     static void resetWorldScreenMatrix();
     static void resetMicroProgram();
