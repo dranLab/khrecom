@@ -7,13 +7,13 @@
 #include "System/Graphic/2d/2DMan.h"
 #include "Game/CardBattle.h"
 #include "Form/Menu/JiminyMemo.h"
+#include "System/Graphic/2d/2DCard.h"
+#include "System/Graphic/2d/2DFnt.h"
 #include "Form/Menu/JMemoFlag.h"
 #include "System/HeapMan.h"
 #include "System/MainApp.h"
 #include "Game/GameWork.h"
 #include "Game/Game.h"
-
-
 
 
 #include "System/RsrcDB.h"

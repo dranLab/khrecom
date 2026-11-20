@@ -6,6 +6,7 @@
 #include "System/Task.h"
 #include "System/TaskMan.h"
 #include "System/Graphic/Gprim.h"
+#include "System/Graphic/2d/2DCard.h"
 #include "Game/Enemy/BattleEnemyManager.h"
 #include "System/Graphic/2d/2DMan.h"
 #include "Game/CardBattle.h"
@@ -33,7 +34,6 @@ inline void _emptyStringPlaceholder0() {
 #include "System/Sound/SoundMan.h"
 #include "Game/CardRevolver.h"
 #include "include_asm.h"
-
 
 
 using namespace CardBattle;

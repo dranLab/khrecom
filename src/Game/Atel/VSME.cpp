@@ -29,6 +29,7 @@
 #include "System/Graphic/modeldata.h"
 #include "System/Graphic/Model.h"
 #include "System/Graphic/2d/2DMan.h"
+#include "Game/Atel/AtelTutorial.h"
 #include "Game/Status.h"
 /* file-local statics of an original header (every includer has its own copy in .data) */
 namespace MoogleShop {
@@ -72,7 +73,6 @@ inline const CHAR* _vsmeMotionName() {
 #include "Game/EntityFactory.h"
 #include "System/Graphic/ShadowModel.h"
 #include "System/PlaySpeedCtrl.h"
-#include "Game/Atel/AtelTutorial.h"
 #include "Game/Player/PlayerCamera.h"
 #include "Game/Gimmick/GimmickManager.h"
 #include "Game/Gimmick/BaseGimmick.h"

@@ -6,6 +6,7 @@
 #include "System/Task.h"
 #include "System/TaskMan.h"
 #include "System/Graphic/Gprim.h"
+#include "System/Graphic/2d/2DCard.h"
 #include "Game/Technic.h"
 #include "System/Graphic/2d/2DMan.h"
 #include "Game/CardBattle.h"
@@ -30,7 +31,6 @@ inline void _emptyStringPlaceholderCardRevolver() { TRACE(""); }
 #include "include_asm.h"
 #include "Game/EntityFactory.h"
 using namespace CardBattle;
-
 
 
 namespace CardBattle {

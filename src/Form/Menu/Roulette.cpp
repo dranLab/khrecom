@@ -4,6 +4,8 @@
 #include "System/Graphic/Gprim.h"
 #include "System/Graphic/2d/2DMan.h"
 #include "System/Graphic/2d/2DSeqObj.h"
+#include "System/Graphic/2d/2DCard.h"
+#include "System/Graphic/2d/2DFnt.h"
 #include "System/Graphic/Anim.h"
 #include "Game/CardBattle.h"
 #include "Game/Player/Player.h"
@@ -18,8 +20,6 @@
 #include "System/Vector.h"
 #include "System/Graphic/2d/2DSeqCtrl.h"
 
-#include "System/Graphic/2d/2DFnt.h"
-#include "System/Graphic/2d/2DCard.h"
 #include "Game/SceneEnv.h"
 #include "Game/Game.h"
 #include "Game/GameWork.h"

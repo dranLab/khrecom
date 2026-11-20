@@ -2,7 +2,7 @@
 #define GAME_ATEL_ATELTUTORIAL_H
 
 #include "System/Task.h"
-#include "System/Graphic/2d/2DSeqCtrl.h"
+#include "System/Graphic/2d/2DCard.h" /* the original: C2DCard right before CAtelTutorial in AtelTutorial and VSME */
 
 class CAtelTutorial : public CTask {
 public:
