@@ -440,7 +440,7 @@ void CFriendDonald::setStardust(INT inNo) {
     FVECTOR dir;
     FLOAT scale = m_pAtkData->WORK2 * 0.05f;
     CEffect* effect = CEffectMan::getEffect(setEffect(PL::g_EffTbl_HitMark[8].pEffectName, 5, &pos, &rot, 0.0f));
-    if (effect) effect->setScale(scale, scale, scale);
+    if (effect) effect->scale().set(scale, scale, scale);
     pAtkData = &PL::g_AttackDataList[m_uiAttackID + inNo + 1];
     param.init(2, 3);
     param.CollKind = COLL_KIND_PSHOT;

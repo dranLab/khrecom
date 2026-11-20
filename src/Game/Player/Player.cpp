@@ -6624,8 +6624,8 @@ void CPlayer::updateSpotLight(HANDLE inHandle) {
         FVECTOR pos = getPos();
         pos.w = 1.0f;
         m.setTrans(pos);
-        effect->getCoords()->getLocalMatrix(0) = m;
-        effect->getCoords()->Crd(0).touch();
+        effect->Crd(0).getLocalMatrix() = m;
+        effect->Crd(0).touch();
     }
 }
 KH_DEBUG(__asm__(".rdata\n");)

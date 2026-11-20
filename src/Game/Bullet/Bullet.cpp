@@ -171,7 +171,7 @@ BOOL CBullet::setup(const BULLET_PARAM& inParam) {
                 if (inParam.isAttachNoRot()) {
                     effect->setAttachNoRot(TRUE);
                 }
-                effect->setScale(inParam.fScale, inParam.fScale, inParam.fScale);
+                effect->scale().set(inParam.fScale, inParam.fScale, inParam.fScale);
                 effect->setSkipFrame(inParam.fEffectBulletSkipFrame);
             }
         }
@@ -670,8 +670,8 @@ void CBullet::updateShadow() {
         AddVectorXYZ(pos, *coll->getOutPos(), normal);
         pos.w = 1.0f;
         m.setTrans(pos);
-        effect->getCoords()->Crd(0).getLocalMatrix() = m;
-        effect->getCoords()->Crd(0).touch();
+        effect->Crd(0).getLocalMatrix() = m;
+        effect->Crd(0).touch();
     }
 }
 
