@@ -31,20 +31,8 @@ public:
     INT isEnd() { return m_step >= 9; }
     INT getStatus() { return m_step; }
     INT getPhaseCnt() { return m_phaseCnt; }
-    void ignorePause(BOOL bInFlag) {
-        if (bInFlag) {
-            m_nInfo |= TASK_INFO_IGNOREPAUSE;
-        } else {
-            m_nInfo &= ~TASK_INFO_IGNOREPAUSE;
-        }
-    }
-    void ignorePlaySpeed(BOOL bInFlag) {
-        if (bInFlag) {
-            m_nInfo |= TASK_INFO_IGNOREPLAYSPEED;
-        } else {
-            m_nInfo &= ~TASK_INFO_IGNOREPLAYSPEED;
-        }
-    }
+    void ignorePause(BOOL bInFlag) { CTask::ignorePause(bInFlag); }
+    void ignorePlaySpeed(BOOL bInFlag) { CTask::ignorePlaySpeed(bInFlag); }
     void setObjType(ObjType::eObjType objType) { m_nObjType = objType; }
     static void setLayerFG(INT layerFG) { m_nLayerFG = layerFG; }
 };

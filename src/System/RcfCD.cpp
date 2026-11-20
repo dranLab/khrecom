@@ -475,7 +475,7 @@ static void _allocBuf(CD_MEMBER_DATA& info, INT nAlignSize, BYTE*& pExtBuff) {
             if (!info._pBuff) continue;
         }
         if (pExtBuff) {
-            pExtBuff = (BYTE*)(((UINT)pExtBuff + (nAlignSize - 1)) & ~(nAlignSize - 1));
+            pExtBuff = (BYTE*)ALIGN((UINT)pExtBuff, nAlignSize);
             p = pExtBuff;
             info._pBuff->attachBuf(p, -1);
             pExtBuff += info._nSize;

@@ -544,7 +544,7 @@ static void _loadIopModules() {
     INT i;
     sceSifDmaData sdd;
     INT q;
-    UINT value;
+
 
 #line 778
     p = (BYTE*)com_memalign_d(KH_VER(0x50000, 0x47800), 64, __FILE__ "(778)", (UINT)-1); /* MATCH: retail's module file is smaller (0x8F sectors) */
@@ -558,7 +558,7 @@ static void _loadIopModules() {
         TRACE("[%s]\n", pInfo->_szName);
         sdd.data = pInfo->_nOffset + (u_int)p;
         sdd.addr = (u_int)pIopTmp;
-        sdd.size = (pInfo->_nSize + 15) & ~15;
+        sdd.size = ALIGN(pInfo->_nSize, 16);
         sdd.mode = 0;
         while (!(q = sceSifSetDma(&sdd, 1))) {
         }
@@ -740,11 +740,11 @@ static BOOL _checkPause() {
     if (CMainApp::isDbgUsrPauseDisable()) return 0;
     KH_DEBUG(if (CPadIO::isButtonTrg(0x100, 1)) {)
         KH_DEBUG(bPause = !CMainApp::isDbgUsrPauseNow();)
-        KH_DEBUG(if (bPause) {)
-            KH_DEBUG(_nUsrPause |= 1;)
-        KH_DEBUG(} else {)
-            KH_DEBUG(_nUsrPause &= ~1;)
-        KH_DEBUG(})
+        KH_DEBUG(SET_FLAG_BIT(_nUsrPause, 1, bPause);)
+
+
+
+
         KH_DEBUG(if (bPause) {)
             KH_DEBUG(CTaskMan::setDbgSteppingMode(0);)
         KH_DEBUG(} else {)
@@ -789,12 +789,12 @@ BOOL CMainApp::reqSoftReset(SOFTRESET_MODE mode) {
 }
 
 void CMainApp::enableSoftReset(BOOL bEnable) {
-    if (!bEnable) {
-        _nFlag |= 2;
-    } else {
-        _nFlag &= ~2;
-    }
+    SET_FLAG_BIT(_nFlag, 2, !bEnable);
 }
+
+
+
+
 
 BOOL CMainApp::isSkipLogo() {
     return _nBootMode & 1;
@@ -817,7 +817,7 @@ static void _setDraw2Count(USHORT q) {
 
 void CMainApp::resetPlayTime(UINT nTime) {
     CGameWork::setInt(0, 0xC0, nTime);
-    _nFlag &= ~1;
+    SET_FLAG_BIT(_nFlag, 1, FALSE);
     _nPlayTimeCounter = 0;
 }
 
@@ -837,11 +837,11 @@ UINT CMainApp::getPlayTime() {
 }
 
 void CMainApp::startCountPlayTime() {
-    _nFlag |= 1;
+    SET_FLAG_BIT(_nFlag, 1, TRUE);
 }
 
 void CMainApp::pauseCountPlayTime() {
-    _nFlag |= 1;
+    SET_FLAG_BIT(_nFlag, 1, TRUE);
 }
 
 void CMainApp::setFpsFull() {
@@ -980,7 +980,7 @@ BOOL CMainApp::isWarningPauseNow() {
 }
 
 void CMainApp::enableWarningPause(BOOL bEnable) {
-    _nSysPause = bEnable ? _nSysPause | 0x20 : _nSysPause & ~0x20;
+    SET_FLAG_BIT(_nSysPause, 0x20, bEnable);
     if (bEnable) {
         if (_nHardError) {
             _nSysPause |= 8;
@@ -1003,17 +1003,17 @@ BOOL CMainApp::isDbgUsrPauseNow() {
 }
 
 void CMainApp::enableDbgUsrPause(BOOL bFlag, BOOL bPause) {
-    _nUsrPauseReq |= 4;
-    if (bFlag) {
-        _nUsrPauseReq |= 2;
-    } else {
-        _nUsrPauseReq &= ~2;
-    }
-    if (bPause) {
-        _nUsrPauseReq |= 1;
-    } else {
-        _nUsrPauseReq &= ~1;
-    }
+    SET_FLAG_BIT(_nUsrPauseReq, 4, TRUE);
+    SET_FLAG_BIT(_nUsrPauseReq, 2, bFlag);
+    SET_FLAG_BIT(_nUsrPauseReq, 1, bPause);
+
+
+
+
+
+
+
+
 }
 
 BOOL CMainApp::isDbgUsrPauseDisable() {

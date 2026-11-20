@@ -9,7 +9,7 @@
 #include "System/Graphic/WorldEnv.h"
 #include "System/FileIO.h"
 #include <string.h>
-
+#include "System/Com.h"
 extern "C" {
 int atoi(const char*);
 int sprintf(char*, const char*, ...);
@@ -188,7 +188,7 @@ protected:
         m_szName[i] = 0;
     }
     void clearName() { m_szName[0] = 0; }
-    void setFlag(SHORT nFlag) { m_nFlag |= nFlag; }
+    void setFlag(SHORT nFlag) { SET_FLAG_BIT(m_nFlag, nFlag, TRUE); }
     BOOL getFlag(SHORT nFlag) const { return (SHORT)(m_nFlag & nFlag); }
     void clearFlag() { m_nFlag = 0; }
     void setTimer(TIMEQ n) { m_nTimer = n; }
@@ -313,7 +313,7 @@ char s_aUnused[0x80];
 
 static void _setBGMMasterVolume(INT nVol);
 
-#include "System/Com.h"
+
 
 
 
@@ -566,17 +566,17 @@ void CSound::mainProc() {
 static INT _getPanSub(const FVECTOR& vPos) {
     FLOAT fY = atan2f(vPos.x, vPos.z);
     const FVECTOR& vView = CWorldEnv::getViewVector();
-    FLOAT r = fY - atan2f(vView.x, vView.z);
     FLOAT fCos;
     FLOAT fPos;
     INT nPan;
-    if (r < -3.1415927f) {
-        r += 6.2831855f;
-    } else if (r > 3.1415927f) {
-        r -= 6.2831855f;
-    }
-    fY = r;
-    fCos = cosf(r);
+    fY = LIMIT_PI(fY - atan2f(vView.x, vView.z));
+    fCos = cosf(fY);
+
+
+
+
+
+
     fPos = fCos * 64.0f;
     if (fY < 0.0f) {
         nPan = (INT)(128.0f - fPos);
@@ -1463,7 +1463,7 @@ void CBGMAgentStream::mainProc(TIMEQ nTQ) {
 #line 2330
             ASSERT(pRsrc);
             TsSdStrPlayMusicCrossFade(pRsrc->getStartSector(), 0, "", getHandle(), (u_int)s_pCrossBuffer, 0x60, getFadeinTimer());
-            setTimer(6000);
+            setTimer(FRAME2TQ(120));
             changeStep(9);
         }
         break;
@@ -1480,7 +1480,7 @@ void CBGMAgentStream::mainProc(TIMEQ nTQ) {
         TsSdStrPlayMusic(pRsrc->getStartSector(), 0, "", getHandle());
         if (bFadein) {
             changeStep(7);
-            setTimer(getFadeinTimer() * 50);
+            setTimer(FRAME2TQ(getFadeinTimer()));
             nVol = 0;
         } else {
             changeStep(6);
@@ -1593,7 +1593,7 @@ void CBGMAgentStream::fadeout(UINT nTime, BOOL bDummy) {
         TsSdStrFadeVol(1, getHandle(), 0, nTime, 1);
     }
     changeStep(8);
-    setTimer(nTime * 50);
+    setTimer(FRAME2TQ(nTime));
 }
 
 void CBGMAgentStream::setVolume(INT nVol, INT nTime) {
@@ -1698,7 +1698,7 @@ void CVoiceAgent::fadeout(UINT nTime, BOOL bDummy) {
     }
     TsSdStrFadeVol(2, 0, 0, nTime, 1);
     changeStep(4);
-    setTimer(nTime * 50);
+    setTimer(FRAME2TQ(nTime));
 }
 
 void CVoiceAgent::setVolume(INT nVol, INT nTime) {
@@ -1801,7 +1801,7 @@ void CMasterVolAgent::setVolume(INT nVol, INT nTime) {
         _setBGMMasterVolume(nVol);
         return;
     }
-    f = nTime * 50;
+    f = FRAME2TQ(nTime);
     if ((UINT)nVol > 128) {
         nVol = 128;
     }

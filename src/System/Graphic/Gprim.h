@@ -7,6 +7,7 @@
 #include "System/HeapMan.h"
 #include "System/Vector.h" /* CVector; FVECTOR and the basic graphics types (G_XY ... G_ST) through System/Coord.h */
 #include "System/Graphic/TexInfo.h"
+#include "System/Com.h" /* ALIGN: the packet sizes */
 
 /* __FILE__ of this header in the original differs per includer ("System/Graphic/Gprim.h" in most, also
  * "c:/KHCOM/MainApp/System/Graphic/Gprim.h" and "System/../System/Graphic/Gprim.h"): define
@@ -1344,7 +1345,7 @@ public:
     CCoord* m_pCrd;
     G_LINE_VECTOR m_vLINE;
 
-    virtual UINT getPacketSize() const { return (UINT)(m_vLINE.size() * 40 + 0x1F) >> 4; }
+    virtual UINT getPacketSize() const { return ALIGN(m_vLINE.size() * 40 + 16, 16) >> 4; }
 private:
     virtual FIX4 calcZ();
     virtual void makePkt();
@@ -1518,7 +1519,7 @@ public:
         m_pObj = NULL;
         m_fGeta = 0.0f;
     }
-    virtual UINT getPacketSize() const { return (UINT)((m_vVERT.size() * 32 + 0x1F) & ~0xF) >> 4; }
+    virtual UINT getPacketSize() const { return ALIGN(m_vVERT.size() * 32 + 16, 16) >> 4; }
 private:
     virtual FIX4 calcZ();
     virtual void makePkt();

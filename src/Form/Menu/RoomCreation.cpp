@@ -469,11 +469,11 @@ void CRoomCreation::main() {
         m_pAttachCard = new KH_AT("(433)") CAttachCard(g_pPlayer);
         if (CGame::isSoraGame()) {
             vColor.set(0.1f, -0.08f, 0.12f, 1.0f);
-            FVECTOR* pColor2 = &vColor2;
-            vColor2.x = 2.1816616f;
-            vColor2.y = 1.3089969f;
-            vColor2.z = 0.34906584f;
-            pColor2->w = 1.0f;
+            vColor2.set(DEG2RAD(125), DEG2RAD(75), DEG2RAD(20), 1.0f);
+
+
+
+
         } else {
             vColor.init();
             vColor2.zero();

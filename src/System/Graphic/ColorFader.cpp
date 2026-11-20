@@ -1,7 +1,7 @@
 #include "ColorFader.h"
 
 #define ALPHA_TIME_MAX 600  // longest fade
-#define ALPHA_TIME_UNIT 50  // timer ticks per unit of nTime
+#include "System/Com.h"
 
 BOOL CAlphaChanger::reqTargetAlpha(FLOAT fTarget, INT nTime) {
     if (nTime == 0) {
@@ -16,7 +16,7 @@ BOOL CAlphaChanger::reqTargetAlpha(FLOAT fTarget, INT nTime) {
     if (nTime > ALPHA_TIME_MAX) {
         nTime = ALPHA_TIME_MAX;
     }
-    INT f = nTime * ALPHA_TIME_UNIT;
+    INT f = FRAME2TQ(nTime);
     clearReq();
     m_nFlag |= FLAG_REQ;
     m_fAlphaTarget = fTarget;

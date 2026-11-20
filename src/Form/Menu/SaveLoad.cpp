@@ -254,10 +254,10 @@ private:
     static void callbackDataList(C2DSeqAgent& agent);
     static void callbackMemocaInfo(C2DSeqAgent& agent);
     static void callbackMessageDlg(C2DSeqAgent& agent);
-    void lockPadControl(BOOL bLock) {
-        if (bLock) m_nFlag |= 2;
-        else m_nFlag &= ~2;
-    }
+    void lockPadControl(BOOL bLock) { SET_FLAG_BIT(m_nFlag, 2, bLock); }
+
+
+
     BOOL isPadEnable() const { return !(m_nFlag & 2); }
     INT isButtonRpt(UINT b) const {
         if (isPadEnable()) return CPadHandler::isButtonRpt(b);
@@ -1894,11 +1894,11 @@ void CSaveLoadUI::openMessageDlg(const CHAR* pszTxt, INT nIcon, INT nType) {
     BOOL bOpened = pAgent->getState() < C2DSeqAgent::STATE_OUT;
     BOOL bLooped = pAgent->getState() == C2DSeqAgent::STATE_LOOP;
     if (!bOpened) {
-        if (m_pMainLightMark->getState() < C2DSeqAgent::STATE_OUT) {
-            m_nFlag |= 0x20;
-        } else {
-            m_nFlag &= ~0x20;
-        }
+        SET_FLAG_BIT(m_nFlag, 0x20, m_pMainLightMark->getState() < C2DSeqAgent::STATE_OUT);
+
+
+
+
     }
     m_pMessageDlgFntInf->setText(pszInfo);
     strcpy(m_szMessageDlgStr, pszTxt);
@@ -1962,7 +1962,7 @@ void CSaveLoadUI::openMessageDlg(const CHAR* pszTxt, INT nIcon, INT nType) {
         m_pMainLightMark->changeState(C2DSeqAgent::STATE_OUT, TRUE, -1);
         m_pMainLightMark->dispOff();
     }
-    m_nFlag |= 6;
+    lockPadControl(TRUE); m_nFlag |= 4;
     if (m_pMainCursor) m_pMainCursor->setHistorySeq();
 }
 void CSaveLoadUI::closeMessageDlg() {
@@ -1984,11 +1984,12 @@ BOOL CSaveLoadUI::exeMessageDlg() {
         if (isTrgOK()) {
             m_nDlgResult = 1;
             CSound::playSE(2, -1, 64);
-            __asm__ volatile(""); /* MATCH: keeps this tail: jump2 would cross-jump it */
+
         } else if (isTrgCANCEL()) {
             m_nDlgResult = 3;
             CSound::playSE(4, -1, 64);
         }
+        lockPadControl(TRUE);
         break;
     case 2:
     case 3:
@@ -2000,17 +2001,16 @@ BOOL CSaveLoadUI::exeMessageDlg() {
         } else if (isTrgOK()) {
             m_nDlgResult = m_nDlgSel + 1;
             CSound::playSE(2, -1, 64);
-            __asm__ volatile(""); /* MATCH: keeps this tail: jump2 would cross-jump it */
+
         } else if (m_nDlgType == 3 && isTrgCANCEL()) {
             m_nDlgResult = 3;
             CSound::playSE(4, -1, 64);
         }
+        lockPadControl(TRUE);
         break;
     default:
         return FALSE;
     }
-    lockPadControl(TRUE);
-    __asm__ volatile(""); /* MATCH: the return value is set after the flag store */
     return FALSE;
 }
 void CSaveLoadUI::outAllAgent() {
@@ -2278,11 +2278,11 @@ void CSaveLoad::construct(SAVELOAD mode) {
         out();
         return;
     }
-    if (!CMainApp::isEnableSoftReset()) m_nFlag |= 4;
-    else m_nFlag &= ~4;
+    SET_FLAG_BIT(m_nFlag, 4, !CMainApp::isEnableSoftReset());
+
     CMainApp::enableSoftReset(FALSE);
-    if (CMainApp::isFpsHalf()) m_nFlag |= 2;
-    else m_nFlag &= ~2;
+    SET_FLAG_BIT(m_nFlag, 2, CMainApp::isFpsHalf());
+
     CMainApp::setFpsFull();
     ignorePause(TRUE);
     ignorePlaySpeed(TRUE);

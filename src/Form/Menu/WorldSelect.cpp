@@ -459,7 +459,7 @@ INT CWorldSelect::menuMain() {
     switch (m_nMenuStep) {
     case 0:
         m_rotCircle.zero();
-        m_rotCircle.x = 1.0471976f;
+        m_rotCircle.x = DEG2RAD(60);
         vec2.y = 0.0f;
         m_nRotOne = 360 / m_nSelectMax;
         for (INT i = 0; i < m_nSelectMax; i++) {
@@ -467,7 +467,7 @@ INT CWorldSelect::menuMain() {
             m_posLocal[i].w = 1.0f; /* again: the second use of 1.0f gets it hoisted out of the loop */
             m_posLocal[i].x = sinf(vec2.y) * 150.0f;
             m_posLocal[i].y = cosf(vec2.y) * 150.0f;
-            vec2.y += m_nRotOne * 0.017453292f;
+            vec2.y += DEG2RAD(m_nRotOne);
 #line 509
             C2DSeqCtrl* pCardCtrl = m_pCardCtrl[i] = new KH_AT("(509)") C2DSeqCtrl;
             pCardCtrl->addSeq(pSeqName, 0xD);
@@ -626,7 +626,7 @@ INT CWorldSelect::menuMain() {
         }
         FLOAT fRate = 1.0f - powf(1.0f - m_fTimer / 30.0f, 1.75f);
         m_fRotCurrent = m_fRotTarget * fRate + m_fRotOld * (1.0f - fRate);
-        m_rotCircle.z = m_fRotCurrent = Math3D::LimitPI(m_fRotCurrent * 0.017453292f);
+        m_rotCircle.z = m_fRotCurrent = Math3D::LimitPI(DEG2RAD(m_fRotCurrent));
     }
     FMATRIX mat;
     mat.init();
@@ -640,7 +640,7 @@ INT CWorldSelect::menuMain() {
         vec2.y = Math3D::LimitPI(vec2.y);
         m_pCardCtrl[i]->setRot(vec2);
         m_pCard[i]->checkBack();
-        vec2.y -= m_nRotOne * 0.017453292f;
+        vec2.y -= DEG2RAD(m_nRotOne);
     }
     return ret;
 }

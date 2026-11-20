@@ -2293,10 +2293,10 @@ static BOOL DebugGimThrowParamSet(CDebugWindow* pObj, INT inY, INT inParam) {
             for (int i = 0; i < DebugWork::g_dw.gimPrize.Num; i++) {
                 INT max = DebugWork::g_dw.gimPrize.MaxRotX;
                 INT min = DebugWork::g_dw.gimPrize.MinRotX;
-                param.vRot.x = -((RND::genrand_int31() % (max - min) + min) * 0.017453292f);
+                param.vRot.x = -DEG2RAD(RND::genrand_int31() % (max - min) + min);
                 max = DebugWork::g_dw.gimPrize.MaxRotY;
                 min = DebugWork::g_dw.gimPrize.MinRotY;
-                param.vRot.y = (RND::genrand_int31() % (max - min) + min) * 0.017453292f;
+                param.vRot.y = DEG2RAD(RND::genrand_int31() % (max - min) + min);
                 param.vRot.z = 0.0f;
                 param.fSpeed = RND::genrand_real1() / DebugWork::g_dw.gimPrize.Pow + DebugWork::g_dw.gimPrize.MinSpeed;
                 CEntityFactory::getInstance()->createPrize(param, NULL);

@@ -22,7 +22,7 @@ static inline INT _neg(INT v) {
 
 CFadeIOMask::CFadeIOMask(CTask& inParent, USHORT nLayerDepth) : CTask(&inParent, 0x8000) {
     m_bSuspended = FALSE;
-    m_nInfo |= TASK_INFO_IGNOREPLAYSPEED;
+    SET_FLAG_BIT(m_nInfo, TASK_INFO_IGNOREPLAYSPEED, TRUE);
     m_Prim.setColor(0x80808080);
     m_Prim.setLayerFG(nLayerDepth);
     off();
