@@ -182,19 +182,20 @@ One row per merge into main (`partials.py --summary` before and after).
 | 2026-11-20 | cleanup/com-unify-1: System/Com.h's inlines on the original's lines 59-139 (time, angle, align, flag-bit, LIMIT_RANGE), local copies in 30 files replaced; differing Com.h markers 705 -> 666 (user decision: unify step by step) | 56 | 7 | 0 | 646 (0) | 1105 |
 | 2026-11-20 | cleanup/attack-kind-header: ATK_KIND/ATK_ATTR in Game/AttackKind.h (a header of their own in the original's .mdebug, 160 objects; the name is ours, user decision), BattleEnemy.h's two PARTIAL includes gone | 54 | 7 | 0 | 646 (0) | 1105 |
 | 2026-11-20 | cleanup/str-unify-1: FONTTABLE/CStr/CString in Str.h (includers = the original's 141), CStrPrim/CFnt in StrPrim.h on its lines (CFnt from DebugProcInfo.h, against the ref's DebugWindow.h, user decision); Str.h marker differences 10 -> 0 | 53 | 7 | 0 | 646 (0) | 1105 |
+| 2026-11-20 | cleanup/cpp-markers-2: CMCSemiModel/CCMCSemiModelList into CollMapCamera.h (Map's stand-ins), CShadowMapModel into ShadowModel.h on its lines, FIVECTOR into Coord.h, tD_CHCR/sceDmaChan in include/sdk/libdma.h (PackMan), CRCFAliasData's ref methods (Rcf) | 45 | 4 | 0 | 646 (0) | 1105 |
 
 <!-- partials:start -->
 ## Summary
 
 ```
-PARTIAL: 53 (36 in 25 headers, 17 in 11 .cpp); MATCH: 1105
-  by category: method 3, data member 2, type 2, #include 5, changed in place 13, padding 1, gate 3, guessed 3, header-level 10, stand-in 10, other 1
-stand-ins: 7 foreign in 5 files (6 names), 162 unattributed, 174 own
+PARTIAL: 45 (36 in 25 headers, 9 in 8 .cpp); MATCH: 1105
+  by category: method 3, data member 2, type 2, #include 5, changed in place 13, padding 1, gate 3, guessed 3, header-level 10, stand-in 2, other 1
+stand-ins: 4 foreign in 3 files (4 names), 161 unattributed, 171 own
 duplicate class names across headers: 0
 padding: 0 arrays, 0 accessors
-mechanisms: 646 sites (0 untagged); #line: 1452
+mechanisms: 646 sites (0 untagged); #line: 1455
 opt-out defines in .cpp: MAPENEMY_H_NO_COLL_ANIM 2
-classes: complete 1163, superset 14, partial 23, gated 5, missing 6, unattributed 4
+classes: complete 1167, superset 14, partial 23, gated 5, missing 4, unattributed 4
 ```
 
 ## Queue (top 20)
@@ -219,11 +220,9 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 
 | class | readiness | home | stand-in files | also defined in | gaps vs ref |
 |---|---|---|---:|---|---|
-| `sceDmaChan` | missing | System/Graphic/Effect/libppp/draw/draw_w.h | 2 |  |  |
-| `CCMCSemiModelList` | missing | Game/Collision/CollMapCamera.h | 1 |  |  |
 | `CDispListSemiSingleSort` | missing | System/Graphic/ModelMan.h | 1 |  |  |
-| `CMCSemiModel` | missing | Game/Collision/CollMapCamera.h | 1 |  |  |
 | `ChatWndCreateCTDParam` | missing | Game/Atel/VSME.h | 1 |  |  |
+| `sceDmaChan` | missing | System/Graphic/Effect/libppp/draw/draw_w.h | 1 |  |  |
 | `tD_CHCR` | missing | System/Graphic/Effect/libppp/draw/draw_w.h | 1 |  |  |
 
 ## Headers
@@ -258,7 +257,7 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 | `Game/Player/PlayerManager.h` | 0 | 1/0/1/0 | 22 |
 | `Game/SceneInfo.h` | 1 | 30/0/0/0 | 86 |
 | `System/Component.h` | 0 | 1/0/1/0 | 6 |
-| `System/Coord.h` | 2 | 9/4/0/0 | 266 |
+| `System/Coord.h` | 2 | 10/4/0/0 | 266 |
 | `System/Graphic/DeFocus.h` | 0 | 3/0/1/0 | 6 |
 | `System/Graphic/DispList.h` | 0 | 9/0/1/0 | 2 |
 | `System/Graphic/Effect/ObjType.h` | 1 | 2/0/0/0 | 177 |
