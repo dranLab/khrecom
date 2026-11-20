@@ -14,16 +14,16 @@ inline void _emptyStringPlaceholder() {
 
 #include "System/Graphic/Effect/effect.h"
 
-/* System/TaskMan.h's container overflow message and two prize messages (from an unidentified header) come here. */
+/* System/TaskMan.h's container overflow message and BattleEnemyManager.h's two prize messages come here. */
 #include "System/TaskMan.h"
 
 
-inline void _premiumPrizeMessage() { /* MATCH: placeholder: an inline function's strings, in the original .rodata order */
-    TRACE("\x83v\x83\x8c\x83~\x83" "A\x83\x80\x83v\x83\x89\x83" "C\x83Y\x93\xfc\x8e\xe8\x81I\x81I\n");
-}
-inline void _roulettePrizeMessage() { /* MATCH: placeholder: an inline function's strings, in the original .rodata order */
-    TRACE("\x83\x8b\x81[\x83\x8c\x83" "b\x83g\x83v\x83\x89\x83" "C\x83Y\x93\xfc\x8e\xe8\x81I\x81I\n");
-}
+#include "Game/Enemy/BattleEnemyManager.h"
+
+
+
+
+
 
 #include "Game/Enemy/BattleEnemy.h"
 #include "Game/Player/PlayerSora.h"
@@ -40,7 +40,7 @@ inline void _roulettePrizeMessage() { /* MATCH: placeholder: an inline function'
 #include "System/Graphic/Effect/EffectMan.h"
 #include "Game/EntityFactory.h"
 #include "Game/LockOnManager.h"
-#include "Game/Enemy/BattleEnemyManager.h"
+
 #include "Game/Game.h"
 #include "Game/EffectMotion.h"
 #include "Game/SEMotion.h"
