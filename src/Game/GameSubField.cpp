@@ -14,21 +14,21 @@
 #include "Game/CardBattle.h"
 #include "System/Graphic/Str.h"
 
-/* MATCH: Placeholders for an unknown header's inline functions (prize messages) that come next in .rodata
- * (as in Game/Player/PlayerManager). */
-inline void _premiumPrizeMessage() {
-    TRACE("\x83v\x83\x8c\x83~\x83" "A\x83\x80\x83v\x83\x89\x83" "C\x83Y\x93\xfc\x8e\xe8\x81I\x81I\n");
-}
-inline void _roulettePrizeMessage() { /* MATCH: placeholder: an inline function's strings, in the original .rodata order */
-    TRACE("\x83\x8b\x81[\x83\x8c\x83" "b\x83g\x83v\x83\x89\x83" "C\x83Y\x93\xfc\x8e\xe8\x81I\x81I\n");
-}
+#include "System/Graphic/WorldEnv.h"
+#include "Game/EntityFactory.h"
+#include "Game/Enemy/MapEnemyManager.h"
+#include "Game/Enemy/BattleEnemyManager.h"
+#include "Game/Gimmick/GimmickManager.h"
+
+
+
 
 #include "System/Graphic/Effect/effect.h"
 #include "System/Fsm.h"
 #include "Game/GameSubField.h"
 #include "System/MainApp.h"
 #include "System/Debug.h"
-#include "System/Graphic/WorldEnv.h"
+
 #include "System/Graphic/DeFocus.h"
 #include "System/Graphic/ShadowModel.h"
 #include "System/Graphic/Effect/EffectMan.h"
@@ -41,9 +41,9 @@ inline void _roulettePrizeMessage() { /* MATCH: placeholder: an inline function'
 #include "Game/Map.h"
 #include "Game/MessageManager.h"
 #include "Game/LockOnManager.h"
-#include "Game/EntityFactory.h"
-#include "Game/Gimmick/GimmickManager.h"
-#include "Game/Enemy/MapEnemyManager.h"
+
+
+
 #include "Game/Player/PlayerManager.h"
 #include "include_asm.h"
 extern "C" int sprintf(char* s, const char* fmt, ...);
@@ -64,7 +64,7 @@ extern "C" int sprintf(char* s, const char* fmt, ...);
 
 
 
-#include "Game/Enemy/BattleEnemyManager.h"
+
 
 
 

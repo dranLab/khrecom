@@ -22,13 +22,13 @@ inline void _emptyStringPlaceholder2() { /* MATCH: placeholder: an inline functi
     TRACE("");
 }
 
-/* MATCH: Placeholders for an unknown header's inline functions (prize messages) that come next in .rodata. */
-inline void _premiumPrizeMessage() {
-    TRACE("\x83v\x83\x8c\x83~\x83" "A\x83\x80\x83v\x83\x89\x83" "C\x83Y\x93\xfc\x8e\xe8\x81I\x81I\n");
-}
-inline void _roulettePrizeMessage() { /* MATCH: placeholder: an inline function's strings, in the original .rodata order */
-    TRACE("\x83\x8b\x81[\x83\x8c\x83" "b\x83g\x83v\x83\x89\x83" "C\x83Y\x93\xfc\x8e\xe8\x81I\x81I\n");
-}
+#include "Game/Gimmick/GimmickManager.h"
+#include "Game/Enemy/BattleEnemyManager.h"
+#include "Game/Enemy/MapEnemyManager.h"
+
+
+
+
 
 #include "System/Graphic/Effect/effect.h"
 #include "Game/Player/PlayerManager.h"
@@ -57,8 +57,8 @@ inline void _roulettePrizeMessage() { /* MATCH: placeholder: an inline function'
 #include "Game/GameWork.h"
 #include "Game/Debug/DebugWork.h"
 #include "Game/Collision/CollMapCamera.h"
-#include "Game/Gimmick/GimmickManager.h"
-#include "Game/Enemy/MapEnemyManager.h"
+
+
 #include "Game/SceneEnv.h"
 #include "System/PlaySpeedCtrl.h"
 #include "System/Graphic/PathCamera.h"
@@ -116,7 +116,7 @@ extern "C" float atan2f(float y, float x);
 
 
 
-#include "Game/Enemy/BattleEnemyManager.h"
+
 
 
 

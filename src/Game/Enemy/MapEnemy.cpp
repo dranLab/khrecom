@@ -1,56 +1,56 @@
 
-#define COLLOBJ_H_ENUMS_ONLY /* MATCH: the collision classes come after CMapEnemy (their vtables precede its own) */
+
 #define GPRIM_H_PATH "System/Graphic/GPrim.h" /* MATCH: this unit names Gprim.h so (header default "System/Graphic/Gprim.h") */
 #include "System/Task.h"
 #include "System/TaskMan.h"
 #include "Game/BodyCollision.h"
+#include "Game/Enemy/MapEnemy.h"
+#include "Game/SceneInfo.h"
+#include "System/Math3D.h"
 #include "Game/Collision/CollUtilA.h"
 #include "Game/Collision/CollUtil.h"
+#include "Game/Collision/CollBody.h"
 #include "System/Graphic/Anim.h"
 #include "System/Graphic/Gprim.h"
 #include "System/Graphic/2d/2DMan.h"
 #include "Game/CardBattle.h"
-#include "System/Graphic/Str.h"
+#include "Game/Player/Player.h"
 
-/* MATCH: Placeholder: an empty string follows Str.h's strings in .rodata (as in Game/Prize). */
-inline void _emptyStringPlaceholder() {
-    TRACE("");
-}
 
 #include "System/Graphic/modeldata.h"
 #include "System/Graphic/Model.h"
 #include "System/RsrcData.h"
 #include "Game/Enemy/EnemyParam.h"
-#include "System/Graphic/Effect/effect.h"
-#include "Game/Enemy/MapEnemy.h"
-
-#undef COLLOBJ_H_ENUMS_ONLY
-#include "Game/Collision/CollObj.h"
-#include "Game/Collision/CollMap.h"
-#include "System/Graphic/Camera.h"
-#include "System/Math3D.h"
-#include "System/Rnd.h"
-#include "Game/SceneInfo.h"
-#include "Game/Player/Player.h"
-#include "Game/Debug/DebugWork.h"
-#include "Game/LockOnManager.h"
-#include "System/Sound/SoundMan.h"
 #include "Game/Enemy/MapEnemyManager.h"
+
+
+
+
+
+#include "Game/SceneEnv.h"
+
+#include "Game/GameWork.h"
+
+
+#include "System/Graphic/Effect/effect.h"
+#include "System/Graphic/Effect/EffectMan.h"
+#include "System/Sound/SoundMan.h"
+#include "Game/LockOnManager.h"
+#include "Game/Debug/DebugWork.h"
+
+
+
+
+
+
+
+
+
+#include "System/Graphic/Camera.h"
+#include "System/Rnd.h"
 #include "Game/Collision/CollInfo.h"
-#include "Game/Collision/CollBody.h"
-
-
-
-
-
-
-
-
 #include "Game/Movement.h"
 #include "Game/MessageManager.h"
-#include "System/Graphic/Effect/EffectMan.h"
-#include "Game/SceneEnv.h"
-#include "Game/GameWork.h"
 #include <string.h>
 #include "include_asm.h"
 

@@ -1,5 +1,5 @@
 
-#define MAPENEMY_H_NO_COLL_ANIM /* MATCH: the original has no BodyCollision.h/Anim.h strings */
+
 #include <string.h>
 
 #include "Game/Enemy/MapEnemyManager.h"

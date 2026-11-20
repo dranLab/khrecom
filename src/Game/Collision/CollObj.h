@@ -1,8 +1,8 @@
 
-/* PARTIAL: with COLLOBJ_H_ENUMS_ONLY defined, only the enums (Game/Enemy/HumanBoss: its includers get the
- * collision classes later, after their own classes, for the order of the vtables) */
-#ifndef GAME_COLLISION_COLLOBJ_H_ENUMS
-#define GAME_COLLISION_COLLOBJ_H_ENUMS
+#ifndef GAME_COLLISION_COLLOBJ_H
+#define GAME_COLLISION_COLLOBJ_H /* MATCH: Game/Collision/CollUtil.h tests it (collideMap, see below) */
+
+
 
 #include "khtypes.h"
 #include "Game/Collision/CollInfo.h"
@@ -46,10 +46,10 @@ enum COLL_KIND {
     COLL_KIND_CK_BA = 1
 };
 
-#endif /* GAME_COLLISION_COLLOBJ_H_ENUMS */
 
-#if !defined(GAME_COLLISION_COLLOBJ_H) && !defined(COLLOBJ_H_ENUMS_ONLY)
-#define GAME_COLLISION_COLLOBJ_H /* MATCH: Game/Collision/CollUtil.h tests it (collideMap, see below) */
+
+
+
 
 #include "System/Vector.h"
 #include "System/SJoint.h"
