@@ -3,8 +3,8 @@
 #define GAME_MOVEMENT_H
 
 #include "khtypes.h"
-#include "System/Vector.h" // PARTIAL: added for Game/Enemy/MapEnemyShadow (setScale)
-#include "Game/Collision/CollObj.h" // PARTIAL: added for Game/Bullet/Bullet (COLL_KIND)
+#include "System/Coord.h" /* FVECTOR, FMATRIX: CMovement's members and the Movement functions */
+#include "Game/Collision/CollObj.h" /* COLL_INFO_UNION (CollInfo.h), COLL_KIND (setCollKind; the ref's CollObj.h) */
 
 class CEntity;
 class CCollMap;
@@ -198,10 +198,10 @@ private:
     void calcVelocityXZ_(FLOAT inSpeed, const FVECTOR& inDir);
 };
 
-// PARTIAL: added for Game/Player/SummonDumbo
+/* the ref's Movement.h:337-341 (CalcPlaneMatrix's const from the mangled name) */
 namespace Movement {
+FLOAT Homing(FLOAT inA0, FLOAT inA1, FLOAT inRate, FLOAT inFrameRate);
 FLOAT Approach(FLOAT inA0, FLOAT inA1, FLOAT inRate, FLOAT inFrameRate);
-FLOAT Homing(FLOAT inA0, FLOAT inA1, FLOAT inRate, FLOAT inFrameRate); // PARTIAL: added for Game/Player/Summon (parameter names guessed)
 BOOL TurnToDir(FLOAT& outDir, FLOAT inA0, FLOAT inA1, FLOAT inLimit);
 void AdjustMoveDelta(FVECTOR& outVec);
 void CalcPlaneMatrix(FMATRIX& outMat, const FVECTOR& inNormal, const FVECTOR& inPos);
