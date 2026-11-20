@@ -6,10 +6,10 @@
 #include "System/Graphic/2d/2DMan.h"
 #include "System/Graphic/2d/2DSprObj.h"
 #include "include_asm.h"
-#include "System/Graphic/2d/2DSpr.h"
+
 #include "System/Graphic/2d/2DSeqObj.h"
-#include "System/Graphic/2d/2DSeqCtrl.h"
-#include "System/Graphic/2d/2DLay.h"
+
+
 #include "System/Math3D.h"
 #include "System/Graphic/WorldEnv.h"
 

@@ -46,6 +46,20 @@ protected:
     void makeBaseHandle(D2BASE_TYPE d2baseType);
 };
 
+/* Here, not in 2DMan.h (the ref's owner): in the original it always follows C2DBase, also in 2DBase.cpp, which has
+ * no C2DMan (user decision 2026-11-20). */
+class C2DBaseList : public CSJointListT<C2DBase> {
+public:
+    virtual ~C2DBaseList() {
+        C2DBase* pEntry = getHead();
+        C2DBase* __pn = pEntry ? pEntry->getNext() : NULL;
+        for (; pEntry; pEntry = __pn, __pn = __pn ? __pn->getNext() : NULL) {
+            delete pEntry;
+        }
+        resetParam();
+    }
+};
+
 }  // namespace D2
 
 #endif /* SYSTEM_GRAPHIC_2D_2DBASE_H */
