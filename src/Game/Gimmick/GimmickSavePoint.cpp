@@ -76,7 +76,7 @@ void CGimmickSavePoint::stateMain() {
             }
             m_Step = 1;
         }
-        handle = g_pPlayer->getLockonHandle();
+        handle = g_pPlayer->isNowLockon(); if (handle == 0 || handle == -1) handle = g_pPlayer->isNowTarget();
         lockTaget = CTaskMan::getTask(handle);
         if (lockTaget && lockTaget->getTypeID() == 0x2004 && CPadHandler::isTrgTalk()) {
             if (g_pPlayer->getPlayerState() == START_WAIT || g_pPlayer->getPlayerState() == STAND ||

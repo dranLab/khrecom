@@ -992,24 +992,24 @@ void CPlayerDRiku::initStockSkill(INT inNo) {
     setTrgFlag(0, 0x40000);
     m_hMagicCore = 0;
 }
-static inline void _setAttack(CPlayerDRiku* p, UINT inID) {
-    p->m_uiAttackID = inID;
-    p->m_pAtkData = &g_AttackDataList[inID];
-    p->m_iAttackPower = p->m_iAP * CardBattle::g_pStockSkillList[p->m_iStockSkill].POWER[p->m_pAtkData->POWER] / 100;
-    _ref(p->m_AtkKind) = (ATK_KIND)p->m_pAtkData->DAMAGE;
-    _ref(p->m_AtkAttr) = (ATK_ATTR)CardBattle::g_pStockSkillList[p->m_iStockSkill].ATTR;
-    UINT up = _upKind(CardBattle::g_pStockSkillList[p->m_iStockSkill].UP_TYPE0,
-                      CardBattle::g_pStockSkillList[p->m_iStockSkill].UP_TYPE1);
-    p->calcEnchant_AttackPoint(p->m_iAttackPower, p->m_AtkKind, p->m_AtkAttr, up);
+#define _setAttack(inP, inIDArg) /* as PlayerRiku.cpp's _setAttack (MATCH: the two copies) */ { CPlayerDRiku* p = (inP); UINT inID = (inIDArg); \
+    p->m_uiAttackID = inID; \
+    p->m_pAtkData = &g_AttackDataList[inID]; \
+    p->m_iAttackPower = p->m_iAP * CardBattle::g_pStockSkillList[p->m_iStockSkill].POWER[p->m_pAtkData->POWER] / 100; \
+    _ref(p->m_AtkKind) = (ATK_KIND)p->m_pAtkData->DAMAGE; \
+    _ref(p->m_AtkAttr) = (ATK_ATTR)CardBattle::g_pStockSkillList[p->m_iStockSkill].ATTR; \
+    UINT up = _upKind(CardBattle::g_pStockSkillList[p->m_iStockSkill].UP_TYPE0, \
+                      CardBattle::g_pStockSkillList[p->m_iStockSkill].UP_TYPE1); \
+    p->calcEnchant_AttackPoint(p->m_iAttackPower, p->m_AtkKind, p->m_AtkAttr, up); \
 }
-static inline void _setAttackNoAttr(CPlayerDRiku* p, UINT inID) {
-    p->m_uiAttackID = inID;
-    p->m_pAtkData = &g_AttackDataList[inID];
-    p->m_iAttackPower = p->m_iAP * CardBattle::g_pStockSkillList[p->m_iStockSkill].POWER[p->m_pAtkData->POWER] / 100;
-    _ref(p->m_AtkKind) = (ATK_KIND)p->m_pAtkData->DAMAGE;
-    UINT up = _upKind(CardBattle::g_pStockSkillList[p->m_iStockSkill].UP_TYPE0,
-                      CardBattle::g_pStockSkillList[p->m_iStockSkill].UP_TYPE1);
-    p->calcEnchant_AttackPoint(p->m_iAttackPower, p->m_AtkKind, p->m_AtkAttr, up);
+#define _setAttackNoAttr(inP, inIDArg) { CPlayerDRiku* p = (inP); UINT inID = (inIDArg); \
+    p->m_uiAttackID = inID; \
+    p->m_pAtkData = &g_AttackDataList[inID]; \
+    p->m_iAttackPower = p->m_iAP * CardBattle::g_pStockSkillList[p->m_iStockSkill].POWER[p->m_pAtkData->POWER] / 100; \
+    _ref(p->m_AtkKind) = (ATK_KIND)p->m_pAtkData->DAMAGE; \
+    UINT up = _upKind(CardBattle::g_pStockSkillList[p->m_iStockSkill].UP_TYPE0, \
+                      CardBattle::g_pStockSkillList[p->m_iStockSkill].UP_TYPE1); \
+    p->calcEnchant_AttackPoint(p->m_iAttackPower, p->m_AtkKind, p->m_AtkAttr, up); \
 }
 void CPlayerDRiku::exeStockSkill() {
     INT SESeq;

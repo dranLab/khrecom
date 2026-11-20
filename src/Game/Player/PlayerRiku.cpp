@@ -119,16 +119,16 @@ struct _CollBodyView {
 
 namespace PL {
 
-/* sets up the attack data of a stock skill's attack (inline in the original) */
-static inline void _setAttack(CPlayerRiku* p, UINT inID) {
-    p->m_uiAttackID = inID;
-    p->m_pAtkData = &g_AttackDataList[inID];
-    p->m_iAttackPower = p->m_iAP * CardBattle::g_pStockSkillList[p->m_iStockSkill].POWER[p->m_pAtkData->POWER] / 100;
-    _ref(p->m_AtkKind) = (ATK_KIND)p->m_pAtkData->DAMAGE;
-    _ref(p->m_AtkAttr) = (ATK_ATTR)CardBattle::g_pStockSkillList[p->m_iStockSkill].ATTR;
-    UINT up = _upKind(CardBattle::g_pStockSkillList[p->m_iStockSkill].UP_TYPE0,
-                      CardBattle::g_pStockSkillList[p->m_iStockSkill].UP_TYPE1);
-    p->calcEnchant_AttackPoint(p->m_iAttackPower, p->m_AtkKind, p->m_AtkAttr, up);
+/* sets up the attack data of a stock skill's attack: a macro expanded in the member functions (CPlayer's fields are private, the subclasses are its friends; the ref shows no inline scope for it). MATCH: the block's two copies give the former inline function's parameter code (without them exeStockSkill differs, tested 2026-11-20) */
+#define _setAttack(inP, inIDArg) { CPlayerRiku* p = (inP); UINT inID = (inIDArg); \
+    p->m_uiAttackID = inID; \
+    p->m_pAtkData = &g_AttackDataList[inID]; \
+    p->m_iAttackPower = p->m_iAP * CardBattle::g_pStockSkillList[p->m_iStockSkill].POWER[p->m_pAtkData->POWER] / 100; \
+    _ref(p->m_AtkKind) = (ATK_KIND)p->m_pAtkData->DAMAGE; \
+    _ref(p->m_AtkAttr) = (ATK_ATTR)CardBattle::g_pStockSkillList[p->m_iStockSkill].ATTR; \
+    UINT up = _upKind(CardBattle::g_pStockSkillList[p->m_iStockSkill].UP_TYPE0, \
+                      CardBattle::g_pStockSkillList[p->m_iStockSkill].UP_TYPE1); \
+    p->calcEnchant_AttackPoint(p->m_iAttackPower, p->m_AtkKind, p->m_AtkAttr, up); \
 }
 
 CPlayerRiku::CPlayerRiku(CTask* inParent) : CPlayer(inParent, PLM::g_uiPlayerID, 0) {

@@ -2678,7 +2678,7 @@ BOOL debugWCMPFull(CDebugWindow* pObj, INT inY, INT inParam) {
         CStatus::setMP(99999);
         PLM::CPlayerManager* plm = PLM::CPlayerManager::getPLM();
         if (plm && plm->getPlayer()) {
-            plm->getPlayer()->m_iMP = 99999;
+            plm->getPlayer()->setMP(99999);
         }
     }
     return TRUE;
@@ -2690,7 +2690,7 @@ static BOOL debugWCEXPFull(CDebugWindow* pObj, INT inY, INT inParam) {
             INT exp = CStatus::getLvExp(DebugWork::g_dw.menu.nExpLevel - 1) - 1;
             CStatus::setEXP(exp);
             if (PLM::CPlayerManager::getPLM() && PLM::CPlayerManager::getPLM()->getPlayer()) {
-                PLM::CPlayerManager::getPLM()->getPlayer()->m_iEXP = exp;
+                PLM::CPlayerManager::getPLM()->getPlayer()->setEXP(exp);
             }
         }
     }

@@ -84,7 +84,7 @@ void SubVectorXYZ(FVECTOR& v0, const FVECTOR& v1, const FVECTOR& v2);
 void Normalize(FVECTOR& outV, const FVECTOR& inV);
 FLOAT InnerProduct(const FVECTOR& inV0, const FVECTOR& inV1);
 template <class T> static inline T& _ref(T& v) { return v; } static inline UINT _upKind(INT inType0, INT inType1) { UINT up = inType0 > 0 ? 1 << (inType0 - 1) : 0; if (inType1 > 0) up |= 1 << (inType1 - 1); return up; }
-
+inline CPlayer*& _instance() { return CPlayer::m_pInstance; } /* MATCH: reference accessor (as CStatus::_info): the original reloads m_pInstance after every store; plain m_pInstance changes importStatus, exportStatus, addEXP, addHP, addMP, notifyGimmickJump (tested 2026-11-20) */
 
 
 
@@ -6860,8 +6860,8 @@ void CPlayer::notifyGetPrize(INT inKind, INT inNumber, INT inState) {
 static inline BOOL _isLevelMax() {
     BOOL ret = FALSE;
     if (_instance()) {
-        if (_instance()->m_iLV >= 99) {
-            _instance()->m_iLV = 99;
+        if (_instance()->getLV() >= 99) {
+            _instance()->setLV(99);
             ret = TRUE;
         }
     } else {
@@ -6870,11 +6870,11 @@ static inline BOOL _isLevelMax() {
     return ret;
 }
 static inline void _addEXP(INT inEXP) {
-    if (_instance()) _instance()->m_iEXP += inEXP;
+    if (_instance()) _instance()->setEXP(_instance()->getEXP() + inEXP);
     else CStatus::getStaus().EXP += inEXP;
 }
 static inline void _addLV(INT inLV) {
-    if (_instance()) _instance()->m_iLV += inLV;
+    if (_instance()) _instance()->setLV(_instance()->getLV() + inLV);
     else CStatus::getStaus().LV += inLV;
 }
 void CPlayer::addEXP(INT inEXP, INT inMode) {
