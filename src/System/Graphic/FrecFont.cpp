@@ -315,14 +315,6 @@ USHORT CFrecFont::toSJIS(USHORT nType, USHORT nCode) {
     return 0;
 }
 
-static inline u_long _uv(const G_UV& t) {
-    return (u_long)((t.u << 4) | 8) | (u_long)((t.v << 4) | 8) << 16;
-}
-
-static inline u_long _xyz(const G_XYZ& p) {
-    return (u_long)(p.x + 0x8000) | (u_long)(p.y + 0x8000) << 16 | (u_long)((long)p.z >> 4) << 32;
-}
-
 void _makeFontPkt(const _FontInfo& font, USHORT nCode, FIX4 x, FIX4 y, FIX4 w, FIX4 h, u_long128*& qp, USHORT s,
                   USHORT palette) {
     if (nCode < font._nFontCntMax) {
@@ -348,10 +340,10 @@ void _makeFontPkt(const _FontInfo& font, USHORT nCode, FIX4 x, FIX4 y, FIX4 w, F
         t0.set(u, v);
         t1.set(u + s - 1, v + nFontSize);
         qp[0] = _makeQW(font._nTex0[nPage][palette], 7);
-        qp[1] = _makeQW(_uv(t0), 3);
-        qp[2] = _makeQW(_xyz(p0), 5);
-        qp[3] = _makeQW(_uv(t1), 3);
-        qp[4] = _makeQW(_xyz(p1), 5);
+        qp[1] = _makeQW(_gsUV(t0), 3);
+        qp[2] = _makeQW(_gsXYZ(p0), 5);
+        qp[3] = _makeQW(_gsUV(t1), 3);
+        qp[4] = _makeQW(_gsXYZ(p1), 5);
         qp += 5;
     }
 }

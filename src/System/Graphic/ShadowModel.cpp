@@ -352,11 +352,11 @@ void CShadowModelMan::drawAfter() {
     qp = (QWdata*)CPackMan::pkOpenGifTag(_makeQW(0x1000000000008000UL, 0xE));
     *(u_long128*)&qp[0] = _makeQW(2, 0);
     *(u_long128*)&qp[1] = _makeQW(0, 1);
-    *(u_long128*)&qp[2] = _makeQW((u_long)(0x8000 + (-(sdw_SCREEN_WIDTH / 2) << 4)) | ((u_long)(0x8000 + ((sdw_SCREEN_HEIGHT / 2 - 1) << 4)) << 16), 5);
-    *(u_long128*)&qp[3] = _makeQW((u_long)(0x8000 - ((sdw_SCREEN_WIDTH / 2) << 4)) | ((u_long)(0x8000 - ((sdw_SCREEN_HEIGHT / 2) << 4)) << 16), 5);
-    *(u_long128*)&qp[4] = _makeQW((u_long)(0x8000 + ((sdw_SCREEN_WIDTH / 2 - 1) << 4)) | ((u_long)(0x8000 - ((sdw_SCREEN_HEIGHT / 2) << 4)) << 16), 5);
-    *(u_long128*)&qp[5] = _makeQW((u_long)(0x8000 + ((sdw_SCREEN_WIDTH / 2 - 1) << 4)) | ((u_long)(0x8000 + ((sdw_SCREEN_HEIGHT / 2 - 1) << 4)) << 16), 5);
-    *(u_long128*)&qp[6] = _makeQW((u_long)(0x8000 - ((sdw_SCREEN_WIDTH / 2) << 4)) | ((u_long)(0x8000 + ((sdw_SCREEN_HEIGHT / 2 - 1) << 4)) << 16), 5);
+    *(u_long128*)&qp[2] = _makeQW((u_long)_gsX(-(sdw_SCREEN_WIDTH / 2) << 4) | ((u_long)_gsY((sdw_SCREEN_HEIGHT / 2 - 1) << 4) << 16) | ((u_long)_gsZ(0) << 32), 5);
+    *(u_long128*)&qp[3] = _makeQW((u_long)_gsX(-((sdw_SCREEN_WIDTH / 2) << 4)) | ((u_long)_gsY(-((sdw_SCREEN_HEIGHT / 2) << 4)) << 16) | ((u_long)_gsZ(0) << 32), 5);
+    *(u_long128*)&qp[4] = _makeQW((u_long)_gsX((sdw_SCREEN_WIDTH / 2 - 1) << 4) | ((u_long)_gsY(-((sdw_SCREEN_HEIGHT / 2) << 4)) << 16) | ((u_long)_gsZ(0) << 32), 5);
+    *(u_long128*)&qp[5] = _makeQW((u_long)_gsX((sdw_SCREEN_WIDTH / 2 - 1) << 4) | ((u_long)_gsY((sdw_SCREEN_HEIGHT / 2 - 1) << 4) << 16) | ((u_long)_gsZ(0) << 32), 5);
+    *(u_long128*)&qp[6] = _makeQW((u_long)_gsX(-((sdw_SCREEN_WIDTH / 2) << 4)) | ((u_long)_gsY((sdw_SCREEN_HEIGHT / 2 - 1) << 4) << 16) | ((u_long)_gsZ(0) << 32), 5);
     qp += 7;
     ((u_long*)qp)[0] = (u_long)(VRAM::_FRAME0_START / 32) | 0x80000;
     ((u_long*)qp)[1] = 0x4C;

@@ -96,10 +96,10 @@ void CScreenMaskPrim::makePkt() {
     qp++;
     *qp = _makeQW((u_long)m_col.col, 1);
     qp++;
-    UINT y0 = (_neg(SCREEN_HEIGHT) << 3) + 0x8000;
-    UINT y1 = (SCREEN_HEIGHT << 3) + 0x8000;
-    UINT xEnd = 0x9000;
-    UINT x = 0x7000;
+    UINT y0 = _gsY(_neg(SCREEN_HEIGHT) << 3);
+    UINT y1 = _gsY(SCREEN_HEIGHT << 3);
+    UINT xEnd = _gsX(0x1000);
+    UINT x = _gsX(-0x1000);
     UINT nx = 0x7400;
     do {
         *qp = _makeQW((u_long)x | ((u_long)y0 << 16), 5);
