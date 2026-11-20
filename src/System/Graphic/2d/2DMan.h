@@ -122,6 +122,7 @@ public:
     virtual SLContainerT<C2DO>* createContainer();
     virtual void releaseContainer(SLContainerT<C2DO>& inContainer);
     virtual SLContainerT<C2DO>* getContainer(HANDLE hID);
+#line 180 D2MAN_H_PATH
     C2DO* get2DO(HANDLE hID) {
         SLContainerT<C2DO>* pContainer = getContainer(hID);
         return pContainer ? pContainer->getValue() : NULL;
