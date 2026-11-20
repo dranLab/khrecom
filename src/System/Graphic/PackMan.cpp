@@ -26,20 +26,20 @@ KH_DEBUG(static INT _HEAP_START = (((INT)_end - 1) / 64 + 1) * 64;)
 KH_DEBUG(static INT _HEAP_SIZE = 0x1FC0000 - _HEAP_START;)
 KH_DEBUG(})
 
-struct tD_CHCR { /* PARTIAL: stand-in for System/Graphic/Effect/libppp/draw/draw_w tD_CHCR: owner not written */
-    u_int DIR : 1;
-    u_int p0 : 1;
-    u_int MOD : 2;
-    u_int ASP : 2;
-    u_int TTE : 1;
-    u_int TIE : 1;
-    u_int STR : 1;
-    u_int p1 : 7;
-    u_int TAG : 16;
-};
-struct sceDmaChan { /* PARTIAL: stand-in for System/Graphic/Effect/libppp/draw/draw_w sceDmaChan: owner not written (only chcr used here) */
-    tD_CHCR chcr;
-};
+#include "sdk/libdma.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
 extern "C" sceDmaChan* sceDmaGetChan(int id);
 extern "C" void sceDmaReset(int mode);
 extern "C" void sceGsResetPath();
