@@ -8,6 +8,24 @@ namespace D2 {
 
 class C2DFnt;
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 class C2DFntObj : public C2DObj {
 private:
     FVECTOR m_vPos;    /* 0x10 */

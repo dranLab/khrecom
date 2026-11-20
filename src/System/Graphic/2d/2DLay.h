@@ -8,6 +8,11 @@ namespace D2 {
 
 
 
+
+
+
+
+
 class C2DLay : public C2DBase {
 private:
     LAY_SCREEN* m_pLayScreen;               /* 0x28 */
