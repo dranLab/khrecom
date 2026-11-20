@@ -6,7 +6,7 @@
 #include "Game/CardBattle.h"
 #include "Game/Enemy/EnemyCreapplant.h"
 #include "System/Graphic/Anim.h"
-#include "System/Graphic/Str.h"
+#include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
 #include "Game/Collision/CollAttack.h"
 #include "System/Graphic/Effect/effect.h"
@@ -22,7 +22,7 @@
 
 
 
-extern CEntity* g_pPlayer; /* a CPlayer (Game/Player/Player.h) */
+
 FVECTOR getPlayerPos(BOOL flag);
 void ApplyMatrix(FVECTOR& v0, const FMATRIX& m0, const FVECTOR& v1);
 

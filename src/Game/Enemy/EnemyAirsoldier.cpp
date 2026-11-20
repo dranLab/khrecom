@@ -6,7 +6,7 @@
 #include "Game/CardBattle.h"
 #include "Game/Enemy/EnemyAirsoldier.h"
 #include "System/Graphic/Anim.h"
-#include "System/Graphic/Str.h"
+#include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
 
 /* MATCH: Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). */
@@ -20,7 +20,7 @@ inline void _enemyAirsoldierEmptyString() {
 #include "System/Rnd.h"
 
 FVECTOR getPlayerPos(BOOL flag);
-extern CEntity* g_pPlayer; /* a CPlayer (Game/Player/Player.h) */
+
 
 namespace Airsoldier {
 static CHAR* IdlingMotion = "e015_001";
