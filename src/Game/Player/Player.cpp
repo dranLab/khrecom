@@ -3395,7 +3395,7 @@ void CPlayer::exeCarry() {
     frameTQ = getMotionCurrentTime();
     frame = frameTQ / 50;
     rot = getRot();
-    if (m_pMarker) m_pMarker->m_uiFlag |= 0x80;
+    if (m_pMarker) m_pMarker->setFlag(0x80, 0);
     if (m_hGimmick > 0) {
         pGimmick = (CGimmickCarry*)CTaskMan::getTask(m_hGimmick);
         if (!pGimmick || pGimmick->getTypeID() != 0x2003) {
@@ -3694,7 +3694,7 @@ void CPlayer::exeAttackField() {
 void CPlayer::chkLockon() {
     HANDLE near;
     INT bCheck;
-    if (!m_pMarker->m_bFlag) return;
+    if (!m_pMarker->isFlag()) return;
     if (isPlayerFlag(0x10000)) return;
     if (m_PlayerState == 0x1E) near = LockOnManager::CLockOnManager::getLockOnMapEnemy(*this);
     else near = LockOnManager::CLockOnManager::getLockOnObject(*this);
@@ -3702,7 +3702,7 @@ void CPlayer::chkLockon() {
     m_hTarget = near;
     bCheck = FALSE;
     if (m_bIsBattleScene && m_PlayerState != HANG && !CGameWork::getFlag(1, 0xC)) {
-        if (!m_pMarker->m_iMode) {
+        if (!m_pMarker->getMode()) {
             if (isTrgLockon()) {
                 m_pMarker->changeMode();
                 bCheck = TRUE;
@@ -3721,7 +3721,7 @@ void CPlayer::chkLockon() {
                 HANDLE hChange = LockOnManager::CLockOnManager::changeLockOnObject(m_hLockon);
                 if (hChange > 0) {
                     m_hTarget = hChange;
-                    m_pMarker->setMode(1);
+                    m_pMarker->changeMode(1);
                     bCheck = TRUE;
 
                     m_pMarker->chkLockon(m_hTarget);
@@ -3734,15 +3734,15 @@ void CPlayer::chkLockon() {
         }
     }
     if (!bCheck) m_pMarker->chkLockon(m_hTarget);
-    m_hLockon = m_pMarker->m_hLockon;
-    m_vLockonPos = m_pMarker->m_vCameraTargetPos;
+    m_hLockon = m_pMarker->getLockon();
+    m_vLockonPos = m_pMarker->getCameraTargetPos();
     if (m_hLockon > 0) m_hTarget = m_hLockon;
 }
 void CPlayer::cancelLockon() {
     m_pMarker->cancelLockon(m_hLockon, TRUE);
 }
 void CPlayer::autoLockon() {
-    if (m_bIsBattleScene && !m_hLockon) m_pMarker->setMode(1);
+    if (m_bIsBattleScene && !m_hLockon) m_pMarker->changeMode(1);
 }
 void CPlayer::setPushon(INT inFlag) {
     if (m_bIsBattleScene) {

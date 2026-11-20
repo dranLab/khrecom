@@ -1,4 +1,3 @@
-// PARTIAL: added for Game/Player/Summon
 #ifndef GAME_PLAYER_PLAYERGAUGE_H
 #define GAME_PLAYER_PLAYERGAUGE_H
 
@@ -63,7 +62,6 @@ public:
 };
 
 class CLockonMarker : public CTask {
-    friend class ::CPlayer; // PARTIAL: added for Game/Player/Player (chkLockon reads the marker state)
 private:
     CEnemyGauge* m_pGauge;          /* 0x40 */
     D2::C2DSeqCtrl* m_pSeqCtrl;     /* 0x44 */
@@ -118,21 +116,8 @@ public:
     FVECTOR& getPos() { return m_vPos; }
     FVECTOR& getUseCardPos() { return m_vUseCardPos; }
     FVECTOR& getCameraTargetPos() { return m_vCameraTargetPos; }
-    void changeMode(INT inMode) {
-        m_iMode = inMode;
-        m_bTrg = TRUE;
-        m_hLockon = 0;
-    }
+    void changeMode(INT inMode) { m_iMode = inMode; m_hLockon = 0; m_bTrg = TRUE; } /* one line, the original's PlayerGauge.h:227; this store order gives the callers' (Player autoLockon) */
     INT getMode() { return m_iMode; }
-    // PARTIAL: added for Game/Player/Player and PlayerRiku (chkLockon, autoLockon, exeDuel): changeMode(INT)'s
-    // stores in another order (original name unknown)
-#ifndef GAME_PLAYER_PLAYERGAUGE_CPP /* MATCH: not in the original class: the key unit would emit a weak copy */
-    void setMode(INT inMode) {
-        m_iMode = inMode;
-        m_hLockon = 0;
-        m_bTrg = TRUE;
-    }
-#endif
     void onPush(INT inKind);
     void offPush();
     void holdTarget(INT inFlag);
