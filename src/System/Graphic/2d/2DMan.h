@@ -15,9 +15,8 @@
 #include "System/Task.h"
 #include "System/SJoint.h"
 #include "System/FifoFpl.h"
-#include "System/Graphic/2d/2DBase.h"
-#include "System/Graphic/2d/2DSeqObj.h"
-
+/* The original's 2DMan.h includes neither 2DBase.h nor 2DSeqObj.h (C2DMan in 166 units, C2DBase in 12; user
+ * decision 2026-11-20): the 2D classes it names are forward declarations, C2DBaseList is in 2DBase.h. */
 
 
 
@@ -26,20 +25,10 @@ namespace D2 {
 struct SeqControl;
 class C2DFnt;
 class C2DSeqObj;
-
+class C2DBase;
+class C2DBaseList;
+class C2DO;
 class C2DOSLCManager;
-
-class C2DBaseList : public CSJointListT<C2DBase> {
-public:
-    virtual ~C2DBaseList() {
-        C2DBase* pEntry = getHead();
-        C2DBase* __pn = pEntry ? pEntry->getNext() : NULL;
-        for (; pEntry; pEntry = __pn, __pn = __pn ? __pn->getNext() : NULL) {
-            delete pEntry;
-        }
-        resetParam();
-    }
-};
 
 class C2DMan : public CTaskSecondary {
 public:

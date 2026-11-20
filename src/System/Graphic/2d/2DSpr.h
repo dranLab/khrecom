@@ -2,6 +2,7 @@
 #define SYSTEM_GRAPHIC_2D_2DSPR_H
 
 #include "System/Graphic/2d/2DBase.h"
+#include "System/Graphic/2d/2DSeqObj.h" /* the original: C2DBase C2DBaseList C2DObj .. C2DSeqObj C2DOSLCList C2DSpr */
 #include "System/Vector.h"
 
 template <class T> class CSLCListT;
@@ -13,7 +14,6 @@ namespace D2 {
 class C2DO;
 class C2DSeqObj;
 struct SPR_PARTS;
-
 
 
 

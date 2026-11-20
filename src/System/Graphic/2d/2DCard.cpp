@@ -3,8 +3,8 @@
 #define D2MAN_H_PATH "c:/KHCOM/MainApp/System/Graphic/2d/2DMan.h" /* MATCH: this unit names 2DMan.h so (header default "System/Graphic/2D/2DMan.h") */
 #include "System/Graphic/Gprim.h"
 #include "System/Graphic/2d/2DMan.h"
+#include "System/Graphic/2d/2DSeq.h"
 #include "System/Graphic/2d/2DCard.h"
-#include "System/Graphic/2d/2DSeqObj.h"
 #include "System/Vector.h"
 #include "include_asm.h"
 

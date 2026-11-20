@@ -4,14 +4,14 @@
 #define D2MAN_H_PATH "c:/KHCOM/MainApp/System/Graphic/2d/2Dman.h" /* MATCH: this unit names 2DMan.h so (header default "System/Graphic/2D/2DMan.h") */
 
 #include "System/Graphic/Gprim.h"
-#include "System/Graphic/2d/2DMan.h"
 #include "System/Graphic/2d/2DSpr.h"
 #include "System/Graphic/2d/2DSeq.h"
 #include "System/Graphic/2d/2DLay.h"
 #include "System/Graphic/2d/2DLayObj.h"
 #include "System/Graphic/2d/2DFnt.h"
-#include "Game/SceneEnv.h"
 #include "Game/Debug/DebugWork.h"
+#include "System/Graphic/2d/2DMan.h"
+#include "Game/SceneEnv.h"
 #include <string.h>
 #include "System/HeapMan.h"
 #define SJ_FOREACH(T, pEntry, list) \
