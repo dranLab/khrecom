@@ -1309,6 +1309,7 @@ KH_DEBUG(void C3DPointLight::makePkt() {)
     KH_DEBUG(})
 KH_DEBUG(})
 /* The original's .mdebug defines math.h's and then System/Math3D.h's types right before calcZ: both included here. */
+#include "System/Graphic/LightData.h" /* the .mdebug: the light structs right before math.h's types */
 #define PI 3.1415927f
 #include <math.h>
 #include "System/Math3D.h"

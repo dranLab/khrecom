@@ -19,44 +19,7 @@ struct ZONEPARTS {
     USHORT _sdum0;
 };
 
-// PARTIAL: added for System/Graphic/LightUnit
-struct POINTLIGHT;
-
-struct INFINITELIGHT {
-    FVECTOR dir;
-    FVECTOR col;
-};
-
-struct SPOTLIGHT {
-    FVECTOR pos;
-    FVECTOR col;
-};
-
-struct AMBIENTLIGHT {
-    FVECTOR col;
-};
-
-struct ALF_DATA {
-    USHORT infinite_suu;
-    USHORT nVer;
-    USHORT point_suu;
-    USHORT nPad0;
-    USHORT spot_suu;
-    USHORT nPad1;
-    INT dum0;
-};
-
-struct LIGHTDATA {
-    INT infinite_suu;
-    INT point_suu;
-    INT spot_suu;
-    INT dum0;
-    INFINITELIGHT* infinite;
-    POINTLIGHT* point;
-    SPOTLIGHT* spot;
-    AMBIENTLIGHT* ambient;
-    void set(const ALF_DATA* pData);
-};
+#include "System/Graphic/LightData.h" /* LIGHTDATA: CMap's light data */
 
 struct ZONEDATA { // 0x20
     SHORT partsnum;
