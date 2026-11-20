@@ -4,7 +4,7 @@
 #include "System/Graphic/2d/2DMan.h"
 #include "System/Graphic/Anim.h"
 #include "Game/CardBattle.h"
-#include "System/Graphic/Str.h"
+#include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
 
 /* MATCH: Placeholder: an empty string follows CollUtil.h's strings in .rodata (as in WorldSelect); which header it comes

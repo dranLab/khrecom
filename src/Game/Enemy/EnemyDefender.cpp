@@ -6,7 +6,7 @@
 #include "Game/CardBattle.h"
 #include "Game/Enemy/EnemyDefender.h"
 #include "System/Graphic/Anim.h"
-#include "System/Graphic/Str.h"
+#include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
 
 /* MATCH: Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). */
@@ -21,7 +21,7 @@ void SubVector(FVECTOR& v0, const FVECTOR& v1, const FVECTOR& v2);
 void Normalize(FVECTOR& v0, const FVECTOR& v1);
 extern "C" float atan2f(float y, float x);
 
-extern CEntity* g_pPlayer; /* a CPlayer (Game/Player/Player.h) */
+
 
 #include "System/Math3D.h"
 

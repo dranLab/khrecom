@@ -8,7 +8,7 @@
 #include "Game/Collision/CollUtil.h"
 #include "Game/Collision/CollDisp.h"
 #include "System/Graphic/Anim.h"
-#include "System/Graphic/Str.h"
+#include "Game/Player/Player.h"
 
 /* MATCH: Placeholder: .rodata has an empty string literal after Str.h's strings (from an unidentified header). */
 inline void _kisEnemyEmptyString() {

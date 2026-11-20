@@ -4,7 +4,7 @@
 #include "System/Graphic/Gprim.h"
 #include "System/Graphic/2d/2DMan.h"
 #include "Game/CardBattle.h"
-#include "System/Graphic/Str.h"
+#include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
 
 /* MATCH: Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). */
@@ -20,7 +20,7 @@ inline INT CEntity::getMotionCurrentID() {
     return m_pAnim->getAnimID();
 }
 
-extern CEntity* g_pPlayer; /* a CPlayer (Game/Player/Player.h) */
+
 
 /* (original form unknown: a plain -r folds into a subtraction) */
 static inline FLOAT _neg(FLOAT inValue) {

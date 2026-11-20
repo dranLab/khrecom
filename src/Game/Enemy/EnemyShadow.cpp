@@ -7,7 +7,7 @@
 #include "Game/CardBattle.h"
 #include "Game/Enemy/EnemyShadow.h"
 #include "System/Graphic/Anim.h"
-#include "System/Graphic/Str.h"
+#include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
 
 /* MATCH: Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). */
@@ -33,7 +33,7 @@ inline void _roulettePrizeMessage() { /* MATCH: placeholder: an inline function'
 #include <math.h>
 extern "C" int rand();
 
-extern CEntity* g_pPlayer; /* a CPlayer (Game/Player/Player.h) */
+
 FVECTOR getPlayerPos(BOOL flag);
 void AddVectorXYZ(FVECTOR& v0, const FVECTOR& v1, const FVECTOR& v2);
 

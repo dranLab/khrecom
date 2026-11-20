@@ -3,7 +3,6 @@
 #define GAME_PLAYER_PLAYER_H
 
 #include "khtypes.h"
-#include "Game/Entity.h"
 
 namespace CardBattle {
 class CCardRevolver;
@@ -21,11 +20,25 @@ namespace PlayerWeapon {
 class CPlayerWeapon;
 }
 
-// CPlayer's bases and member types (CPlayerPad, ATK_KIND, ATK_ATTR, CCollBody, MES_CARD_INFO)
-#include "Game/Player/PlayerControl.h"
-#include "Game/AttackKind.h"
-#include "Game/Collision/CollBody.h"
+// the original's includes, in its order (.mdebug type sets of the 130 includers; GameSubField: RB_DATA CPlayerManager
+// ANIMID..CAnim eObjType..CEntity D2MAN_LEVEL..C2DMan ... CCardBattle CDuelGauge CPadHandler CPlayerPad CStr ...)
+#include "Game/Player/PlayerManager.h"
+#include "System/Graphic/Anim.h"
+#include "Game/Entity.h"
+#include "System/Graphic/2d/2DMan.h"
 #include "Game/CardBattle.h"
+#include "Game/Player/PlayerControl.h"
+#include "System/Graphic/Str.h"
+#include "System/Graphic/Camera.h"
+#include "Game/Collision/CollUtil.h"
+#include "Game/Collision/CollMap.h"
+#include "Game/Collision/CollMapCamera.h"
+#include "Game/Player/PlayerCamera.h"
+#include "Game/Collision/CollAttack.h"
+#include "Game/Player/PlayerWeapon.h"
+#include "Game/Player/PlayerGauge.h"
+#include "Game/Collision/CollBody.h"
+#include "Game/Bullet/Bullet.h"
 namespace PLM {
 class CPlayerManager;
 struct CARD;
