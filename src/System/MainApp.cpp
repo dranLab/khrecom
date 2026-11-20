@@ -23,7 +23,7 @@
 #include "System/mcd.h"
 #include "Game/Debug/DebugWork.h"
 #include "include_asm.h"
-
+#include "System/Graphic/Effect/EffectMan.h"
 
 struct SemaParam {
     int currentCount;
