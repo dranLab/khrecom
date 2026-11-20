@@ -1,4 +1,4 @@
-// PARTIAL: added for Game/MessageManager (line numbers are the original ones where they are known)
+/* Game/PoolList.h (no file in the ref: CPoolList<T> instances in types.h; lines from the original's .mdebug) */
 #ifndef GAME_POOLLIST_H
 #define GAME_POOLLIST_H
 
@@ -22,6 +22,7 @@ protected:
     INT m_iNowCount;
 
 public:
+#line 15 "src/Game/PoolList.h"
     CPoolList(INT inSize) {
         m_iSize = 0;
         m_pListTbl = NULL;
@@ -31,7 +32,9 @@ public:
         m_iReadPtr = 0;
         init(inSize);
     }
+#line 25
     virtual ~CPoolList() { release(); }
+#line 30
     T* getList() {
         if (m_iNowCount >= m_iSize) return NULL;
         T* p = m_ppListPtrTbl[m_iReadPtr];
@@ -47,7 +50,7 @@ public:
     }
 
 protected:
-#line 59 "src/Game/PoolList.h"
+#line 59
     void init(INT inSize) {
         INT i;
         m_iSize = inSize;
@@ -58,29 +61,16 @@ protected:
         KH_RELEASE(T* pTail = &m_Tail; T* pTop = &m_Top;) for (i = 0; i < inSize; i++) {
             m_ppListPtrTbl[i] = &m_pListTbl[i];
         }
-        KH_DEBUG(erase();) KH_RELEASE(m_Top.pNext = pTail; m_Tail.pPrev = pTop; m_iNowCount = 0; m_iWritePtr = 0; m_iReadPtr = 0; m_Top.pPrev = NULL; m_Tail.pNext = NULL;)
+        KH_DEBUG(m_Top.pNext = &m_Tail; m_Tail.pPrev = &m_Top; m_iNowCount = 0; m_iWritePtr = 0; m_iReadPtr = 0; m_Top.pPrev = NULL; m_Tail.pNext = NULL;) KH_RELEASE(m_Top.pNext = pTail; m_Tail.pPrev = pTop; m_iNowCount = 0; m_iWritePtr = 0; m_iReadPtr = 0; m_Top.pPrev = NULL; m_Tail.pNext = NULL;)
     }
+#line 82
     void release() {
-        if (m_pListTbl) com_free(m_pListTbl);
-        m_pListTbl = NULL;
-        if (m_ppListPtrTbl) com_free(m_ppListPtrTbl);
-        m_ppListPtrTbl = NULL;
-        m_iNowCount = 0;
-        m_iWritePtr = 0;
-        m_iReadPtr = 0;
-        m_iSize = 0;
-    }
-    void erase() {
-        m_Top.pNext = &m_Tail;
-        m_Tail.pPrev = &m_Top;
-        m_iNowCount = 0;
-        m_iWritePtr = 0;
-        m_iReadPtr = 0;
-        m_Top.pPrev = NULL;
-        m_Tail.pNext = NULL;
+        if (m_pListTbl) com_free(m_pListTbl); m_pListTbl = NULL;
+        if (m_ppListPtrTbl) com_free(m_ppListPtrTbl); m_ppListPtrTbl = NULL;
+        m_iNowCount = 0; m_iWritePtr = 0; m_iReadPtr = 0; m_iSize = 0;
     }
 #line 88
-    void releaseList(T* inList) {
+    void erase(T* inList) {
         inList->pPrev->pNext = inList->pNext;
         inList->pNext->pPrev = inList->pPrev;
 #line 93
