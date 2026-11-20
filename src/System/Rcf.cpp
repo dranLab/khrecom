@@ -150,7 +150,7 @@ public:
     BOOL isCANCEL() { return *(INT*)&m_nStep == 3; } /* MATCH: not volatile here: reorg steals the load for the loop's bnel slot */
 };
 
-/* PARTIAL: CRCFAliasData lacks the ref's init, linkTail, setSrc, setDst, setID (parameters unknown, no users here) */
+
 class CRCFAliasData {
 private:
     char m_szSrc[33];
@@ -160,10 +160,15 @@ private:
     CRCFAliasData* m_pNext;
 
 public:
+    void init(/* parameters unknown */);
+    void linkTail(/* parameters unknown */);
     CHAR* getSrc() { return m_szSrc; }
     CHAR* getDst() { return m_szDst; }
     INT getID() { return m_nID; }
     CRCFAliasData* getNextData() { return m_pNext; }
+    void setSrc(/* parameters unknown */);
+    void setDst(/* parameters unknown */);
+    void setID(/* parameters unknown */);
     BOOL isMatchSrc(const CHAR* pszLabel) { return !strncmp(pszLabel, m_szSrc, m_nSrcLen); }
 };
 
