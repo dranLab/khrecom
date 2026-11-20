@@ -5,8 +5,8 @@
 #include "System/Component.h"
 #include "System/Vector.h"
 #include "System/Graphic/Gprim.h"
+#include "System/Graphic/StrPrim.h"
 #include "System/Graphic/Effect/ObjType.h"
-
 namespace D2 {
 class C2DSeqCtrl;
 }

@@ -7,7 +7,7 @@
 #include "System/HeapMan.h"
 #include "System/Task.h"
 #include "Game/Atel/CommandAccepter.h"
-
+#include "System/Graphic/StrPrim.h"
 /* Includers define the placement operator new before including this header. */
 
 namespace ATEL {

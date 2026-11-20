@@ -3,7 +3,7 @@
 
 #include "khtypes.h"
 #include "Game/GameWork.h"
-
+#include "Form/Menu/Camp.h"
 class CTask;
 class CJiminyMemo;
 

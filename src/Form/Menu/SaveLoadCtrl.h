@@ -7,7 +7,7 @@
 #include "System/HeapMan.h"
 #include "System/Task.h"
 #include "System/Graphic/2d/2DSeqCtrl.h"
-
+#include "System/Graphic/2d/2DFnt.h"
 /* __FILE__ of this header in the original differs per includer ("Form/Menu/SaveLoadCtrl.h" in
  * Form/SystemMessage, "c:/KHCOM/MainApp/Form/Menu/SaveLoadCtrl.h" in Form/Menu/SaveLoad): define
  * SAVELOADCTRL_H_PATH before including it to pick another one. */

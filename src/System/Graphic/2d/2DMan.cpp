@@ -9,11 +9,11 @@
 #include "System/Graphic/2d/2DSeq.h"
 #include "System/Graphic/2d/2DLay.h"
 #include "System/Graphic/2d/2DLayObj.h"
+#include "System/Graphic/2d/2DFnt.h"
 #include "Game/SceneEnv.h"
 #include "Game/Debug/DebugWork.h"
 #include <string.h>
 #include "System/HeapMan.h"
-
 #define SJ_FOREACH(T, pEntry, list) \
     for (T *pEntry = (list).getHead(), *__pn = pEntry ? pEntry->getNext() : NULL; pEntry; \
          pEntry = __pn, __pn = __pn ? __pn->getNext() : NULL)
