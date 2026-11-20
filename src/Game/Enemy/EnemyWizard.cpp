@@ -181,7 +181,7 @@ void CEnemyWizard::stateAttack3() {
         if (getTimer() % 250 == 0) {
             FVECTOR pos = getPlayerPos(FALSE);
             FLOAT fLen = RND::genrand_real1() * 3.0f;
-            FLOAT fRot = Math3D::LimitPI(RND::genrand_real1() * 360.0f * 0.017453292f);
+            FLOAT fRot = Math3D::LimitPI(DEG2RAD(RND::genrand_real1() * 360.0f));
             pos.x += fLen * sinf(fRot);
             pos.z += fLen * cosf(fRot);
             CCollMap* coll = m_pMove->getMapCollision();

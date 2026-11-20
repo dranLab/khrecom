@@ -92,7 +92,7 @@ void CEnemyGreenrequiem::stateAttack1() {
             target->getLockOnPos(m_vAimPos);
             m_vAimPos.y += 1.25f;
         }
-        FLOAT rot = Math3D::LimitPI(RND::genrand_real1() * 360.0f * 0.017453292f);
+        FLOAT rot = Math3D::LimitPI(DEG2RAD(RND::genrand_real1() * 360.0f));
         FLOAT len = rndArea(2.0f, 4.0f);
         m_vAimPos.x += len * sinf(rot);
         m_vAimPos.z += len * cosf(rot);

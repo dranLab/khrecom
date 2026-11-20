@@ -546,7 +546,7 @@ void CMapEnemy::getRandomTargetPos(FVECTOR& outTarget, FLOAT inDistance, BOOL in
         FVECTOR dir;
         FLOAT dist;
         vu0UnitMatrix(m);
-        RotMatrixY(m, m, Math3D::LimitPI(startRot + rotDir * deg * 0.017453292f));
+        RotMatrixY(m, m, Math3D::LimitPI(startRot + DEG2RAD(rotDir * deg)));
         dir.set(0.0f, 0.0f, 1.0f, 1.0f);
         ApplyMatrix(dir, m, dir);
         ScaleVectorXYZ(target, dir, inDistance);
@@ -613,7 +613,7 @@ void CMapEnemy::getWarpPos(FVECTOR& outPos) {
         FVECTOR target;
         FVECTOR dir;
         vu0UnitMatrix(m);
-        RotMatrixY(m, m, Math3D::LimitPI(getRot().y + rotDir * deg * 0.017453292f));
+        RotMatrixY(m, m, Math3D::LimitPI(getRot().y + DEG2RAD(rotDir * deg)));
         dir.set(0.0f, 0.0f, 1.0f, 1.0f);
         ApplyMatrix(dir, m, dir);
         ScaleVectorXYZ(target, dir, 10.0f);
@@ -1111,7 +1111,7 @@ BOOL CMapEnemy::searchGround_(FLOAT inRadius, FVECTOR* outPos) {
     FLOAT d;
     d = (FLOAT)(rand() % 360);
     for (deg = d; deg < d + 360.0f; deg += 45.0f) {
-        rad = Math3D::LimitPI(deg * 0.017453292f);
+        rad = Math3D::LimitPI(DEG2RAD(deg));
         pos = getPlayerPos(FALSE);
         pos.x += inRadius * cosf(rad);
         pos.y += 0.1f;

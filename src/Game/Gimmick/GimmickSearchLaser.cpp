@@ -223,7 +223,7 @@ void CGimmickSearchLaserCircle::stateMain() {
 
 
             UnitMatrix(m);
-            RotMatrixY(m, m, (RND::genrand_int31() % 360 - 180) * 0.017453292f);
+            RotMatrixY(m, m, DEG2RAD(RND::genrand_int31() % 360 - 180));
             ApplyMatrix(v, m, v);
             AddVector(v, m_ParentPos, v);
             CSphereCollision cColl;

@@ -434,7 +434,7 @@ void CGimmickCarry::CarryThrow() {
         ang = pCGimMan->getThrowMaxAngle();
     }
     m.init();
-    RotMatrixX(m, m, -ang * 0.017453292f);
+    RotMatrixX(m, m, DEG2RAD(-ang));
     RotMatrixY(m, m, g_pPlayer->getRot().y);
     v.set(0.0f, 0.0f, pCGimMan->getThrowDirPow(), 0.0f);
     ApplyMatrix(m_throwDir, m, v);

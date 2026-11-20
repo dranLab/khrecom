@@ -150,9 +150,9 @@ void CBaseGimmick::changeGimmickState(INT inState) {
 
 void CBaseGimmick::makeCoord(const ZONEPARTS& inParts) {
     FVECTOR& rot = (FVECTOR&)getRot();
-    rot.x = inParts.rot.x * 0.1f * 0.017453292f;
-    rot.y = inParts.rot.y * 0.1f * 0.017453292f;
-    rot.z = inParts.rot.z * 0.1f * 0.017453292f;
+    rot.x = DEG2RAD(inParts.rot.x * 0.1f);
+    rot.y = DEG2RAD(inParts.rot.y * 0.1f);
+    rot.z = DEG2RAD(inParts.rot.z * 0.1f);
     Math3D::LimitPIVector(rot);
     setScale(*(const FVECTOR*)inParts.scale);
     setPos(*(const FVECTOR*)inParts.trans);

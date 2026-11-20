@@ -89,7 +89,7 @@ void CGimmickPlantBullet::stateMain() {
         if (calcDistanceXZ(g_pPlayer) <= 12.0f) {
             y = g_pPlayer->getPos().y - getPos().y;
             if (y <= 0.5f && y >= -0.5f) {
-                rotY = Math3D::LimitPI(calcDirection(g_pPlayer) - getRot().y) * 57.295776f;
+                rotY = RAD2DEG(Math3D::LimitPI(calcDirection(g_pPlayer) - getRot().y));
                 if (rotY < -5.0f || rotY > 5.0f) {
                     m_Step = 25;
                 } else if (m_RotStep == 0) {
@@ -125,7 +125,7 @@ void CGimmickPlantBullet::endStateMain() {}
 
 void CGimmickPlantBullet::loockAtPlayer() {
     FLOAT rotY = calcDirection(g_pPlayer);
-    rotY = Math3D::LimitPI(rotY - getRot().y) * 57.295776f;
+    rotY = RAD2DEG(Math3D::LimitPI(rotY - getRot().y));
 
     switch (m_RotStep) {
     case 0:
@@ -140,7 +140,7 @@ void CGimmickPlantBullet::loockAtPlayer() {
     case 10:
         if (rotY > 2.0f) {
             FVECTOR v = getRot();
-            FLOAT r = (v.y * 57.295776f + getFrameRateF()) * 0.017453292f;
+            FLOAT r = DEG2RAD(RAD2DEG(v.y) + getFrameRateF());
             v.y = r;
             if (r > 3.14f) v.y = r - 6.28f;
             setRot(v);
@@ -153,7 +153,7 @@ void CGimmickPlantBullet::loockAtPlayer() {
     case 20:
         if (rotY < -2.0f) {
             FVECTOR v = getRot();
-            FLOAT r = (v.y * 57.295776f - getFrameRateF()) * 0.017453292f;
+            FLOAT r = DEG2RAD(RAD2DEG(v.y) - getFrameRateF());
             v.y = r;
             if (r < -3.14f) v.y = r + 6.28f;
             setRot(v);

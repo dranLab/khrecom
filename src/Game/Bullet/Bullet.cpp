@@ -390,9 +390,9 @@ void CBullet::mainState() {
             ((CEntity*)task)->getLockOnPos(pos);
             if (isDegHoming()) {
                 if (!isNoXRotHoming()) {
-                    m_pMove->turnToTarget(pos, getRate() * 0.017453292f);
+                    m_pMove->turnToTarget(pos, DEG2RAD(getRate()));
                 } else {
-                    m_pMove->turnToTargetY(pos, getRate() * 0.017453292f);
+                    m_pMove->turnToTargetY(pos, DEG2RAD(getRate()));
                 }
                 m_pMove->calcVelocity(m_fSpeed);
             } else if (!isNoXRotHoming()) {
@@ -720,9 +720,9 @@ BOOL CHomingBullet::setup(const BULLET_PARAM& inParam) {
     m_vTwist.w = 1.0f;
     if (KH_DW(DebugWork::g_dw.player.iTemp) == 3) {
         m_vTwist.w = KH_DW(DebugWork::g_dw.player.vTemp.w);
-        m_vTwist.x = KH_DW(DebugWork::g_dw.player.vTemp.x) * 10.0f * 0.017453292f;
-        m_vTwist.y = KH_DW(DebugWork::g_dw.player.vTemp.y) * 10.0f * 0.017453292f;
-        m_vTwist.z = KH_DW(DebugWork::g_dw.player.vTemp.z) * 10.0f * 0.017453292f;
+        m_vTwist.x = DEG2RAD(KH_DW(DebugWork::g_dw.player.vTemp.x) * 10.0f);
+        m_vTwist.y = DEG2RAD(KH_DW(DebugWork::g_dw.player.vTemp.y) * 10.0f);
+        m_vTwist.z = DEG2RAD(KH_DW(DebugWork::g_dw.player.vTemp.z) * 10.0f);
     }
     m_iStep = 0;
     if (isHitExplodeOnly()) {
@@ -767,7 +767,7 @@ void CHomingBullet::mainState() {
         if (calcDistance(vec) < m_fHomingRadius) {
             clearSpeed();
         } else if (isDegHoming()) {
-            m_pMove->turnToTarget(vec, getRate() * 0.017453292f);
+            m_pMove->turnToTarget(vec, DEG2RAD(getRate()));
             m_pMove->calcVelocity(m_fSpeed);
         } else {
             m_pMove->homingMove(vec, getRate(), m_fSpeed);
@@ -777,7 +777,7 @@ void CHomingBullet::mainState() {
             setRate(getRate() * 1.1f);
         }
         if (isDegHoming()) {
-            m_pMove->turnToTarget(vec, getRate() * 0.017453292f);
+            m_pMove->turnToTarget(vec, DEG2RAD(getRate()));
             m_pMove->calcVelocity(m_fSpeed);
         } else {
             m_pMove->homingMove(vec, getRate(), m_fSpeed);
@@ -1112,7 +1112,7 @@ void CHomingBullet::exeTwist() {
     if (m_tqHomingTimer > 0) {
         FVECTOR vec;
         pTarget->getLockOnPos(vec);
-        m_pMove->turnToTarget(vec, getRate() * 0.017453292f);
+        m_pMove->turnToTarget(vec, DEG2RAD(getRate()));
     }
     m_pMove->calcVelocity(m_fSpeed);
     if (getTimer() <= 0) {
