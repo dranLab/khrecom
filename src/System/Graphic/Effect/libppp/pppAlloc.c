@@ -1,4 +1,5 @@
 #include "pppAlloc.h"
+#include "partMng.h"
 #include "System/MainApp.h"
 #include "System/Debug.h"
 
