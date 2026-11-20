@@ -97,7 +97,7 @@ void CEnemyGreenrequiem::stateAttack1() {
         m_vAimPos.x += len * sinf(rot);
         m_vAimPos.z += len * cosf(rot);
     }
-    m_pMove->turnToTarget(m_vAimPos, 0.17453292f);
+    m_pMove->turnToTarget(m_vAimPos, DEG2RAD(10.0f));
     m_pMove->calcVelocity(m_fSpeed * 1.5f);
     if (isMotionEnd()) {
         endCardBattle(NULL, 6000);

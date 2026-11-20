@@ -901,11 +901,11 @@ UINT CPlayerManager::getRCID_toRCData(UINT inID) {
     case 31: result = 404; break;
     case 32: result = 405; break;
     case 33: result = 406; break;
-    case 34: result = 407; break;
+    case 34: result = 407; break; case 35: result = TEST_FLAG(m_uiFlag, 0x100) ? 458 : 408; break;
     case 36: result = 409; break;
     case 44: result = TEST_FLAG(m_uiFlag, 0x100) ? 451 : 401; break;
     case 45: result = TEST_FLAG(m_uiFlag, 0x100) ? 452 : 402; break;
-    case 35: case 46: result = TEST_FLAG(m_uiFlag, 0x100) ? 458 : 408; break;
+    case 46: result = TEST_FLAG(m_uiFlag, 0x100) ? 458 : 408; break;
     case 37: result = 301; break;
     case 38: result = 305; break;
     case 39: result = 303; break;

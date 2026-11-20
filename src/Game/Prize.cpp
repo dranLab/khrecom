@@ -210,8 +210,8 @@ void CPrize::move(const FVECTOR& inPos) {
 void CPrize::enableMarluxia3Mode(BOOL inSw) {
     if (inSw) {
         for (INT i = 0; i < m_iModelCount; i++) {
-            m_pModels[i].m_nFlag &= ~0x20;
-            m_pModels[i].m_nFlag |= 0x1000;
+            m_pModels[i].fade2Path(FALSE);
+            m_pModels[i].setAutoEffSemiSort(FALSE);
         }
         m_State[1].set(this, &CPrize::beginCardMainSpecial_, &CPrize::cardMainSpecial_, &CPrize::endCardMainSpecial_);
         gotoState(m_State[1]);
@@ -385,7 +385,7 @@ void CPrize::endPrizeMain_() {}
 void CPrize::beginCardMain_() {
     m_pMove->calcVelocity(m_fSpeed);
     FVECTOR rot;
-    rot.set(0.0f, 0.0f, 0.5235988f, 1.0f);
+    rot.set(0.0f, 0.0f, DEG2RAD(30.0f), 1.0f);
     setRot(rot);
     m_iStep = 0;
     m_pMove->setMass(0.5f);
@@ -493,7 +493,7 @@ void CPrize::endCardMain_() {}
 void CPrize::beginCardMainSpecial_() {
     m_pMove->calcVelocity(m_fSpeed);
     FVECTOR rot;
-    rot.set(0.0f, 0.0f, 0.5235988f, 1.0f);
+    rot.set(0.0f, 0.0f, DEG2RAD(30.0f), 1.0f);
     setRot(rot);
     m_iStep = 0;
     m_pMove->setMass(0.5f);
@@ -876,7 +876,7 @@ void CPrize::playGetSE_() {
 }
 
 void CPrize::cardRotation_() {
-    ((FVECTOR&)getRot()).y += getFrameRateF() * 0.06981317f;
+    ((FVECTOR&)getRot()).y += getFrameRateF() * DEG2RAD(4.0f);
     ((FVECTOR&)getRot()).y = Math3D::LimitPI(getRot().y);
 }
 

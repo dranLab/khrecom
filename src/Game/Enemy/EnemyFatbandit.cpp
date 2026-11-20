@@ -59,7 +59,7 @@ void CEnemyFatbandit::beginStateAttack1() {
 }
 
 void CEnemyFatbandit::stateAttack1() {
-    turnToPlayerY(0.08726646f);
+    turnToPlayerY(DEG2RAD(5.0f));
     if (isMotionEnd()) {
         endCardBattle(NULL, 6000);
     }
@@ -85,7 +85,7 @@ void CEnemyFatbandit::stateAttack2() {
     };
 
     if (m_iStep == 0) {
-        turnToPlayerY(0.08726646f);
+        turnToPlayerY(DEG2RAD(5.0f));
         if (getMotionCurrentTime() >= 2850) {
             BULLET_PARAM param;
             FVECTOR pos;

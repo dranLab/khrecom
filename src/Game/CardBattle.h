@@ -407,7 +407,7 @@ public:
     INT setPlayerPronounceCard(INT inTest);
     void setDiscard();
     void resetCardOwner(INT inOld, INT inNew);
-    INT isDiscard() { return m_uiFlag & 0x8000; }
+    INT isDiscard() { return TEST_FLAG(m_uiFlag, 0x8000); }
     INT calcPlutoMark();
     void dropPlutoMarkCard(const FVECTOR* inPos);
     void initCounter();

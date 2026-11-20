@@ -182,7 +182,7 @@ void CEnemyShadow::stateMain() {
         break;
     case 1:
         if (m_pMove->isWall() && m_iCount <= 0) {
-            FLOAT theta = Math3D::LimitPI(m_pMove->getRot().y + 3.1415927f);
+            FLOAT theta = Math3D::LimitPI(m_pMove->getRot().y + DEG2RAD(180.0f));
             FLOAT len = m_fRandMax + m_fRandMax + rndArea(-m_fRandMax, m_fRandMax);
             m_vAimPos.x = len * sinf(theta);
             m_vAimPos.y = 0;
@@ -255,7 +255,7 @@ void CEnemyShadow::beginStateAttack1() {
 
 void CEnemyShadow::stateAttack1() {
     if (m_iStep == 0) {
-        turnToPlayerY(0.17453292f);
+        turnToPlayerY(DEG2RAD(10.0f));
         if (getMotionCurrentTime() >= 1700) m_iStep++;
     }
     if (isMotionEnd()) endCardBattle(NULL, 6000);
@@ -269,7 +269,7 @@ void CEnemyShadow::beginStateAttack2() {
 void CEnemyShadow::stateAttack2() {
     switch (m_iStep) {
     case 0:
-        turnToPlayerY(0.17453292f);
+        turnToPlayerY(DEG2RAD(10.0f));
         if (getMotionCurrentTime() < 1750) break;
         changeMotionFileName(Shadow::JumpAttackMotion, 0, FALSE, -1, 0, 0);
         if (isBind()) {

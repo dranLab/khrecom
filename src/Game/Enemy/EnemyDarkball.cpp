@@ -64,7 +64,7 @@ void CEnemyDarkball::stateAttack1() {
         }
         break;
     case 1:
-        turnToPlayer(0.17453292f);
+        turnToPlayer(DEG2RAD(10.0f));
         m_pMove->calcVelocity(getExtraParam(Darkball::BiteSpeedParamName));
         if (getTimer() <= 0 || isHitAttack()) {
             clearSpeed();

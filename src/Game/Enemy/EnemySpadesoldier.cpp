@@ -69,7 +69,7 @@ static CHAR* KyoroKyoroMotion = "e103_003";
 static CHAR* Attack1Motion = "e103_050";
 static CHAR* MoveAttackStartMotion = "e103_051";
 static CHAR* MoveAttackMotion = "e103_052";
-static FVECTOR g_vDeadDemoPlayerPos = _deadDemoPlayerPos(-0.7853982f);
+static FVECTOR g_vDeadDemoPlayerPos = _deadDemoPlayerPos(DEG2RAD(-45.0f));
 }
 
 CEnemySpadesoldier::CEnemySpadesoldier(CTask* inParent) : CHeartless(inParent, 0, 0) {}
@@ -114,7 +114,7 @@ void CEnemySpadesoldier::beginStateAttack1() {
 }
 
 void CEnemySpadesoldier::stateAttack1() {
-    turnToPlayerY(0.06981317f);
+    turnToPlayerY(DEG2RAD(4.0f));
     if (isMotionEnd()) {
         endCardBattle(NULL, 6000);
     }
@@ -130,14 +130,14 @@ void CEnemySpadesoldier::beginStateAttack2() {
 void CEnemySpadesoldier::stateAttack2() {
     switch (m_iStep) {
     case 0:
-        turnToPlayerY(0.08726646f);
+        turnToPlayerY(DEG2RAD(5.0f));
         if (isMotionEnd()) {
             changeMotionFileName(Spadesoldier::MoveAttackMotion, 0, FALSE, -1, 0, 0);
             m_iStep++;
         }
         break;
     case 1:
-        turnToPlayerY(0.08726646f);
+        turnToPlayerY(DEG2RAD(5.0f));
         m_pMove->calcVelocityXZ(m_fSpeed);
         if (isHitAttack()) {
             endCardBattle(NULL, 6000);

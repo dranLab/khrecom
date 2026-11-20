@@ -52,7 +52,7 @@ void CEnemyBandit::beginStateAttack1() {
 }
 
 void CEnemyBandit::stateAttack1() {
-    turnToPlayerY(0.17453292f);
+    turnToPlayerY(DEG2RAD(10.0f));
     if (isMotionEnd()) {
         endCardBattle(NULL, 6000);
     }
@@ -66,7 +66,7 @@ void CEnemyBandit::beginStateAttack2() {
 void CEnemyBandit::stateAttack2() {
     switch (m_iStep) {
     case 0:
-        turnToPlayerY(0.17453292f);
+        turnToPlayerY(DEG2RAD(10.0f));
         if (isMotionEnd()) {
             changeMotionFileName(Bandit::RollingTackle2Motion, 0, FALSE, -1, 0, 0);
             setTimer(750);
@@ -74,7 +74,7 @@ void CEnemyBandit::stateAttack2() {
         }
         break;
     case 1:
-        turnToPlayerY(0.04363323f);
+        turnToPlayerY(DEG2RAD(2.5f));
         m_pMove->calcVelocityXZ(0.3f);
         if (getTimer() <= 0) {
             setTimer(20000);

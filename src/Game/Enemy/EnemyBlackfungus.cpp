@@ -148,7 +148,7 @@ void CEnemyBlackfungus::stateAttack2() {
     }
     switch (m_iStep) {
     case 0:
-        turnToPlayerY(0.17453292f);
+        turnToPlayerY(DEG2RAD(10.0f));
         if (isMotionEnd()) {
             if (m_bPoisonTouch) {
                 changeMotionFileName(Blackfungus::PoisonTouchSuccessMotion, 0, FALSE, -1, 0, 0);

@@ -63,7 +63,7 @@ void CEnemyAirpirate::stateAttack1() {
             clearSpeed();
             m_iStep = 2;
         }
-        turnToPlayerY(0.17453292f);
+        turnToPlayerY(DEG2RAD(10.0f));
     case 2:
         if (isMotionEnd()) {
             endCardBattle(NULL, 6000);
@@ -87,7 +87,7 @@ void CEnemyAirpirate::stateAttack2() {
             clearSpeed();
             m_iStep = 2;
         }
-        turnToPlayerY(0.17453292f);
+        turnToPlayerY(DEG2RAD(10.0f));
     case 2:
         if (isMotionEnd()) {
             endCardBattle(NULL, 6000);

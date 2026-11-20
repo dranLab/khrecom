@@ -51,7 +51,7 @@ void CEnemySearchghost::beginStateAttack1() {
 }
 
 void CEnemySearchghost::stateAttack1() {
-    turnToPlayerY(0.17453292f);
+    turnToPlayerY(DEG2RAD(10.0f));
     if (isMotionEnd()) {
         endCardBattle(NULL, 6000);
     }
@@ -71,7 +71,7 @@ void CEnemySearchghost::stateAttack2() {
         pos.init();
         m_hAbsorb = attachEffect("ex_2230", 11, &Crd(1), &pos, NULL, 0.0f);
     }
-    turnToPlayerY(0.17453292f);
+    turnToPlayerY(DEG2RAD(10.0f));
     if (isMotionEnd()) {
         endCardBattle(NULL, 6000);
     }
