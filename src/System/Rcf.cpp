@@ -907,7 +907,7 @@ void _parseRCF_FirstEntryFile(CHAR* szFilePath, CHAR* szName, INT nGroupID, INT 
         break;
     }
     if (s_pExtBuf) {
-        s_pExtBuf = (BYTE*)(((UINT)s_pExtBuf + (align - 1)) & -align); // MATCH: (align - 1) grouped: the -1 is applied to align, not the sum (a0 keeps align)
+        s_pExtBuf = (BYTE*)ALIGN((UINT)s_pExtBuf, align);
         buf.attachBuf(s_pExtBuf, -1);
     }
     if (nRsrcID == 0x35 || nRsrcID == 0x3D) {
@@ -960,7 +960,7 @@ void _parseRCF_FirstEntryFile(CHAR* szFilePath, CHAR* szName, INT nGroupID, INT 
                 CVramMan::waitTransTexDone(s_nReadThreadID);
             }
             if (s_pExtBuf) {
-                s_pExtBuf += (nFileSize + 15) & ~15;
+                s_pExtBuf += ALIGN(nFileSize, 16);
             }
         }
     } else if (nFileSize == -5) {
