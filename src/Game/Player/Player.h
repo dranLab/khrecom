@@ -21,11 +21,12 @@ namespace PlayerWeapon {
 class CPlayerWeapon;
 }
 
-// CPlayer's bases and member types (CPlayerPad, ATK_KIND, ATK_ATTR, CCollBody)
+// CPlayer's bases and member types (CPlayerPad, ATK_KIND, ATK_ATTR, CCollBody, MES_CARD_INFO)
 #include "Game/Player/PlayerControl.h"
 #include "Game/CollParam.h"
 #include "Game/AttackMotion.h"
 #include "Game/Collision/CollBody.h"
+#include "Game/CardBattle.h"
 namespace PLM {
 class CPlayerManager;
 struct CARD;
@@ -293,7 +294,7 @@ private:
     INT m_recvMsg;               /* 0x6cc */
     UINT m_recvCardID;           /* 0x6d0 */
     INT m_recvCardNum;           /* 0x6d4 */
-    UBYTE m_recvCardInfo[0x24];  /* 0x6d8 MES_CARD_INFO */
+    MES_CARD_INFO m_recvCardInfo; /* 0x6d8 */
     INT m_iStockSkill;           /* 0x6fc */
     INT m_iExtraSkill;           /* 0x700 */
     INT m_iFirstSkill;           /* 0x704 */

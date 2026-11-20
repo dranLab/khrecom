@@ -494,14 +494,14 @@ void CPlayer::_init() {
     m_hEffGuard = 0;
     m_uiCardID = 0;
     m_iCardNum = -1;
-    ((CARD*)m_recvCardInfo)[0].init(0, 0);
-    ((CARD*)m_recvCardInfo)[1].init(0, 0);
-    ((CARD*)m_recvCardInfo)[2].init(0, 0);
-    *(SHORT*)(m_recvCardInfo + 0x1c) = 0;
-    m_recvCardInfo[0x1e] = 0;
-    m_recvCardInfo[0x1f] = 0;
-    m_recvCardInfo[0x20] = 0;
-    m_recvCardInfo[0x21] = 0;
+    m_recvCardInfo.m_cardData[0].init(0, 0);
+    m_recvCardInfo.m_cardData[1].init(0, 0);
+    m_recvCardInfo.m_cardData[2].init(0, 0);
+    m_recvCardInfo.m_nStock = 0;
+    m_recvCardInfo.m_nExtra = 0;
+    m_recvCardInfo.m_nFirst = 0;
+    m_recvCardInfo.m_nBreak = 0;
+    m_recvCardInfo.m_nBonus = 0;
     m_recvCardID = 0;
     m_recvCardNum = -1;
     m_iStockSkill = 0;
@@ -3881,7 +3881,7 @@ INT CPlayer::chkPlayCardCombo() {
     }
     return FALSE;
 }
-#define INFO (*(MES_CARD_INFO*)m_recvCardInfo)
+#define INFO m_recvCardInfo
 #define CARD0 (*pCard)
 void CPlayer::onMsg(INT inMsg, void* inExtraInfo) {
     CARD* pCard;
