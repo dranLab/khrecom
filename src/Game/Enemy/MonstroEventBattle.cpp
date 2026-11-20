@@ -12,13 +12,13 @@
 #include "Game/CardBattle.h"
 #include "Game/Enemy/BattleEnemy.h"
 
-/* MATCH: Placeholders for an unknown header's inline functions (prize messages) that come next in .rodata. */
-inline void _premiumPrizeMessage() {
-    TRACE("\x83v\x83\x8c\x83~\x83" "A\x83\x80\x83v\x83\x89\x83" "C\x83Y\x93\xfc\x8e\xe8\x81I\x81I\n");
-}
-inline void _roulettePrizeMessage() { /* MATCH: placeholder: an inline function's strings, in the original .rodata order */
-    TRACE("\x83\x8b\x81[\x83\x8c\x83" "b\x83g\x83v\x83\x89\x83" "C\x83Y\x93\xfc\x8e\xe8\x81I\x81I\n");
-}
+#include "Game/Enemy/BattleEnemyManager.h"
+
+
+
+
+
+
 
 #include "System/Graphic/Anim.h"
 #include "System/Graphic/Str.h"
@@ -42,7 +42,7 @@ inline void _monstroEventBattleEmptyString() {
 
 #include "Game/Player/PlayerGauge.h"
 
-#include "Game/Enemy/BattleEnemyManager.h"
+
 
 
 
