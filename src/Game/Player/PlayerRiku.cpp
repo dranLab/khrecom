@@ -102,20 +102,20 @@ extern BCAM_PARAM g_HolyBurstCamParam;
 
 void ScaleVectorXYZ(FVECTOR& outV, const FVECTOR& inV, FLOAT inScale);
 
-/* Game/Collision/CollBody.h (not decompiled yet): CPlayer's m_collBody */
-struct _CollBodyView {
-    UBYTE _m_0x00[0x8];
-    INT m_Enable;      /* 0x08 */
-    UBYTE _m_0x0c[0x76];
-    SHORT m_Damage;     /* 0x82 */
-    SHORT m_enableBody; /* 0x84 */
-    void off() { m_Enable = 0; }
-    void clearDamage() { m_Damage = 0; }
-    void offBody() {
-        m_Enable = 0;
-        m_enableBody = 0;
-    }
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 namespace PL {
 
@@ -192,7 +192,7 @@ void CPlayerRiku::beginStateWait() {
         setEntityFlag(1, 0);
         setAnimForce(0x2a, 0, 0, 0, 0, 0);
         m_uiPlayerFlag = (m_uiPlayerFlag | 0x401001) & ~0;
-        ((_CollBodyView*)m_collBody)->offBody();
+        m_collBody.off(); m_collBody.offBody();
     }
 }
 
@@ -338,7 +338,7 @@ void CPlayerRiku::exeTransform() {
         m_pDark->startDMode(this);
         m_iSubState = 3;
         setPlayerFlag(0x1001, 0);
-        ((_CollBodyView*)m_collBody)->offBody();
+        m_collBody.off(); m_collBody.offBody();
         offWeapon();
         m_pMarker->off();
         m_pCB->destroyPlayCard(1, 0);
@@ -1435,12 +1435,12 @@ void CPlayer::initDuel(INT inFlag) {
     setPlayerFlag(0, 0x20000);
     setPlayerFlag(1, 0);
     setBattleFlag(0, 8);
-    ((_CollBodyView*)m_collBody)->off();
+    m_collBody.off();
     m_bIsAttackHit = FALSE;
     m_bNextTrg = FALSE;
     m_iNextAttack = 0;
     setBattleFlag(0, 0x30000);
-    ((_CollBodyView*)m_collBody)->clearDamage();
+    m_collBody.setDamage(0);
     offAttack();
     onWeapon(0);
     _ref(m_uiAttackKind) = 0;

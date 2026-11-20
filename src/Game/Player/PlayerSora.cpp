@@ -4790,12 +4790,12 @@ void CPlayerSora::exeDogeRoll() {
         initIdle(-1, 1);
     }
 }
-/* Game/Collision/CollBody.h (not decompiled yet): CPlayer's m_collBody */
-struct _CollBodyView {
-    UBYTE _m_0x00[0x8];
-    INT m_Enable; /* 0x08 */
-    void off() { m_Enable = 0; }
-};
+
+
+
+
+
+
 
 void CPlayerSora::initPronounce(INT inFlag) {
     TRACE("CPlayerSora:: initPronounce(%d)\n", inFlag);
@@ -4824,7 +4824,7 @@ void CPlayerSora::initPronounce(INT inFlag) {
     setPlayerFlag(1, 0);
     setBattleFlag(0, 0x4060);
     setBattleFlag(0, 0x3000000);
-    ((_CollBodyView*)m_collBody)->off();
+    m_collBody.off();
     m_hMark = m_hTarget = m_pCB->getDuelEnemy();
     PlayerCamera::CPlayerCamera::setBattleCamData(getHandle(), &g_PronounceCamParam);
     m_pCam->changeNowPlayer(getHandle(), m_hMark);

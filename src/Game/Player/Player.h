@@ -21,10 +21,11 @@ namespace PlayerWeapon {
 class CPlayerWeapon;
 }
 
-// CPlayer's bases and member types (CPlayerPad, ATK_KIND, ATK_ATTR)
+// CPlayer's bases and member types (CPlayerPad, ATK_KIND, ATK_ATTR, CCollBody)
 #include "Game/Player/PlayerControl.h"
 #include "Game/CollParam.h"
 #include "Game/AttackMotion.h"
+#include "Game/Collision/CollBody.h"
 namespace PLM {
 class CPlayerManager;
 struct CARD;
@@ -131,11 +132,7 @@ class CPlayer : public CEntity, public CPlayerPad { friend class PL::CPlayerSora
 private:
     static CPlayer* m_pInstance; friend CPlayer*& _instance(); /* MATCH: Player.cpp's m_pInstance accessor (friends are not in the debug info) */
 public:
-#ifdef GAME_PLAYER_PLAYER_CPP /* MATCH: GAME_PLAYER_PLAYER_CPP gate, only for its own unit (tested 2026-11-02) */
     CStateTemplate<CPlayer> m_State[4]; /* 0x21c */
-#else
-    UBYTE _m_0x21c[0x80];        /* 0x21c CStateTemplate<CPlayer> m_State[4] */
-#endif
     INT m_iState;                /* 0x29c */
 private:
     FLOAT m_fAnalogPower;        /* 0x2a0 */
@@ -270,11 +267,7 @@ public:
     HANDLE m_hFooting;           /* 0x55c */
     HANDLE m_hSnatch;            /* 0x560 */
 private:
-#ifdef GAME_PLAYER_PLAYER_CPP /* MATCH: GAME_PLAYER_PLAYER_CPP gate, only for its own unit (tested 2026-11-02) */
     CCollBody m_collBody;        /* 0x570 */
-#else
-    UBYTE m_collBody[0x110] __attribute__((aligned(16))); /* 0x570 CCollBody */
-#endif
     BOOL m_bIsDead;              /* 0x680 */
     BOOL m_bDmgMuteki;           /* 0x684 */
     BOOL m_bDmgInAir;            /* 0x688 */

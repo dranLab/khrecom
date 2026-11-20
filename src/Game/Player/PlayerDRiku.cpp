@@ -141,20 +141,20 @@ void ApplyMatrixXYZ(FVECTOR& v0, const FMATRIX& m0, const FVECTOR& v1);
 
 #include "Game/GameWork.h"
 
-/* Game/Collision/CollBody.h (not decompiled yet): CPlayer's m_collBody */
-struct _CollBodyView {
-    UBYTE _m_0x00[0x8];
-    INT m_Enable;      /* 0x08 */
-    UBYTE _m_0x0c[0x76];
-    SHORT m_Damage;     /* 0x82 */
-    SHORT m_enableBody; /* 0x84 */
-    void off() { m_Enable = 0; }
-    void clearDamage() { m_Damage = 0; }
-    void offBody() {
-        m_Enable = 0;
-        m_enableBody = 0;
-    }
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 namespace PL {
 
@@ -245,7 +245,7 @@ void CPlayerDRiku::endStateBattle() {
     setActionFlag(0, m_pParam->USE_BTL_ACTION);
     setBattleFlag(0, 1);
     setPlayerFlag(0x1000, 0);
-    ((_CollBodyView*)m_collBody)->m_enableBody = 0;
+    m_collBody.offBody();
     offAttack();
     offWeapon();
     m_uiAttackKind = 0;
@@ -267,7 +267,7 @@ void CPlayerDRiku::beginStateWait() {
         }
         m_WalkMode = WALKMODE_STAND;
         setPlayerFlag(0x401001, 0);
-        ((_CollBodyView*)m_collBody)->offBody();
+        m_collBody.off(); m_collBody.offBody();
     }
 }
 
@@ -460,7 +460,7 @@ void CPlayerDRiku::exeTransform() {
         m_pRiku->endDMode(this);
         m_iSubState = 5;
         setPlayerFlag(0x1001, 0);
-        ((_CollBodyView*)m_collBody)->offBody();
+        m_collBody.off(); m_collBody.offBody();
         offWeapon();
         m_pMarker->off();
         m_pCB->destroyPlayCard(1, 0);
