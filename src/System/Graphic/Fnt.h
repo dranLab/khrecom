@@ -37,15 +37,23 @@ public:
            INT nInZ);
     CFntM2();
     virtual ~CFntM2();
+#line 77
     void setPosition(INT x, INT y, INT z) { m_P0.set(x << 4, y << 4, z << 4); }
+
     void setPositionF(FLOAT x, FLOAT y) { m_P0.set((FIX4)x, (FIX4)y, 0xFFFF280); }
-    void setScreenPosition(INT x, INT y, INT z) { m_P0.set((x - 256) << 4, (y - SCREEN_HEIGHT / 2) << 4, z << 4); }
+
+    void setScreenPosition(INT x, INT y, INT z) { setPosition(x - 256, y - SCREEN_HEIGHT / 2, z); }
+
     void setColor(UBYTE r, UBYTE g, UBYTE b) { m_C0.set(r, g, b); }
+
     void setColor(UBYTE r, UBYTE g, UBYTE b, UBYTE a) { m_C0.set(r, g, b, a); }
     void setColor(const G_RGBA& inColor) { m_C0 = inColor; }
+
     void setBrightness(UBYTE r, UBYTE g, UBYTE b, UBYTE a) { m_brightness.set(r, g, b, a); }
+
     void setBrightness(const G_RGBA& inBrightness) { m_brightness = inBrightness; }
     UINT getBrightness() const { return m_brightness.col; }
+
     void setExColor(const G_RGBA& inColor) { m_exC0 = inColor; }
     void setText(const CHAR* lpszInStr);
     void allocText(const CHAR* lpszInStr);
@@ -75,11 +83,10 @@ public:
     INT getLength() const;
     void setAlphaTbl(const UBYTE* p) { m_pAlphaTbl = (BYTE*)p; }
     const UBYTE* getAlphaTbl() const { return (const UBYTE*)m_pAlphaTbl; }
-    void setSpace(INT x, INT y) {
-        m_Space.set(x, y);
-
-    }
+    void setSpace(INT x, INT y) { m_Space.set(x, y); }
 private:
+
+
     virtual FIX4 calcZ() { return m_P0.z; }
     virtual void makePkt();
     void initialize();
