@@ -10,11 +10,6 @@
 #include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
 
-/* MATCH: Placeholder: .rodata has empty string literals after CollUtil.h's strings (from an unidentified header). */
-inline void _heartlessEmptyString() {
-    TRACE("");
-}
-
 #include "Game/Enemy/EnemyParam.h"
 
 /* MATCH: Placeholders for an unknown header's inline functions (prize messages) that come next in .rodata. */
