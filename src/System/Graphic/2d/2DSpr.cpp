@@ -214,7 +214,7 @@ HANDLE C2DSpr::create(UINT inNo) {
     INT nIndex = pSprSprite->pos;
     INT nSprite = pSprSprite->max;
     C2DSeqObj* p2DSeqObj = new KH_AT("(324)") C2DSeqObj;
-    return p2DSeqObj->create(m_hBase, nSprite, m_pTexInfo, &m_pSprGroup[nIndex], m_pSprParts);
+    return p2DSeqObj->create(getBaseHandle(), nSprite, m_pTexInfo, &m_pSprGroup[nIndex], m_pSprParts);
 }
 
 #line 345
@@ -226,7 +226,7 @@ HANDLE C2DSpr::createSpr(UINT inUnitNo, UINT inNo) {
     INT nIndex = pSprSprite->pos;
     INT nSprite = pSprSprite->max;
     C2DSeqObj* p2DSeqObj = new KH_AT("(354)") C2DSeqObj;
-    return p2DSeqObj->create(m_hBase, nSprite, m_pTexInfo, &m_pSprGroup[nIndex], m_pSprParts);
+    return p2DSeqObj->create(getBaseHandle(), nSprite, m_pTexInfo, &m_pSprGroup[nIndex], m_pSprParts);
 }
 
 void C2DSpr::destroy(HANDLE handle) {

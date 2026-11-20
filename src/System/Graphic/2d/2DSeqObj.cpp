@@ -72,9 +72,9 @@ C2DSeqObj::~C2DSeqObj() {
 HANDLE C2DSeqObj::create(HANDLE handle, UINT nSpr, const TexInfo* pTexInfo, SPR_GROUP* pSprGroupe,
                          SPR_PARTS* pSprParts) {
     m_bSeq = 0;
-    KH_DEBUG(if (C2DMan::m_fg2DViewer) setParent();)
+    KH_DEBUG(if (C2DMan::m_fg2DViewer) m_fgParent = 0;)
     createSub(nSpr, pTexInfo, pSprGroupe, pSprParts);
-    SJ_FOREACH(C2DObj, pEntry, *get2DObjList()) {
+    SJ_FOREACH(C2DObj, pEntry, *m_p2DObjList) {
         pEntry->enableDisp(TRUE);
     }
     m_hBaseHandle = handle;
@@ -86,7 +86,7 @@ HANDLE C2DSeqObj::create(HANDLE handle, const TexInfo* pTexInfo, SEQ_SEQUENCE* p
                          SEQ_ANIMATION* pSeqAnimation, SPR_GROUP* pSprGroupe, SPR_PARTS* pSprParts,
                          SPR_SPRITE* pSprSprite, LAY_SCREEN* pLayScreen) {
     m_bSeq = 1;
-    KH_DEBUG(if (C2DMan::m_fg2DViewer) setParent();)
+    KH_DEBUG(if (C2DMan::m_fg2DViewer) m_fgParent = 0;)
     INT nIndex = pSeqSequence->pos;
     INT nAnim = pSeqSequence->max;
     m_nLoop = pSeqSequence->loop;
@@ -119,7 +119,7 @@ C2DSprObj* C2DSeqObj::createSub(UINT nSpr, const TexInfo* pTexInfo, SPR_GROUP* p
     for (i = 0; i < nSpr; i++) {
         p2DSprObj->initSprite(i, &pSprGroupe[i], &pSprParts[pSprGroupe[i].parts_id]);
     }
-    get2DObjList()->pushBack(*p2DSprObj);
+    m_p2DObjList->pushBack(*p2DSprObj);
     return p2DSprObj;
 }
 
@@ -131,7 +131,7 @@ HANDLE C2DSeqObj::createFnt(HANDLE handle, C2DFnt* p2DFnt) {
     m_nLoopFrame = 0;
     p2DFntObj = new KH_AT("(164)") C2DFntObj(m_pSeqControl);
     m_qTimeMax = p2DFntObj->init(p2DFnt);
-    get2DObjList()->pushBack(*p2DFntObj);
+    m_p2DObjList->pushBack(*p2DFntObj);
     m_hBaseHandle = handle;
     C2DSpr::addList(*this);
     return _getHandle();
@@ -170,12 +170,12 @@ void C2DSeqObj::_main() {
         } else {
             m_bEnd = 0;
         }
-        SJ_FOREACH(C2DObj, pEntry, *get2DObjList()) {
+        SJ_FOREACH(C2DObj, pEntry, *m_p2DObjList) {
             pEntry->_main(m_qTime);
         }
         m_qTime += C2DMan::m_qTimeD;
     } else {
-        SJ_FOREACH(C2DObj, pEntry, *get2DObjList()) {
+        SJ_FOREACH(C2DObj, pEntry, *m_p2DObjList) {
             pEntry->_main(m_qTimeExt);
         }
     }
@@ -189,7 +189,7 @@ void C2DSeqObj::_disp() {
         ((FLOAT*)m_pSeqControl->pParentSeqControl)[0xbc / 4] == 0.0f)
         return;
     fgScissoringEnd = 0;
-    SJ_FOREACH(C2DObj, pEntry, *get2DObjList()) {
+    SJ_FOREACH(C2DObj, pEntry, *m_p2DObjList) {
         INT r = pEntry->_disp();
         if (r) fgScissoringEnd = r;
     }
@@ -207,7 +207,7 @@ void C2DSeqObj::_disp() {
 
 void C2DSeqObj::restart() {
     m_bEnd = 0;
-    SJ_FOREACH(C2DObj, pEntry, *get2DObjList()) {
+    SJ_FOREACH(C2DObj, pEntry, *m_p2DObjList) {
         pEntry->restart();
     }
 }
@@ -216,20 +216,20 @@ void C2DSeqObj::restart(TIMEQ qStart) {
     m_qTimeExt = -1;
     m_qTime = qStart;
     m_bEnd = 0;
-    SJ_FOREACH(C2DObj, pEntry, *get2DObjList()) {
+    SJ_FOREACH(C2DObj, pEntry, *m_p2DObjList) {
         pEntry->restart();
     }
 }
 
 void C2DSeqObj::changeTimeExt(TIMEQ qTimeExt) {
     m_qTimeExt = qTimeExt;
-    SJ_FOREACH(C2DObj, pEntry, *get2DObjList()) {
+    SJ_FOREACH(C2DObj, pEntry, *m_p2DObjList) {
         pEntry->restart();
     }
 }
 
 void C2DSeqObj::changeTexture(INT inSprIdx, CHAR* pTexName, G_UV* pStart, G_UV* pEnd) {
-    C2DObj* p2DObj = get2DObjList()->getHead();
+    C2DObj* p2DObj = m_p2DObjList->getHead();
     if (p2DObj) {
         TexInfo* pTexInfo = NULL;
         if (pTexName) {
@@ -241,7 +241,7 @@ void C2DSeqObj::changeTexture(INT inSprIdx, CHAR* pTexName, G_UV* pStart, G_UV* 
 }
 
 void C2DSeqObj::changeTexture(INT inSeqIdx, INT inSprIdx, CHAR* pTexName, G_UV* pStart, G_UV* pEnd) {
-    C2DObj* p2DObj = get2DObjList()->getHead();
+    C2DObj* p2DObj = m_p2DObjList->getHead();
     INT cnt = 0;
     while (cnt++ < inSeqIdx) p2DObj = p2DObj->getNext();
     if (p2DObj) {
@@ -255,25 +255,25 @@ void C2DSeqObj::changeTexture(INT inSeqIdx, INT inSprIdx, CHAR* pTexName, G_UV* 
 }
 
 void C2DSeqObj::changeLayer(INT nLayer) {
-    SJ_FOREACH(C2DObj, pEntry, *get2DObjList()) {
+    SJ_FOREACH(C2DObj, pEntry, *m_p2DObjList) {
         pEntry->changeLayer(nLayer);
     }
 }
 
 void C2DSeqObj::shiftBase(FLOAT fX, FLOAT fY) {
-    SJ_FOREACH(C2DObj, pEntry, *get2DObjList()) {
+    SJ_FOREACH(C2DObj, pEntry, *m_p2DObjList) {
         pEntry->shiftBase(fX, fY);
     }
 }
 
 void C2DSeqObj::shiftColor(FLOAT fR, FLOAT fG, FLOAT fB, FLOAT fA) {
-    SJ_FOREACH(C2DObj, pEntry, *get2DObjList()) {
+    SJ_FOREACH(C2DObj, pEntry, *m_p2DObjList) {
         pEntry->shiftColor(fR, fG, fB, fA);
     }
 }
 
 void C2DSeqObj::setFukidasiSize(FLOAT fSizeX, FLOAT fSizeY) {
-    SJ_FOREACH(C2DObj, pEntry, *get2DObjList()) {
+    SJ_FOREACH(C2DObj, pEntry, *m_p2DObjList) {
         pEntry->setFukidasiSize(fSizeX, fSizeY);
     }
 }
