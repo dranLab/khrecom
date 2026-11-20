@@ -36,20 +36,6 @@ QWdata* _makePkt_TriangleStrip(QWdata* pQw, G_STRIP* it, G_STRIP* end, CCoord* p
 QWdata* _makePkt_TriangleFan(QWdata* pQw, G_STRIP* it, G_STRIP* end, BOOL Back);
 QWdata* _makePkt_TriangleFan(QWdata* pQw, G_STRIP* it, G_STRIP* end, CCoord* pCrd, BOOL Back);
 #define _prefetch(p, ofs) __asm__ volatile("pref 0, %1(%0)" : : "r"(p), "i"(ofs))
-static inline u_long _gsXYZ(FIX4 x, FIX4 y, FIX4 z) {
-    return (u_long)(x + 0x8000) | ((u_long)(y + 0x8000) << 16) | ((u_long)(z >> 4) << 32);
-}
-static inline u_long _gsUV(USHORT tu, USHORT tv) {
-    INT u = tu << 4;
-    INT v = tv << 4;
-    return (u_long)(u | 8) | ((u_long)(v | 8) << 16);
-}
-static inline u_long _gsUV(const G_UV& t) {
-    INT u = t.u << 4;
-    INT v = t.v << 4;
-    return (u_long)(u | 8) | ((u_long)(v | 8) << 16);
-}
-static inline u_long _gsXYZ(const G_XYZ& p) { return _gsXYZ(p.x, p.y, p.z); }
 static inline void _setSTQ(FVECTOR& outSTQ, ULONGLONG inSTQ, FLOAT fW) {
     __asm__ volatile("mfc1 $8, %1\n"
                      "pcpyld $8, $8, %2\n"
@@ -236,9 +222,6 @@ void CScissoring::setDefault() {
 
     setRect(p0, p1);
 }
-static inline u_long _gsXYZz(INT x, INT y, const FIX4& z) {
-    return ((u_long)(y + 0x8000) << 16) | (u_long)(x + 0x8000) | ((u_long)(z >> 4) << 32);
-}
 void CZFill::makePkt() {
     QWdata* qp;
     INT i;
@@ -256,8 +239,8 @@ void CZFill::makePkt() {
     /* MATCH: x is its own biv (step at the loop end), i++ inside the SCISSOR expression */
     for (i = 0, x = 63; i < 8; qp += 3, x += 64) {
         qp[0].ul128 = _makeQW((u_long)(i++ * 64) | ((u_long)x << 16) | ((u_long)(_ref(SCREEN_HEIGHT) - 1) << 48), 0x41);
-        qp[1].ul128 = _makeQW(_gsXYZz(-0x1000, -((_ref(SCREEN_HEIGHT) / 2) << 4), m_nZ), 5);
-        qp[2].ul128 = _makeQW(_gsXYZz(0x1000, (_ref(SCREEN_HEIGHT) / 2) << 4, m_nZ), 5);
+        qp[1].ul128 = _makeQW(((u_long)_gsY(-((_ref(SCREEN_HEIGHT) / 2) << 4)) << 16) | (u_long)_gsX(-0x1000) | ((u_long)_gsZ(m_nZ) << 32), 5);
+        qp[2].ul128 = _makeQW(((u_long)_gsY((_ref(SCREEN_HEIGHT) / 2) << 4) << 16) | (u_long)_gsX(0x1000) | ((u_long)_gsZ(m_nZ) << 32), 5);
     }
     qp[0].ul128 = _makeQW(CPackMan::getDefault_TEST_2(), 0x48);
     qp[1].ul128 = _makeQW(CPackMan::getDefault_ZBUF_2(), 0x4F);
@@ -271,9 +254,9 @@ void CTile::makePkt() {
     giftag.ul64[1] = 0x4410;
     CPackMan::pkOpenGifTag(giftag.ul128);
     CPackMan::pkAddGsData((u_long)0x206 | ((u_long)isSemiTrans() << 6));
-    CPackMan::pkAddGsData(m_C0.col);
+    CPackMan::pkAddGsData(_gsRGBAQ(m_C0));
     CPackMan::pkAddGsData(_gsXYZ(m_P0));
-    CPackMan::pkAddGsData(_gsXYZ(m_P1.x, m_P1.y, m_P0.z));
+    CPackMan::pkAddGsData((u_long)_gsX(m_P1.x) | ((u_long)_gsY(m_P1.y) << 16) | ((u_long)_gsZ(m_P0.z) << 32));
     CPackMan::pkCloseGifTag();
 }
 void CSprt::makePkt() {
@@ -288,11 +271,11 @@ void CSprt::makePkt() {
     CPackMan::pkOpenGifTag(giftag.ul128);
     CPackMan::pkAddGsData((u_long)0x316 | ((u_long)isSemiTrans() << 6));
     CPackMan::pkAddGsData(tex);
-    CPackMan::pkAddGsData(m_C0.col);
+    CPackMan::pkAddGsData(_gsRGBAQ(m_C0));
     CPackMan::pkAddGsData(_gsUV(m_T0));
     CPackMan::pkAddGsData(_gsXYZ(m_P0));
     CPackMan::pkAddGsData(_gsUV(m_T1));
-    CPackMan::pkAddGsData(_gsXYZ(m_P1.x, m_P1.y, m_P0.z));
+    CPackMan::pkAddGsData((u_long)_gsX(m_P1.x) | ((u_long)_gsY(m_P1.y) << 16) | ((u_long)_gsZ(m_P0.z) << 32));
     CPackMan::pkCloseGifTag();
 }
 void CPolyGT4::makePkt() {
@@ -307,16 +290,16 @@ void CPolyGT4::makePkt() {
     CPackMan::pkOpenGifTag(giftag.ul128);
     CPackMan::pkAddGsData((u_long)0x31C | ((u_long)isSemiTrans() << 6));
     CPackMan::pkAddGsData(tex);
-    CPackMan::pkAddGsData(m_C0.col);
+    CPackMan::pkAddGsData(_gsRGBAQ(m_C0));
     CPackMan::pkAddGsData(_gsUV(m_T0));
     CPackMan::pkAddGsData(_gsXYZ(m_P0));
-    CPackMan::pkAddGsData(m_C1.col);
+    CPackMan::pkAddGsData(_gsRGBAQ(m_C1));
     CPackMan::pkAddGsData(_gsUV(m_T1));
     CPackMan::pkAddGsData(_gsXYZ(m_P1));
-    CPackMan::pkAddGsData(m_C2.col);
+    CPackMan::pkAddGsData(_gsRGBAQ(m_C2));
     CPackMan::pkAddGsData(_gsUV(m_T2));
     CPackMan::pkAddGsData(_gsXYZ(m_P2));
-    CPackMan::pkAddGsData(m_C3.col);
+    CPackMan::pkAddGsData(_gsRGBAQ(m_C3));
     CPackMan::pkAddGsData(_gsUV(m_T3));
     CPackMan::pkAddGsData(_gsXYZ(m_P3));
     CPackMan::pkCloseGifTag();
@@ -369,9 +352,9 @@ void CLineF2::makePkt() {
     giftag.ul64[1] = 0x4410;
     CPackMan::pkOpenGifTag(giftag.ul128);
     CPackMan::pkAddGsData((u_long)0x281 | ((u_long)isSemiTrans() << 6));
-    CPackMan::pkAddGsData(m_C0.col);
+    CPackMan::pkAddGsData(_gsRGBAQ(m_C0));
     CPackMan::pkAddGsData(_gsXYZ(m_P0));
-    CPackMan::pkAddGsData(_gsXYZ(m_P1.x, m_P1.y, m_P1.z));
+    CPackMan::pkAddGsData((u_long)_gsX(m_P1.x) | ((u_long)_gsY(m_P1.y) << 16) | ((u_long)_gsZ(m_P1.z) << 32));
     CPackMan::pkCloseGifTag();
 }
 void CPolyG4::makePkt() {
@@ -380,13 +363,13 @@ void CPolyG4::makePkt() {
     giftag.ul64[1] = 0x414141410UL;
     CPackMan::pkOpenGifTag(giftag.ul128);
     CPackMan::pkAddGsData((u_long)0x30C | ((u_long)isSemiTrans() << 6));
-    CPackMan::pkAddGsData(m_C0.col);
+    CPackMan::pkAddGsData(_gsRGBAQ(m_C0));
     CPackMan::pkAddGsData(_gsXYZ(m_P0));
-    CPackMan::pkAddGsData(m_C1.col);
+    CPackMan::pkAddGsData(_gsRGBAQ(m_C1));
     CPackMan::pkAddGsData(_gsXYZ(m_P1));
-    CPackMan::pkAddGsData(m_C2.col);
+    CPackMan::pkAddGsData(_gsRGBAQ(m_C2));
     CPackMan::pkAddGsData(_gsXYZ(m_P2));
-    CPackMan::pkAddGsData(m_C3.col);
+    CPackMan::pkAddGsData(_gsRGBAQ(m_C3));
     CPackMan::pkAddGsData(_gsXYZ(m_P3));
     CPackMan::pkCloseGifTag();
 }
@@ -402,9 +385,9 @@ void CCircle::makePkt() {
 
     CPackMan::pkOpenGifTag(giftag.ul128);
     CPackMan::pkAddGsData((u_long)0x20D | ((u_long)isSemiTrans() << 6));
-    CPackMan::pkAddGsData(m_C0.col);
+    CPackMan::pkAddGsData(_gsRGBAQ(m_C0));
     CPackMan::pkAddGsData(_gsXYZ(m_P0));
-    CPackMan::pkAddGsData(m_C1.col);
+    CPackMan::pkAddGsData(_gsRGBAQ(m_C1));
     CPackMan::pkCloseGifTag();
 
     fRx = m_RX;
@@ -454,16 +437,16 @@ void CRotSprt::makePkt() {
     giftag.ul64[0] = 0xB400000000008000UL;
     giftag.ul64[1] = 0x43434343170UL;
 
-    FIX4 _x = m_Center.x + 0x8000;
-    FIX4 _y = m_Center.y + 0x8000;
-    FIX4 _z = m_Center.z >> 4;
+    FIX4 _x = _gsX(m_Center.x);
+    FIX4 _y = _gsY(m_Center.y);
+    FIX4 _z = _gsZ(m_Center.z);
 
     tb.set(m_T1.u, m_T0.v);
     tc.set(m_T0.u, m_T1.v);
     CPackMan::pkOpenGifTag(giftag.ul128);
     CPackMan::pkAddGsData((u_long)0x31C | ((u_long)isSemiTrans() << 6));
     CPackMan::pkAddGsData(tex);
-    CPackMan::pkAddGsData(m_C0.col);
+    CPackMan::pkAddGsData(_gsRGBAQ(m_C0));
     CPackMan::pkAddGsData(_gsUV(m_T0));
     CPackMan::pkAddGsData((u_long)(ab.x + _x) | ((u_long)(ab.y + _y) << 16) | ((u_long)_z << 32));
     CPackMan::pkAddGsData(_gsUV(tb));
@@ -859,19 +842,19 @@ void C3DPolyFT4::makePkt() {
     p64[0] = (u_long)0x214 | ((u_long)isSemiTrans() << 6);
     p64[1] = tex;
 
-    p64[2] = (u_long)m_C0.col | ((u_long)p0.w << 32);
+    p64[2] = _gsRGBAQ(m_C0) | ((u_long)p0.w << 32);
     p64[3] = (ULONGLONG)_calcSTQW(*(ULONGLONG*)&m_S0, *(FLOAT*)&p0.w);
     p64[4] = _vecToXYZ(p0._q);
 
-    p64[5] = (u_long)m_C0.col | ((u_long)p1.w << 32);
+    p64[5] = _gsRGBAQ(m_C0) | ((u_long)p1.w << 32);
     p64[6] = (ULONGLONG)_calcSTQW(*(ULONGLONG*)&m_S1, *(FLOAT*)&p1.w);
     p64[7] = _vecToXYZ(p1._q);
 
-    p64[8] = (u_long)m_C0.col | ((u_long)p2.w << 32);
+    p64[8] = _gsRGBAQ(m_C0) | ((u_long)p2.w << 32);
     p64[9] = (ULONGLONG)_calcSTQW(*(ULONGLONG*)&m_S2, *(FLOAT*)&p2.w);
     p64[10] = _vecToXYZ(p2._q);
 
-    p64[11] = (u_long)m_C0.col | ((u_long)p3.w << 32);
+    p64[11] = _gsRGBAQ(m_C0) | ((u_long)p3.w << 32);
     p64[12] = (ULONGLONG)_calcSTQW(*(ULONGLONG*)&m_S3, *(FLOAT*)&p3.w);
     p64[13] = _vecToXYZ(p3._q);
 
@@ -909,19 +892,19 @@ void C3DPolyGT4::makePkt() {
     p64[0] = (u_long)0x21C | ((u_long)isSemiTrans() << 6);
     p64[1] = tex;
 
-    p64[2] = (u_long)m_C0.col | ((u_long)p0.w << 32);
+    p64[2] = _gsRGBAQ(m_C0) | ((u_long)p0.w << 32);
     p64[3] = (ULONGLONG)_calcSTQW(*(ULONGLONG*)&m_S0, *(FLOAT*)&p0.w);
     p64[4] = _vecToXYZ(p0._q);
 
-    p64[5] = (u_long)m_C1.col | ((u_long)p1.w << 32);
+    p64[5] = _gsRGBAQ(m_C1) | ((u_long)p1.w << 32);
     p64[6] = (ULONGLONG)_calcSTQW(*(ULONGLONG*)&m_S1, *(FLOAT*)&p1.w);
     p64[7] = _vecToXYZ(p1._q);
 
-    p64[8] = (u_long)m_C2.col | ((u_long)p2.w << 32);
+    p64[8] = _gsRGBAQ(m_C2) | ((u_long)p2.w << 32);
     p64[9] = (ULONGLONG)_calcSTQW(*(ULONGLONG*)&m_S2, *(FLOAT*)&p2.w);
     p64[10] = _vecToXYZ(p2._q);
 
-    p64[11] = (u_long)m_C3.col | ((u_long)p3.w << 32);
+    p64[11] = _gsRGBAQ(m_C3) | ((u_long)p3.w << 32);
     p64[12] = (ULONGLONG)_calcSTQW(*(ULONGLONG*)&m_S3, *(FLOAT*)&p3.w);
     p64[13] = _vecToXYZ(p3._q);
 
@@ -959,15 +942,15 @@ void C3DPolyFT3::makePkt() {
     p64[0] = (u_long)0x213 | ((u_long)isSemiTrans() << 6);
     p64[1] = tex;
 
-    p64[2] = (u_long)m_C0.col | ((u_long)p0.w << 32);
+    p64[2] = _gsRGBAQ(m_C0) | ((u_long)p0.w << 32);
     p64[3] = (ULONGLONG)_calcSTQW(*(ULONGLONG*)&m_S0, *(FLOAT*)&p0.w);
     p64[4] = _vecToXYZ(p0._q);
 
-    p64[5] = (u_long)m_C0.col | ((u_long)p1.w << 32);
+    p64[5] = _gsRGBAQ(m_C0) | ((u_long)p1.w << 32);
     p64[6] = (ULONGLONG)_calcSTQW(*(ULONGLONG*)&m_S1, *(FLOAT*)&p1.w);
     p64[7] = _vecToXYZ(p1._q);
 
-    p64[8] = (u_long)m_C0.col | ((u_long)p2.w << 32);
+    p64[8] = _gsRGBAQ(m_C0) | ((u_long)p2.w << 32);
     p64[9] = (ULONGLONG)_calcSTQW(*(ULONGLONG*)&m_S2, *(FLOAT*)&p2.w);
     p64[10] = _vecToXYZ(p2._q);
 
@@ -1005,15 +988,15 @@ void C3DPolyGT3::makePkt() {
     p64[0] = (u_long)0x21B | ((u_long)isSemiTrans() << 6);
     p64[1] = tex;
 
-    p64[2] = (u_long)m_C0.col | ((u_long)p0.w << 32);
+    p64[2] = _gsRGBAQ(m_C0) | ((u_long)p0.w << 32);
     p64[3] = (ULONGLONG)_calcSTQW(*(ULONGLONG*)&m_S0, *(FLOAT*)&p0.w);
     p64[4] = _vecToXYZ(p0._q);
 
-    p64[5] = (u_long)m_C1.col | ((u_long)p1.w << 32);
+    p64[5] = _gsRGBAQ(m_C1) | ((u_long)p1.w << 32);
     p64[6] = (ULONGLONG)_calcSTQW(*(ULONGLONG*)&m_S1, *(FLOAT*)&p1.w);
     p64[7] = _vecToXYZ(p1._q);
 
-    p64[8] = (u_long)m_C2.col | ((u_long)p2.w << 32);
+    p64[8] = _gsRGBAQ(m_C2) | ((u_long)p2.w << 32);
     p64[9] = (ULONGLONG)_calcSTQW(*(ULONGLONG*)&m_S2, *(FLOAT*)&p2.w);
     p64[10] = _vecToXYZ(p2._q);
 
@@ -1048,7 +1031,7 @@ void C3DTile::makePkt() {
     giftag.ul64[1] = 0x4410;
     CPackMan::pkOpenGifTag(giftag.ul128);
     CPackMan::pkAddGsData((u_long)0x206 | ((u_long)isSemiTrans() << 6));
-    CPackMan::pkAddGsData(m_C0.col);
+    CPackMan::pkAddGsData(_gsRGBAQ(m_C0));
     CPackMan::pkAddGsData((u_long)p0.x | ((u_long)p0.y << 16) | ((u_long)p0.z << 32));
     CPackMan::pkAddGsData((u_long)p1.x | ((u_long)p1.y << 16) | ((u_long)p1.z << 32));
     CPackMan::pkCloseGifTag();
@@ -1141,10 +1124,10 @@ void C3DRotSprt::makePkt() {
     CPackMan::pkAddGsData(_gsUV(m_T0));
     CPackMan::pkAddGsData((u_long)p0.x | ((u_long)p0.y << 16) | ((u_long)p0.z << 32));
 
-    CPackMan::pkAddGsData(_gsUV(m_T0.u, m_T1.v));
+    CPackMan::pkAddGsData((u_long)_gsU(m_T0.u) | ((u_long)_gsV(m_T1.v) << 16));
     CPackMan::pkAddGsData((u_long)p01.x | ((u_long)p01.y << 16) | ((u_long)p01.z << 32));
 
-    CPackMan::pkAddGsData(_gsUV(m_T1.u, m_T0.v));
+    CPackMan::pkAddGsData((u_long)_gsU(m_T1.u) | ((u_long)_gsV(m_T0.v) << 16));
     CPackMan::pkAddGsData((u_long)p10.x | ((u_long)p10.y << 16) | ((u_long)p10.z << 32));
 
     CPackMan::pkAddGsData(_gsUV(m_T1));
@@ -1211,9 +1194,9 @@ KH_DEBUG(void C3DCircle::makePkt() {)
 
     KH_DEBUG(CPackMan::pkOpenGifTag(giftag.ul128);)
     KH_DEBUG(CPackMan::pkAddGsData((u_long)0x20D | ((u_long)isSemiTrans() << 6));)
-    KH_DEBUG(CPackMan::pkAddGsData(m_C0.col);)
+    KH_DEBUG(CPackMan::pkAddGsData(_gsRGBAQ(m_C0));)
     KH_DEBUG(CPackMan::pkAddGsData((u_long)cx | ((u_long)cy << 16) | ((u_long)z << 32));)
-    KH_DEBUG(CPackMan::pkAddGsData(m_C1.col);)
+    KH_DEBUG(CPackMan::pkAddGsData(_gsRGBAQ(m_C1));)
     KH_DEBUG(CPackMan::pkCloseGifTag();)
 
     KH_DEBUG(giftag.ul64[0] = 0x1400000000008000UL;)
@@ -1276,9 +1259,9 @@ KH_DEBUG(void C3DPointLight::makePkt() {)
 
     KH_DEBUG(CPackMan::pkOpenGifTag(giftag.ul128);)
     KH_DEBUG(CPackMan::pkAddGsData((u_long)0x20A | ((u_long)isSemiTrans() << 6));)
-    KH_DEBUG(CPackMan::pkAddGsData(m_C0.col);)
+    KH_DEBUG(CPackMan::pkAddGsData(_gsRGBAQ(m_C0));)
     KH_DEBUG(CPackMan::pkAddGsData((u_long)cx | ((u_long)cy << 16) | ((u_long)z << 32));)
-    KH_DEBUG(CPackMan::pkAddGsData(m_C1.col);)
+    KH_DEBUG(CPackMan::pkAddGsData(_gsRGBAQ(m_C1));)
     KH_DEBUG(CPackMan::pkCloseGifTag();)
 
     KH_DEBUG(giftag.ul64[0] = 0x1400000000008000UL;)
@@ -1308,9 +1291,9 @@ KH_DEBUG(void C3DPointLight::makePkt() {)
 
         KH_DEBUG(CPackMan::pkOpenGifTag(giftag.ul128);)
         KH_DEBUG(CPackMan::pkAddGsData((u_long)0x20D | ((u_long)isSemiTrans() << 6));)
-        KH_DEBUG(CPackMan::pkAddGsData(m_C0.col);)
+        KH_DEBUG(CPackMan::pkAddGsData(_gsRGBAQ(m_C0));)
         KH_DEBUG(CPackMan::pkAddGsData((u_long)cx | ((u_long)cy << 16) | ((u_long)z << 32));)
-        KH_DEBUG(CPackMan::pkAddGsData(m_C1.col);)
+        KH_DEBUG(CPackMan::pkAddGsData(_gsRGBAQ(m_C1));)
         KH_DEBUG(CPackMan::pkCloseGifTag();)
 
         KH_DEBUG(giftag.ul64[0] = 0x1400000000008000UL;)
@@ -1551,13 +1534,13 @@ void C3DPolyG4::makePkt() {
     ULONGLONG* p64;
     p64 = (ULONGLONG*)CPackMan::pkOpenGifTagManual(_makeQW(0x9400000000008001UL, 0x414141410UL));
     p64[0] = (u_long)0x20C | ((u_long)isSemiTrans() << 6);
-    p64[1] = m_C0.col;
+    p64[1] = _gsRGBAQ(m_C0);
     p64[2] = _vecToXYZ(p0._q);
-    p64[3] = m_C1.col;
+    p64[3] = _gsRGBAQ(m_C1);
     p64[4] = _vecToXYZ(p1._q);
-    p64[5] = m_C2.col;
+    p64[5] = _gsRGBAQ(m_C2);
     p64[6] = _vecToXYZ(p2._q);
-    p64[7] = m_C3.col;
+    p64[7] = _gsRGBAQ(m_C3);
     p64[8] = _vecToXYZ(p3._q);
     CPackMan::pkCloseGifTagManual((UINT*)&p64[9]);
 }
@@ -1589,11 +1572,11 @@ void C3DPolyG3::makePkt() {
     ULONGLONG* p64;
     p64 = (ULONGLONG*)CPackMan::pkOpenGifTagManual(_makeQW(0x7400000000008001UL, 0x4141410));
     p64[0] = (u_long)0x20C | ((u_long)isSemiTrans() << 6);
-    p64[1] = m_C0.col;
+    p64[1] = _gsRGBAQ(m_C0);
     p64[2] = _vecToXYZ(p0._q);
-    p64[3] = m_C1.col;
+    p64[3] = _gsRGBAQ(m_C1);
     p64[4] = _vecToXYZ(p1._q);
-    p64[5] = m_C2.col;
+    p64[5] = _gsRGBAQ(m_C2);
     p64[6] = _vecToXYZ(p2._q);
     CPackMan::pkCloseGifTagManual((UINT*)&p64[7]);
 }
@@ -1614,9 +1597,9 @@ KH_DEBUG(void C3DLine::makePkt() {)
     KH_DEBUG(giftag.ul64[1] = 0x41410;)
     KH_DEBUG(CPackMan::pkOpenGifTag(giftag.ul128);)
     KH_DEBUG(CPackMan::pkAddGsData((u_long)0x209 | ((u_long)isSemiTrans() << 6));)
-    KH_DEBUG(CPackMan::pkAddGsData(m_C0.col);)
+    KH_DEBUG(CPackMan::pkAddGsData(_gsRGBAQ(m_C0));)
     KH_DEBUG(CPackMan::pkAddGsData(_vecToXYZ(p0._q));)
-    KH_DEBUG(CPackMan::pkAddGsData(m_C1.col);)
+    KH_DEBUG(CPackMan::pkAddGsData(_gsRGBAQ(m_C1));)
     KH_DEBUG(CPackMan::pkAddGsData(_vecToXYZ(p1._q));)
     KH_DEBUG(CPackMan::pkCloseGifTag();)
 KH_DEBUG(})
@@ -1640,9 +1623,9 @@ KH_DEBUG(void C3DLineCoord2::makePkt() {)
     KH_DEBUG(giftag.ul64[1] = 0x41410;)
     KH_DEBUG(CPackMan::pkOpenGifTag(giftag.ul128);)
     KH_DEBUG(CPackMan::pkAddGsData((u_long)0x209 | ((u_long)isSemiTrans() << 6));)
-    KH_DEBUG(CPackMan::pkAddGsData(m_C0.col);)
+    KH_DEBUG(CPackMan::pkAddGsData(_gsRGBAQ(m_C0));)
     KH_DEBUG(CPackMan::pkAddGsData(_vecToXYZ(p0._q));)
-    KH_DEBUG(CPackMan::pkAddGsData(m_C1.col);)
+    KH_DEBUG(CPackMan::pkAddGsData(_gsRGBAQ(m_C1));)
     KH_DEBUG(CPackMan::pkAddGsData(_vecToXYZ(p1._q));)
     KH_DEBUG(CPackMan::pkCloseGifTag();)
 KH_DEBUG(})
@@ -1709,11 +1692,11 @@ ULONGLONG* _makePkt_TexLine(ULONGLONG* p64, G_STRIP* it, G_STRIP* end) {
         }
         iW = *(UINT*)&fW0;
         p64[0] = (ULONGLONG)_calcSTQ(*(ULONGLONG*)&it[0].S, iW);
-        p64[1] = it[0].C.col | ((ULONGLONG)iW << 32);
+        p64[1] = _gsRGBAQ(it[0].C) | ((ULONGLONG)iW << 32);
         p64[2] = _vecToXYZ(p[0]._q);
         iW = *(UINT*)&fW1;
         p64[3] = (ULONGLONG)_calcSTQ(*(ULONGLONG*)&it[1].S, iW);
-        p64[4] = it[1].C.col | ((ULONGLONG)iW << 32);
+        p64[4] = _gsRGBAQ(it[1].C) | ((ULONGLONG)iW << 32);
         p64[5] = _vecToXYZ(p[1]._q);
         it += 2;
         p64 += 6;
@@ -1749,11 +1732,11 @@ ULONGLONG* _makePkt_TexLine(ULONGLONG* p64, G_STRIP* it, G_STRIP* end, CCoord* p
         }
         iW = *(UINT*)&fW0;
         p64[0] = (ULONGLONG)_calcSTQ(*(ULONGLONG*)&it[0].S, iW);
-        p64[1] = it[0].C.col | ((ULONGLONG)iW << 32);
+        p64[1] = _gsRGBAQ(it[0].C) | ((ULONGLONG)iW << 32);
         p64[2] = _vecToXYZ(p[0]._q);
         iW = *(UINT*)&fW1;
         p64[3] = (ULONGLONG)_calcSTQ(*(ULONGLONG*)&it[1].S, iW);
-        p64[4] = it[1].C.col | ((ULONGLONG)iW << 32);
+        p64[4] = _gsRGBAQ(it[1].C) | ((ULONGLONG)iW << 32);
         p64[5] = _vecToXYZ(p[1]._q);
         it += 2;
         p64 += 6;
@@ -1786,15 +1769,15 @@ ULONGLONG* _makePkt_TexTriangle(ULONGLONG* p64, G_STRIP* it, G_STRIP* end, BOOL 
             } else {
                 iW = *(UINT*)&fW0;
                 p64[0] = (ULONGLONG)_calcSTQ(*(ULONGLONG*)&it[0].S, iW);
-                p64[1] = it[0].C.col | ((ULONGLONG)iW << 32);
+                p64[1] = _gsRGBAQ(it[0].C) | ((ULONGLONG)iW << 32);
                 p64[2] = _vecToXYZ(p[0]._q);
                 iW = *(UINT*)&fW1;
                 p64[3] = (ULONGLONG)_calcSTQ(*(ULONGLONG*)&it[1].S, iW);
-                p64[4] = it[1].C.col | ((ULONGLONG)iW << 32);
+                p64[4] = _gsRGBAQ(it[1].C) | ((ULONGLONG)iW << 32);
                 p64[5] = _vecToXYZ(p[1]._q);
                 iW = *(UINT*)&fW2;
                 p64[6] = (ULONGLONG)_calcSTQ(*(ULONGLONG*)&it[2].S, iW);
-                p64[7] = it[2].C.col | ((ULONGLONG)iW << 32);
+                p64[7] = _gsRGBAQ(it[2].C) | ((ULONGLONG)iW << 32);
                 p64[8] = _vecToXYZ(p[2]._q);
                 it += 3;
                 p64 += 9;
@@ -1827,15 +1810,15 @@ ULONGLONG* _makePkt_TexTriangle(ULONGLONG* p64, G_STRIP* it, G_STRIP* end, BOOL 
             } else {
                 iW = *(UINT*)&fW0;
                 p64[0] = (ULONGLONG)_calcSTQ(*(ULONGLONG*)&it[0].S, iW);
-                p64[1] = it[0].C.col | ((ULONGLONG)iW << 32);
+                p64[1] = _gsRGBAQ(it[0].C) | ((ULONGLONG)iW << 32);
                 p64[2] = _vecToXYZ(p[0]._q);
                 iW = *(UINT*)&fW1;
                 p64[3] = (ULONGLONG)_calcSTQ(*(ULONGLONG*)&it[1].S, iW);
-                p64[4] = it[1].C.col | ((ULONGLONG)iW << 32);
+                p64[4] = _gsRGBAQ(it[1].C) | ((ULONGLONG)iW << 32);
                 p64[5] = _vecToXYZ(p[1]._q);
                 iW = *(UINT*)&fW2;
                 p64[6] = (ULONGLONG)_calcSTQ(*(ULONGLONG*)&it[2].S, iW);
-                p64[7] = it[2].C.col | ((ULONGLONG)iW << 32);
+                p64[7] = _gsRGBAQ(it[2].C) | ((ULONGLONG)iW << 32);
                 p64[8] = _vecToXYZ(p[2]._q);
                 it += 3;
                 p64 += 9;
@@ -1884,15 +1867,15 @@ ULONGLONG* _makePkt_TexTriangle(ULONGLONG* p64, G_STRIP* it, G_STRIP* end, CCoor
             } else {
                 iW = *(UINT*)&fW0;
                 p64[0] = (ULONGLONG)_calcSTQ(*(ULONGLONG*)&it[0].S, iW);
-                p64[1] = it[0].C.col | ((ULONGLONG)iW << 32);
+                p64[1] = _gsRGBAQ(it[0].C) | ((ULONGLONG)iW << 32);
                 p64[2] = _vecToXYZ(p[0]._q);
                 iW = *(UINT*)&fW1;
                 p64[3] = (ULONGLONG)_calcSTQ(*(ULONGLONG*)&it[1].S, iW);
-                p64[4] = it[1].C.col | ((ULONGLONG)iW << 32);
+                p64[4] = _gsRGBAQ(it[1].C) | ((ULONGLONG)iW << 32);
                 p64[5] = _vecToXYZ(p[1]._q);
                 iW = *(UINT*)&fW2;
                 p64[6] = (ULONGLONG)_calcSTQ(*(ULONGLONG*)&it[2].S, iW);
-                p64[7] = it[2].C.col | ((ULONGLONG)iW << 32);
+                p64[7] = _gsRGBAQ(it[2].C) | ((ULONGLONG)iW << 32);
                 p64[8] = _vecToXYZ(p[2]._q);
                 it += 3;
                 p64 += 9;
@@ -1937,15 +1920,15 @@ ULONGLONG* _makePkt_TexTriangle(ULONGLONG* p64, G_STRIP* it, G_STRIP* end, CCoor
             } else {
                 iW = *(UINT*)&fW0;
                 p64[0] = (ULONGLONG)_calcSTQ(*(ULONGLONG*)&it[0].S, iW);
-                p64[1] = it[0].C.col | ((ULONGLONG)iW << 32);
+                p64[1] = _gsRGBAQ(it[0].C) | ((ULONGLONG)iW << 32);
                 p64[2] = _vecToXYZ(p[0]._q);
                 iW = *(UINT*)&fW1;
                 p64[3] = (ULONGLONG)_calcSTQ(*(ULONGLONG*)&it[1].S, iW);
-                p64[4] = it[1].C.col | ((ULONGLONG)iW << 32);
+                p64[4] = _gsRGBAQ(it[1].C) | ((ULONGLONG)iW << 32);
                 p64[5] = _vecToXYZ(p[1]._q);
                 iW = *(UINT*)&fW2;
                 p64[6] = (ULONGLONG)_calcSTQ(*(ULONGLONG*)&it[2].S, iW);
-                p64[7] = it[2].C.col | ((ULONGLONG)iW << 32);
+                p64[7] = _gsRGBAQ(it[2].C) | ((ULONGLONG)iW << 32);
                 p64[8] = _vecToXYZ(p[2]._q);
                 it += 3;
                 p64 += 9;
@@ -1969,9 +1952,9 @@ ULONGLONG* _makePkt_Line(ULONGLONG* p64, G_STRIP* it, G_STRIP* end) {
             it += 2;
             continue;
         }
-        p64[0] = it[0].C.col;
+        p64[0] = _gsRGBAQ(it[0].C);
         p64[1] = _vecToXYZ(p[0]._q);
-        p64[2] = it[1].C.col;
+        p64[2] = _gsRGBAQ(it[1].C);
         p64[3] = _vecToXYZ(p[1]._q);
         it += 2;
         p64 += 4;
@@ -2002,9 +1985,9 @@ ULONGLONG* _makePkt_Line(ULONGLONG* p64, G_STRIP* it, G_STRIP* end, CCoord* pCrd
             it += 2;
             continue;
         }
-        p64[0] = it[0].C.col;
+        p64[0] = _gsRGBAQ(it[0].C);
         p64[1] = _vecToXYZ(p[0]._q);
-        p64[2] = it[1].C.col;
+        p64[2] = _gsRGBAQ(it[1].C);
         p64[3] = _vecToXYZ(p[1]._q);
         it += 2;
         p64 += 4;
@@ -2031,11 +2014,11 @@ ULONGLONG* _makePkt_Triangle(ULONGLONG* p64, G_STRIP* it, G_STRIP* end, BOOL Bac
             next0:
                 it += 3;
             } else {
-                p64[0] = it[0].C.col;
+                p64[0] = _gsRGBAQ(it[0].C);
                 p64[1] = _vecToXYZ(p[0]._q);
-                p64[2] = it[1].C.col;
+                p64[2] = _gsRGBAQ(it[1].C);
                 p64[3] = _vecToXYZ(p[1]._q);
-                p64[4] = it[2].C.col;
+                p64[4] = _gsRGBAQ(it[2].C);
                 p64[5] = _vecToXYZ(p[2]._q);
                 it += 3;
                 p64 += 6;
@@ -2063,11 +2046,11 @@ ULONGLONG* _makePkt_Triangle(ULONGLONG* p64, G_STRIP* it, G_STRIP* end, BOOL Bac
             next1:
                 it += 3;
             } else {
-                p64[0] = it[0].C.col;
+                p64[0] = _gsRGBAQ(it[0].C);
                 p64[1] = _vecToXYZ(p[0]._q);
-                p64[2] = it[1].C.col;
+                p64[2] = _gsRGBAQ(it[1].C);
                 p64[3] = _vecToXYZ(p[1]._q);
-                p64[4] = it[2].C.col;
+                p64[4] = _gsRGBAQ(it[2].C);
                 p64[5] = _vecToXYZ(p[2]._q);
                 it += 3;
                 p64 += 6;
@@ -2110,11 +2093,11 @@ ULONGLONG* _makePkt_Triangle(ULONGLONG* p64, G_STRIP* it, G_STRIP* end, CCoord* 
             next0:
                 it += 3;
             } else {
-                p64[0] = it[0].C.col;
+                p64[0] = _gsRGBAQ(it[0].C);
                 p64[1] = _vecToXYZ(p[0]._q);
-                p64[2] = it[1].C.col;
+                p64[2] = _gsRGBAQ(it[1].C);
                 p64[3] = _vecToXYZ(p[1]._q);
-                p64[4] = it[2].C.col;
+                p64[4] = _gsRGBAQ(it[2].C);
                 p64[5] = _vecToXYZ(p[2]._q);
                 it += 3;
                 p64 += 6;
@@ -2154,11 +2137,11 @@ ULONGLONG* _makePkt_Triangle(ULONGLONG* p64, G_STRIP* it, G_STRIP* end, CCoord* 
             next1:
                 it += 3;
             } else {
-                p64[0] = it[0].C.col;
+                p64[0] = _gsRGBAQ(it[0].C);
                 p64[1] = _vecToXYZ(p[0]._q);
-                p64[2] = it[1].C.col;
+                p64[2] = _gsRGBAQ(it[1].C);
                 p64[3] = _vecToXYZ(p[1]._q);
-                p64[4] = it[2].C.col;
+                p64[4] = _gsRGBAQ(it[2].C);
                 p64[5] = _vecToXYZ(p[2]._q);
                 it += 3;
                 p64 += 6;
