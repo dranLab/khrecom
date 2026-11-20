@@ -9,11 +9,6 @@
 #include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
 
-/* MATCH: Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). */
-inline void _enemyBouncywildEmptyString() {
-    TRACE("");
-}
-
 #include "Game/Bullet/Bullet.h"
 #include "Game/EntityFactory.h"
 
