@@ -173,19 +173,21 @@ One row per merge into main (`partials.py --summary` before and after).
 | 2026-11-20 | cleanup/player-followups: CPlayer::m_recvCardInfo as MES_CARD_INFO (the type stays in CardBattle.h: .mdebug namespace CardBattle, 146 units), calcNextEXP's __attribute__((const)) tested and kept with MATCH; ATK_ATTR stays in AttackMotion.h (evidence against Player.h) | 92 | 7 | 0 | 652 (0) | 1114 |
 | 2026-11-20 | cleanup/math3d-locals: System/Math3D.h included in CollDisp, DispList, Gprim instead of local namespace Math3D declarations (at the .mdebug's type positions); CollDisp's own sqrt kept as _collSqrtf (the original's is in CollDisp.cpp:352) | 92 | 7 | 0 | 652 (0) | 1114 |
 | 2026-11-20 | cleanup/libppp-pppPart-2: partMng.h included in 45 libppp units (draw md0 x6 + shape, keProg pppKeTh/pppKeHmg, eiProg 36) and pppPart.h's ppvMonochrome/ppvDbgTemp PARTIAL blocks dropped; shape.c's local pppSendTagVif1Packet(sceDmaTag*) declaration gone (parked draft still 4 lines) | 88 | 7 | 0 | 652 (0) | 1114 |
+| 2026-11-20 | cleanup/small-headers-2: effect.h (no invented getCoords/setScale: Crd(0), scale().set), PlayerGauge.h (changeMode on one line in the original's store order; setMode, CPlayer friend and unit gate gone), Map.h (no padding in CMapModel) | 79 | 7 | 0 | 649 (0) | 1111 |
+| 2026-11-20 | cleanup/small-headers-3: Camera.h (ICamera kept there on .mdebug evidence, against the ref's AtelCamera.h, user decision), Game/Debug/DWTPlayer.h at the original's path and lines, MainApp.h stale markers, Model.h (CEntity::getModel(INT) and its gates gone, m_pData as MODELDATA*), Gprim.cpp includes <math.h> | 72 | 7 | 0 | 646 (0) | 1108 |
 
 <!-- partials:start -->
 ## Summary
 
 ```
-PARTIAL: 88 (62 in 39 headers, 26 in 14 .cpp); MATCH: 1114
-  by category: method 5, data member 4, type 4, fwd decl 2, #include 10, changed in place 21, padding 2, gate 5, guessed 4, header-level 19, stand-in 10, other 2
+PARTIAL: 72 (46 in 34 headers, 26 in 14 .cpp); MATCH: 1108
+  by category: method 3, data member 2, type 3, fwd decl 2, #include 8, changed in place 21, padding 1, gate 3, guessed 3, header-level 14, stand-in 10, other 2
 stand-ins: 7 foreign in 5 files (6 names), 164 unattributed, 175 own
 duplicate class names across headers: 0
-padding: 1 arrays, 0 accessors
-mechanisms: 652 sites (0 untagged); #line: 1416
+padding: 0 arrays, 0 accessors
+mechanisms: 646 sites (0 untagged); #line: 1429
 opt-out defines in .cpp: MAPENEMY_H_NO_COLL_ANIM 2
-classes: complete 1154, superset 17, partial 23, gated 5, missing 6, unattributed 5
+classes: complete 1157, superset 14, partial 23, gated 5, missing 6, unattributed 5
 ```
 
 ## Queue (top 20)
@@ -196,8 +198,8 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 
 | risk | benefit | item | state | counts | classes | why |
 |---|---:|---|---|---|---|---|
-| R1 | 3.0 | `Game/Entity.h` | ready | 0 stand-in files, 0 dup headers, 3 gate users |  () |  (gate) |
 | R1 | 2.0 | `Game/Enemy/MapEnemy.h` | ready | 0 stand-in files, 0 dup headers, 2 gate users |  () |  (gate) |
+| R1 | 2.0 | `Game/Entity.h` | ready | 0 stand-in files, 0 dup headers, 2 gate users |  () |  (gate) |
 | R1 | 2.0 | `Game/SceneInfo.h` | ready | 0 stand-in files, 0 dup headers, 2 gate users |  () |  (gate) |
 | R1 | 2.0 | `System/Graphic/TexInfo.h` | ready | 0 stand-in files, 0 dup headers, 2 gate users |  () |  (gate) |
 | R1 | 1.0 | `Game/Collision/CollObj.h` | ready | 0 stand-in files, 0 dup headers, 1 gate users |  () |  (gate) |
@@ -242,13 +244,11 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 | `Game/Entity.h` | 2 | 1/0/1/0 | 150 |
 | `Game/EntityFactory.h` | 1 | 2/0/0/0 | 49 |
 | `Game/Gimmick/GimmickManager.h` | 0 | 6/0/1/0 | 42 |
-| `Game/Map.h` | 4 | 10/1/1/0 | 9 |
+| `Game/Map.h` | 1 | 11/0/1/0 | 9 |
 | `Game/OsdDef.h` | 1 | 5/1/0/0 | 7 |
-| `Game/Player/DWTPlayer.h` | 2 | 0/0/0/0 | 5 |
 | `Game/Player/PlayerAnim.h` | 1 | 1/0/0/0 | 1 |
 | `Game/Player/PlayerAttack.h` | 1 | 1/0/0/0 | 26 |
 | `Game/Player/PlayerCamera.h` | 0 | 3/0/1/0 | 25 |
-| `Game/Player/PlayerGauge.h` | 3 | 6/1/0/0 | 15 |
 | `Game/Player/PlayerManager.h` | 0 | 1/0/1/0 | 22 |
 | `Game/PoolList.h` | 1 | 0/0/0/0 | 53 |
 | `Game/SceneEnv.h` | 1 | 1/0/0/0 | 38 |
@@ -256,12 +256,10 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 | `System/Com.h` | 1 | 0/0/0/0 | 9 |
 | `System/Component.h` | 0 | 1/0/1/0 | 6 |
 | `System/Coord.h` | 2 | 8/4/0/0 | 266 |
-| `System/Graphic/Camera.h` | 2 | 6/0/0/0 | 92 |
 | `System/Graphic/DeFocus.h` | 0 | 3/0/1/0 | 6 |
 | `System/Graphic/DispList.h` | 0 | 9/0/1/0 | 2 |
 | `System/Graphic/Effect/EffectMan.h` | 1 | 2/0/0/0 | 173 |
 | `System/Graphic/Effect/ObjType.h` | 1 | 1/0/0/0 | 177 |
-| `System/Graphic/Effect/effect.h` | 3 | 5/1/0/0 | 77 |
 | `System/Graphic/Effect/libppp/draw/draw_w.h` | 2 | 3/0/0/0 | 25 |
 | `System/Graphic/Effect/libppp/draw/global_w.h` | 1 | 0/0/0/0 | 10 |
 | `System/Graphic/Effect/libppp/draw/md.h` | 2 | 0/0/0/0 | 99 |
@@ -272,17 +270,17 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 | `System/Graphic/Effect/libppp/eiProg/pppChrYSclXYZMatrix.h` | 0 | 1/1/0/0 | 1 |
 | `System/Graphic/Effect/libppp/keProg/pppKeTh.h` | 0 | 6/0/1/0 | 1 |
 | `System/Graphic/HermitePathCamera.h` | 0 | 1/0/1/0 | 4 |
-| `System/Graphic/Model.h` | 2 | 8/0/0/0 | 70 |
+| `System/Graphic/Model.h` | 1 | 8/0/0/0 | 70 |
 | `System/Graphic/PathData.h` | 0 | 4/0/2/0 | 8 |
 | `System/Graphic/PathDataCamera.h` | 0 | 0/0/1/0 | 3 |
 | `System/Graphic/Str.h` | 1 | 0/0/0/0 | 141 |
 | `System/Graphic/TexInfo.h` | 1 | 1/0/1/0 | 235 |
 | `System/Graphic/modeldata.h` | 2 | 3/0/0/1 | 82 |
-| `System/MainApp.h` | 2 | 1/0/0/1 | 274 |
+| `System/MainApp.h` | 0 | 1/0/0/1 | 274 |
 | `System/Movie/MSVideo.h` | 0 | 10/1/0/0 | 4 |
 | `System/RsrcData.h` | 1 | 32/0/1/0 | 29 |
 | `System/Task.h` | 0 | 2/0/1/0 | 240 |
-| `System/Vector.h` | 6 | 0/0/0/0 | 263 |
+| `System/Vector.h` | 6 | 0/0/0/0 | 262 |
 
 ## Mechanisms
 
@@ -305,7 +303,6 @@ or `untagged`.
 | feature site | `MODELDATA_H_TEXINFO_CTOR` | 1 | 1 | only System/RsrcData (new TexInfo) has the constructor; the other units memset their locals themselves |
 | guard pre-define | `SYSTEM_GRAPHIC_ANIM_H` | 2 | 2 | the original's includes don't bring in Anim.h (no "2 > idx" in .rodata) |
 | guard skip | `GAME_COLLISION_COLLUTILA_H` | 1 | 1 | the accessor only for includers that have the class (see above) |
-| guard skip | `GAME_ENTITY_H` | 1 | 1 | only for includers that have CEntity (see below) |
 | guard skip | `GAME_SCENEINFO_H` | 2 | 2 | initCard takes WORLD_ID: declared only where SceneInfo.h is included |
 | opt-out | `MAPENEMY_H_NO_COLL_ANIM` | 2 | 2 | the original has no BodyCollision.h/Anim.h strings |
 | opt-out site | `MAPENEMY_H_NO_COLL_ANIM` | 1 | 1 | the .rodata of Game/Enemy/MapEnemyManager and Game/Enemy/CreateEnemy has no BodyCollision.h/Anim.h
@@ -409,19 +406,15 @@ or `untagged`.
 | unit gate | `FORM_MENU_SAVELOAD_CPP` | 1 | 1 | unit gate (its header gives this unit its own parts); without it the unit compiles only against its full header (tested 2026-11-02) |
 | unit gate | `GAME_ATEL_VSME_CPP` | 1 | 1 | CVSM's flag accessors are only inline in this unit (Game/Atel/VSME.h) |
 | unit gate | `GAME_BULLET_BULLET_CPP` | 1 | 1 | unit gate (its header gives this unit its own parts); without it the image differs (tested 2026-11-02) |
-| unit gate | `GAME_ENTITY_CPP` | 1 | 1 | unit gate (its header gives this unit its own parts); without it the image differs (tested 2026-11-02) |
 | unit gate | `GAME_GIMMICK_BASEGIMMICK_CPP` | 1 | 1 | unit gate (its header gives this unit its own parts); without it the image differs (tested 2026-11-02) |
-| unit gate | `GAME_PLAYER_PLAYERGAUGE_CPP` | 1 | 1 | unit gate (its header gives this unit its own parts); without it the link fails (inlines this unit must emit) (tested 2026-11-02) |
 | unit gate | `GAME_PLAYER_PLAYERMANAGER_CPP` | 1 | 1 | unit gate (its header gives this unit its own parts); without it the image differs (tested 2026-11-02) |
-| unit gate site | `EFFECT_CPP` | 3 | 3 | EFFECT_CPP gate, only for its own unit (tested 2026-11-02) |
+| unit gate site | `EFFECT_CPP` | 2 | 2 | EFFECT_CPP gate, only for its own unit (tested 2026-11-02) |
 | unit gate site | `FORM_MENU_JIMINYMEMO_CPP` | 3 | 3 | FORM_MENU_JIMINYMEMO_CPP gate (tested 2026-11-02): its own unit includes it as "JiminyMemo.h" (the full path) |
 | unit gate site | `FORM_MENU_SAVELOADCTRL_CPP` | 1 | 1 | FORM_MENU_SAVELOADCTRL_CPP gate, only for its own unit (tested 2026-11-02) |
 | unit gate site | `FORM_MENU_SAVELOAD_CPP` | 8 | 8 | FORM_MENU_SAVELOAD_CPP gate, only for its own unit (tested 2026-11-02) |
 | unit gate site | `GAME_ATEL_VSME_CPP` | 1 | 1 | Game/Atel/Atel (CAtel::start ...) calls these out of line: inline-called-not-inlined |
 | unit gate site | `GAME_BULLET_BULLET_CPP` | 1 | 1 | GAME_BULLET_BULLET_CPP gate, only for its own unit (tested 2026-11-02) |
-| unit gate site | `GAME_ENTITY_CPP` | 1 | 1 | GAME_ENTITY_CPP gate, only for its own unit (tested 2026-11-02) |
 | unit gate site | `GAME_GIMMICK_BASEGIMMICK_CPP` | 1 | 1 | GAME_GIMMICK_BASEGIMMICK_CPP gate, only for its own unit (tested 2026-11-02) |
-| unit gate site | `GAME_PLAYER_PLAYERGAUGE_CPP` | 1 | 1 | not in the original class: the key unit would emit a weak copy |
 | unit gate site | `GAME_PLAYER_PLAYERMANAGER_CPP` | 1 | 1 | GAME_PLAYER_PLAYERMANAGER_CPP gate, only for its own unit (tested 2026-11-02) |
 
 ## String evidence
