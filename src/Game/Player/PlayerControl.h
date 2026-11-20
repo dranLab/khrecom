@@ -39,6 +39,8 @@ public:
     ~CPlayerPad();
     void getPadInfo();
     void clearPadInfo();
+    /* the inlines on the original's PlayerControl.h lines (62-64, 78, 87, 113-114, from the line markers) */
+#line 62
     FLOAT getAnalogDir() { return m_fDir; }
     FLOAT getAnalogPower() { return m_fPower; }
     Houkou getAnalogHoukou() { return m_Houkou; }
@@ -53,10 +55,12 @@ public:
     BOOL isDownLockon();
     BOOL isTrgStock();
     BOOL isTrgStockSkill();
-    BOOL isTrgSkill();
+#line 78
+    BOOL isTrgSkill() { return isTrgStock(); } /* body from the callers: a 78 marker on their isTrgStock call (no out-of-line copy in PlayerControl) */
     BOOL isRTrgJump();
     BOOL isDownJump();
     BOOL isRTrgAvoid();
+#line 87
     FLOAT getAnalogViewDir() { return m_fViewDir; }
     Houkou getHoukouFromAngle(FLOAT inAngle);
     FLOAT convViewDir(FLOAT pad_dir);
@@ -77,6 +81,7 @@ public:
     BOOL isTrgBattleChange();
     BOOL isTrgWarpStartPos();
     BOOL isDownDebugMode();
+#line 113
     void enableControl() { MODIFY_FLAG(m_uiPadFlag, 1, 0); }
     BOOL isControl() { return TEST_FLAG(m_uiPadFlag, 1); }
     BOOL isTrgAnyPad();

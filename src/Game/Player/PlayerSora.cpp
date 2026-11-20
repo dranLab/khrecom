@@ -865,7 +865,7 @@ void CPlayerSora::exeStockSkill() {
         if (!isTrgFlag(0x40000)) {
             if (frame >= m_pAtkData->TRG_FRAME) {
                 if (m_bNextTrg) {
-                    if (isTrgStock()) {
+                    if (isTrgSkill()) {
                         m_bIsCanCombo = TRUE;
                     }
                 }
@@ -884,7 +884,7 @@ void CPlayerSora::exeStockSkill() {
                         m_bIsCanCombo = FALSE;
                     }
                 }
-            } else if (isTrgStock()) {
+            } else if (isTrgSkill()) {
                 setTrgFlagRendaNG("exeStockSkill:  FINALBREAK  Entry NG...\n");
             }
         }
@@ -1136,7 +1136,7 @@ void CPlayerSora::exeStockSkill() {
         if (!isTrgFlag(0x40000)) {
             if (frame >= m_pAtkData->COLL_START_FRAME) {
                 if (m_bNextTrg) {
-                    if (isTrgStock()) {
+                    if (isTrgSkill()) {
                         m_bIsCanCombo = TRUE;
                     }
                 }
@@ -1170,7 +1170,7 @@ void CPlayerSora::exeStockSkill() {
                     m_uiStep = 0;
                     break;
                 }
-            } else if (isTrgStock()) {
+            } else if (isTrgSkill()) {
                 setTrgFlagRendaNG("exeStockSkill:  SONICRAVE  Entry NG...\n");
             }
         }
@@ -1234,7 +1234,7 @@ void CPlayerSora::exeStockSkill() {
         }
         if (procAttackCollision(frame)) return;
         if (!isTrgFlag(0x40000)) {
-            if (isTrgStock()) {
+            if (isTrgSkill()) {
                 setTrgFlagRendaNG("exeStockSkill:  LASTARCANUM  Entry NG...\n");
             }
         }
@@ -1277,11 +1277,11 @@ void CPlayerSora::exeStockSkill() {
                     m_bIsCanCombo = FALSE;
                 }
                 if (m_bNextTrg) {
-                    if (isTrgStock()) {
+                    if (isTrgSkill()) {
                         m_bIsCanCombo = TRUE;
                     }
                 }
-            } else if (isTrgStock()) {
+            } else if (isTrgSkill()) {
                 setTrgFlagRendaNG("exeStockSkill:  LASTARCANUM  Finish NG...\n");
             }
         }

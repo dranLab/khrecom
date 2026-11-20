@@ -1136,7 +1136,7 @@ void CPlayerDRiku::exeStockSkill() {
     case 0x682:
         procAttackMove(frame, m_pAtkData->RADIUS * 0.1f, m_pAtkData->MAX_SPEED, 1, 0.15f);
         if (!isTrgFlag(0x40000)) {
-            if (isTrgStock()) setTrgFlagRendaNG("exeStockSkill:  DARKBREAK  Entry NG...\n");
+            if (isTrgSkill()) setTrgFlagRendaNG("exeStockSkill:  DARKBREAK  Entry NG...\n");
         }
         if (procAttackCollision(frame)) return;
         if (m_bIsAttackHit) {
@@ -1168,7 +1168,7 @@ void CPlayerDRiku::exeStockSkill() {
         }
         break;
     case 0x683:
-        if (!isTrgFlag(0x40000) && m_bNextTrg && isTrgStock()) {
+        if (!isTrgFlag(0x40000) && m_bNextTrg && isTrgSkill()) {
             m_bIsCanCombo = TRUE;
             setPushon(0);
             m_bNextTrg = FALSE;

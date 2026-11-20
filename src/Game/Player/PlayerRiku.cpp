@@ -1502,7 +1502,7 @@ void CPlayer::exeDuel() {
             setOldPos(pos);
         }
         if (getTimer() <= 2500) {
-            if (isTrgStock()) {
+            if (isTrgSkill()) {
                 TRACE("exeDuel:  Duel Entry TRG!\n");
                 m_pMarker->off();
                 setPushon(0);

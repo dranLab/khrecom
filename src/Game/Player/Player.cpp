@@ -1029,7 +1029,7 @@ void CPlayer::setControl() {
         if (!m_pCB || !CardBattle::CCardBattle::isPlayingCard(1) || !isBattleFlag(0x10200000)) setTrgFlag(2, 0);
     }
     if (isTrgJump() && isActionFlag(0x10)) setTrgFlag(1, 0);
-    if (isTrgStock()) setTrgFlag(0x200, 0);
+    if (isTrgSkill()) setTrgFlag(0x200, 0);
 }
 INT CPlayer::chkAtelHide(INT inFlag) {
     if (inFlag) {
@@ -2147,7 +2147,7 @@ void CPlayer::exeWall() {
         updateCoord();
         coordFix();
         dir = LIMIT_PI(m_fAnalogViewDir - getDir() + 3.1415927f);
-        if (m_Houkou != HOUKOU_NUTRAL) {
+        if (getAnalogHoukou() != HOUKOU_NUTRAL) {
             if (dir < 0.0f) houkou = HOUKOU_LEFT;
             else houkou = HOUKOU_RIGHT;
         } else {
