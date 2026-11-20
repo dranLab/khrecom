@@ -82,7 +82,7 @@ inline const CHAR* _vsmeMotionName() {
 #include "Game/CardKind.h"
 #include <string.h>
 #include "include_asm.h"
-
+#include "Game/Prize.h"
 typedef char* va_list;
 #define va_start(ap, last)                                    \
     (ap = ((va_list)__builtin_next_arg(last)                  \

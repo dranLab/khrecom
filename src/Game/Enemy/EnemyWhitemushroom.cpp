@@ -18,7 +18,7 @@
 #include "System/Rnd.h"
 #include "Game/Collision/CollBody.h"
 #define ASSERT(e) KH_DEBUG(if (!(e)) AssertApp(__FILE__, __LINE__, #e, 0))
-
+#include "Game/Prize.h"
 extern CEntity* g_pPlayer; /* a CPlayer (Game/Player/Player.h) */
 
 #include "Form/Menu/JMemoFlag.h"

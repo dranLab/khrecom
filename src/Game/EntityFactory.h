@@ -9,17 +9,7 @@
 class CEntity;
 struct BULLET_PARAM;
 struct OBJ_INFO;
-
-// PARTIAL: added for Game/Player/FriendAladdin (original: Game/Prize.h)
-struct PRIZE_PARAM {
-    FVECTOR vPos;
-    FVECTOR vRot;
-    INT PrizeKind; /* CARD_KIND */
-    INT iNumber;
-    FLOAT fSpeed;
-    USHORT uiFlag;
-    USHORT uiPrizeFlag;
-};
+struct PRIZE_PARAM;
 
 class CEntityFactory : public CTask {
 private:

@@ -51,7 +51,7 @@ void CLockOnManager::main() {
     LOCK_ON_LIST* p;
     for (p = m_Top.pNext; p->pNext != NULL; p = p->pNext) {
         if (!CTaskMan::getTask(p->hLockOnObject)) {
-            releaseList(p);
+            erase(p);
         }
     }
 }

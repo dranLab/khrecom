@@ -28,7 +28,7 @@
 #include "System/Graphic/ModelMan.h"
 
 #include "System/Graphic/FrecFont.h"
-
+#include "System/Graphic/Effect/EffectMan.h"
 #include "Game/SceneEnv.h"
 #line 48
 

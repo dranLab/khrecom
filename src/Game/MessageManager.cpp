@@ -43,7 +43,7 @@ void CMessageManager::main() {
                     ((CEntity*)task)->onMsg(p->iMsg, p->pExtraInfo);
                 }
             }
-            releaseList(p);
+            erase(p);
         }
     }
 }

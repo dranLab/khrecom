@@ -1,4 +1,4 @@
-// PARTIAL: added for Game/Enemy/MapEnemyManager
+/* Object set data (Game/OsdDef.h of the original; no file in the ref: its types are in types.h, the .mdebug defines OBJ_INFO .. EVB_HEADER in this order) */
 #ifndef GAME_OSDDEF_H
 #define GAME_OSDDEF_H
 
@@ -8,13 +8,13 @@
 #include "System/Debug.h"
 #include "System/MainApp.h"
 
-enum OSD_CATEGORY {
-    OSD_CATEGORY_PLAYER = 0,
-    OSD_CATEGORY_ENEMY = 1,
-    OSD_CATEGORY_GIMMICK = 2,
-    OSD_CATEGORY_NPC = 3,
-    OSD_CATEGORY_MAX = 4
-};
+/* no OSD_CATEGORY enum in the original's debug info: macros (OSD_CATEGORY_MAX from the assert text) */
+#define OSD_CATEGORY_PLAYER 0
+#define OSD_CATEGORY_ENEMY 1
+#define OSD_CATEGORY_GIMMICK 2
+#define OSD_CATEGORY_NPC 3
+#define OSD_CATEGORY_MAX 4
+
 
 struct OBJ_INFO {
     FLOAT x;
@@ -41,8 +41,8 @@ struct OBJ_INFO {
         if (inOn) uiFlag |= inFlag;
         else uiFlag &= ~inFlag;
     }
-    BOOL isAppear(/* parameters unknown */);
-    BOOL isRotXZ(/* parameters unknown */);
+    INT isAppear(/* parameters unknown */);
+    INT isRotXZ(/* parameters unknown */);
 };
 
 struct OBJ_GROUP {
@@ -136,6 +136,15 @@ struct OSD_HEADER {
             }
         }
     }
+};
+
+struct OLD_OSD_HEADER {
+    char szCode[4];
+    UINT uiVersion;
+    OBJ_FORMATION* pFormation[16];
+
+    BOOL addrMapping(/* parameters unknown */);
+    void clear(/* parameters unknown */);
 };
 
 struct EVENT_BOX_DATA {

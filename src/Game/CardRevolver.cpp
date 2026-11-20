@@ -28,7 +28,7 @@ inline void _emptyStringPlaceholderCardRevolver() { TRACE(""); }
 #include "Game/Game.h"
 #include "Game/SceneInfo.h"
 #include "include_asm.h"
-
+#include "Game/EntityFactory.h"
 using namespace CardBattle;
 
 

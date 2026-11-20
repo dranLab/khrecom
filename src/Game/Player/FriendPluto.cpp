@@ -30,7 +30,7 @@ inline void _emptyStringPlaceholder2() { /* MATCH: placeholder: an inline functi
 #include "System/Graphic/Camera.h"
 #include "System/Math3D.h"
 #include "System/Rnd.h"
-
+#include "Game/Prize.h"
 void AddVectorXYZ(FVECTOR& v0, const FVECTOR& v1, const FVECTOR& v2);
 
 namespace PL {

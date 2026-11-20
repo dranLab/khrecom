@@ -3,11 +3,11 @@
 
 #include "khtypes.h"
 #include "System/Vector.h"
-#include "System/Graphic/Effect/EffectMan.h"
+#include "System/Graphic/Effect/ObjType.h"
 
 class CTask;
 
-/* PARTIAL: ObjType::eObjBit moved to System/Graphic/Effect/EffectMan.h for Game/Player/Summon */
+
 
 struct CSceneEnvColor;
 struct CSceneEnvTask;

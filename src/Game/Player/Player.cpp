@@ -77,7 +77,7 @@ inline void _emptyStringPlaceholder0() { /* MATCH: placeholder: an inline functi
 #include "Form/DebugWindow.h"
 #include "Game/Debug/DWTPlayer.h"
 #include "include_asm.h"
-
+#include "Game/Prize.h"
 void ApplyMatrixXYZ(FVECTOR& v0, const FMATRIX& m0, const FVECTOR& v1); void ApplyMatrix(FVECTOR& v0, const FMATRIX& m0, const FVECTOR& v1);
 void AddVectorXYZ(FVECTOR& v0, const FVECTOR& v1, const FVECTOR& v2);
 void SubVectorXYZ(FVECTOR& v0, const FVECTOR& v1, const FVECTOR& v2);

@@ -34,7 +34,7 @@ inline void _emptyStringPlaceholder() {
 #include "System/Rnd.h"
 #include "System/Vector.h"
 #include "System/Com.h"
-
+#include "Game/Prize.h"
 
 
 
