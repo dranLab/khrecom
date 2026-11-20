@@ -1,6 +1,6 @@
 #ifndef GAME_PLAYER_PLAYERGAUGE_H
 #define GAME_PLAYER_PLAYERGAUGE_H
-
+#include "System/Graphic/2d/2DFnt.h" /* the original's PlayerGauge.h includes it before PadHandler.h: C2DFnt right before CPlayerGauge in 121 units */
 #include "khtypes.h"
 #include "System/Task.h"
 #include "System/Vector.h"
