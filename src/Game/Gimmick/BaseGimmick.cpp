@@ -8,7 +8,7 @@
 #include "System/Graphic/Gprim.h"
 #include "System/Graphic/2d/2DMan.h"
 #include "Game/CardBattle.h"
-#include "System/Graphic/Str.h"
+#include "Game/Player/Player.h"
 /* MATCH: Placeholders: three empty strings follow Str.h's strings in .rodata (as in GimmickBell); which headers they
  * come from is not known. */
 inline void _emptyStringPlaceholder0() {

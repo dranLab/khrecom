@@ -11,7 +11,7 @@ extern "C" int sprintf(char* buf, const char* fmt, ...);
 #include "Game/CardBattle.h"
 #include "Game/Card.h"
 #include "System/Graphic/Anim.h"
-#include "System/Graphic/Str.h"
+#include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
 
 /* MATCH: Placeholder: an empty string follows CollUtil.h's strings in .rodata (as in GimmickCarry); which header it
