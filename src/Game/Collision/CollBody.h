@@ -6,6 +6,7 @@
 #include "Game/Collision/CollObj.h"
 #include "Game/AttackKind.h"
 #include "System/Graphic/Effect/EffectMan.h"
+#include "System/Com.h"
 
 /* stores the VU0's vf0 (0, 0, 0, 1) (original name unknown) */
 
@@ -73,9 +74,9 @@ public:
     INT collideBody(INT iTargetType);
     void setHit() { m_fgHit = 1; }
     INT isHit() {
-        INT ret = m_fgHit;
+        INT hit = m_fgHit;
         m_fgHit = 0;
-        return ret;
+        return hit;
     }
     INT checkDistancePlane();
     void onBody() { m_enableBody = 1; }
@@ -85,10 +86,10 @@ public:
     SHORT getPriority() { return m_nPriority; }
     HANDLE getEnemyHandle() { return m_hEnemyTask; }
     void setEnemyHandle(HANDLE hEnemyTask) { m_hEnemyTask = hEnemyTask; }
-    void setFlag(UINT inSet, UINT inMask) { m_uiFlag = (m_uiFlag | inSet) & ~inMask; }
-    INT isMuteki() { return m_uiFlag & 1; }
-    INT isGuard() { return m_uiFlag & 2; }
-    INT isFlip() { return m_uiFlag & 4; }
+    void setFlag(UINT inSet, UINT inMask) { MODIFY_FLAG(m_uiFlag, inSet, inMask); }
+    INT isMuteki() { return TEST_FLAG(m_uiFlag, 1); }
+    INT isGuard() { return TEST_FLAG(m_uiFlag, 2); }
+    INT isFlip() { return TEST_FLAG(m_uiFlag, 4); }
     void setEnemyPos(const FVECTOR& inPos) { m_vEnemyPos = inPos; }
     const FVECTOR& getEnemyPos() const { return m_vEnemyPos; }
     void initEnemyPos() {
@@ -97,24 +98,24 @@ public:
     }
     void setDir(const FLOAT& inDir) { m_fDir = inDir; }
     FLOAT getDir() { return m_fDir; }
-    void setGuardTrg(UINT inSet) { setFlag(inSet, inSet ^ 8); }
-    INT isGuardTrg() { return m_uiFlag & 8; }
-    void setCritical(UINT inSet) { setFlag(inSet, inSet ^ 0x10); }
-    INT isCritical() { return m_uiFlag & 0x10; }
-    void setMutekiTrg(UINT inSet) { setFlag(inSet, inSet ^ 0x20); }
-    INT isMutekiTrg() { return m_uiFlag & 0x20; }
+    void setGuardTrg(UINT inSet) { MODIFY_FLAG(m_uiFlag, inSet, inSet ^ 8); }
+    INT isGuardTrg() { return TEST_FLAG(m_uiFlag, 8); }
+    void setCritical(UINT inSet) { MODIFY_FLAG(m_uiFlag, inSet, inSet ^ 0x10); }
+    INT isCritical() { return TEST_FLAG(m_uiFlag, 0x10); }
+    void setMutekiTrg(UINT inSet) { MODIFY_FLAG(m_uiFlag, inSet, inSet ^ 0x20); }
+    INT isMutekiTrg() { return TEST_FLAG(m_uiFlag, 0x20); }
     void setAttackID(UINT inID);
     UINT getAttackID() const { return m_uiSaveAttackID[m_iSaveAttackIDPtr]; }
     BOOL checkAttackID(UINT inID);
     void setGuard(UINT inSet, INT inAttr) {
-        setFlag(inSet, inSet ^ 2);
+        MODIFY_FLAG(m_uiFlag, inSet, inSet ^ 2);
         m_GuardAttrFlag = (inAttr >= 0) ? (m_GuardAttrFlag | (1 << inAttr)) : 0;
     }
     UINT getGuardAttrFlag() const { return m_GuardAttrFlag; }
     void setGuardDir(FLOAT inDir) { m_fGuardDir = inDir; }
     FLOAT getGuardDir() const { return m_fGuardDir; }
     void setMuteki(UINT inSet, INT inAttr) {
-        setFlag(inSet, inSet ^ 1);
+        MODIFY_FLAG(m_uiFlag, inSet, inSet ^ 1);
         m_MutekiAttrFlag = (inAttr >= 0) ? (m_MutekiAttrFlag | (1 << inAttr)) : 0;
     }
     UINT getMutekiAttrFlag() const { return m_MutekiAttrFlag; }

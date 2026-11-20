@@ -225,66 +225,103 @@ CCollBody* CBodyCollision::getCollBody(INT inIndex) {
     return &m_pCollBody[inIndex];
 }
 
-void CBodyCollision::update() {
+#line 286
+void CBodyCollision::update()
+{
     updateOffset_();
 }
 
-void CBodyCollision::detect() {
-    CCollBody* body;
-    INT count;
-    setHitCollBodyIndex(-1);
+#line 293
+void CBodyCollision::detect()
+{
     setFlag(0, 0x1C);
     m_iLastDamage = 0;
-    body = m_pCollBody;
-    count = m_iCollBodyCount;
-    for (INT i = 0; i < count; i++) {
-        if (body->isGuardTrg()) {
+    m_iHitIndex = -1;
+    CCollBody* body = m_pCollBody;
+    INT count = m_iCollBodyCount;
+    for (INT i = 0; i < count; i++, body++)
+    {
+
+        if (body->isGuardTrg())
+        {
             setFlag(0x10, 0);
             body->setGuardTrg(0);
-            setHitCollBody(body);
-            setHitCollBodyIndex(i);
+
+            m_pHit = body;
+            m_iHitIndex = i;
             break;
         }
-        if (body->isMutekiTrg()) {
+        else if (body->isMutekiTrg())
+        {
             setFlag(8, 0);
             body->setMutekiTrg(0);
-            setHitCollBody(body);
-            setHitCollBodyIndex(i);
+
+            m_pHit = body;
+            m_iHitIndex = i;
             break;
         }
-        if (body->isHit()) {
+        else if (body->isHit())
+        {
+
             BODY_COLL_PARAM* bcp = &m_pBodyCollParam[i];
             INT damage = body->getDamage();
-            if (bcp->uiFlag & 0x10) {
-                switch (body->getDamageKind()) {
+            if (bcp->uiFlag & 0x10)
+            {
+                switch (body->getDamageKind())
+                {
                 case 8:
                 case 0x10:
                 case 0x14:
                 case 0x17:
                     break;
+
+
                 default:
                     damage = (INT)(damage * bcp->fCoefficient);
                     body->setDamage(damage);
                     break;
                 }
             }
-            m_iLastDamage = damage;
             setFlag(4, 0);
-            setHitCollBody(body);
-            setHitCollBodyIndex(i);
+            m_iLastDamage = damage;
+            m_pHit = body;
+            m_iHitIndex = i;
             break;
         }
-        body++;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
-    if (isHit() || isGuard() || isHitMuteki()) {
-        UINT id = getHitCollBody()->getAttackID();
+
+    if (isHit() || isGuard() || isHitMuteki())
+    {
+        UINT id = m_pHit->getAttackID();
+
+
         body = m_pCollBody;
-        for (INT i = 0; i < count; i++) {
+        for (INT i = 0; i < count; i++, body++)
+        {
             body->isHit();
             body->setAttackID(id);
             body->setGuardTrg(0);
             body->setMutekiTrg(0);
-            body++;
         }
     }
 }
