@@ -55,7 +55,7 @@ public:
 };
 #line 27
 
-/* PARTIAL: .rodata still asm - the tables' strings by label */
+
 BOOL debugWinPathEditAdd(CDebugWindow* pObj, INT inY, INT inParam);
 INT debugWinPathEditAllCall(CDebugWindow* pWin, INT iMes);
 BOOL debugWinPathEditDel(CDebugWindow* pObj, INT inY, INT inParam);
@@ -461,7 +461,7 @@ INT debugWinPathEditEtcParamAllCall(CDebugWindow* pObj, INT inParam) {
     }
     return TRUE;
 }
-__asm__(".section .data"); /* PARTIAL: gcc doesn't know the asm functions above switched to .text */
+
 DEBUG_WINDOW_LINE debugWinPathEditSimulateLine[17] = {
     {"\x83p\x83X%d\x8f\xe3\x82\xf0\x95\xa8\x91\xcc\x82\xaa\x88\xda\x93\xae", &CDebugPathData::m_iActivePath, 4, {0}, 0, 0.0f, 0.0f, 0.0f, NULL, 0, &debugWinPathEditSimulateSpeedLineCall, NULL},
     {"---------------------------\xf9V\x81\xab" "ATEL\x82\xc9\x91\xce\x89\x9e\x82\xb5\x82\xbd\x93\xae\x8d\xec\x81\xab\xf9" "A-------------------------------", &CDebugWindow::none, 1, {0}, 2, 0.0f, 0.0f, 0.0f, NULL, 0, NULL, NULL},
@@ -590,7 +590,7 @@ INT debugWinPathEditPosCamAllCall(CDebugWindow* pObj, INT inParam) {
     }
     return TRUE;
 }
-__asm__(".section .data"); /* PARTIAL: gcc doesn't know the asm functions above switched to .text */
+
 DEBUG_WINDOW_LINE debugWinPathEditPosCamLine[8] = {
     {"\x88\xca\x92u\x95\xcf\x8dX\x82\xcc\x8fI\x97\xb9", &CDebugWindow::none, 1, {0}, 0, 0.0f, 0.0f, 0.0f, NULL, 0, &debugWinPathEndOneCall, NULL},
     {"--------------", &CDebugWindow::none, 1, {0}, 2, 0.0f, 0.0f, 0.0f, NULL, 0, NULL, NULL},
@@ -675,7 +675,7 @@ BOOL debugWinPathEditLineAddSpdCall(CDebugWindow* pObj, INT inY, INT inParam) {
     }
     return TRUE;
 }
-__asm__(".section .data"); /* PARTIAL: gcc doesn't know the asm functions above switched to .text (its static) */
+
 BOOL debugWinPathLineNameSaveCall(CDebugWindow* pObj, INT inY, INT inParam) {
     static INT iStep = 0;
     if (inParam & 5) iStep = 0;
@@ -911,7 +911,7 @@ INT debugWinPathEditAllCall(CDebugWindow* pObj, INT inParam) {
     CDebugPathData::getCam()->SetCameraLookAim(CDebugPathData::m_vActivePathPos);
     return TRUE;
 }
-__asm__(".section .data"); /* PARTIAL: gcc doesn't know the asm functions above switched to .text */
+
 DEBUG_WINDOW_LINE debugWinPathEditPathAddLine[5] = {
     {"\x83p\x83X%d\x82\xcc\x83R\x83s\x81[\x82\xf0\x92\xc7\x89\xc1", &CDebugPathData::m_iActivePath, 4, {0}, 0, 0.0f, 0.0f, 0.0f, NULL, 0, &debugWinPathEditPathAddLineCall, NULL},
     {"\x83p\x83X%d\x82\xf0\x90" "e(\x92\x8d\x8e\x8b\x93_)\x82\xc6\x82\xb5\x82\xc4\x83\x8a\x83\x93\x83N\x82\xf0\x92\xa3\x82\xc1\x82\xc4\x83R\x83s\x81[\x82\xf0\x8eq(\x83J\x83\x81\x83\x89)\x82\xc6\x82\xb5\x82\xc4\x92\xc7\x89\xc1", &CDebugPathData::m_iActivePath, 4, {0}, 0, 0.0f, 0.0f, 0.0f, NULL, 0, &debugWinPathEditPathAddLineCall, NULL},
@@ -1004,7 +1004,7 @@ INT debugWinPathListAllCall(CDebugWindow* pWin, INT iMes) {
     }
     return 1;
 }
-__asm__(".section .data"); /* PARTIAL: gcc doesn't know the asm functions above switched to .text */
+
 DEBUG_WINDOW_LINE debugWinPathListLine[2] = {
     {"", &CDebugWindow::none, 1, {0}, 0, 0.0f, 0.0f, 0.0f, NULL, 0, &debugWinPathListLineCall, &DWT::debugWinYesNo},
     {NULL, NULL, 0, {0}, 0, 0.0f, 0.0f, 0.0f, NULL, 0, NULL, NULL},
@@ -1083,7 +1083,7 @@ BOOL debugWinPathLineNameLoadCall(CDebugWindow* pObj, INT inY, INT inParam) {
     }
     return TRUE;
 }
-__asm__(".section .data"); /* PARTIAL: gcc doesn't know the asm functions above switched to .text */
+
 DEBUG_WINDOW_LINE debugWinPathLine[5] = {
     {"\x8d\xa1\x82\xcc\x83V\x81[\x83\x93\x82\xcc\x93\xc7\x8d\x9e\x8d\xcf\x83\x8a\x83\\\x81[\x83X\x88\xea\x97\x97\x82\xa9\x82\xe7\x83\x8d\x81[\x83h\xf9T(\x83J\x83" "e\x83S\x83\x8a\x83G\x83" "f\x83" "B\x83^\x82\xc5\x82\xcc\x8dX\x90V\x82\xaa\x95K\x97v)\xf9" "A", &CDebugWindow::none, 1, {0}, 0, 0.0f, 0.0f, 0.0f, NULL, 0, NULL, &debugWinPathList},
     {"\xf9T\x82o\x82" "b\xf9" "A\x8f\xe3\x82\xcc\x83t\x83@\x83" "C\x83\x8b\x96\xbc\x82\xf0\x8ew\x92\xe8\x82\xb5\x82\xc4\x83\x8d\x81[\x83h", &CDebugWindow::none, 1, {0}, 0, 0.0f, 0.0f, 0.0f, NULL, 0, &debugWinPathLineNameLoadCall, NULL},
