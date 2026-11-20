@@ -1,4 +1,5 @@
 #include "pppSRandUpCV.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 
 static char randchar(char rv, float r0) {
     return rv * r0;
