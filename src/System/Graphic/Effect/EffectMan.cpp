@@ -1043,7 +1043,7 @@ void CEffectMan::destroyer() {
         CEffect* effect = pContainer->getValue();
         if (effect && !effect->isAlive()) {
             if (effect->isDelete()) {
-                pContainer->setValue(__null);
+                pContainer->_pValue = __null;
                 delete effect;
             } else if (effect->isSuicide()) {
                 effect->m_iFlag |= 0x100000;

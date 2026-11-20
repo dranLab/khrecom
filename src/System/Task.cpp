@@ -87,7 +87,7 @@ void CTask::invokeSweepChildren() {
         if (pTask) {
             if (pTask->isOut()) {
                 pTask->setParent(NULL);
-                pContainer->setValue(NULL);
+                pContainer->_pValue = NULL;
                 delete pTask;
             } else {
                 pTask->invokeSweepChildren();
@@ -292,7 +292,7 @@ BOOL CTask::removeChild(HANDLE hTask) {
 static inline BOOL _clearChild(CTaskSLCList& list, HANDLE hTask) {
     for (SLContainerT<CTask>* pContainer = list.getHead(); pContainer; pContainer = pContainer->getNext()) {
         if (hTask == pContainer->getHandle()) {
-            pContainer->setValue(NULL);
+            pContainer->_pValue = NULL;
             return TRUE;
         }
     }
@@ -331,7 +331,7 @@ void CTask::deleteAllChildren() {
     for (SLContainerT<CTask>* __p = m_listChildren.getHead(); __p; __p = __p->getNext()) {
         if (__p->getValue()) {
             delete __p->getValue();
-            __p->setValue(NULL);
+            __p->_pValue = NULL;
         }
     }
     m_listChildren.removeAll();

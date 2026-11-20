@@ -291,7 +291,7 @@ BOOL C2DMan::isEnd(HANDLE handle) {
     if (!m_pInstance) return FALSE;
     SLContainerT<C2DO>* pContainer = get2DOSLCManager().getContainer(handle);
     if (!pContainer) return FALSE;
-    C2DBase* pBase = getBase(pContainer->getGeneral());
+    C2DBase* pBase = getBase(pContainer->_nGeneral);
     if (!pBase) return FALSE;
     return pBase->isEnd(handle);
 }
@@ -300,7 +300,7 @@ TIMEQ C2DMan::getTime(HANDLE handle) {
     if (!m_pInstance) return 0;
     SLContainerT<C2DO>* pContainer = get2DOSLCManager().getContainer(handle);
     if (!pContainer) return 0;
-    C2DBase* pBase = getBase(pContainer->getGeneral());
+    C2DBase* pBase = getBase(pContainer->_nGeneral);
     if (!pBase) return 0;
     return pBase->getTime(handle);
 }
@@ -309,7 +309,7 @@ TIMEQ C2DMan::getTimeMax(HANDLE handle) {
     if (!m_pInstance) return 0;
     SLContainerT<C2DO>* pContainer = get2DOSLCManager().getContainer(handle);
     if (!pContainer) return 0;
-    C2DBase* pBase = getBase(pContainer->getGeneral());
+    C2DBase* pBase = getBase(pContainer->_nGeneral);
     if (!pBase) return 0;
     return pBase->getTimeMax(handle);
 }
@@ -318,7 +318,7 @@ void C2DMan::enableDisp(HANDLE handle, BOOL bEnable) {
     if (!m_pInstance) return;
     SLContainerT<C2DO>* pContainer = get2DOSLCManager().getContainer(handle);
     if (!pContainer) return;
-    C2DBase* pBase = getBase(pContainer->getGeneral());
+    C2DBase* pBase = getBase(pContainer->_nGeneral);
     if (!pBase) return;
     pBase->enableDisp(handle, bEnable);
 }

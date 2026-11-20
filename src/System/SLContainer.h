@@ -6,7 +6,7 @@
 
 class CTask;
 template <class T> class ISLCManagerT;
-template <class T> class SLContainerT;
+template <class T> struct SLContainerT;
 template <class T> class CSLCListT;
 
 template <class T>
@@ -18,22 +18,17 @@ public:
     virtual SLContainerT<T>* getContainer(HANDLE hID) = 0;
 };
 
-// PARTIAL: added for Game/Bullet/BulletManager
+/* the ref's members are all public (types.h shows no access label) */
 template <class T>
-class SLContainerT {
-private:
+struct SLContainerT {
     HANDLE _hID;
     T* _pValue;
     SLContainerT<T>* _pNextContainer;
     int _nGeneral;
-    friend class CSLCListT<T>; // MATCH: the list links the containers (friends are not in the debug info)
-public:
+
     HANDLE getHandle() { return _hID; }
     T* getValue() { return _pValue; }
     SLContainerT<T>* getNext() { return _pNextContainer; }
-    void setValue(T* pValue) { _pValue = pValue; } // PARTIAL: added for System/Task
-    void setGeneral(int nGeneral) { _nGeneral = nGeneral; } // PARTIAL: added for System/Graphic/2d/2DSpr (name unknown)
-    int getGeneral() { return _nGeneral; } // PARTIAL: added for System/Graphic/2d/2DMan (name unknown)
 };
 
 template <class T>

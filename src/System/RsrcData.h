@@ -432,7 +432,7 @@ public:
         for (SLContainerT<CRsrcData>* __p = getHead(); __p; __p = __p->getNext()) {
             if (__p->getValue()) {
                 delete __p->getValue();
-                __p->setValue(NULL);
+                __p->_pValue = NULL;
             }
         }
         removeAll();

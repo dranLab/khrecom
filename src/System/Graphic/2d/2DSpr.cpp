@@ -69,7 +69,7 @@ void C2DSpr::destroyAll() {
             for (SLContainerT<C2DO>* __p = m_p2DOSLCL[i]->getHead(); __p; __p = __p->getNext()) {
                 if (__p->getValue()) {
                     delete __p->getValue();
-                    __p->setValue(NULL);
+                    __p->_pValue = NULL;
                 }
             }
             m_p2DOSLCL[i]->removeAll();
@@ -89,7 +89,7 @@ void C2DSpr::destroyAllForSceneChange() {
             for (SLContainerT<C2DO>* __p = m_p2DOSLCL[i]->getHead(); __p; __p = __p->getNext()) {
                 if (__p->getValue()) {
                     delete __p->getValue();
-                    __p->setValue(NULL);
+                    __p->_pValue = NULL;
                 }
             }
             m_p2DOSLCL[i]->removeAll();
@@ -114,7 +114,7 @@ HANDLE C2DSpr::addList(C2DO& Obj) {
     if (!pNew) {
         h = -1;
     } else {
-        pNew->setGeneral(Obj.getBaseHandle());
+        pNew->_nGeneral = Obj.getBaseHandle();
         h = pNew->getHandle();
         Obj._setHandle(h);
     }
@@ -133,7 +133,7 @@ HANDLE C2DSpr::replaceList(HANDLE hCurrent, C2DO& Obj) {
     if (!pNew) {
         h = -1;
     } else {
-        pNew->setGeneral(Obj.getBaseHandle());
+        pNew->_nGeneral = Obj.getBaseHandle();
         h = pNew->getHandle();
         Obj._setHandle(h);
     }

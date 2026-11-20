@@ -187,7 +187,7 @@ HANDLE C2DSeq::replaceSeq(HANDLE hCurrent, UINT inNo, SeqControl* pSeqControl) {
             TRACE_COL(_TTY_YELLOW, "C2DSeq::replaceSeq\x8e\xb8\x94\x73\x81\x49\n");
             SLContainerT<C2DO>* pContainer = C2DMan::get2DOSLCManager().getContainer(hCurrent);
             if (pContainer) {
-                pContainer->setValue(NULL);
+                pContainer->_pValue = NULL;
                 if (p2DSeqObj) delete p2DSeqObj;
                 m_pCurrent2DSeqObj = NULL;
             }
@@ -217,7 +217,7 @@ HANDLE C2DSeq::replaceFnt(HANDLE hCurrent, C2DFnt* p2DFnt, SeqControl* pSeqContr
             TRACE_COL(_TTY_YELLOW, "C2DSeq::replaceFnt\x8e\xb8\x94\x73\x81\x49\n");
             SLContainerT<C2DO>* pContainer = C2DMan::get2DOSLCManager().getContainer(hCurrent);
             if (pContainer) {
-                pContainer->setValue(NULL);
+                pContainer->_pValue = NULL;
                 if (p2DSeqObj) delete p2DSeqObj;
                 m_pCurrent2DSeqObj = NULL;
             }
