@@ -14,11 +14,6 @@
 #include "Game/CardBattle.h"
 #include "System/Graphic/Str.h"
 
-/* MATCH: Placeholder: an empty string follows Str.h's strings in .rodata; which header it comes from is not known. */
-inline void _emptyStringPlaceholder0() {
-    TRACE("");
-}
-
 /* MATCH: Placeholders for an unknown header's inline functions (prize messages) that come next in .rodata
  * (as in Game/Player/PlayerManager). */
 inline void _premiumPrizeMessage() {

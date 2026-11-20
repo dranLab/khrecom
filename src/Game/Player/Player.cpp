@@ -274,15 +274,15 @@ INT CPlayer::getNowTotalMP() {
 }
 void CPlayer::enablePadControl(INT inFlag) {
     if (m_pInstance) {
-        UINT bit = 1;
-        MODIFY_FLAG(m_pInstance->m_uiPadFlag, inFlag, inFlag ^ bit);
+
+        m_pInstance->enableControl(inFlag, inFlag ^ 1);
     }
 }
 KH_DEBUG(void CPlayer::enableDbgPadControl(INT inFlag) {)
     KH_DEBUG(if (m_pInstance) {)
-        KH_DEBUG(UINT bit = 2;)
+
         KH_DEBUG(inFlag <<= 1;)
-        KH_DEBUG(MODIFY_FLAG(m_pInstance->m_uiPadFlag, inFlag, inFlag ^ bit);)
+        KH_DEBUG(m_pInstance->enableControl(inFlag, inFlag ^ 2);)
     KH_DEBUG(})
 KH_DEBUG(})
 KH_DEBUG(__asm__(".rdata\n");)
@@ -1049,12 +1049,12 @@ INT CPlayer::chkAtelHide(INT inFlag) {
 void CPlayer::chkAtelControl() {
     if (CGameWork::getFlag(1, 5)) {
         if (isControl()) {
-            MODIFY_FLAG(m_uiPadFlag, 0, 1);
+            enableControl(0, 1);
             m_pCam->setFlag(1, 0);
         }
     } else {
         if (!isControl()) {
-            enableControl();
+            enableControl(1, 0);
             m_pCam->setFlag(0, 1);
         }
     }
@@ -1644,7 +1644,7 @@ void CPlayer::exeStartWait() {
     if (m_pRevolver) setBattleFlag(0, 8);
     if (getTimer() > 0) return;
     if (CGameWork::getFlag(1, 5)) return;
-    enableControl();
+    enableControl(1, 0);
     m_pCam->setFlag(0, 1);
     setPlayerFlag(0, 1);
     m_pMarker->on();

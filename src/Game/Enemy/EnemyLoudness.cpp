@@ -19,11 +19,6 @@ inline void _roulettePrizeMessage() { /* MATCH: placeholder: an inline function'
 #include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
 
-/* MATCH: Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). */
-inline void _enemyLoudnessEmptyString() {
-    TRACE("");
-}
-
 #include "Game/Enemy/EnemyParam.h"
 #include "System/Graphic/Effect/effect.h"
 #include "System/Graphic/Effect/EffectMan.h"
