@@ -184,19 +184,20 @@ One row per merge into main (`partials.py --summary` before and after).
 | 2026-11-20 | cleanup/str-unify-1: FONTTABLE/CStr/CString in Str.h (includers = the original's 141), CStrPrim/CFnt in StrPrim.h on its lines (CFnt from DebugProcInfo.h, against the ref's DebugWindow.h, user decision); Str.h marker differences 10 -> 0 | 53 | 7 | 0 | 646 (0) | 1105 |
 | 2026-11-20 | cleanup/cpp-markers-2: CMCSemiModel/CCMCSemiModelList into CollMapCamera.h (Map's stand-ins), CShadowMapModel into ShadowModel.h on its lines, FIVECTOR into Coord.h, tD_CHCR/sceDmaChan in include/sdk/libdma.h (PackMan), CRCFAliasData's ref methods (Rcf) | 45 | 4 | 0 | 646 (0) | 1105 |
 | 2026-11-20 | cleanup/str-unify-2: DebugProcInfo.h only where the original had it (18 -> 2 units), StrPrim.h in all 170 of the original's includers (JMemoFlag.h -> Camp.h -> StrPrim.h, user decision), CFntM2's inlines on Fnt.h 77-126 (differing markers 85 -> 18) | 45 | 4 | 0 | 646 (0) | 1105 |
+| 2026-11-20 | cleanup/com-unify-2a: TaskMainParam and the Com.h include on Task.h's lines (user decision), CTask's flag inlines on SET_FLAG_BIT (CBaseWnd friend gone), open-coded Com.h expressions in 20 System/Form units replaced where code-identical (user decision); SaveLoad's 3 asm barriers gone; differing Com.h markers 666 -> 553 | 45 | 4 | 0 | 646 (0) | 1100 |
 
 <!-- partials:start -->
 ## Summary
 
 ```
-PARTIAL: 45 (36 in 25 headers, 9 in 8 .cpp); MATCH: 1105
+PARTIAL: 45 (36 in 25 headers, 9 in 8 .cpp); MATCH: 1100
   by category: method 3, data member 2, type 2, #include 5, changed in place 13, padding 1, gate 3, guessed 3, header-level 10, stand-in 2, other 1
 stand-ins: 4 foreign in 3 files (4 names), 161 unattributed, 171 own
 duplicate class names across headers: 0
 padding: 0 arrays, 0 accessors
-mechanisms: 646 sites (0 untagged); #line: 1456
+mechanisms: 646 sites (0 untagged); #line: 1457
 opt-out defines in .cpp: MAPENEMY_H_NO_COLL_ANIM 2
-classes: complete 1167, superset 14, partial 23, gated 5, missing 4, unattributed 4
+classes: complete 1168, superset 13, partial 23, gated 5, missing 4, unattributed 4
 ```
 
 ## Queue (top 20)
@@ -233,7 +234,6 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 | `Form/Menu/JMemoFlag.h` | 1 | 0/1/0/0 | 17 |
 | `Form/Menu/JiminyMemo.h` | 1 | 0/0/0/1 | 2 |
 | `Form/Menu/SaveLoadCtrl.h` | 1 | 8/0/0/0 | 7 |
-| `Form/Menu/SaveLoadUtil.h` | 0 | 3/1/0/0 | 4 |
 | `Game/Atel/Avatar.h` | 0 | 5/0/1/0 | 4 |
 | `Game/Atel/ChatMan.h` | 0 | 0/0/1/0 | 7 |
 | `Game/Atel/CommandAccepter.h` | 1 | 1/0/0/0 | 15 |
@@ -280,7 +280,7 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 | `System/MainApp.h` | 0 | 1/0/0/1 | 274 |
 | `System/Movie/MSVideo.h` | 0 | 10/1/0/0 | 4 |
 | `System/RsrcData.h` | 1 | 32/0/1/0 | 29 |
-| `System/Task.h` | 0 | 2/0/1/0 | 239 |
+| `System/Task.h` | 0 | 3/0/1/0 | 239 |
 | `System/Vector.h` | 6 | 0/0/0/0 | 262 |
 
 ## Mechanisms
