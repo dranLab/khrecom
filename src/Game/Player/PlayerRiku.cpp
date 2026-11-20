@@ -102,33 +102,33 @@ extern BCAM_PARAM g_HolyBurstCamParam;
 
 void ScaleVectorXYZ(FVECTOR& outV, const FVECTOR& inV, FLOAT inScale);
 
-/* Game/Collision/CollBody.h (not decompiled yet): CPlayer's m_collBody */
-struct _CollBodyView {
-    UBYTE _m_0x00[0x8];
-    INT m_Enable;      /* 0x08 */
-    UBYTE _m_0x0c[0x76];
-    SHORT m_Damage;     /* 0x82 */
-    SHORT m_enableBody; /* 0x84 */
-    void off() { m_Enable = 0; }
-    void clearDamage() { m_Damage = 0; }
-    void offBody() {
-        m_Enable = 0;
-        m_enableBody = 0;
-    }
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 namespace PL {
 
-/* sets up the attack data of a stock skill's attack (inline in the original) */
-static inline void _setAttack(CPlayerRiku* p, UINT inID) {
-    p->m_uiAttackID = inID;
-    p->m_pAtkData = &g_AttackDataList[inID];
-    p->m_iAttackPower = p->m_iAP * CardBattle::g_pStockSkillList[p->m_iStockSkill].POWER[p->m_pAtkData->POWER] / 100;
-    _ref(p->m_AtkKind) = (ATK_KIND)p->m_pAtkData->DAMAGE;
-    _ref(p->m_AtkAttr) = (ATK_ATTR)CardBattle::g_pStockSkillList[p->m_iStockSkill].ATTR;
-    UINT up = _upKind(CardBattle::g_pStockSkillList[p->m_iStockSkill].UP_TYPE0,
-                      CardBattle::g_pStockSkillList[p->m_iStockSkill].UP_TYPE1);
-    p->calcEnchant_AttackPoint(p->m_iAttackPower, p->m_AtkKind, p->m_AtkAttr, up);
+/* sets up the attack data of a stock skill's attack: a macro expanded in the member functions (CPlayer's fields are private, the subclasses are its friends; the ref shows no inline scope for it). MATCH: the block's two copies give the former inline function's parameter code (without them exeStockSkill differs, tested 2026-11-20) */
+#define _setAttack(inP, inIDArg) { CPlayerRiku* p = (inP); UINT inID = (inIDArg); \
+    p->m_uiAttackID = inID; \
+    p->m_pAtkData = &g_AttackDataList[inID]; \
+    p->m_iAttackPower = p->m_iAP * CardBattle::g_pStockSkillList[p->m_iStockSkill].POWER[p->m_pAtkData->POWER] / 100; \
+    _ref(p->m_AtkKind) = (ATK_KIND)p->m_pAtkData->DAMAGE; \
+    _ref(p->m_AtkAttr) = (ATK_ATTR)CardBattle::g_pStockSkillList[p->m_iStockSkill].ATTR; \
+    UINT up = _upKind(CardBattle::g_pStockSkillList[p->m_iStockSkill].UP_TYPE0, \
+                      CardBattle::g_pStockSkillList[p->m_iStockSkill].UP_TYPE1); \
+    p->calcEnchant_AttackPoint(p->m_iAttackPower, p->m_AtkKind, p->m_AtkAttr, up); \
 }
 
 CPlayerRiku::CPlayerRiku(CTask* inParent) : CPlayer(inParent, PLM::g_uiPlayerID, 0) {
@@ -192,7 +192,7 @@ void CPlayerRiku::beginStateWait() {
         setEntityFlag(1, 0);
         setAnimForce(0x2a, 0, 0, 0, 0, 0);
         m_uiPlayerFlag = (m_uiPlayerFlag | 0x401001) & ~0;
-        ((_CollBodyView*)m_collBody)->offBody();
+        m_collBody.off(); m_collBody.offBody();
     }
 }
 
@@ -314,7 +314,7 @@ void CPlayerRiku::initTransform(INT inFlag) {
     m_fJumpGravity = g_fGravity;
     _ref(m_fWalkSpeed) = 0.0f;
     _ref(m_fMoveSpdXZ) = 0.0f;
-    m_JumpState = 3;
+    m_JumpState = JUMP_STATE_FALL;
 }
 
 void CPlayerRiku::exeTransform() {
@@ -338,7 +338,7 @@ void CPlayerRiku::exeTransform() {
         m_pDark->startDMode(this);
         m_iSubState = 3;
         setPlayerFlag(0x1001, 0);
-        ((_CollBodyView*)m_collBody)->offBody();
+        m_collBody.off(); m_collBody.offBody();
         offWeapon();
         m_pMarker->off();
         m_pCB->destroyPlayCard(1, 0);
@@ -386,7 +386,7 @@ void CPlayerRiku::exeTransform() {
         m_fJumpGravity = g_fGravity;
         m_fMoveSpdXZ = 0.0f;
         m_fWalkSpeed = 0.0f;
-        m_JumpState = 3;
+        m_JumpState = JUMP_STATE_FALL;
         FVECTOR pos = m_pDark->getPos();
         warp(pos);
         setRot(m_pDark->getRot());
@@ -534,7 +534,7 @@ void CPlayerRiku::initStockSkill(INT inNo) {
     m_bDmgMuteki = FALSE;
     m_tqCardBreakTime = g_CardBreakTime[7];
     clearSpeed();
-    m_JumpState = 3;
+    m_JumpState = JUMP_STATE_FALL;
     _ref(m_szEffectName) = NULL;
     _ref(m_uiAttackKind) = 8;
     m_fMoveSpdXZ = 0.0f;
@@ -622,7 +622,7 @@ void CPlayerRiku::exeStockSkill() {
         }
         SESeq = getStateSESeq(3);
         m_fJumpSpdY = 0.0f;
-        m_JumpState = 3;
+        m_JumpState = JUMP_STATE_FALL;
         clearSpeed();
         m_hOldLockon = m_hLockon;
         _ref(m_iOldCamMode) = _getNowCamMode();
@@ -1203,7 +1203,7 @@ void CPlayerRiku::initFriend(INT inNo) {
     _ref(m_bDmgMuteki) = FALSE;
     _ref(m_bIsCanCombo) = FALSE;
     _ref(m_fJumpGravity) = g_fGravity;
-    _ref(m_JumpState) = 3;
+    _ref(m_JumpState) = JUMP_STATE_FALL;
     _ref(m_fMoveSpdXZ) = 0.0f;
     m_tqCardBreakTime = g_CardBreakTime[CardBattle::g_pBattleCardList[m_uiCardID].BREAK];
     m_fWalkSpeed = 0.0f;
@@ -1435,12 +1435,12 @@ void CPlayer::initDuel(INT inFlag) {
     setPlayerFlag(0, 0x20000);
     setPlayerFlag(1, 0);
     setBattleFlag(0, 8);
-    ((_CollBodyView*)m_collBody)->off();
+    m_collBody.off();
     m_bIsAttackHit = FALSE;
     m_bNextTrg = FALSE;
     m_iNextAttack = 0;
     setBattleFlag(0, 0x30000);
-    ((_CollBodyView*)m_collBody)->clearDamage();
+    m_collBody.setDamage(0);
     offAttack();
     onWeapon(0);
     _ref(m_uiAttackKind) = 0;
@@ -1449,7 +1449,7 @@ void CPlayer::initDuel(INT inFlag) {
     m_fMoveSpdXZ = 0.0f;
     m_fJumpGravity = PL::g_fGravity;
     m_fWalkSpeed = 0.0f;
-    m_JumpState = 3;
+    m_JumpState = JUMP_STATE_FALL;
     setPlayerFlag(0, 0x2800000);
     setTrgFlag(0, 0x40000);
     m_pCam->enableRikuShiftY();

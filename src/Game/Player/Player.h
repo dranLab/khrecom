@@ -1,4 +1,4 @@
-// PARTIAL: added for Game/Gimmick/GimmickSavePoint
+// CPlayer: the ref has the class in lost+found.h (4805), the rest of this header in Game/Player/Player.h
 #ifndef GAME_PLAYER_PLAYER_H
 #define GAME_PLAYER_PLAYER_H
 
@@ -21,10 +21,11 @@ namespace PlayerWeapon {
 class CPlayerWeapon;
 }
 
-// PARTIAL: added for Game/Player/PlayerRiku
+// CPlayer's bases and member types (CPlayerPad, ATK_KIND, ATK_ATTR, CCollBody)
 #include "Game/Player/PlayerControl.h"
 #include "Game/CollParam.h"
 #include "Game/AttackMotion.h"
+#include "Game/Collision/CollBody.h"
 namespace PLM {
 class CPlayerManager;
 struct CARD;
@@ -37,14 +38,14 @@ namespace CardBattle {
 class CCardBattle;
 }
 namespace PL {
-class CPlayerRiku;
+class CPlayerRiku; class CPlayerSora; class CPlayerDRiku;
 }
 struct PL_PARAM;
 struct PATK_DATA;
 class CCollMap;
 class CPlayerDebug;
 enum WalkMode { WALKMODE_STAND = 0, WALKMODE_WALK = 1, WALKMODE_RUN = 2 };
-// PARTIAL: moved into namespace PL for Game/Player/PlayerRiku (setPlayerState__7CPlayerQ22PL11PlayerState)
+// namespace PL: the mangled names (setPlayerState__7CPlayerQ22PL11PlayerState); the ref drops namespaces of types
 namespace PL {
 enum PlayerState { // complete (from types.h)
     INIT = 0,
@@ -127,19 +128,13 @@ using PL::FOOTING;
 using PL::PRONOUNCE;
 using PL::DBGWAIT;
 
-// PARTIAL: full member layout (and the CPlayerPad base) added for Game/Player/PlayerRiku
-class CPlayer : public CEntity, public CPlayerPad {
-public: // PARTIAL: members public for Game/Player/PlayerRiku
-    void cmdState_setEncountWait(); // PARTIAL: added for Game/Enemy/MapEnemy
-    void setCardSnatch(INT inFlag); // PARTIAL: added for Game/CardRevolver
-#ifdef GAME_PLAYER_PLAYER_CPP /* MATCH: GAME_PLAYER_PLAYER_CPP gate, only for its own unit (tested 2026-11-02) */
-    CStateTemplate<CPlayer> m_State[4]; /* 0x21c */
-#else
-    UBYTE _m_0x21c[0x80];        /* 0x21c CStateTemplate<CPlayer> m_State[4] */
-#endif
+class CPlayer : public CEntity, public CPlayerPad { friend class PL::CPlayerSora; friend class PL::CPlayerRiku; friend class PL::CPlayerDRiku; friend class CPlayerDebug; /* MATCH: the subclasses use private members (isAir, procTargetMark, m_* ...), CPlayerDebug::main the private fields (friends are not in the debug info) */
+private:
+    static CPlayer* m_pInstance; friend CPlayer*& _instance(); /* MATCH: Player.cpp's m_pInstance accessor (friends are not in the debug info) */
 public:
+    CStateTemplate<CPlayer> m_State[4]; /* 0x21c */
     INT m_iState;                /* 0x29c */
-public: // PARTIAL: members public for Game/Player/PlayerRiku
+private:
     FLOAT m_fAnalogPower;        /* 0x2a0 */
     FLOAT m_fAnalogDir;          /* 0x2a4 */
     FLOAT m_fAnalogViewDir;      /* 0x2a8 */
@@ -195,7 +190,7 @@ public: // PARTIAL: members public for Game/Player/PlayerRiku
     FLOAT m_fAnimSpeed;          /* 0x370 */
 public:
     INT m_iNowFaceID;            /* 0x374 */
-public: // PARTIAL: members public for Game/Player/PlayerRiku
+private:
     INT m_nVoiceID;              /* 0x378 */
     int m_hEffAttack[4];         /* 0x37c */
     LPCSTR m_szEffectName;       /* 0x38c */
@@ -246,7 +241,15 @@ public: // PARTIAL: members public for Game/Player/PlayerRiku
     FLOAT m_fJumpLandLimit;      /* 0x4d8 */
     HANDLE m_hGimmickJump;       /* 0x4dc */
     FLOAT m_fGimmickJumpPow;     /* 0x4e0 */
-    INT m_JumpState;             /* 0x4e4 */
+    enum {
+        JUMP_STATE_NONE = 0,
+        JUMP_STATE_START = 1,
+        JUMP_STATE_RISE = 2,
+        JUMP_STATE_FALL = 3,
+        JUMP_STATE_GLIDE = 4,
+        JUMP_STATE_2ND = 5,
+        JUMP_STATE_LAND = 6
+    } m_JumpState;               /* 0x4e4 */
     FVECTOR m_vHangHandPos;      /* 0x4f0 */
     FVECTOR m_vHangPos;          /* 0x500 */
     UINT m_uiAttackKind;         /* 0x510 */
@@ -271,12 +274,8 @@ public:
     HANDLE m_hGimmick;           /* 0x558 */
     HANDLE m_hFooting;           /* 0x55c */
     HANDLE m_hSnatch;            /* 0x560 */
-public: // PARTIAL: members public for Game/Player/PlayerRiku
-#ifdef GAME_PLAYER_PLAYER_CPP /* MATCH: GAME_PLAYER_PLAYER_CPP gate, only for its own unit (tested 2026-11-02) */
+private:
     CCollBody m_collBody;        /* 0x570 */
-#else
-    UBYTE m_collBody[0x110] __attribute__((aligned(16))); /* 0x570 CCollBody */
-#endif
     BOOL m_bIsDead;              /* 0x680 */
     BOOL m_bDmgMuteki;           /* 0x684 */
     BOOL m_bDmgInAir;            /* 0x688 */
@@ -315,194 +314,18 @@ public: // PARTIAL: members public for Game/Player/PlayerRiku
     HANDLE m_hSummon;            /* 0x760 */
 public:
     CPlayerDebug* m_pDebug;      /* 0x764 */
+private:
+    static void (CPlayer::*m_pBeginStateTbl[4])();
+    static void (CPlayer::*m_pStateTbl[4])();
+    static void (CPlayer::*m_pEndStateTbl[4])();
 
 public:
-    CPlayer(CTask* inParent);
-    CPlayer(CTask* inParent, UINT inID, INT inEx); // PARTIAL: added for Game/Player/PlayerManager
-    void notifyDead(INT inFlag);                   // PARTIAL: added for Game/Player/PlayerManager
-    // PARTIAL: added for Game/Player/PlayerWeapon
-    FVECTOR& getCenterPos(); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    FVECTOR& getAppearPos(); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    FVECTOR& getJumpStartPos(); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    FVECTOR& getMarkPos(); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    PlayerCamera::CPlayerCamera* getPlayerCamera() const; // the weak copies are emitted in the original order: defined after the class
-
-
-
-    INT getPlayerState() const; // the weak copies are emitted in the original order: defined after the class
-
-
-
-    INT getHP(); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    INT getLV(); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    INT getEXP(); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    void setHP(INT inHP); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    void setMaxHP(INT inMaxHP); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    void setAP(INT inAP); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    void setLV(INT inLV); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    void setEXP(INT inEXP); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    void setMP(INT inMP); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    void setMaxDP(INT inDP); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    INT getMaxHP(); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    void addHP(INT inHP, INT inFlag, INT inEffect);
-    void setPrizeHealing(TIMEQ inTime); // PARTIAL: added for Game/Player/SummonTink
-    void exePrizeHealing();
-    void fadeEffCharge();
-    INT getMotIndex(INT inChara, INT inIndex);
-    void setReflectGuard(INT inFlag); void setQuickBarrier(INT inFlag);
-    void setTransOff(INT inFlag);
-    INT chkAtelHide(INT inFlag); void _init(); void initFSM_(); static void (CPlayer::*m_pBeginStateTbl[4])(); static void (CPlayer::*m_pStateTbl[4])(); static void (CPlayer::*m_pEndStateTbl[4])(); void chkAtelControl(); void calcEnchant_DamagePoint(INT& inPoint, ATK_ATTR inAttr);
-    void initRoomCreation(); void initWorldSelect();
-    void cmdState_initWorldSelect(HANDLE inDoor);
-    void exeEscape(); void exeGimmickRide(); INT chkGimmick(UINT inID); INT chkEscape(); void initTreasureBox(); void exeTreasureBox(); void setBanish(INT inFlag); void exeBanish(); INT exeWarp(INT inSet); void exeWind();
-    void initCarry();
-    void cancelLockon();
-    void autoLockon();
-    BOOL cmdRevolver_isEmpty(); // PARTIAL: added for Game/Atel/AtelTutorial
-    INT cmdRevolver_isActive();
-    BOOL cmdRevolver_rollDeck(INT inNum);
-    INT chkLadderStepNow(BOOL inAir); INT getLadderStepNow(FLOAT inHeight); void initLadder(INT inStep);
-    void exeQuickBarrier(); void exeAeroGuard(); void setAeroGuard(INT inFlag);
-    INT isNowCardActionState();
-    WalkMode chkWalkMode();
-    void exeWalk(); void setWalkAnim(); void exeStartWait(); INT isStartLadderJump(); void procDropMP(); INT chkBattleIdle(); FLOAT getAirHeight(FVECTOR* inPos, FLOAT inHeight, INT inLimit); FLOAT getFrontAirHeight(FVECTOR* inPos, FLOAT inLength, FLOAT inHeight, FLOAT inDir);
-    void recoverCollMap();
-    // PARTIAL: added for Game/Gimmick/GimmickWindowLid
-    void setConditionFlag(UINT inSet, UINT inMask); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    // PARTIAL: added for Game/Player/FriendKing
-    CardBattle::CCardRevolver* getRevolver() const; // the weak copies are emitted in the original order: defined after the class
-
-
-
-    INT isConditionFlag(UINT inFlag) const; // the weak copies are emitted in the original order: defined after the class
-
-
-
-    UINT getAttackID(); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    void setCure(INT inID, INT inPow);
-    INT getCount() const; // the weak copies are emitted in the original order: defined after the class
-
-
-
-    INT isBattleFlag(UINT inFlag) const; // the weak copies are emitted in the original order: defined after the class
-
-
-
-    // PARTIAL: added for Game/Player/FriendDonald
-    PlayerWeapon::CPlayerWeapon* getWeapon() const; // the weak copies are emitted in the original order: defined after the class
-
-
-
-    void getWeaponTopPos(FVECTOR& outPos); void getCaskPos(FVECTOR& inVec);
-    // PARTIAL: added for Game/Player/SummonCloud
-    void setDir(const FLOAT& inDir); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    // PARTIAL: added for Game/Player/Summon
-    FLOAT getDir(); // the weak copies are emitted in the original order: defined after the class
-
-
-
-
-
-
-    INT calcAppearPos(FLOAT inDist, FLOAT inRadius, FVECTOR* inCenter);
-    void calcAppearPosFS(FLOAT inDist, FLOAT inRadius);
-    HANDLE isNowMark(); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    // PARTIAL: added for Game/Player/PlayerCamera
-    HANDLE isNowLockon(); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    FVECTOR& getLockonPos(); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    FVECTOR& getStartPos(); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    BOOL isNowIdleAnim();
-    // PARTIAL: added for Game/Gimmick/GimmickJumpStand
-    INT getJumpState() const;
-    static void notifyGimmickJump(HANDLE inHandle, INT inPower);
-    static void notifyGetPrize(INT inKind, INT inNumber, INT inState);
-    // PARTIAL: added for Game/Prize (getter names unknown)
-    void notifyReturnCard(const CARD* inCard);
-
-
-
-
-
-
-    static BOOL notifyBossDead(INT inStep);   // PARTIAL: added for Game/Enemy/BossDeadDemo
-    static HANDLE getLevelUpEffect(); // PARTIAL: added for Game/Gimmick/GimmickTreasureBox
-    // PARTIAL: added for Game/Player/FriendBeast (also out of line: setPlayerFlag__7CPlayerUiUi)
-    void setPlayerFlag(UINT inSet, UINT inMask); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    void setTrgFlag(UINT inSet, UINT inMask); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    // PARTIAL: added for Game/Player/PlayerRiku and FriendBeast (virtuals and overrides, in the ref's order)
+    CPlayer(CTask* inParent, UINT inChara, INT inEx);
     virtual ~CPlayer();
+    void _init();
+    void changeState(INT inState);
+    INT getCurrentState();
+protected:
     virtual void stateInitial();
     virtual void updateBefore();
     virtual void updateAfter();
@@ -519,23 +342,318 @@ public:
     virtual void beginStateHide();
     virtual void stateHide();
     virtual void endStateHide();
+private:
+    void beginStateField_();
+    void stateField_();
+    void endStateField_();
+    void beginStateBattle_();
+    void stateBattle_();
+    void endStateBattle_();
+    void beginStateWait_();
+    void stateWait_();
+    void endStateWait_();
+    void beginStateHide_();
+    void stateHide_();
+    void endStateHide_();
+    void initFSM_();
+    void initStartPos();
+    void makeWeapon();
+    void makeCockpit();
+    void makeRevolver();
+    void initActionSkill();
+    void setControl();
+public:
+    static void enablePadControl(INT inFlag);
+    static void enableDbgPadControl(INT inFlag);
+    UINT getCharaID();
+    PL_PARAM* getParam();
+    PlayerCamera::CPlayerCamera* getPlayerCamera() const;
+    Gauge::CLockonMarker* getLockonMarker() const;
+    PlayerWeapon::CPlayerWeapon* getWeapon() const;
+    CardBattle::CCardRevolver* getRevolver() const;
+    Gauge::CPlayerGauge* getGauge() const;
+    void onAttack();
+    void offAttack();
+    void setPlayerState(PlayerState inState);
+    INT getPlayerState() const;
+    TIMEQ getStateTQ();
+    void clearStateTQ();
+    void setSubState(INT inState);
+    INT getSubState() const;
+    INT isNowCardActionState();
+    void setPlayerFlag(UINT inSet, UINT inMask);
+    void setActionFlag(UINT inSet, UINT inMask);
+    void setConditionFlag(UINT inSet, UINT inMask);
+    void setTrgFlag(UINT inSet, UINT inMask);
+    void setBattleFlag(UINT inSet, UINT inMask);
+    INT isPlayerFlag(UINT inFlag) const;
+    INT isActionFlag(UINT inFlag) const;
+    INT isConditionFlag(UINT inFlag) const;
+    INT isTrgFlag(UINT inFlag) const;
+    INT isBattleFlag(UINT inFlag) const;
+    void setHP(INT inHP);
+    void setMaxHP(INT inHP);
+    void addHP(INT inHP, TIMEQ inDispEFF, INT inDispREC);
+    void setCP(INT inCP);
+    void setMaxCP(INT inCP);
+    INT getHP();
+    INT getMaxHP();
+    INT getCP();
+    INT getMaxCP();
+    void setAP(INT inAP);
+    INT getAP();
+    void setLV(INT inLV);
+    INT getLV();
+    void setEXP(INT inEXP);
+    INT getEXP();
+    static INT calcNextEXP(INT inLv) __attribute__((const));
+    static INT getNowNextEXP();
+    void setMP(INT inMP);
+    INT getMP();
+    void setDP(INT inDP);
+    void setMaxDP(INT inDP);
+    INT getDP();
+    INT getMaxDP();
+    static INT getNowTotalMP();
+    static INT importStatus();
+    static INT exportStatus();
+    static void addEXP(INT inEXP, INT inMode);
+    static void addMP(INT inMP);
+    static void notifyExterminate();
+    static BOOL notifyBossDead(INT inStep);
+    static HANDLE getLevelUpEffect();
+    void notifyDead(INT inCmd);
+    static BOOL isEnableBattleEnd();
+    static BOOL isNowExterminate();
+    INT getCount() const;
+    void makeAnimIndex(INT inChara);
+    INT getMotIndex(INT inChara, INT inIndex);
+    void setAnimForce(INT inAnimID, TIMEQ inChangeTime, BOOL inRootMove, INT inEffSeq, INT inSESeq, TIMEQ inStart);
+    void setAnim(INT inAnimID, TIMEQ inChangeTime, BOOL inRootMove);
+    INT getNowAnimID();
+    void setAnimSpeed(FLOAT inSpeed);
+    INT getAnimID();
+    void setAnimSkillEx(INT inAnimID, TIMEQ inChangeTime, BOOL inRootMove, INT inEffSeq, INT inSESeq);
+    void setAnimRsrcEx(INT inRcid, INT inAnimID, TIMEQ inChangeTime, BOOL inRootMove, INT inEffSeq, INT inSESeq, INT inWep);
+    BOOL isNowIdleAnim();
+    void setFaceAnim(INT inID, INT inFlag);
+    void setTransOff(INT inFlag);
+private:
+    void fadeEffAttack(INT inLoop);
+    void setEffAttack(INT inNum, const CHAR* inName, INT inNo, INT inBone, FVECTOR* inOfs);
+    void updateSpotLight(HANDLE inHandle);
+    void setQuake(FLOAT inCycle, FLOAT inPower, UINT inTime);
+    void fadeEffect(INT& outHandle, INT inLoop);
+    void killBullet();
+public:
+    void setStartPos(FLOAT x, FLOAT y, FLOAT z);
+    void setStartDir(const FLOAT& inDir);
+    void setDir(const FLOAT& inDir);
+    FVECTOR& getStartPos();
+    FLOAT getStartDir();
+    FLOAT getDir();
+    FVECTOR& getCenterPos();
+    void getWeaponTopPos(FVECTOR& inVec);
+    FLOAT getMovePower();
+    FLOAT getWalkSpeed();
     virtual void getLockOnPos(FVECTOR& outPos);
     virtual void getHeadPos(FVECTOR& outPos) const;
     virtual void getUseCardPos(FVECTOR& outPos);
     virtual void getCameraTargetPos(FVECTOR& outPos);
+    FVECTOR& getAppearPos();
+    void getCaskPos(FVECTOR& inVec);
+private:
+    BOOL isNowInAir();
+    BOOL isAir();
+    FLOAT getAirHeight(FVECTOR* inPos, FLOAT inHeight, INT inLimit);
+    FLOAT getFrontAirHeight(FVECTOR* inPos, FLOAT inLength, FLOAT inHeight, FLOAT inDir);
+    void recoverCollMap();
+    void setDownForce();
+    void setLand(FLOAT inDownLEngth, FLOAT inUpLength, BOOL inFirstHit);
+    void exePrizeHealing();
+public:
+    void setPrizeHealing(TIMEQ inTime);
+    static void notifyGetPrize(INT inKind, INT inNumber, INT inState);
+    void setDrawRadius(FLOAT inPrizeRadius, FLOAT inCardRadius);
+    FLOAT getPrizeDrawRadius();
+    FLOAT getCardDrawRadius();
+    void notifyReturnCard(const CARD* inCard);
+private:
+    void resetAction(INT inMode);
+    void initStartWait();
+    void exeStartWait();
+    void initStandUp(INT inFlag);
+    void exeStandUp();
+    WalkMode chkWalkMode();
+    void setWalkAnim();
+    void exeWalk();
+    INT chkBattleIdle();
+    INT procFlowIdle(INT inFlag);
+    INT initIdle(INT inAir, INT inStand);
+    INT chkEscape();
+    void initEscape();
+    void exeEscape();
+    void setBGFade(FVECTOR& inColor, FLOAT inFrame, INT inFlag);
+    void setBGFade(FLOAT inRate, FLOAT inTime, INT inFlag);
+    void setObjStop(UINT inSet);
+    INT chkWall(INT inStep);
+    INT chkWallBottom();
+    void initWall();
+    void exeWall();
+    INT chkLadderStepNow(BOOL inAir);
+    INT getLadderStepNow(FLOAT inHeight);
+    void initLadder(INT inStep);
+    void exeLadder();
+    INT isStartLadderJump();
+public:
+    FVECTOR* getLadderPos();
+    INT getLadderStep();
+    INT getLadderStepMax();
+private:
+    void initJump(INT inFlag);
+    void initFall();
+    void setFallFloat();
+    void exeJump();
+    void exeJumpLand();
+public:
+    static void notifyGimmickJump(HANDLE inHandle, INT inPower);
+    INT getJumpState() const;
+    FLOAT getJumpSpdY();
+    FLOAT getJumpTop();
+    FVECTOR& getJumpStartPos();
+    FLOAT getJumpLandLimit() const;
+private:
+    BOOL chkHang();
+    void initHang();
+    void exeHang();
+public:
+    FVECTOR& getHangHandPos();
+private:
+    void initAvoid();
+    void initAttackField(INT inNo);
+    void exeAttackField();
+    void initAttack(INT inNo);
+    void exeAttack();
+    void exeAttackTimer();
+    void setAttackTimer(TIMEQ inTime);
+    void procTargetMark();
+    void procAttackMove(TIMEQ inNowFrame, FLOAT inRadius, FLOAT inMaxSpeed, INT inHomingFlag, FLOAT inRate);
+    INT procAttackCollision(TIMEQ inNowFrame);
+    void procGravity(TIMEQ inNowFrame, TIMEQ inEndFrame, INT inFlag);
+    void procSkillEnd(INT inAir);
+    BOOL chkExtraSkill();
+    void setTrgFlagRendaNG(const CHAR* inStr);
+public:
+    void setMaxCombo(INT inMax);
+    UINT getAttackID();
+    INT chkGimmick(UINT inID);
+    void exeGimmickRide();
+    void initTreasureBox();
+    void exeTreasureBox();
+    void initRoomCreation();
+    void exeRoomCreation();
+    void initWorldSelect();
+    void exeWorldSelect();
+    void initCarry();
+    void exeCarry();
+    INT setMDFooting(HANDLE inFooting);
+    void initFooting(INT inFlag);
+    void exeFooting();
+    void updateFooting();
+    void setCardSnatch(HANDLE inHandle);
+private:
+    void initFlip(INT inBreak);
+public:
+    void setFlipForce(const FVECTOR* inPos);
+    void setTrapDamage(INT inPower, const CHAR* lpszInName, UINT nNo);
+private:
+    void updateBodyColl();
+    void updateBodyCollPos();
+    void chkBodyRevise();
+    INT chkDamage();
+    void exeDamage();
+    void exeMutekiTimer();
+    void setMutekiTimer(TIMEQ inTime);
+    void procDropMP();
+public:
+    BOOL isMuteki() const;
+    BOOL isDead() const;
+    void setBodyRviseCoefficient(FLOAT inValue);
+    void setDefAttr(FLOAT* inValue);
+    FLOAT getDefAttr(ATK_ATTR inAttr) const;
+private:
+    void initBadCondition();
+    void exeBadCondition();
+    void exeBanish();
+    void exeConfuse();
+    INT exeWarp(INT inSet);
+    void exeQuickBarrier();
+    void exeAeroGuard();
+    void exeWind();
+public:
+    void setBanish(INT inFlag);
+    void setReflectGuard(INT inFlag);
+    void setConfuse(INT inFlag, TIMEQ inTime);
+    void setQuickBarrier(INT inFlag);
+    void setAeroGuard(INT inFlag);
+    void addWind(FVECTOR* inPow);
+    INT getConfuse() const;
+private:
+    void initDead();
+    void exeDead();
+    void initEnd();
+    void exeEnd();
     virtual void onMsg(INT inMsg, void* inExtraInfo);
+    void setUseRsrcBlock(INT inFlag);
+    INT exeUseStock(INT inFlag);
+    INT startSingleAction();
+    void chkPlayCard();
+    INT chkPlayCardCombo();
+    void calcEnchant_AttackPoint(INT& inPoint, ATK_KIND& inAtkKind, ATK_ATTR inAttr, UINT inUpKind);
+    void calcEnchant_DamagePoint(INT& inPoint, ATK_ATTR inAttr);
+    void initCharge();
+    void exeCharge();
+    INT chkChargeMove(INT inFlag);
+    void fadeEffCharge();
+    INT chkTrgAction(INT inAction, UINT inFlag);
+    void autoLockon();
+    void setPushon(INT inFlag);
+public:
+    void chkLockon();
+    void setMarkPos(FLOAT x, FLOAT y, FLOAT z);
+    FVECTOR& getMarkPos();
+    HANDLE isNowLockon();
+    FVECTOR& getLockonPos();
+    HANDLE isNowMark();
+    void cancelLockon();
+    HANDLE isNowTarget();
+    HANDLE getOldLockon();
+    INT getOldCamMode();
+private:
+    void initItem(INT inNo);
+    void exeItem();
+public:
+    INT calcAppearPos(FLOAT inDist, FLOAT inRadius, FVECTOR* inCenter);
+    void calcAppearPosFS(FLOAT inDist, FLOAT inRadius);
+    void setCure(INT inID, INT inPow);
+    void setEnemyStop(HANDLE inEnemy, UINT inSet);
+private:
+    void initGimmickCard(INT inNo);
+    void exeGimmickCard();
+    void setCastEffect(const CHAR* inName, INT inNo, CCoord* inCrd, FVECTOR* inOfs);
+public:
     virtual void onWeapon(INT inEffect);
     virtual void offWeapon();
     virtual void setStateSE(INT inState, INT inKind);
     virtual INT getStateSESeq(INT inState);
     virtual void setAttack_inFriend(INT inID, INT inStock, HANDLE inTarget);
-    // PARTIAL: added for Game/Player/PlayerRiku (CPlayer's virtuals vtable[37..62])
     virtual void calcAppearPosFS_toAttackID();
+private:
     virtual void setAttack();
     virtual INT startStockSkillAction();
     virtual void initStockSkill(INT inNo);
     virtual void exeStockSkill();
-    virtual void initMagic(INT inFlag);
+    virtual void initMagic(INT inNo);
     virtual void exeMagic();
     virtual void setMagic(INT inState, INT inCardID, INT inSkillID);
     virtual void initFriend(INT inNo);
@@ -556,174 +674,15 @@ public:
     virtual void exeDuel();
     virtual void initPronounce(INT inFlag);
     virtual void exePronounce();
-
-    // PARTIAL: added for Game/Player/PlayerRiku
-    void setActionFlag(UINT inSet, UINT inMask); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    void setBattleFlag(UINT inSet, UINT inMask); // the weak copies are emitted in the original order: defined after the class
-
-
-
-    INT isPlayerFlag(UINT inFlag) const; // the weak copies are emitted in the original order: defined after the class
-
-
-
-    INT isActionFlag(UINT inFlag) const; // the weak copies are emitted in the original order: defined after the class
-
-
-
-    INT isTrgFlag(UINT inFlag) const; // the weak copies are emitted in the original order: defined after the class
-
-
-
-    static CPlayer* m_pInstance;
-#ifndef GAME_PLAYER_PLAYER_CPP /* MATCH: GAME_PLAYER_PLAYER_CPP gate (tested 2026-11-02): not in the original class: emitted as weak copies if defined in the key function's unit */
-    static CPlayer*& _instance() { return m_pInstance; } // PARTIAL: reference accessor (as CStatus::_info): the original reloads m_pInstance after every store
-#endif
-    static void enablePadControl(INT inFlag);
-    static void enableDbgPadControl(INT inFlag);
-    void changeState(INT inState);
-    void initActionSkill();
-    void setPlayerState(PlayerState inState);
-    void setAnimForce(INT inAnimID, TIMEQ inChangeTime, BOOL inRootMove, INT inEffSeq, INT inSESeq, TIMEQ inStart);
-    void setAnim(INT inID, INT inTq, INT inGr);
-    void setAnimSkillEx(INT inAnimID, TIMEQ inChangeTime, BOOL inRootMove, INT inEffSeq, INT inSESeq);
-    void setAnimRsrcEx(INT inRsrc, INT inID, INT inP2, INT inP3, INT inP4, INT inP5, INT inP6);
-    void setFaceAnim(INT inID, INT inFlag);
-    void initStartWait();
-    void initStandUp(INT inFlag);
-    void exeEnd(); void exeRoomCreation(); void exeWorldSelect(); void exeDead(); void exeItem(); void exeStandUp(); void exeGimmickCard(); void exeCarry(); void exeLadder(); void exeDamage(); void exeBadCondition(); INT chkDamage(); void initFall(); void exeHang(); void exeWall(); INT chkWall(INT inFlag); void exeJump(); BOOL chkHang(); void setControl(); void exeAttack(); void exeFooting(); void exeJumpLand(); void initDead(); void initWall(); INT chkWallBottom(); void initHang(); void initEscape(); void initAttackField(INT inNo); void initAttack(INT inNo); void initAvoid(); void initFooting(INT inFlag); void initCharge(); void exeCharge(); void initGimmickCard(INT inNo); void initItem(INT inNo); void initJump(INT inFlag); void initFlip(INT inFlag); void setFlipForce(const FVECTOR* inPos);
-    INT initIdle(INT inAnim, INT inFlag);
-    INT procFlowIdle(INT inFlag);
-    void initEnd();
-    void initBadCondition();
-    void setConfuse(INT inFlag, INT inTime);
-    INT setMDFooting(HANDLE inFooting);
-    void fadeEffAttack(INT inFlag);
-    void fadeEffect(INT& ioHandle, INT inTime);
-    void procSkillEnd(INT inFlag);
-    void onAttack();
-    void offAttack();
-    void setBGFade(FLOAT inRate, FLOAT inTime, INT inFlag);
-    void setBGFade(FVECTOR& inColor, FLOAT inTime, INT inFlag);
-    void setObjStop(UINT inFlag);
-    void setEnemyStop(HANDLE inEnemy, UINT inSet);
-    void setQuake(FLOAT inCycle, FLOAT inPower, UINT inTime);
-    void setLand(FLOAT inP0, FLOAT inP1, INT inFlag); void setDownForce();
-    void updateSpotLight(HANDLE inHandle);
-    void resetAction(INT inFlag);
-    void procAttackMove(INT inFlag, FLOAT inSpeed, FLOAT inRate, INT inP3, FLOAT inP4);
-    INT procAttackCollision(TIMEQ inNowFrame);
-    void procTargetMark(); void exeAttackField(); void chkPlayCard(); INT chkPlayCardCombo(); void chkLockon();
-    void procGravity(TIMEQ inNowFrame, TIMEQ inEndFrame, INT inFlag);
-    void calcEnchant_AttackPoint(INT& ioPower, ATK_KIND& ioKind, ATK_ATTR inAttr, UINT inFlag);
-    void setUseRsrcBlock(INT inBlock);
-    INT exeUseStock(INT inFlag); INT startSingleAction();
-    INT chkChargeMove(INT inFlag);
-    void setPushon(INT inFlag);
-    void setCastEffect(const CHAR* inName, INT inNo, CCoord* inCoord, FVECTOR* inPos); void setEffAttack(INT inNum, const CHAR* inName, INT inNo, INT inBone, FVECTOR* inOfs);
-    // PARTIAL: added for Game/Player/PlayerDRiku
-    static INT importStatus();
-    static INT exportStatus();
-    static void addMP(INT inMP); static void addEXP(INT inEXP, INT inMode); void setTrapDamage(INT inPower, const CHAR* lpszInName, UINT nNo);
-    static void notifyExterminate();
-    void setDefAttr(FLOAT* inAttr);
-    // PARTIAL: added for Game/Player/Player
-    static INT calcNextEXP(INT inLv) __attribute__((const));
-    static INT getNowNextEXP();
-    BOOL isMuteki() const;
-    void killBullet();
-    void exeConfuse();
-    static BOOL isNowExterminate();
-    static BOOL isEnableBattleEnd();
-    BOOL chkExtraSkill();
-    void beginStateBattle_();
-    void stateBattle_();
-    void endStateBattle_();
-    void beginStateField_();
-    void stateField_();
-    void endStateField_();
-    void beginStateHide_();
-    void stateHide_();
-    void endStateHide_();
-    void beginStateWait_();
-    void stateWait_();
-    void endStateWait_();
-    void exeAttackTimer();
-    void exeMutekiTimer();
-    FLOAT getDefAttr(ATK_ATTR inAttr) const;
-    BOOL isNowInAir();
-    BOOL isAir();
-    void addWind(FVECTOR* inVel);
-    static INT getNowTotalMP();
-    void setTrgFlagRendaNG(const CHAR* inName);
+    INT chkAtelHide(INT inFlag);
+    void chkAtelControl();
+public:
+    BOOL cmdRevolver_rollDeck(INT inNum);
+    BOOL cmdRevolver_isEmpty();
+    INT cmdRevolver_isActive();
     void cmdMove_WaterSurfaceCheck(INT inFlag);
-    void setFallFloat();
-    void updateBodyColl(); void updateBodyCollPos(); void chkBodyRevise();
-    void updateFooting();
-    void makeAnimIndex(INT inID);
-    void initStartPos();
-    void makeWeapon();
-    void makeCockpit();
-    void makeRevolver();
-    void setAnimSpeed(FLOAT inSpeed);
-    INT chkTrgAction(INT inFlag, UINT inMask);
-#ifndef GAME_PLAYER_PLAYER_CPP /* MATCH: GAME_PLAYER_PLAYER_CPP gate, only for its own unit (tested 2026-11-02) */
-    HANDLE getLockonHandle() {
-        HANDLE handle = m_hLockon;
-        if (handle == 0 || handle == -1) handle = m_hTarget;
-        return handle;
-    }
-#endif
-
-    INT getCurrentState();
-    UINT getCharaID();
-    PL_PARAM* getParam();
-    Gauge::CLockonMarker* getLockonMarker() const;
-    Gauge::CPlayerGauge* getGauge() const;
-    TIMEQ getStateTQ();
-    void clearStateTQ();
-    void setSubState(INT inSubState);
-    INT getSubState() const;
-    void setCP(INT inCP);
-    void setMaxCP(INT inMaxCP);
-    INT getCP();
-    INT getMaxCP();
-    INT getAP();
-    INT getMP();
-    void setDP(INT inDP);
-    INT getDP();
-    INT getMaxDP();
-    INT getNowAnimID();
-    INT getAnimID();
-    void setStartPos(FLOAT inX, FLOAT inY, FLOAT inZ);
-    void setStartDir(const FLOAT& inDir);
-    FLOAT getStartDir();
-    FLOAT getMovePower();
-    FLOAT getWalkSpeed();
-    void setDrawRadius(FLOAT inPrize, FLOAT inCard);
-    FLOAT getPrizeDrawRadius();
-    FLOAT getCardDrawRadius();
-    FVECTOR* getLadderPos();
-    INT getLadderStep();
-    INT getLadderStepMax();
-    FLOAT getJumpSpdY();
-    FLOAT getJumpTop();
-    FLOAT getJumpLandLimit() const;
-    FVECTOR& getHangHandPos();
-    void setAttackTimer(INT inTime);
-    void setMaxCombo(INT inMax);
-    void setMutekiTimer(INT inTime);
-    BOOL isDead() const;
-    void setBodyRviseCoefficient(FLOAT inCoef);
-    INT getConfuse() const;
-    void setMarkPos(FLOAT inX, FLOAT inY, FLOAT inZ);
-    HANDLE isNowTarget();
-    HANDLE getOldLockon();
-    INT getOldCamMode();
-
+    void cmdState_initWorldSelect(HANDLE inDoor);
+    void cmdState_setEncountWait();
 };
 
 extern CPlayer* g_pPlayer;
@@ -762,9 +721,6 @@ extern char* szPlayerCard[67];
 extern char* szAtkAnimID[71];
 
 
-#ifdef GAME_PLAYER_PLAYER_CPP /* MATCH: GAME_PLAYER_PLAYER_CPP gate, only for its own unit (tested 2026-11-02) */
-static inline CPlayer*& _instance() { return CPlayer::m_pInstance; }
-#endif
 /* CPlayer's weak inline functions, defined here in the order the original emitted them (the key function beginStateField is in Player.cpp) */
 inline INT CPlayer::getCurrentState() { return m_iState; }
 inline void CPlayer::stateWait() {  }

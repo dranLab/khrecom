@@ -90,7 +90,7 @@ void CGimmickWarpPoint::stateMain() {
         setEntityFlag(0x10000, 0);
     }
     if (CSceneInfo::hasReqChangeScene()) return;
-    handle = g_pPlayer->getLockonHandle();
+    handle = g_pPlayer->isNowLockon(); if (handle == 0 || handle == -1) handle = g_pPlayer->isNowTarget();
     lockTaget = CTaskMan::getTask(handle);
     if (lockTaget && lockTaget->getTypeID() == 0x2005 && CPadHandler::isTrgTalk()) {
         if (g_pPlayer->getPlayerState() == START_WAIT || g_pPlayer->getPlayerState() == STAND ||

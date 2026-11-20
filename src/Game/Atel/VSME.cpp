@@ -1561,7 +1561,7 @@ INT CVSM::searchLockOnNpc() {
     if (!g_pPlayer)
         return -1;
     HANDLE handle = g_pPlayer->isNowLockon();
-    if (handle == 0 || handle == -1) handle = g_pPlayer->m_hTarget;
+    if (handle == 0 || handle == -1) handle = g_pPlayer->isNowTarget();
     CTask* lockTarget = CTaskMan::getTask(handle);
     if (lockTarget && lockTarget->getTypeID() == 0x4000) { // MATCH: one guard around the loop: its -1 paths share the final return, the first stays a stub
         CAvatar* avater = static_cast<CAvatar*>(lockTarget);
@@ -3658,7 +3658,7 @@ INT CVSM::execExt3Code(INT op, eATEL_REQ_RET& ret) {
             case 74:
                 TRACE("ATEL:\x82g\x82o\x89\xf1\x95\x9c\n");
                 if (g_pPlayer) {
-                    g_pPlayer->addHP(g_pPlayer->m_iMaxHP, 0, 0);
+                    g_pPlayer->addHP(g_pPlayer->getMaxHP(), 0, 0);
                 } else {
                     TRACE("\x83v\x83\x8c\x83" "C\x83\x84\x81[\x82\xa2\x82\xc8\x82\xa2\n");
                 }
