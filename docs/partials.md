@@ -191,6 +191,8 @@ One row per merge into main (`partials.py --summary` before and after).
 | 2026-11-20 | cleanup/str-unify-3: the original's System/Graphic/GraphDef.h (screen inlines on 66/67, names ours, user decision), Fnt.h inlines at 9 of the original's call sites (code identical), Camp's CFntLF stand-in gone; differing Fnt.h markers 18 -> 6 | 45 | 4 | 0 | 646 (0) | 1094 |
 | 2026-11-20 | cleanup/2d-headers-2: the original's System/Graphic/2d/2DDef.h (16 types in 165 units; SeqControl's constructor on 213-218 replaces 2DSeqCtrl.cpp's _initSeqControl stand-in, user decision), 2DSeqCtrl.h and 2DMan.h on the original's lines | 45 | 4 | 0 | 646 (0) | 1094 |
 | 2026-11-20 | cleanup/2d-headers-3: Player.h with the original's 17 includes in its order, in 127 of its 130 original includers (was 72); Game.cpp's empty-string .rdata placeholder gone (CollAttack.h's string via Player.h) | 45 | 4 | 0 | 646 (0) | 1093 |
+| 2026-11-20 | cleanup/playergauge-lines: CLockonMarker's inlines on PlayerGauge.h 181-228 (differing markers 38 -> 0), CPlayerPad's on PlayerControl.h 62-114 (11 -> 3), isTrgSkill as the original's inline wrapper (code identical) | 45 | 4 | 0 | 646 (0) | 1093 |
+| 2026-11-20 | cleanup/2d-headers-4: C2DBaseList in 2DBase.h, 2DMan.h without 2DBase.h/2DSeqObj.h (against the ref's owner, .mdebug evidence, user decision): C2DBase in exactly the original's 12 units (was 167) | 45 | 4 | 0 | 646 (0) | 1093 |
 
 <!-- partials:start -->
 ## Summary
@@ -201,7 +203,7 @@ PARTIAL: 45 (36 in 25 headers, 9 in 8 .cpp); MATCH: 1093
 stand-ins: 4 foreign in 3 files (4 names), 160 unattributed, 171 own
 duplicate class names across headers: 0
 padding: 0 arrays, 0 accessors
-mechanisms: 646 sites (0 untagged); #line: 1461
+mechanisms: 646 sites (0 untagged); #line: 1467
 opt-out defines in .cpp: MAPENEMY_H_NO_COLL_ANIM 2
 classes: complete 1171, superset 13, partial 23, gated 5, missing 4, unattributed 4
 ```
