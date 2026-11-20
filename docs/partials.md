@@ -188,19 +188,22 @@ One row per merge into main (`partials.py --summary` before and after).
 | 2026-11-20 | cleanup/2d-headers-1: CardBattle.h includes 2DSeqCtrl.h and MessageManager.h, PlayerGauge.h includes 2DFnt.h (the original's type order): CMessageManager 8 -> 147 units (= original), C2DSeqCtrl 44 -> 158, C2DFnt 28 -> 41 | 45 | 4 | 0 | 646 (0) | 1100 |
 | 2026-11-20 | cleanup/com-unify-2b: Com.h inlines in 53 Game/ files where code-identical and markers equal (user decision), invented flag locals folded into the calls, five cast/reference mechanisms gone; differing Com.h markers in Game/ 539 -> 176 | 45 | 4 | 0 | 646 (0) | 1095 |
 | 2026-11-20 | cleanup/com-unify-2c: CModel's 16 flag setters as one-line SET_FLAG_BIT calls, Model.cpp/MenuModel/JiminyMemo call them where the original's markers show them, Rcf's ALIGN; differing Com.h markers 553 -> 525 | 45 | 4 | 0 | 646 (0) | 1094 |
+| 2026-11-20 | cleanup/str-unify-3: the original's System/Graphic/GraphDef.h (screen inlines on 66/67, names ours, user decision), Fnt.h inlines at 9 of the original's call sites (code identical), Camp's CFntLF stand-in gone; differing Fnt.h markers 18 -> 6 | 45 | 4 | 0 | 646 (0) | 1094 |
+| 2026-11-20 | cleanup/2d-headers-2: the original's System/Graphic/2d/2DDef.h (16 types in 165 units; SeqControl's constructor on 213-218 replaces 2DSeqCtrl.cpp's _initSeqControl stand-in, user decision), 2DSeqCtrl.h and 2DMan.h on the original's lines | 45 | 4 | 0 | 646 (0) | 1094 |
+| 2026-11-20 | cleanup/2d-headers-3: Player.h with the original's 17 includes in its order, in 127 of its 130 original includers (was 72); Game.cpp's empty-string .rdata placeholder gone (CollAttack.h's string via Player.h) | 45 | 4 | 0 | 646 (0) | 1093 |
 
 <!-- partials:start -->
 ## Summary
 
 ```
-PARTIAL: 45 (36 in 25 headers, 9 in 8 .cpp); MATCH: 1094
+PARTIAL: 45 (36 in 25 headers, 9 in 8 .cpp); MATCH: 1093
   by category: method 3, data member 2, type 2, #include 5, changed in place 13, padding 1, gate 3, guessed 3, header-level 10, stand-in 2, other 1
-stand-ins: 4 foreign in 3 files (4 names), 161 unattributed, 171 own
+stand-ins: 4 foreign in 3 files (4 names), 160 unattributed, 171 own
 duplicate class names across headers: 0
 padding: 0 arrays, 0 accessors
-mechanisms: 646 sites (0 untagged); #line: 1458
+mechanisms: 646 sites (0 untagged); #line: 1461
 opt-out defines in .cpp: MAPENEMY_H_NO_COLL_ANIM 2
-classes: complete 1168, superset 13, partial 23, gated 5, missing 4, unattributed 4
+classes: complete 1171, superset 13, partial 23, gated 5, missing 4, unattributed 4
 ```
 
 ## Queue (top 20)
@@ -242,29 +245,29 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 | `Game/Atel/CommandAccepter.h` | 1 | 1/0/0/0 | 15 |
 | `Game/Atel/EventTrap.h` | 0 | 1/1/3/0 | 3 |
 | `Game/AttackMotion.h` | 1 | 2/0/0/0 | 26 |
-| `Game/Bullet/Bullet.h` | 0 | 4/0/1/0 | 30 |
+| `Game/Bullet/Bullet.h` | 0 | 4/0/1/0 | 131 |
 | `Game/CardBattle.h` | 1 | 6/0/0/0 | 146 |
 | `Game/CardKindEnum.h` | 1 | 1/0/0/0 | 100 |
-| `Game/Collision/CollInfo.h` | 1 | 1/0/0/0 | 156 |
-| `Game/Collision/CollObj.h` | 2 | 13/0/0/0 | 150 |
+| `Game/Collision/CollInfo.h` | 1 | 1/0/0/0 | 166 |
+| `Game/Collision/CollObj.h` | 2 | 13/0/0/0 | 163 |
 | `Game/Collision/CollUtilA.h` | 1 | 11/0/0/0 | 26 |
 | `Game/Debug/DWTBGM.h` | 1 | 0/0/0/0 | 1 |
 | `Game/Debug/DebugPathData.h` | 0 | 0/0/0/2 | 4 |
 | `Game/Enemy/BattleEnemy.h` | 0 | 2/0/1/0 | 58 |
-| `Game/Entity.h` | 2 | 1/0/1/0 | 150 |
+| `Game/Entity.h` | 2 | 1/0/1/0 | 160 |
 | `Game/Gimmick/GimmickManager.h` | 0 | 6/0/1/0 | 42 |
 | `Game/Map.h` | 0 | 6/0/1/0 | 9 |
 | `Game/OsdDef.h` | 0 | 6/1/0/0 | 7 |
 | `Game/Player/PlayerAnim.h` | 1 | 1/0/0/0 | 1 |
 | `Game/Player/PlayerAttack.h` | 1 | 1/0/0/0 | 26 |
-| `Game/Player/PlayerCamera.h` | 0 | 3/0/1/0 | 25 |
-| `Game/Player/PlayerManager.h` | 0 | 1/0/1/0 | 22 |
+| `Game/Player/PlayerCamera.h` | 0 | 3/0/1/0 | 127 |
+| `Game/Player/PlayerManager.h` | 0 | 1/0/1/0 | 127 |
 | `Game/SceneInfo.h` | 1 | 30/0/0/0 | 86 |
 | `System/Component.h` | 0 | 1/0/1/0 | 6 |
 | `System/Coord.h` | 2 | 10/4/0/0 | 266 |
 | `System/Graphic/DeFocus.h` | 0 | 3/0/1/0 | 6 |
 | `System/Graphic/DispList.h` | 0 | 9/0/1/0 | 2 |
-| `System/Graphic/Effect/ObjType.h` | 1 | 2/0/0/0 | 177 |
+| `System/Graphic/Effect/ObjType.h` | 1 | 2/0/0/0 | 180 |
 | `System/Graphic/Effect/libppp/draw/draw_w.h` | 2 | 3/0/0/0 | 25 |
 | `System/Graphic/Effect/libppp/draw/global_w.h` | 1 | 0/0/0/0 | 10 |
 | `System/Graphic/Effect/libppp/draw/md.h` | 2 | 0/0/0/0 | 99 |
