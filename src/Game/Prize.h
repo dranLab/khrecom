@@ -3,10 +3,19 @@
 
 #include "khtypes.h"
 #include "Game/Entity.h"
-#include "Game/EntityFactory.h" // PRIZE_PARAM
 #include "System/Fsm.h"
 
 struct MODELDATA;
+
+struct PRIZE_PARAM {
+    FVECTOR vPos;
+    FVECTOR vRot;
+    INT PrizeKind; /* CARD_KIND */
+    INT iNumber;
+    FLOAT fSpeed;
+    USHORT uiFlag;
+    USHORT uiPrizeFlag;
+};
 
 class CPrize : public CEntity {
 private:

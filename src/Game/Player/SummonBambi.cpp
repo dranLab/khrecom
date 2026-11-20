@@ -30,7 +30,7 @@ inline void _emptyStringPlaceholder2() { /* MATCH: placeholder: an inline functi
 #include "System/Math3D.h"
 #include "System/Rnd.h"
 #include "include_asm.h"
-
+#include "Game/Prize.h"
 extern "C" {
 float sinf(float);
 float cosf(float);

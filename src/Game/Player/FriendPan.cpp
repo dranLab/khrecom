@@ -28,7 +28,7 @@ inline void _emptyStringPlaceholder2() { /* MATCH: placeholder: an inline functi
 #include "System/MainApp.h"
 #include "System/Math3D.h"
 #include "System/Rnd.h"
-
+#include "Game/Prize.h"
 
 namespace Friend {
 
