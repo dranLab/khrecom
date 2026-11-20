@@ -24,13 +24,7 @@ public:
     void setColor(UBYTE r, UBYTE g, UBYTE b, UBYTE a) { m_col.set(r, g, b, a); }
     void setAlpha(UBYTE a) { m_col.a = a; }
     UINT getColor() const { return m_col.col; }
-    void enableZbufClear(BOOL bSet) {
-        if (bSet) {
-            m_nFlag |= 1;
-        } else {
-            m_nFlag &= ~1;
-        }
-    }
+    void enableZbufClear(BOOL bSet) { SET_FLAG_BIT(m_nFlag, 1, bSet); }
 private:
     virtual void makePkt();
 };
@@ -45,21 +39,9 @@ public:
     virtual void setBlack(FLOAT fInAlpha);
     virtual void setWhite(FLOAT fInAlpha);
     void setLayer(USHORT nLayerDepth);
-    void enableZbufClear(BOOL bSet) {
-        if (bSet) {
-            m_Prim.m_nFlag |= 1;
-        } else {
-            m_Prim.m_nFlag &= ~1;
-        }
-    }
-    void on() {
-        m_bSuspended = FALSE;
-        m_nInfo &= ~(TASK_INFO_INACTIVE | TASK_INFO_INVISIBLE | TASK_INFO_INACTIVETRG);
-    }
-    void off() {
-        m_bSuspended = FALSE;
-        m_nInfo |= TASK_INFO_INACTIVE | TASK_INFO_INVISIBLE | TASK_INFO_INACTIVETRG;
-    }
+    void enableZbufClear(BOOL bSet) { SET_FLAG_BIT(m_Prim.m_nFlag, 1, bSet); }
+    void on() { m_bSuspended = FALSE; setActive(TRUE); SET_FLAG_BIT(m_nInfo, TASK_INFO_INVISIBLE, FALSE); }
+    void off() { m_bSuspended = FALSE; setActive(FALSE); SET_FLAG_BIT(m_nInfo, TASK_INFO_INVISIBLE, TRUE); }
     void suspend() {
         if (!isInactive()) m_bSuspended = TRUE;
     }

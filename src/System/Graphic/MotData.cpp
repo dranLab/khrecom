@@ -165,7 +165,7 @@ void CMotData::DecodeBin(const BYTE* inBuf) {
             q = i % m_nAtr;
             if (q < 6) {
                 if (q >= 3) {
-                    m_pCmp[i].f *= 0.017453292f;
+                    m_pCmp[i].f = DEG2RAD(m_pCmp[i].f);
                 }
             }
             m_pCmp[i].setFix();

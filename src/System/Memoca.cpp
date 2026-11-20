@@ -1607,8 +1607,8 @@ INT CMemoca::getDirSizeAfterCheckDir() {
     nSize = nFileCount * 0x200 + 0x800;
     for (i = 0; i < s_nDirentCount; i++) {
         if (*s_DirInfo[i].EntryName != '.') {
-            INT value = s_DirInfo[i].FileSizeByte + 0x3ff;
-            nSize += value & ~0x3ff;
+            nSize += ALIGN(s_DirInfo[i].FileSizeByte, 0x400);
+
         }
     }
     return nSize;

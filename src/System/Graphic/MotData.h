@@ -3,6 +3,7 @@
 
 #include "khtypes.h"
 #include "System/Vector.h"
+#include "System/Com.h"
 
 struct MOTVEC {
     FLOAT x;
@@ -83,8 +84,8 @@ public:
     INT _GetKeyNo(FLOAT inFrame);
     INT GetKeyNo(FLOAT inFrame);
     void DEG_TO_RAD_MINMAX() {
-        m_Min *= 0.017453292f;
-        m_ValRange *= 0.017453292f;
+        m_Min = DEG2RAD(m_Min);
+        m_ValRange = DEG2RAD(m_ValRange);
     }
     INT CalcDataSiz(/* parameters unknown */);
     BOOL IsFixData(/* parameters unknown */);
