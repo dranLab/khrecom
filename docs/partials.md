@@ -172,13 +172,14 @@ One row per merge into main (`partials.py --summary` before and after).
 | 2026-11-20 | cleanup/libppp-pppPart: pppPart.h in the ref's form (5 types, externs, prototypes; 14 externs added), declarations moved to pppfunctbl.h, pppAlloc.h, partMng.h, draw/draw.h, draw/global.h, sdk/eekernel.h; 39 .c files include what they use; 4 markers left (ppvMonochrome/ppvDbgTemp) | 92 | 7 | 0 | 652 (0) | 1113 |
 | 2026-11-20 | cleanup/player-followups: CPlayer::m_recvCardInfo as MES_CARD_INFO (the type stays in CardBattle.h: .mdebug namespace CardBattle, 146 units), calcNextEXP's __attribute__((const)) tested and kept with MATCH; ATK_ATTR stays in AttackMotion.h (evidence against Player.h) | 92 | 7 | 0 | 652 (0) | 1114 |
 | 2026-11-20 | cleanup/math3d-locals: System/Math3D.h included in CollDisp, DispList, Gprim instead of local namespace Math3D declarations (at the .mdebug's type positions); CollDisp's own sqrt kept as _collSqrtf (the original's is in CollDisp.cpp:352) | 92 | 7 | 0 | 652 (0) | 1114 |
+| 2026-11-20 | cleanup/libppp-pppPart-2: partMng.h included in 45 libppp units (draw md0 x6 + shape, keProg pppKeTh/pppKeHmg, eiProg 36) and pppPart.h's ppvMonochrome/ppvDbgTemp PARTIAL blocks dropped; shape.c's local pppSendTagVif1Packet(sceDmaTag*) declaration gone (parked draft still 4 lines) | 88 | 7 | 0 | 652 (0) | 1114 |
 
 <!-- partials:start -->
 ## Summary
 
 ```
-PARTIAL: 92 (66 in 40 headers, 26 in 14 .cpp); MATCH: 1114
-  by category: method 5, data member 6, type 4, fwd decl 2, #include 10, changed in place 23, padding 2, gate 5, guessed 4, header-level 19, stand-in 10, other 2
+PARTIAL: 88 (62 in 39 headers, 26 in 14 .cpp); MATCH: 1114
+  by category: method 5, data member 4, type 4, fwd decl 2, #include 10, changed in place 21, padding 2, gate 5, guessed 4, header-level 19, stand-in 10, other 2
 stand-ins: 7 foreign in 5 files (6 names), 164 unattributed, 175 own
 duplicate class names across headers: 0
 padding: 1 arrays, 0 accessors
@@ -263,14 +264,13 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 | `System/Graphic/Effect/effect.h` | 3 | 5/1/0/0 | 77 |
 | `System/Graphic/Effect/libppp/draw/draw_w.h` | 2 | 3/0/0/0 | 25 |
 | `System/Graphic/Effect/libppp/draw/global_w.h` | 1 | 0/0/0/0 | 10 |
-| `System/Graphic/Effect/libppp/draw/md.h` | 2 | 0/0/0/0 | 60 |
+| `System/Graphic/Effect/libppp/draw/md.h` | 2 | 0/0/0/0 | 99 |
 | `System/Graphic/Effect/libppp/eiProg/pppChrSclXYZMatrix.h` | 0 | 1/1/0/0 | 1 |
 | `System/Graphic/Effect/libppp/eiProg/pppChrSclXZMatrix.h` | 0 | 1/1/0/0 | 1 |
 | `System/Graphic/Effect/libppp/eiProg/pppChrSclYMatrix.h` | 0 | 1/1/0/0 | 1 |
 | `System/Graphic/Effect/libppp/eiProg/pppChrXSclXYZMatrix.h` | 0 | 1/1/0/0 | 1 |
 | `System/Graphic/Effect/libppp/eiProg/pppChrYSclXYZMatrix.h` | 0 | 1/1/0/0 | 1 |
 | `System/Graphic/Effect/libppp/keProg/pppKeTh.h` | 0 | 6/0/1/0 | 1 |
-| `System/Graphic/Effect/libppp/pppPart.h` | 4 | 18/0/0/0 | 217 |
 | `System/Graphic/HermitePathCamera.h` | 0 | 1/0/1/0 | 4 |
 | `System/Graphic/Model.h` | 2 | 8/0/0/0 | 70 |
 | `System/Graphic/PathData.h` | 0 | 4/0/2/0 | 8 |
