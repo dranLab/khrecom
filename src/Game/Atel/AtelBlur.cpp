@@ -10,7 +10,7 @@
 #include "System/Graphic/Gprim.h"
 #include <string.h>
 
-extern INT VSYNC_TIMEQ;
+#include "System/Com.h"
 
 void SubVector(FVECTOR& v0, const FVECTOR& v1, const FVECTOR& v2);
 void AddVector(FVECTOR& v0, const FVECTOR& v1, const FVECTOR& v2);
@@ -112,15 +112,15 @@ INT CAtelBlur::onSetBlurAnim(INT nCmd, void* pParam, INT nID) {
     m_Anim._fTarget.y = p->vTarget.y;
     m_Anim._fTarget.z = p->vTarget.z;
     m_Anim._fTarget.w = 0;
-    INT& rVsync = VSYNC_TIMEQ; /* through a reference: loaded where used, and again after the calls */
-    m_Anim._nTimeLimit = p->nTime * rVsync;
+
+    m_Anim._nTimeLimit = VSYNC2TQ(p->nTime);
     m_Anim._nTimeCount = 0;
     m_Anim._Calc = vCur;
     FLOAT fRate = 1.0f / m_Anim._nTimeLimit;
     SubVector(vCur, m_Anim._fTarget, vCur);
     ScaleVector(vCur, vCur, fRate);
     m_Anim._fSpeed = vCur;
-    m_Anim._nTimeLimit += rVsync;
+    m_Anim._nTimeLimit += VSYNC2TQ(1);
     return -1;
 }
 

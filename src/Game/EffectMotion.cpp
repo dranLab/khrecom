@@ -112,7 +112,7 @@ void MulMatrix(FMATRIX& m0, const FMATRIX& m1, const FMATRIX& m2);
 
 
 
-inline FLOAT DegToRad(FLOAT d) { return d * 0.017453292f; }
+#include "System/Com.h"
 
 #define ASSERT(e) KH_DEBUG(if (!(e)) AssertApp(__FILE__, __LINE__, #e, 0))
 
@@ -269,8 +269,8 @@ BOOL CEffectMotionCtrl::updateAttachEffect_(TIMEQ inCurrentTime) {
             FVECTOR offset;
             FVECTOR rot;
             offset.set(m_pAttachEffectData->fOffsetX, m_pAttachEffectData->fOffsetY, m_pAttachEffectData->fOffsetZ);
-            rot.set(DegToRad(m_pAttachEffectData->fRotX), DegToRad(m_pAttachEffectData->fRotY),
-                    DegToRad(m_pAttachEffectData->fRotZ));
+            rot.set(DEG2RAD(m_pAttachEffectData->fRotX), DEG2RAD(m_pAttachEffectData->fRotY),
+                    DEG2RAD(m_pAttachEffectData->fRotZ));
             Math3D::LimitPIVector(rot);
             if (m_pAttachEffectData->isAttachOff()) {
                 if (m_pAttachEffectData->isParentRotOff()) {
