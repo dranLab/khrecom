@@ -186,17 +186,19 @@ One row per merge into main (`partials.py --summary` before and after).
 | 2026-11-20 | cleanup/str-unify-2: DebugProcInfo.h only where the original had it (18 -> 2 units), StrPrim.h in all 170 of the original's includers (JMemoFlag.h -> Camp.h -> StrPrim.h, user decision), CFntM2's inlines on Fnt.h 77-126 (differing markers 85 -> 18) | 45 | 4 | 0 | 646 (0) | 1105 |
 | 2026-11-20 | cleanup/com-unify-2a: TaskMainParam and the Com.h include on Task.h's lines (user decision), CTask's flag inlines on SET_FLAG_BIT (CBaseWnd friend gone), open-coded Com.h expressions in 20 System/Form units replaced where code-identical (user decision); SaveLoad's 3 asm barriers gone; differing Com.h markers 666 -> 553 | 45 | 4 | 0 | 646 (0) | 1100 |
 | 2026-11-20 | cleanup/2d-headers-1: CardBattle.h includes 2DSeqCtrl.h and MessageManager.h, PlayerGauge.h includes 2DFnt.h (the original's type order): CMessageManager 8 -> 147 units (= original), C2DSeqCtrl 44 -> 158, C2DFnt 28 -> 41 | 45 | 4 | 0 | 646 (0) | 1100 |
+| 2026-11-20 | cleanup/com-unify-2b: Com.h inlines in 53 Game/ files where code-identical and markers equal (user decision), invented flag locals folded into the calls, five cast/reference mechanisms gone; differing Com.h markers in Game/ 539 -> 176 | 45 | 4 | 0 | 646 (0) | 1095 |
+| 2026-11-20 | cleanup/com-unify-2c: CModel's 16 flag setters as one-line SET_FLAG_BIT calls, Model.cpp/MenuModel/JiminyMemo call them where the original's markers show them, Rcf's ALIGN; differing Com.h markers 553 -> 525 | 45 | 4 | 0 | 646 (0) | 1094 |
 
 <!-- partials:start -->
 ## Summary
 
 ```
-PARTIAL: 45 (36 in 25 headers, 9 in 8 .cpp); MATCH: 1100
+PARTIAL: 45 (36 in 25 headers, 9 in 8 .cpp); MATCH: 1094
   by category: method 3, data member 2, type 2, #include 5, changed in place 13, padding 1, gate 3, guessed 3, header-level 10, stand-in 2, other 1
 stand-ins: 4 foreign in 3 files (4 names), 161 unattributed, 171 own
 duplicate class names across headers: 0
 padding: 0 arrays, 0 accessors
-mechanisms: 646 sites (0 untagged); #line: 1457
+mechanisms: 646 sites (0 untagged); #line: 1458
 opt-out defines in .cpp: MAPENEMY_H_NO_COLL_ANIM 2
 classes: complete 1168, superset 13, partial 23, gated 5, missing 4, unattributed 4
 ```
