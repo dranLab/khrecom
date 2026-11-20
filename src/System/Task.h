@@ -5,6 +5,7 @@
 #include "khtypes.h"
 #include "System/Debug.h"
 #include "System/SLContainer.h"
+#include "System/Com.h"
 
 class CCoords;
 class CCoord;
@@ -61,7 +62,6 @@ struct TaskMainParam;
 
 /* All inline members are emitted (weak) in Task.cpp, in declaration order: keep the order. */
 class CTask {
-    friend class CBaseWnd; // MATCH: System/Wnd's ignorePause/ignorePlaySpeed set m_nInfo directly (friends are not in the debug info)
 private:
     union {
         u_long128 _nZeroMember128;
@@ -135,43 +135,19 @@ public:
     BOOL isIgnorePause() const { return (m_nInfo & TASK_INFO_IGNOREPAUSE) != 0; }
     BOOL isIgnorePlaySpeed() const { return (m_nInfo & TASK_INFO_IGNOREPLAYSPEED) != 0; }
     BOOL isIgnoreClipOut() const { return (m_nInfo & TASK_INFO_IGNORECLIPOUT) != 0; }
-    void dontSkipMainOnce() { m_nInfo |= TASK_INFO_FORCEPROC; }
+    void dontSkipMainOnce() { SET_FLAG_BIT(m_nInfo, TASK_INFO_FORCEPROC, TRUE); }
     BOOL isForceProcNextMain() const { return (USHORT)m_nInfo & TASK_INFO_FORCEPROC; }
-    void setActive(BOOL bFlag) {
-        if (!bFlag) {
-            m_nInfo |= TASK_INFO_INACTIVE | TASK_INFO_INACTIVETRG;
-        } else {
-            m_nInfo &= ~(TASK_INFO_INACTIVE | TASK_INFO_INACTIVETRG);
-        }
-    }
+    void setActive(BOOL bFlag) { SET_FLAG_BIT(m_nInfo, TASK_INFO_INACTIVE | TASK_INFO_INACTIVETRG, !bFlag); }
     BOOL isActive() const { return !(m_nInfo & (TASK_INFO_OUT | TASK_INFO_INACTIVE)); }
     BOOL isInactive() const { return (m_nInfo & (TASK_INFO_OUT | TASK_INFO_INACTIVE)) != 0; }
     BOOL isInactiveTrg() const { return (m_nInfo & TASK_INFO_INACTIVETRG) != 0; }
-    void setVisible(BOOL bFlag) {
-        if (!bFlag) {
-            m_nInfo |= TASK_INFO_INVISIBLE;
-        } else {
-            m_nInfo &= ~TASK_INFO_INVISIBLE;
-        }
-    }
+    void setVisible(BOOL bFlag) { SET_FLAG_BIT(m_nInfo, TASK_INFO_INVISIBLE, !bFlag); }
     BOOL isVisible() const { return !(m_nInfo & (TASK_INFO_OUT | TASK_INFO_INVISIBLE)); }
     BOOL isInvisible() const { return (m_nInfo & (TASK_INFO_OUT | TASK_INFO_INVISIBLE)) != 0; }
     void enableCoordCalc(BOOL bFlag);
     BOOL isEnableCoordCalc() const { return !(m_nInfo & TASK_INFO_NOCOORDCALC); }
-    void ignorePause(BOOL bFlag) {
-        if (bFlag) {
-            m_nInfo |= TASK_INFO_IGNOREPAUSE;
-        } else {
-            m_nInfo &= ~TASK_INFO_IGNOREPAUSE;
-        }
-    }
-    void ignorePlaySpeed(BOOL bFlag) {
-        if (bFlag) {
-            m_nInfo |= TASK_INFO_IGNOREPLAYSPEED;
-        } else {
-            m_nInfo &= ~TASK_INFO_IGNOREPLAYSPEED;
-        }
-    }
+    void ignorePause(BOOL bFlag) { SET_FLAG_BIT(m_nInfo, TASK_INFO_IGNOREPAUSE, bFlag); }
+    void ignorePlaySpeed(BOOL bFlag) { SET_FLAG_BIT(m_nInfo, TASK_INFO_IGNOREPLAYSPEED, bFlag); }
 
 protected:
     CTask* getSysTask(UINT nID);
@@ -180,20 +156,8 @@ protected:
     BOOL declareSysTask(UINT nID);
     BOOL removeFromSystem();
     void removeMainTask();
-    void manageCoord(BOOL bFlag) {
-        if (bFlag) {
-            m_nInfo |= TASK_INFO_COORDMANAGED;
-        } else {
-            m_nInfo &= ~TASK_INFO_COORDMANAGED;
-        }
-    }
-    void ignoreClipOut(BOOL bFlag) {
-        if (bFlag) {
-            m_nInfo |= TASK_INFO_IGNORECLIPOUT;
-        } else {
-            m_nInfo &= ~TASK_INFO_IGNORECLIPOUT;
-        }
-    }
+    void manageCoord(BOOL bFlag) { SET_FLAG_BIT(m_nInfo, TASK_INFO_COORDMANAGED, bFlag); }
+    void ignoreClipOut(BOOL bFlag) { SET_FLAG_BIT(m_nInfo, TASK_INFO_IGNORECLIPOUT, bFlag); }
     CTaskSLCList& getChildren() { return m_listChildren; }
     const CTaskSLCList& getChildren() const { return m_listChildren; }
     friend class CTaskSecondary; // MATCH: System/Graphic/Camera reads m_nInfo (friends are not in the debug info)
@@ -209,7 +173,7 @@ private:
     void calcCoordAll(TIMEQ nTQ);
     void clearLastClip() { m_cLastClip = 0; }
     void clearTimeLag() { m_nTimeLag = 0; }
-    void clearInactiveTrg() { m_nInfo &= ~TASK_INFO_INACTIVETRG; }
+    void clearInactiveTrg() { SET_FLAG_BIT(m_nInfo, TASK_INFO_INACTIVETRG, FALSE); }
     void setParent(CTask* pTask) { m_pParent = pTask; }
     void setHandle(HANDLE hTask) { m_hThis = hTask; }
     SHORT getInfo() { return m_nInfo; }
@@ -223,6 +187,30 @@ typedef CTask CBfObj;
 class CTaskSecondary : public CTask {
 public:
     CTaskSecondary(CTask* pParent, INT nProcPrio = 0x4000) : CTask(pParent, nProcPrio) { m_nInfo |= 2; }
+};
+
+template <class T> class CVector;
+
+/* TaskMainParam follows CTaskSecondary in the original's Task.h (its stabs, 242 objects); its constructor's line markers
+   are Task.h 328-334 (TaskMan update) */
+#line 318
+struct TaskMainParam {
+    CVector<int>& _SecondaryArray;
+    TIMEQ _nSysTickCount;
+    TIMEQ _nSysLag;
+    TIMEQ _nLag;
+    INT _nRnd;
+    INT _nProcLevel;
+    INT _nFlag;
+
+    TaskMainParam(CVector<int>& array, TIMEQ nSysTQ, TIMEQ nSysLag, TIMEQ nLag, INT nRnd, INT nFlag)
+        : _SecondaryArray(array), _nSysTickCount(nSysTQ), _nSysLag(nSysLag), _nLag(nLag), _nRnd(nRnd), _nProcLevel(4), _nFlag(nFlag) {
+
+
+        if (nLag <= VSYNC2TQ(1)) _nProcLevel = 1;
+        else if (nLag <= VSYNC2TQ(2)) _nProcLevel = 2;
+        else if (nLag <= VSYNC2TQ(4)) _nProcLevel = 3;
+    }
 };
 
 #endif /* SYSTEM_TASK_H */

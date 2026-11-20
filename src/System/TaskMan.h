@@ -33,34 +33,6 @@ enum MAINTASK_CALLMODE {
     MAINTASK_CALL_HIDE = 2
 };
 
-template <class T> class CVector;
-#include "System/Com.h"
-
-
-
-struct TaskMainParam {
-    CVector<int>& _SecondaryArray;
-    TIMEQ _nSysTickCount;
-    TIMEQ _nSysLag;
-    TIMEQ _nLag;
-    INT _nRnd;
-    INT _nProcLevel;
-    INT _nFlag;
-
-    TaskMainParam(CVector<int>& array, TIMEQ nSysTQ, TIMEQ nSysLag, TIMEQ nLag, INT nRnd, INT nFlag)
-        : _SecondaryArray(array), _nSysTickCount(nSysTQ), _nSysLag(nSysLag), _nLag(nLag), _nRnd(nRnd), _nProcLevel(4),
-          _nFlag(nFlag) {
-        if (nLag <= VSYNC2TQ(1)) {
-            _nProcLevel = 1;
-        } else if (nLag <= VSYNC2TQ(2)) {
-            _nProcLevel = 2;
-        } else if (nLag <= VSYNC2TQ(4)) {
-            _nProcLevel = 3;
-        }
-    }
-};
-
-
 class CTaskMan {
 public:
     static void initialize();

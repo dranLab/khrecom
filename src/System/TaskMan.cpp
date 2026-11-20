@@ -535,11 +535,11 @@ CTask* CTaskMan::getRootTask() {
 }
 
 void CTaskMan::enableRnd_TaskProc(BOOL bFlag) {
-    if (bFlag) {
-        _nTaskFlag |= 2;
-    } else {
-        _nTaskFlag &= ~2;
-    }
+    SET_FLAG_BIT(_nTaskFlag, 2, bFlag);
+
+
+
+
 }
 
 BOOL CTaskMan::reqSuspendGameTask() {

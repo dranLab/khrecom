@@ -228,11 +228,7 @@ void CTask::setLastClip(INT c) {
 }
 
 void CTask::enableCoordCalc(BOOL bFlag) {
-    if (!bFlag) {
-        m_nInfo |= TASK_INFO_NOCOORDCALC;
-    } else {
-        m_nInfo &= ~TASK_INFO_NOCOORDCALC;
-    }
+    SET_FLAG_BIT(m_nInfo, TASK_INFO_NOCOORDCALC, !bFlag);
     if (m_pCrds) {
         m_pCrds->setSysFix(bFlag, isSecondaryObj() ? CCoords::_PP_SECONDARY : CCoords::_PP_PRIMARY);
     }
