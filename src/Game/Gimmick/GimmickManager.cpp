@@ -14,12 +14,6 @@ extern "C" int sprintf(char* buf, const char* fmt, ...);
 #include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
 
-/* MATCH: Placeholder: an empty string follows CollUtil.h's strings in .rodata (as in GimmickCarry); which header it
- * comes from is not known. */
-inline void _emptyStringPlaceholder() {
-    TRACE("");
-}
-
 #include "Game/Gimmick/GimmickTreasureBox.h"
 #include "Game/Gimmick/GimmickSavePoint.h"
 #include "Game/Gimmick/GimmickDoor.h"

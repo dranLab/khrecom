@@ -8,18 +8,6 @@
 #include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
 
-/* MATCH: Placeholders: three empty strings follow CollUtil.h's strings in .rodata (as in GimmickWindowLid/Bell); which
- * headers they come from is not known. */
-inline void _emptyStringPlaceholder0() {
-    TRACE("");
-}
-inline void _emptyStringPlaceholder1() { /* MATCH: placeholder: an inline function's strings, in the original .rodata order */
-    TRACE("");
-}
-inline void _emptyStringPlaceholder2() { /* MATCH: placeholder: an inline function's strings, in the original .rodata order */
-    TRACE("");
-}
-
 #include "System/Graphic/modeldata.h"
 #include "System/Graphic/Effect/effect.h"
 #include "Game/Movement.h"
