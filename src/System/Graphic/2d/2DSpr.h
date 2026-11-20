@@ -14,30 +14,8 @@ class C2DO;
 class C2DSeqObj;
 struct SPR_PARTS;
 
-struct SPR_HEADER {
-    unsigned char id[4];
-    USHORT version;
-    unsigned char padding[2];
-    UINT parts_max;   /* 0x08 */
-    UINT parts_ofs;   /* 0x0c */
-    UINT group_max;   /* 0x10 */
-    UINT group_ofs;   /* 0x14 */
-    UINT sprite_max;  /* 0x18 */
-    UINT sprite_ofs;  /* 0x1c */
-};
 
-struct SPR_GROUP {
-    INT x0;
-    INT y0;
-    INT x1;
-    INT y1;
-    UINT parts_id;
-};
 
-struct SPR_SPRITE {
-    USHORT pos;
-    USHORT max;
-};
 
 typedef CSLCListT<C2DO> C2DOSLCList;
 

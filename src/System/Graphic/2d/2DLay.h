@@ -5,24 +5,8 @@
 
 namespace D2 {
 
-struct LAY_SCREEN {
-    UINT image_unit;
-    UINT sequence_unit;
-    UINT sequence_id;
-    INT time;
-    INT x;
-    INT y;
-};
 
-struct LAY_LAYOUT {
-    USHORT pos;
-    USHORT max;
-    int ex[4];
-};
 
-struct LAY_SEQUENCE_UNIT {
-    UINT ofs;
-};
 
 class C2DLay : public C2DBase {
 private:

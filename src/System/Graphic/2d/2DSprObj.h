@@ -5,6 +5,7 @@
 #include "System/Vector.h"
 #include "System/Graphic/Gprim.h"
 #include "System/Graphic/2d/2DSeqObj.h"
+#include "System/Graphic/2d/2DDef.h"
 
 
 
@@ -29,11 +30,6 @@ struct SEQ_ANIMATION;
 struct LAY_SCREEN;
 
 
-struct SprPrim {
-    SPR_GROUP* pSprGroupe;
-    SPR_PARTS* pSprParts;
-    CPolyGT4ST polyGT4;
-};
 
 class C2DSprObj : public C2DObj {
 private:

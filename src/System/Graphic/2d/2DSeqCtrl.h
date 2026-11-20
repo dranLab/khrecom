@@ -4,28 +4,23 @@
 
 #include "khtypes.h"
 #include "System/Vector.h"
+#include "System/Graphic/2d/2DDef.h"
 
 
 struct G_UV;
 
 namespace D2 {
 
-struct SeqControl {
-    FMATRIX matrix;                 /* 0x000 */
-    FMATRIX parentMatrix;           /* 0x040 */
-    FMATRIX controlMatrix;          /* 0x080 */
-    FVECTOR parentColor;            /* 0x0c0 */
-    FVECTOR controlColor;           /* 0x0d0 */
-    FVECTOR vPos;                   /* 0x0e0 */
-    FVECTOR vRot;                   /* 0x0f0 */
-    FVECTOR vScl;                   /* 0x100 */
-    FVECTOR vCol;                   /* 0x110 */
-    SeqControl* pParentSeqControl;  /* 0x120 */
-    CHAR fgColor;                   /* 0x124 */
-    CHAR fgBilinear;                /* 0x125 */
-    CHAR fgFntScale;                /* 0x126 */
-    CHAR fg3D;                      /* 0x127 */
-};
+
+
+
+
+
+
+
+
+
+
 
 class C2DSeqObj;
 class C2DFnt;
@@ -103,6 +98,10 @@ public:
     BOOL isEnd(UINT nIdx);
     void changeTexture(UINT nIdx, INT inSeqIdx, INT inSprIdx, CHAR* pTexName, G_UV* pStart, G_UV* pEnd);
     void changeTexture(UINT nIdx, INT inSprIdx, CHAR* pTexName, G_UV* pStart, G_UV* pEnd);
+
+
+
+
     UINT getNumSeq() { return m_nSeq; }
     HANDLE* getHandle() { return m_hSeqHandle; }
     void setParent(C2DSeqCtrl* p2DSeqCtrl);

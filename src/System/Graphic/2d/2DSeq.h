@@ -9,28 +9,6 @@ class C2DSeqObj;
 struct SEQ_ANIMATION;
 struct LAY_SCREEN;
 
-struct SEQ_SEQUENCE {
-    USHORT pos;
-    USHORT max;
-    USHORT loop;
-    USHORT bilinear_disable : 1;
-    USHORT ablend_disable : 1;
-    USHORT rotate_disable : 1;
-    USHORT scale_disable : 1;
-    USHORT color_disable : 1;
-    USHORT scroll_disable : 1;
-    USHORT pos_disable : 1;
-    USHORT active_disable : 1;
-    USHORT curve_disable : 1;
-    USHORT sway_disable : 1;
-    UINT frame;
-    UINT end;
-    INT x;
-    INT y;
-    INT size;
-    INT cr;
-    INT ex;
-};
 
 class C2DSeq : public C2DSpr {
 private:
