@@ -175,19 +175,23 @@ One row per merge into main (`partials.py --summary` before and after).
 | 2026-11-20 | cleanup/libppp-pppPart-2: partMng.h included in 45 libppp units (draw md0 x6 + shape, keProg pppKeTh/pppKeHmg, eiProg 36) and pppPart.h's ppvMonochrome/ppvDbgTemp PARTIAL blocks dropped; shape.c's local pppSendTagVif1Packet(sceDmaTag*) declaration gone (parked draft still 4 lines) | 88 | 7 | 0 | 652 (0) | 1114 |
 | 2026-11-20 | cleanup/small-headers-2: effect.h (no invented getCoords/setScale: Crd(0), scale().set), PlayerGauge.h (changeMode on one line in the original's store order; setMode, CPlayer friend and unit gate gone), Map.h (no padding in CMapModel) | 79 | 7 | 0 | 649 (0) | 1111 |
 | 2026-11-20 | cleanup/small-headers-3: Camera.h (ICamera kept there on .mdebug evidence, against the ref's AtelCamera.h, user decision), Game/Debug/DWTPlayer.h at the original's path and lines, MainApp.h stale markers, Model.h (CEntity::getModel(INT) and its gates gone, m_pData as MODELDATA*), Gprim.cpp includes <math.h> | 72 | 7 | 0 | 646 (0) | 1108 |
+| 2026-11-20 | cleanup/pathdata-cpp-markers: 8 stale data-step PARTIALs in DebugPathData.cpp (the .rodata note, six empty .data section switches) and PathData.cpp (RsrcDB.h note), lines blanked | 64 | 7 | 0 | 646 (0) | 1108 |
+| 2026-11-20 | cleanup/small-headers-4: eObjBit next to eObjType in ObjType.h (adjacent in 186 objects; user decision), PRIZE_PARAM to its ref owner Prize.h, OsdDef.h with the original's type set, CPoolList with types.h's methods on the original's lines (erase) | 59 | 7 | 0 | 646 (0) | 1108 |
+| 2026-11-20 | cleanup/map-structure: CSky and FOGDATA after CMap in Map.h (the original's 9-unit type set), Map.h inlines on the original's lines 28-80, ISVECTOR to Coord.h (its 274-unit set) | 59 | 7 | 0 | 646 (0) | 1108 |
+| 2026-11-20 | cleanup/light-structs-header: POINTLIGHT_OLD..LIGHTDATA in System/Graphic/LightData.h (a header of their own in the original's .mdebug, 73 units; the name is ours, user decision), included by LightUnit.h, Map.h, Gprim.cpp; RsrcData.cpp's local copies on the ref's types | 58 | 7 | 0 | 646 (0) | 1108 |
 
 <!-- partials:start -->
 ## Summary
 
 ```
-PARTIAL: 72 (46 in 34 headers, 26 in 14 .cpp); MATCH: 1108
-  by category: method 3, data member 2, type 3, fwd decl 2, #include 8, changed in place 21, padding 1, gate 3, guessed 3, header-level 14, stand-in 10, other 2
-stand-ins: 7 foreign in 5 files (6 names), 164 unattributed, 175 own
+PARTIAL: 58 (40 in 28 headers, 18 in 12 .cpp); MATCH: 1108
+  by category: method 3, data member 2, type 2, #include 7, changed in place 14, padding 1, gate 3, guessed 3, header-level 12, stand-in 10, other 1
+stand-ins: 7 foreign in 5 files (6 names), 162 unattributed, 174 own
 duplicate class names across headers: 0
 padding: 0 arrays, 0 accessors
-mechanisms: 646 sites (0 untagged); #line: 1429
+mechanisms: 646 sites (0 untagged); #line: 1440
 opt-out defines in .cpp: MAPENEMY_H_NO_COLL_ANIM 2
-classes: complete 1157, superset 14, partial 23, gated 5, missing 6, unattributed 5
+classes: complete 1160, superset 14, partial 23, gated 5, missing 6, unattributed 4
 ```
 
 ## Queue (top 20)
@@ -242,24 +246,20 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 | `Game/Debug/DebugPathData.h` | 0 | 0/0/0/2 | 4 |
 | `Game/Enemy/BattleEnemy.h` | 2 | 2/0/1/0 | 58 |
 | `Game/Entity.h` | 2 | 1/0/1/0 | 150 |
-| `Game/EntityFactory.h` | 1 | 2/0/0/0 | 49 |
 | `Game/Gimmick/GimmickManager.h` | 0 | 6/0/1/0 | 42 |
-| `Game/Map.h` | 1 | 11/0/1/0 | 9 |
-| `Game/OsdDef.h` | 1 | 5/1/0/0 | 7 |
+| `Game/Map.h` | 0 | 6/0/1/0 | 9 |
+| `Game/OsdDef.h` | 0 | 6/1/0/0 | 7 |
 | `Game/Player/PlayerAnim.h` | 1 | 1/0/0/0 | 1 |
 | `Game/Player/PlayerAttack.h` | 1 | 1/0/0/0 | 26 |
 | `Game/Player/PlayerCamera.h` | 0 | 3/0/1/0 | 25 |
 | `Game/Player/PlayerManager.h` | 0 | 1/0/1/0 | 22 |
-| `Game/PoolList.h` | 1 | 0/0/0/0 | 53 |
-| `Game/SceneEnv.h` | 1 | 1/0/0/0 | 38 |
 | `Game/SceneInfo.h` | 1 | 30/0/0/0 | 86 |
 | `System/Com.h` | 1 | 0/0/0/0 | 9 |
 | `System/Component.h` | 0 | 1/0/1/0 | 6 |
-| `System/Coord.h` | 2 | 8/4/0/0 | 266 |
+| `System/Coord.h` | 2 | 9/4/0/0 | 266 |
 | `System/Graphic/DeFocus.h` | 0 | 3/0/1/0 | 6 |
 | `System/Graphic/DispList.h` | 0 | 9/0/1/0 | 2 |
-| `System/Graphic/Effect/EffectMan.h` | 1 | 2/0/0/0 | 173 |
-| `System/Graphic/Effect/ObjType.h` | 1 | 1/0/0/0 | 177 |
+| `System/Graphic/Effect/ObjType.h` | 1 | 2/0/0/0 | 177 |
 | `System/Graphic/Effect/libppp/draw/draw_w.h` | 2 | 3/0/0/0 | 25 |
 | `System/Graphic/Effect/libppp/draw/global_w.h` | 1 | 0/0/0/0 | 10 |
 | `System/Graphic/Effect/libppp/draw/md.h` | 2 | 0/0/0/0 | 99 |
