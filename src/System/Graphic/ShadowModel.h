@@ -3,6 +3,7 @@
 
 #include "khtypes.h"
 #include "System/Vector.h"
+#include "System/Graphic/Model.h"
 
 template <class T>
 struct RECT_T {
@@ -61,6 +62,30 @@ public:
     static void updateShadowMatrix(const FVECTOR& vMax, const FVECTOR& vMin, INT nSize);
     static void drawBefore();
     static void drawAfter();
+};
+
+/* CShadowMapModel: right after CShadowModel/CShadowModelMan in the original's .mdebug of all 10 includers (the ref puts
+   it in lost+found); its inlines' line markers: ctor 248-265, calcZ 274, setHandle/getHandle 276/277 */
+class CShadowMapModel : public CFadeModel {
+private:
+    HANDLE m_hHnd; /* 0x28 */
+
+public:
+#line 248
+    CShadowMapModel()
+    {
+        CDrawable::setSemiTrans(ALPHA_BLEND);
+        setTestFlag(0x5000D);
+        setLayer(0x18, 0);
+        m_SemiDraw = FALSE;
+        m_hHnd = 0;
+    }
+    virtual void changeLayerExt(BOOL bOn, INT nDepth) { setLayer(0x18, 0); }
+#line 274
+    virtual FIX4 calcZ() { return 0; }
+#line 276
+    void setHandle(HANDLE hHnd) { m_hHnd = hHnd; }
+    HANDLE getHandle() { return m_hHnd; }
 };
 
 void getScreenAreaClipToWorldPos(FVECTOR& sv, FVECTOR& ev, FVECTOR* av, const FMATRIX& wvm, const FMATRIX& wsm,

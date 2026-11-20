@@ -723,7 +723,7 @@ static BOOL chackBBOX(const FVECTOR& vMax, const FVECTOR& vMin, const FVECTOR& v
  * local reproduces it), CDrawable::getNextDrawable is an inline at Drawable.h:398, CShadowMapModel's setHandle/getHandle
  * are ShadowModel.h:276/277, HeapMan's delete[] has one more block level. Tried: while/goto/two j++ (layout changes),
  * inline index helper, pointer local, j = 0 / nDispNum = 0 placement, earlier hHnd placement, pSdwBuf[i++]; the draft
- * declares CShadowMapModel itself.
+ * used its own CShadowMapModel (now in ShadowModel.h).
  * 2026-11-13: retail's original has the same two differences (draw loop keeps li 12 + mult with _draw inlined, i in a
  * register): the cause is in the source, not in debug code. Experiment (not source): a jump into the draw loop from
  * outside makes loop.c skip it (loop_invalid) and reproduces its code exactly (li 12 + mult each iteration, layout),
@@ -744,14 +744,14 @@ static BOOL chackBBOX(const FVECTOR& vMax, const FVECTOR& vMin, const FVECTOR& v
  * biv) keeps the mult but puts the 12 in s3. No change from: for/while forms of both loops, pPrim as the draw
  * loop's model, `pPrim = _draw(rSdw)`, `for (i = 0; pPrim; i++)`, `pSdwBuf[i++]`. */
 #if 0
-class CShadowMapModel : public CFadeModel {
-    HANDLE m_hHnd;
-public:
-    virtual void changeLayerExt(BOOL bOn, INT nDepth);
-    virtual FIX4 calcZ();
-    void setHandle(HANDLE hHnd) { m_hHnd = hHnd; }
-    HANDLE getHandle() { return m_hHnd; }
-};
+
+
+
+
+
+
+
+
 
 void CDispListShadowDraw::_drawOT(OTtag& inOT) {
     CDispListBase* pListSmp;
