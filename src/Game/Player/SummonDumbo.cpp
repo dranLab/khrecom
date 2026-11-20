@@ -19,6 +19,7 @@ inline void _emptyStringPlaceholder2() { /* MATCH: placeholder: an inline functi
 }
 
 #include "Game/BodyCollision.h"
+#include "Game/AttackMotion.h"
 #include "Game/Player/Player.h"
 #include "Game/Player/PlayerCamera.h"
 #include "Game/Player/PlayerAttack.h"

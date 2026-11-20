@@ -4,8 +4,7 @@
 #include "khtypes.h"
 #include "System/Vector.h"
 #include "Game/Collision/CollObj.h"
-#include "Game/CollParam.h"
-#include "Game/AttackMotion.h"
+#include "Game/AttackKind.h"
 #include "System/Graphic/Effect/EffectMan.h"
 
 /* stores the VU0's vf0 (0, 0, 0, 1) (original name unknown) */

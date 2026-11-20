@@ -23,8 +23,7 @@ class CPlayerWeapon;
 
 // CPlayer's bases and member types (CPlayerPad, ATK_KIND, ATK_ATTR, CCollBody, MES_CARD_INFO)
 #include "Game/Player/PlayerControl.h"
-#include "Game/CollParam.h"
-#include "Game/AttackMotion.h"
+#include "Game/AttackKind.h"
 #include "Game/Collision/CollBody.h"
 #include "Game/CardBattle.h"
 namespace PLM {

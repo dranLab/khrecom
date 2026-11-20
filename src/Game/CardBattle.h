@@ -4,8 +4,8 @@
 
 #include "khtypes.h"
 #include "System/MainApp.h"
-#include "Game/CollParam.h"
-#include "Game/AttackMotion.h"
+#include "Game/AttackKind.h"
+
 #include "System/Vector.h"
 #include "Game/CardKind.h"
 #include "System/Task.h"

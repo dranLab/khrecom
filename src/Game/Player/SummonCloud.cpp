@@ -23,8 +23,8 @@ inline void _emptyStringPlaceholder2() { /* MATCH: placeholder: an inline functi
 #include "System/TaskMan.h"
 
 
-
 #include "Game/BodyCollision.h"
+#include "Game/AttackMotion.h"
 #include "Game/Enemy/BattleEnemy.h"
 #include "System/Graphic/Effect/effect.h"
 #include "System/Graphic/Effect/EffectMan.h"
