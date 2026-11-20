@@ -506,4 +506,13 @@ private:
     BOOL canBlackroomCard_();
 };
 
+struct ENEMY_ACT {
+    int iCard[3];     /* 0x00 */
+    INT iAttribute;   /* 0x0c */
+    FLOAT fPower;     /* 0x10 */
+    FLOAT fViewAngle; /* 0x14 */
+    INT iActNo;       /* 0x18 */
+    FLOAT fDistance;  /* 0x1c */
+};
+
 #endif /* GAME_ENEMY_BATTLEENEMY_H */

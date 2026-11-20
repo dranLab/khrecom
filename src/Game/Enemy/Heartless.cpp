@@ -524,7 +524,7 @@ INT CHeartless::getCardNumber_(INT inState) const {
     ENEMY_ACT* act = _findAct(PARAM, inState - 2);
 #line 826
     ASSERT(act);
-    ENEMY_CARD* card = NULL;
+    ENEMY_HAVE_CARD* card = NULL;
     INT num = 0;
     if (act->iCard[0] < 0) {
 #line 834
@@ -545,7 +545,7 @@ INT CHeartless::getCardNumber_(INT inState) const {
     }
     INT tbl[10];
     for (INT i = 0; i < 10; i++) {
-        if (card->bNumber[i]) tbl[num++] = i;
+        if (card->byCards[i]) tbl[num++] = i;
     }
 #line 863
     ASSERT(num > 0);

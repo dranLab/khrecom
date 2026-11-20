@@ -483,7 +483,7 @@ static void _delGroup(CRsrcList& inList, INT nGrpID, BOOL bForce) {
                 if (0) TRACE("try Delete Rsrc [%s] ... but child survived...\n", pRsrc->getName());
             } else {
                 if (0) TRACE("--- Delete Rsrc [%s] ---\n", pRsrc->getName());
-                pContainer->setValue(NULL);
+                pContainer->_pValue = NULL;
                 if (pRsrc->getRsrcType() & 0x2000) DelayedDelete(pRsrc, FALSE);
                 else delete pRsrc;
             }
@@ -499,7 +499,7 @@ static void _delGroupOpt(CRsrcList& inList, INT nFlag) {
         if (pRsrc->delGroupTagOpt(nFlag)) bDel = pRsrc->isGroupTagEmpty();
         if (bDel || (pRsrc->getRsrcGroupID() & 0xf0000000) == nFlag) {
             if (!pRsrc->hasChild()) {
-                pContainer->setValue(NULL);
+                pContainer->_pValue = NULL;
                 if (pRsrc->getRsrcType() & 0x2000) DelayedDelete(pRsrc, FALSE);
                 else delete pRsrc;
             }
@@ -550,7 +550,7 @@ void CRsrcDB::removeRsrc(CRsrcData& rsrc) {
     CRsrcList& lst = *s_pRsrcListTbl[nRsrcType];
     for (SLContainerT<CRsrcData>* pContainer = lst.getHead(); pContainer; pContainer = pContainer->getNext()) {
         if (pContainer->getValue() && pContainer->getValue()->getHandle() == hHandle) {
-            pContainer->setValue(NULL);
+            pContainer->_pValue = NULL;
             if (rsrc.getRsrcType() & 0x2000) DelayedDelete(&rsrc, FALSE);
             else delete &rsrc;
         }
