@@ -1,4 +1,5 @@
 #include "pppRandUpFloat.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 
 void pppRandUpFloat(pppPObject *pobj, PRandUpFloat *p, pppCtrlTable *ctbl) {
     VRandUpFloat *v;
