@@ -7,8 +7,8 @@
 #include "System/Graphic/Camera.h"
 #include "System/Graphic/WorldEnv.h"
 #include "Game/Map.h"
+#include "System/Graphic/StrPrim.h"
 #include "System/Graphic/LightUnit.h"
-
 #define ASSERT(e) KH_DEBUG(if (!(e)) AssertApp(__FILE__, __LINE__, #e, 0))
 #define POINT_LIGHT_MAX 4
 

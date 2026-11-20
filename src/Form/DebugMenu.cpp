@@ -4,7 +4,7 @@
 #include "System/TaskMan.h"
 #include "Form/DebugMenu.h"
 #include "System/Graphic/Gprim.h"
-#include "System/DebugProcInfo.h"
+#include "System/Graphic/StrPrim.h"
 #include "System/HeapMan.h"
 #include "System/MainApp.h"
 #include "System/SJoint.h"

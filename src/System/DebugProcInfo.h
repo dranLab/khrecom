@@ -2,7 +2,6 @@
 #define SYSTEM_DEBUGPROCINFO_H
 
 #include "khtypes.h"
-#include "System/Graphic/StrPrim.h" /* CFnt, for the includers that still reach it through this header */
 
 class CDebugProcInfo {
 public:

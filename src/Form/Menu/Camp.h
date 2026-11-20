@@ -2,11 +2,11 @@
 #define FORM_MENU_CAMP_H
 
 #include "khtypes.h"
+#include "System/Graphic/StrPrim.h"
 #include "Form/Menu/Menu.h"
 #include "System/Vector.h"
 #include "System/Graphic/2d/2DSeqCtrl.h"
 #include "Game/CardKind.h"
-
 namespace D2 {
 class C2DFnt;
 }

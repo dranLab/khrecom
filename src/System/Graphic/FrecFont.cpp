@@ -4,7 +4,7 @@
 #include "System/Graphic/Model.h"
 #include "System/RsrcData.h"
 #include "System/Graphic/FrecFont.h"
-#include "System/Graphic/Fnt.h"
+#include "System/Graphic/StrPrim.h"
 #include "System/Graphic/TexUtil.h"
 #include "System/Buf.h"
 #include "System/VramMan.h"

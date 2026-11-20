@@ -2,13 +2,13 @@
 #define D2MAN_H_PATH "c:/KHCOM/MainApp/System/Graphic/2d/2DMan.h" /* MATCH: this unit names 2DMan.h so (header default "System/Graphic/2D/2DMan.h") */
 #include "System/Graphic/Gprim.h"
 #include "System/Graphic/2d/2DMan.h"
+#include "System/Graphic/2d/2DFnt.h"
 #include "System/Graphic/2d/2DSeqCtrl.h"
 #include "System/Graphic/2d/2DSeqObj.h"
 #include "System/Graphic/2d/2DSeq.h"
 #include "System/Math3D.h"
 #include <string.h>
 extern "C" int sprintf(char* s, const char* fmt, ...);
-
 extern INT SCREEN_HEIGHT;
 
 namespace D2 {

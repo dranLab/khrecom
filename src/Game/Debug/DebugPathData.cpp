@@ -5,7 +5,7 @@
 #include "System/Graphic/PathData.h"
 #include "System/Graphic/HermitePath.h"
 #include "System/Graphic/Str.h"
-#include "System/DebugProcInfo.h"
+
 #include "Game/Debug/DebugPathData.h"
 
 #include "System/TaskMan.h"

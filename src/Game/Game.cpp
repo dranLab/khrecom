@@ -33,7 +33,7 @@ KH_DEBUG(__asm__(".rdata\n.align 3\n.word 0\n.word 0\n");) /* stays in .rdata: g
 #include "Game/Player/PlayerManager.h"
 #include "System/Graphic/ScreenMask.h"
 #include "System/PadHandler.h"
-#include "System/DebugProcInfo.h"
+
 #include "System/TaskMan.h"
 #include "Game/GameWork.h"
 #include "Game/StorageWork.h"

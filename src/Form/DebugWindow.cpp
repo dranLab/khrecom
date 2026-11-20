@@ -4,7 +4,7 @@
 #include "System/Task.h"
 #include "System/TaskMan.h"
 #include "System/Debug.h"
-#include "System/DebugProcInfo.h"
+
 #include "System/Graphic/Camera.h"
 #include "System/Graphic/DeFocus.h"
 #include "System/Graphic/WorldEnv.h"

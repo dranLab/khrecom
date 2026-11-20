@@ -4,7 +4,7 @@
 #include "khtypes.h"
 #include "System/Task.h"
 #include "System/Graphic/Gprim.h"
-#include "System/DebugProcInfo.h"
+#include "System/Graphic/StrPrim.h"
 #include "System/Graphic/Camera.h"
 
 class CDebugWindow;

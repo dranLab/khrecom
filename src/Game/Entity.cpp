@@ -41,7 +41,7 @@ inline void _entityEmptyStringPlaceholder() { TRACE(""); } /* MATCH: placeholder
 #include "Game/AttackMotion.h"
 #include "Game/SceneEnv.h"
 #include "System/Graphic/Fnt.h"
-#include "System/DebugProcInfo.h"
+
 #include "System/Graphic/WorldEnv.h"
 
 extern "C" unsigned int strlen(const char*);
@@ -170,7 +170,7 @@ BOOL CEntity::initalize(INT inGroupID, INT inRsrcID, UINT iFlag) {
     KH_DEBUG(if (DebugWork::g_dw.sys.m_iDagameNumber) {)
         KH_DEBUG(m_pDamageString = new KH_AT("(181)") CFnt;)
         KH_DEBUG(if (m_pDamageString) {)
-            KH_DEBUG(m_pDamageString->CFntM2::setStyle(0x8002);)
+            KH_DEBUG(m_pDamageString->setStyle(2);)
             KH_DEBUG(m_pDamageString->setSize(24);)
             KH_DEBUG(m_pDamageString->setLayerFG(1);)
             KH_DEBUG(m_pDamageString->setColor(255, 255, 255);)
