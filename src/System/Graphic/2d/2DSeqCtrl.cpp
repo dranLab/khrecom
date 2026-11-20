@@ -60,26 +60,26 @@ template <class T> static inline T& _ref(T& v) { return v; }
 
 
 
-/* SeqControl's inline constructor (original name unknown) */
-static inline void _initSeqControl(SeqControl& sc) {
-    vu0UnitMatrix(sc.matrix);
-    sc.parentMatrix.m[3][3] = 0.0f;
-    sc.controlMatrix.m[3][3] = 0.0f;
-    sc.pParentSeqControl = NULL;
-    sc.fg3D = 0;
-    sc.fgFntScale = 0;
-    sc.fgBilinear = 0;
-    sc.fgColor = 0;
-    sc.parentColor.setAll(1.0f);
-    sc.controlColor.setAll(1.0f);
-    sc.vPos.init0();
-    sc.vScl.set(1.0f, 1.0f, 1.0f, 0.0f);
-    sc.vRot.zero();
-    sc.vCol.setAll(1.0f);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 C2DSeqCtrl::C2DSeqCtrl() {
-    _initSeqControl(m_seqControl);
+
     for (INT i = 7; i >= 0; i--) {
         m_hSeqHandle[i] = 0;
     }
@@ -91,7 +91,7 @@ C2DSeqCtrl::C2DSeqCtrl() {
 }
 
 C2DSeqCtrl::C2DSeqCtrl(INT nType) {
-    _initSeqControl(m_seqControl);
+
     for (INT i = 7; i >= 0; i--) {
         m_hSeqHandle[i] = 0;
     }

@@ -3,18 +3,13 @@
 
 #include "khtypes.h"
 #include "System/SJoint.h"
+#include "System/Graphic/2d/2DDef.h"
 
 namespace D2 {
 
 class C2DFnt;
 struct SeqControl;
 
-enum D2BASE_TYPE {
-    D2BASE_TYPE_SPR = 0,
-    D2BASE_TYPE_SEQ = 0,
-    D2BASE_TYPE_LAY = 0x40000000,
-    D2BASE_TYPE_CHK = -0x40000000
-};
 
 class C2DBase : public CSJointT<C2DBase> {
 private:
