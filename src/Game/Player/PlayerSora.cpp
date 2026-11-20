@@ -209,7 +209,7 @@ void CPlayerSora::initStockSkill(INT inNo) {
     clearSpeed();
     _ref(m_uiAttackKind) = 8;
     m_fJumpGravity = g_fGravity;
-    m_JumpState = 3;
+    m_JumpState = JUMP_STATE_FALL;
     m_fMoveSpdXZ = 0.0f;
     m_fWalkSpeed = 0.0f;
     m_iAerialAnimShift = 0;
@@ -2990,7 +2990,7 @@ void CPlayerSora::initMagic(INT inNo) {
     clearSpeed();
     _ref(m_uiAttackKind) = 0;
     m_fJumpGravity = g_fGravity;
-    m_JumpState = 3;
+    m_JumpState = JUMP_STATE_FALL;
     m_fMoveSpdXZ = 0.0f;
     m_fJumpSpdY = 0.0f;
     m_fWalkSpeed = 0.0f;
@@ -3945,7 +3945,7 @@ void CPlayerSora::initFriend(INT inNo) {
     _ref(m_bDmgMuteki) = FALSE;
     _ref(m_bIsCanCombo) = FALSE;
     _ref(m_fJumpGravity) = g_fGravity;
-    _ref(m_JumpState) = 3;
+    _ref(m_JumpState) = JUMP_STATE_FALL;
     _ref(m_fMoveSpdXZ) = 0.0f;
     m_tqCardBreakTime = g_CardBreakTime[CardBattle::g_pBattleCardList[m_uiCardID].BREAK];
     m_fWalkSpeed = 0.0f;
@@ -4187,7 +4187,7 @@ void CPlayerSora::setAttack_inFriend(INT inID, INT inStock, HANDLE inTarget) {
     setPlayerFlag(0x20000, 0);
     _ref(m_bIsAttackHit) = FALSE;
     m_fJumpGravity = g_fGravity * 0.16f;
-    m_JumpState = 3;
+    m_JumpState = JUMP_STATE_FALL;
     m_fJumpSpdY = 0.0f;
     if (inTarget > 0) {
         m_hTarget = inTarget;
@@ -4330,7 +4330,7 @@ void CPlayerSora::initSummon(INT inNo) {
     _ref(m_bDmgMuteki) = FALSE;
     _ref(m_bIsCanCombo) = FALSE;
     _ref(m_fJumpGravity) = g_fGravity;
-    _ref(m_JumpState) = 3;
+    _ref(m_JumpState) = JUMP_STATE_FALL;
     _ref(m_fMoveSpdXZ) = 0.0f;
     m_tqCardBreakTime = g_CardBreakTime[CardBattle::g_pBattleCardList[m_uiCardID].BREAK];
     m_fWalkSpeed = 0.0f;
@@ -4650,7 +4650,7 @@ void CPlayerSora::initGlide(INT inFlag) {
     } else {
         setAnimForce(0x1B, -1, 0, 0, 0, 0);
     }
-    m_JumpState = 4;
+    m_JumpState = JUMP_STATE_GLIDE;
     m_fJumpSpdY = 0.0f;
     m_fJumpGravity = _ref(g_fGlideWeight) * -0.008166667f;
     m_fJumpSpdXZ = m_fWalkSpeed;
@@ -4669,7 +4669,7 @@ void CPlayerSora::initGlide(INT inFlag) {
 void CPlayerSora::exeGlide() {
     FLOAT speed;
     setBattleFlag(0, 8);
-    if (m_JumpState == 6) {
+    if (m_JumpState == JUMP_STATE_LAND) {
         setGroundIK(1);
         exeJumpLand();
         return;
@@ -4726,7 +4726,7 @@ void CPlayerSora::exeGlide() {
     m_fWalkSpeed = m_fJumpSpdXZ;
     m_pMove->calcVelocityXZ(m_fWalkSpeed);
     if (!isAir()) {
-        m_JumpState = 6;
+        m_JumpState = JUMP_STATE_LAND;
         setAnimForce(7, -1, 0, 0, 0, 0);
         m_fJumpSpdXZ = 0.0f;
         clearSpeed();
@@ -4781,7 +4781,7 @@ void CPlayerSora::exeDogeRoll() {
         setConditionFlag(0, 0x08810023);
         setBattleFlag(0, 0x4060);
         setBattleFlag(0, 0x3000000);
-        m_JumpState = 0;
+        m_JumpState = JUMP_STATE_NONE;
         m_fJumpSpdY = 0.0f;
         setFaceAnim(0, 0);
         return;
@@ -4790,12 +4790,12 @@ void CPlayerSora::exeDogeRoll() {
         initIdle(-1, 1);
     }
 }
-/* Game/Collision/CollBody.h (not decompiled yet): CPlayer's m_collBody */
-struct _CollBodyView {
-    UBYTE _m_0x00[0x8];
-    INT m_Enable; /* 0x08 */
-    void off() { m_Enable = 0; }
-};
+
+
+
+
+
+
 
 void CPlayerSora::initPronounce(INT inFlag) {
     TRACE("CPlayerSora:: initPronounce(%d)\n", inFlag);
@@ -4810,7 +4810,7 @@ void CPlayerSora::initPronounce(INT inFlag) {
     m_iSubState = 1; // setSubState(1): defined in Player.cpp only
     fadeEffect(m_hEffBad, 1);
     setAnimRsrcEx(0xFFA, 0, 0, 1, 0, 0, 1);
-    m_JumpState = 3;
+    m_JumpState = JUMP_STATE_FALL;
     m_fJumpGravity = 0.0f;
     m_fJumpSpdY = 0.0f;
     setOldPos(m_vCenterPos);
@@ -4824,7 +4824,7 @@ void CPlayerSora::initPronounce(INT inFlag) {
     setPlayerFlag(1, 0);
     setBattleFlag(0, 0x4060);
     setBattleFlag(0, 0x3000000);
-    ((_CollBodyView*)m_collBody)->off();
+    m_collBody.off();
     m_hMark = m_hTarget = m_pCB->getDuelEnemy();
     PlayerCamera::CPlayerCamera::setBattleCamData(getHandle(), &g_PronounceCamParam);
     m_pCam->changeNowPlayer(getHandle(), m_hMark);

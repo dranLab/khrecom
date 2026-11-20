@@ -222,7 +222,7 @@ void CMonstroEventBattle::main() {
         }
         break;
     case 8:
-        if (g_pPlayer && !g_pPlayer->m_bIsDead) {
+        if (g_pPlayer && !g_pPlayer->isDead()) {
             m_bReraise = FALSE;
             m_iStep = 4;
         }
@@ -240,7 +240,7 @@ void CMonstroEventBattle::main() {
 #line 254
     ASSERT(cb);
     if (cb->getEnchantKind() == 0x2E) m_bReraise = TRUE;
-    if (g_pPlayer && g_pPlayer->m_bIsDead) {
+    if (g_pPlayer && g_pPlayer->isDead()) {
         if (!m_bReraise) {
             CMostroGauge* gauge = (CMostroGauge*)CTaskMan::getTask(m_hGauge);
             if (gauge) {

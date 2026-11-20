@@ -1,4 +1,4 @@
-#define GAME_PLAYER_PLAYER_CPP /* MATCH: unit gate (its header gives this unit its own parts); without it the unit compiles only against its full header (tested 2026-11-02) */
+
 
 #include "khtypes.h"
 #include "Game/Collision/CollInfo.h"
@@ -84,7 +84,7 @@ void SubVectorXYZ(FVECTOR& v0, const FVECTOR& v1, const FVECTOR& v2);
 void Normalize(FVECTOR& outV, const FVECTOR& inV);
 FLOAT InnerProduct(const FVECTOR& inV0, const FVECTOR& inV1);
 template <class T> static inline T& _ref(T& v) { return v; } static inline UINT _upKind(INT inType0, INT inType1) { UINT up = inType0 > 0 ? 1 << (inType0 - 1) : 0; if (inType1 > 0) up |= 1 << (inType1 - 1); return up; }
-
+inline CPlayer*& _instance() { return CPlayer::m_pInstance; } /* MATCH: reference accessor (as CStatus::_info): the original reloads m_pInstance after every store; plain m_pInstance changes importStatus, exportStatus, addEXP, addHP, addMP, notifyGimmickJump (tested 2026-11-20) */
 
 
 
@@ -1682,7 +1682,7 @@ void CPlayer::initStandUp(INT inFlag) {
     }
     offAttack();
     setPlayerFlag(0, 0x024C2000);
-    m_JumpState = 0;
+    m_JumpState = JUMP_STATE_NONE;
     m_fJumpSpdY = 0.0f;
     setConditionFlag(0, 0x08810023);
     setBattleFlag(0, 0x00443F90);
@@ -2092,7 +2092,7 @@ void CPlayer::initWall() {
     if (CGame::isSoraGame()) setAnimRsrcEx(0xFD2, 0, -1, 0, 0, 0, 1);
     else setAnimRsrcEx(0xFD4, 0, -1, 0, 0, 0, 1);
     setPos(m_vWallPos);
-    m_JumpState = 6;
+    m_JumpState = JUMP_STATE_LAND;
     m_pMove->setFlag(0, 0x40); // partial CMovement: (flag, on)
     m_fFootRadius = 0.5f;
 }
@@ -2304,7 +2304,7 @@ void CPlayer::initLadder(INT inStep) {
     setPos(pos);
     setOldPos(pos);
     m_iLadderStepMax = getLadderStepNow(m_vLadderPos.y + m_pMove->getLadderHeight()) - 4;
-    m_JumpState = 6;
+    m_JumpState = JUMP_STATE_LAND;
     m_pMove->setFlag(0, 0x40);
     m_pCam->setFlag(8, 0);
 }
@@ -2533,14 +2533,14 @@ void CPlayer::initJump(INT inFlag) {
         m_fJumpSpdXZ = m_fWalkSpeed;
     }
     m_fJumpDir = m_fDir;
-    m_JumpState = 1;
+    m_JumpState = JUMP_STATE_START;
     m_fJumpGravity = 0.0f;
     m_tqJumpTimer = 0;
     m_fJumpHeight = 0.0f;
 }
 void CPlayer::initFall() {
     initJump(1);
-    *(INT*)&m_JumpState = 3;
+    *(INT*)&m_JumpState = JUMP_STATE_FALL;
     m_fJumpGravity = PL::g_fGravity;
     setAnimForce(6, 800, 0, 0, 0, 0);
     offAttack();
@@ -2566,7 +2566,7 @@ void CPlayer::exeJump() {
     case 1:
         clearSpeed();
         if (m_tqJumpTimer < m_pParam->JUMP_TQ_START) goto timer_end;
-        m_JumpState = 2;
+        m_JumpState = JUMP_STATE_RISE;
         m_fJumpGravity = *(FLOAT*)&PL::g_fGravity;
         vel.y = *(FLOAT*)&PL::g_fAntiGravity * m_fJumpPow;
         m_fJumpSpdY = vel.y;
@@ -2577,7 +2577,7 @@ void CPlayer::exeJump() {
         switch (m_iNowAnimID) {
         case 4:
             if (!isDownJump() && m_tqJumpTimer >= m_pParam->JUMP_TQ_START + 600) {
-                m_JumpState = 3;
+                m_JumpState = JUMP_STATE_FALL;
                 m_fJumpSpdY *= *(FLOAT*)&PL::g_fJumpStopRate;
                 setAnim(6, 800, 0);
             } else if (m_fJumpSpdY < 0.0f) {
@@ -2591,15 +2591,15 @@ void CPlayer::exeJump() {
             if (isPlayerFlag(0x1000000)) {
                 if (m_fJumpSpdY < 0.0f) {
                     m_fJumpSpdY = 0.0f;
-                    m_JumpState = 3;
+                    m_JumpState = JUMP_STATE_FALL;
                     setAnim(0x15, -1, 0);
                 }
             } else if (!isDownJump() && m_tqJumpTimer >= m_pParam->JUMP_TQ_START + 600) {
-                m_JumpState = 3;
+                m_JumpState = JUMP_STATE_FALL;
                 m_fJumpSpdY *= *(FLOAT*)&PL::g_fJumpStopRate;
             } else if (m_fJumpSpdY < 0.0f) {
                 m_fJumpSpdY = 0.0f;
-                m_JumpState = 3;
+                m_JumpState = JUMP_STATE_FALL;
                 setAnim(0x15, -1, 0);
             } else if (isMotionEnd()) {
                 setAnim(0x15, -1, 0);
@@ -2608,7 +2608,7 @@ void CPlayer::exeJump() {
         case 5:
         case 0x15:
             if (isMotionEnd()) {
-                m_JumpState = 3;
+                m_JumpState = JUMP_STATE_FALL;
                 setAnim(6, -1, 0);
             }
             setGroundIK(1);
@@ -2640,8 +2640,8 @@ void CPlayer::exeJump() {
         if (!m_bIsBattleScene) initAttackField(0);
         else initAttack(0);
         return;
-    } else if (m_JumpState < 4) {
-        if (m_JumpState >= 2) {
+    } else if (m_JumpState < JUMP_STATE_GLIDE) {
+        if (m_JumpState >= JUMP_STATE_RISE) {
             if (isActionFlag(0x8000000) && isTrgFlag(1)) {
                 initJump2nd();
                 return;
@@ -2682,7 +2682,7 @@ void CPlayer::exeJump() {
         m_pMove->calcVelocityXZ(m_fWalkSpeed);
     }
     if (getJumpState() == 2 && !isAir()) {
-        m_JumpState = 6;
+        m_JumpState = JUMP_STATE_LAND;
         setAnimForce(7, -1, 0, 0, 0, 0);
         m_fJumpSpdXZ = 0.0f;
         clearSpeed();
@@ -2756,7 +2756,7 @@ void CPlayer::exeJumpLand() {
         setConditionFlag(0, 0x08810023);
         setBattleFlag(0, 0x00443F90);
         m_fMovePower = 0.5f;
-        m_JumpState = 0;
+        m_JumpState = JUMP_STATE_NONE;
         m_fWalkSpeed = m_fWalkSpeed / 60.0f * m_fMovePower;
         m_fJumpSpdY = 0.0f;
         return;
@@ -2803,9 +2803,9 @@ BOOL CPlayer::chkHang() {
     if (isPlayerFlag(0x2000)) return FALSE;
     setPlayerFlag(0, 0x8000);
     vel = getVel();
-    if (m_JumpState == 2) {
+    if (m_JumpState == JUMP_STATE_RISE) {
         if (!(vel.y < 0.0f)) return FALSE;
-    } else if (m_JumpState != 3) {
+    } else if (m_JumpState != JUMP_STATE_FALL) {
         return FALSE;
     }
     if (!isAir()) return FALSE;
@@ -2927,7 +2927,7 @@ void CPlayer::initHang() {
     coordFix();
     m_pMove->setFlag(0, 0x40); // partial CMovement: (flag, on)
     m_pCam->setFlag(2, 0);
-    m_JumpState = 6;
+    m_JumpState = JUMP_STATE_LAND;
     clearSpeed();
     m_fJumpSpdY = 0.0f;
     if (m_pMarker) m_pMarker->cancelLockon(m_hLockon, 0);
@@ -3073,7 +3073,7 @@ void CPlayer::initAvoid() {
     updateCoord();
     setAnimForce(0x16, -1, TRUE, 0, 0, 0);
     m_fJumpSpdY = 0.0f;
-    m_JumpState = 3;
+    m_JumpState = JUMP_STATE_FALL;
     m_fJumpGravity = *(FLOAT*)&PL::g_fGravity;
 }
 void CPlayer::exeGimmickRide() {
@@ -3641,7 +3641,7 @@ void CPlayer::initAttackField(INT inNo) {
     FLOAT fScale = 0.16f;
     FLOAT fGravity = PL::g_fGravity;
     __asm__ volatile("");
-    m_JumpState = 3;
+    m_JumpState = JUMP_STATE_FALL;
     __asm__ volatile("");
     register TIMEQ* pBreak asm("$3") = PL::g_CardBreakTime;
     __asm__ volatile("");
@@ -4285,7 +4285,7 @@ void CPlayer::initAttack(INT inNo) {
     /* MATCH: the two stores through _ref() keep the g_pBattleCardList load after them (a plain member store never
        conflicts with a global scalar load); that sched1 order gives the original's v0/v1/a0 allocation. */
     _ref(m_fJumpGravity) = PL::g_fGravity * 0.16f;
-    _ref(m_JumpState) = 3;
+    _ref(m_JumpState) = JUMP_STATE_FALL;
     m_tqCardBreakTime = PL::g_CardBreakTime[CardBattle::g_pBattleCardList[m_uiCardID].BREAK];
     m_iComboBoost = isConditionFlag(0x40000000) ? m_iComboBoost + 20 : 0;
     setAttack();
@@ -5037,7 +5037,7 @@ BOOL CPlayer::chkDamage() {
         m_tqCardBreakTime = PL::g_CardBreakTime[5];
         setAnimForce(0x22, 0, 0, 0, m_bIsDead, 0);
         m_bDmgInAir = TRUE;
-        m_JumpState = 3;
+        m_JumpState = JUMP_STATE_FALL;
         m_fJumpGravity = *(FLOAT*)&PL::g_fGravity;
         m_fJumpSpdY = 0.0f;
         m_fDir = dir0;
@@ -5134,7 +5134,7 @@ BOOL CPlayer::chkDamage() {
         setSubState(4);
         m_tqCardBreakTime = PL::g_CardBreakTime[3];
         anim = 0x21;
-        m_JumpState = 3;
+        m_JumpState = JUMP_STATE_FALL;
         bIsBackHit = FALSE;
     }
     m_fJumpGravity = PL::g_fGravity;
@@ -5210,7 +5210,7 @@ void CPlayer::initFlip(INT inBreak) {
     m_fJumpSpdXZ = speed / 60.0f;
     m_fJumpGravity = *(FLOAT*)&PL::g_fGravity;
     m_pMove->calcVelocityXZ(m_fJumpSpdXZ);
-    m_JumpState = 3;
+    m_JumpState = JUMP_STATE_FALL;
 }
 void CPlayer::setFlipForce(const FVECTOR* inPos) {
     FVECTOR pos;
@@ -5238,7 +5238,7 @@ void CPlayer::exeDamage() {
     }
     m_pMove->calcVelocityXZ(m_fJumpSpdXZ);
     if (isAir()) {
-        m_JumpState = 3;
+        m_JumpState = JUMP_STATE_FALL;
         FVECTOR vel = m_pMove->getVel();
         m_fJumpSpdY += m_fJumpGravity * m_fFrameRate;
         vel.y = m_fJumpSpdY;
@@ -5252,7 +5252,7 @@ void CPlayer::exeDamage() {
         if (!isAir()) {
             if (m_iNowAnimID == 6 || m_iNowAnimID == 0x26) {
                 setAnimForce(7, -1, 0, 0, 0, 0);
-                m_JumpState = 6;
+                m_JumpState = JUMP_STATE_LAND;
                 m_fJumpSpdXZ = 0.0f;
                 m_fJumpSpdY = 0.0f;
                 m_fJumpGravity = 0.0f;
@@ -5273,7 +5273,7 @@ void CPlayer::exeDamage() {
             case 0x26:
                 setAnimForce(0x25, -1, 0, 0, 0, getMotionCurrentTime() + m_tqFrameRate);
                 m_pAnim->setRootMove(1, 1);
-                m_JumpState = 6;
+                m_JumpState = JUMP_STATE_LAND;
                 m_fJumpSpdXZ = 0.0f;
                 m_fJumpSpdY = 0.0f;
                 m_fJumpGravity = 0.0f;
@@ -5281,7 +5281,7 @@ void CPlayer::exeDamage() {
                 break;
             case 6:
                 setAnimForce(7, -1, 0, 0, 0, 0);
-                m_JumpState = 6;
+                m_JumpState = JUMP_STATE_LAND;
                 m_fJumpSpdXZ = 0.0f;
                 m_fJumpSpdY = 0.0f;
                 m_fJumpGravity = 0.0f;
@@ -5615,7 +5615,7 @@ void CPlayer::initBadCondition() {
         m_iSubState = 1;
         setTimer(9000);
         setAnimForce(0x27, -1, 1, 1, 0, 0);
-        m_JumpState = 3;
+        m_JumpState = JUMP_STATE_FALL;
         m_fJumpGravity = *(FLOAT*)&PL::g_fGravity * 5.0f;
         m_fJumpSpdY = 0.0f;
     } else if (isConditionFlag(0x20)) {
@@ -5631,7 +5631,7 @@ void CPlayer::initBadCondition() {
             CEffect* effect = CEffectMan::getEffect(m_hEffBad);
             if (effect) effect->m_iFlag |= 4;
         }
-        m_JumpState = 3;
+        m_JumpState = JUMP_STATE_FALL;
         m_fJumpGravity = *(FLOAT*)&PL::g_fGravity * 5.0f;
         m_fJumpSpdY = 0.0f;
     } else if (isConditionFlag(2)) {
@@ -5644,7 +5644,7 @@ void CPlayer::initBadCondition() {
             CEffect* effect = CEffectMan::getEffect(m_hEffBad);
             if (effect) effect->m_iFlag |= 4;
         }
-        m_JumpState = 3;
+        m_JumpState = JUMP_STATE_FALL;
         m_fJumpGravity = *(FLOAT*)&PL::g_fGravity * 5.0f;
         m_fJumpSpdY = 0.0f;
     } else if (isConditionFlag(0x10000)) {
@@ -5652,7 +5652,7 @@ void CPlayer::initBadCondition() {
         fadeEffect(m_hEffBad, 1);
         setAnimForce(0x20, 0, 1, 0, 0, 0);
         m_fJumpGravity = 0.0f;
-        m_JumpState = 3;
+        m_JumpState = JUMP_STATE_FALL;
         m_fJumpSpdY = 0.0f;
         m_pMove->setFlag(1, 0);
         setOldPos(m_vCenterPos);
@@ -5663,7 +5663,7 @@ void CPlayer::initBadCondition() {
         setFaceAnim(3, 0);
         setAnimForce(0x21, 0, 0, 0, 0, 0);
         m_fJumpGravity = 0.0f;
-        m_JumpState = 3;
+        m_JumpState = JUMP_STATE_FALL;
         m_fJumpSpdY = 0.0f;
         m_pMove->setFlag(1, 0);
         setOldPos(m_vCenterPos);
@@ -5673,7 +5673,7 @@ void CPlayer::initBadCondition() {
         fadeEffect(m_hEffBad, 1);
         setAnimRsrcEx(0xFCB, 0, 0, 1, 0, 0, 0);
         m_fJumpGravity = 0.0f;
-        m_JumpState = 3;
+        m_JumpState = JUMP_STATE_FALL;
         m_fJumpSpdY = 0.0f;
         m_pMove->setFlag(1, 0);
         setOldPos(m_vCenterPos);
@@ -5749,7 +5749,7 @@ void CPlayer::exeBadCondition() {
             setOldPos(m_vCenterPos);
             m_iSubState = 12;
             setAnimForce(0x28, -1, 0, 0, 0, 0);
-            m_JumpState = 3;
+            m_JumpState = JUMP_STATE_FALL;
             m_fJumpGravity = *(FLOAT*)&PL::g_fGravity * 5.0f;
             m_fJumpSpdY = 0.0f;
         } else if (chkTrgAction(0, 0)) {
@@ -5850,7 +5850,7 @@ void CPlayer::initItem(INT inNo) {
     m_bDmgMuteki = FALSE;
     m_bIsCanCombo = FALSE;
     m_fJumpGravity = *(FLOAT*)&PL::g_fGravity;
-    m_JumpState = 3;
+    m_JumpState = JUMP_STATE_FALL;
     m_iSubState = 1;
     m_fMoveSpdXZ = 0.0f;
     m_tqCardBreakTime = PL::g_CardBreakTime[(*(BC_PARAM**)&CardBattle::g_pBattleCardList)[m_uiCardID].BREAK];
@@ -6460,7 +6460,7 @@ void CPlayer::initGimmickCard(INT inNo) {
     m_bDmgMuteki = FALSE;
     m_bIsCanCombo = FALSE;
     m_fJumpGravity = *(FLOAT*)&PL::g_fGravity;
-    m_JumpState = 3;
+    m_JumpState = JUMP_STATE_FALL;
     m_fMoveSpdXZ = 0.0f;
     m_tqCardBreakTime = 0;
     m_fWalkSpeed = 0.0f;
@@ -6860,8 +6860,8 @@ void CPlayer::notifyGetPrize(INT inKind, INT inNumber, INT inState) {
 static inline BOOL _isLevelMax() {
     BOOL ret = FALSE;
     if (_instance()) {
-        if (_instance()->m_iLV >= 99) {
-            _instance()->m_iLV = 99;
+        if (_instance()->getLV() >= 99) {
+            _instance()->setLV(99);
             ret = TRUE;
         }
     } else {
@@ -6870,11 +6870,11 @@ static inline BOOL _isLevelMax() {
     return ret;
 }
 static inline void _addEXP(INT inEXP) {
-    if (_instance()) _instance()->m_iEXP += inEXP;
+    if (_instance()) _instance()->setEXP(_instance()->getEXP() + inEXP);
     else CStatus::getStaus().EXP += inEXP;
 }
 static inline void _addLV(INT inLV) {
-    if (_instance()) _instance()->m_iLV += inLV;
+    if (_instance()) _instance()->setLV(_instance()->getLV() + inLV);
     else CStatus::getStaus().LV += inLV;
 }
 void CPlayer::addEXP(INT inEXP, INT inMode) {
@@ -7034,7 +7034,7 @@ void CPlayer::initEnd() {
     m_bDmgMuteki = TRUE;
     m_fJumpGravity = *(FLOAT*)&PL::g_fGravity;
     m_fMoveSpdXZ = 0.0f;
-    m_JumpState = 3;
+    m_JumpState = JUMP_STATE_FALL;
     if (m_fJumpSpdY > m_fMoveSpdXZ) m_fJumpSpdY = m_fMoveSpdXZ;
     if (isBattleFlag(2)) {
         setBattleFlag(0, 2);
@@ -7157,7 +7157,7 @@ void CPlayer::initFooting(INT inFlag) {
         m_bDmgMuteki = FALSE;
         m_bIsCanCombo = FALSE;
         m_fJumpGravity = *(FLOAT*)&PL::g_fGravity;
-        m_JumpState = 3;
+        m_JumpState = JUMP_STATE_FALL;
         m_fMoveSpdXZ = 0.0f;
     } else if (inFlag == 2) {
         setBattleFlag(0, 8);
@@ -7175,7 +7175,7 @@ void CPlayer::initFooting(INT inFlag) {
         else if (!isConditionFlag(0x400000)) setAnimRsrcEx(0xFAC, 0, -1, 0, 0, 0, 1);
         else setAnimRsrcEx(0xFAD, 0, -1, 0, 0, 0, 1);
         m_fJumpSpdY = 0.0f;
-        m_JumpState = 3;
+        m_JumpState = JUMP_STATE_FALL;
         m_fJumpGravity = *(FLOAT*)&PL::g_fGravity;
     } else {
         m_iSubState = 1;
@@ -7185,7 +7185,7 @@ void CPlayer::initFooting(INT inFlag) {
         m_fWalkSpeed = m_fWalkSpeed / 60.0f * m_fMovePower;
         offAttack();
         setPlayerFlag(0, 0x024C2000);
-        m_JumpState = 0;
+        m_JumpState = JUMP_STATE_NONE;
         m_fJumpSpdY = 0.0f;
         setConditionFlag(0, 0x08810023);
         setBattleFlag(0, 0x00443F90);

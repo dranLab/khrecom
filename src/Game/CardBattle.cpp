@@ -511,7 +511,7 @@ void CCardBattle::exePlaying(INT inUser) {
             }
             if (_PLAYER == 0) {
                 if (!g_pPlayer) break;
-                if (g_pPlayer->m_PlayerState == 0x20) break;
+                if (g_pPlayer->getPlayerState() == 0x20) break;
                 if (m_iStock[_PLAYER] < 4) {
                     for (i = 0; i < iCount; i++) {
                         if ((m_cardData[_PLAYER][i].m_nId >> 28) == 1) decEnchantTime(inUser, 0x24, 0);
@@ -1733,10 +1733,10 @@ void CCardBattle::setPlayerEnchant(INT inKind) {
         g_pPlayer->setDefAttr(PL::g_fDefAttr[9]);
         break;
     case 0x45:
-        g_pPlayer->m_iMaxCombo = 4;
+        g_pPlayer->setMaxCombo(4);
         break;
     case 0x4E:
-        g_pPlayer->m_iMaxCombo = 1;
+        g_pPlayer->setMaxCombo(1);
         break;
     case 0x4F:
         g_pPlayer->setConditionFlag(0x100000, 0);
@@ -1751,7 +1751,7 @@ void CCardBattle::setPlayerEnchant(INT inKind) {
         if (CGame::isSoraGame()) g_pPlayer->getRevolver()->setChargeRate(0x43);
         break;
     case 0x4C:
-        { CPlayer* pPL = g_pPlayer; pPL->m_fPrizeDraw = 30.0f; pPL->m_fCardDraw = 10.0f; }
+        g_pPlayer->setDrawRadius(30.0f, 10.0f);
         break;
     case 0x56:
         g_pPlayer->setBanish(TRUE);
@@ -1792,8 +1792,8 @@ void CCardBattle::setPlayerEnchant(INT inKind) {
 void CCardBattle::resetPlayerEnchant(INT inKind) {
     if (_ref(g_pPlayer)) {
         _ref(g_pPlayer)->setDefAttr(PL::g_fDefAttr[0]);
-        _ref(g_pPlayer)->m_iMaxCombo = 3;
-        { CPlayer* pPL = _ref(g_pPlayer); pPL->m_fPrizeDraw = 5.0f; pPL->m_fCardDraw = 5.0f; }
+        _ref(g_pPlayer)->setMaxCombo(3);
+        _ref(g_pPlayer)->setDrawRadius(5.0f, 5.0f);
         _ref(g_pPlayer)->setBanish(FALSE);
         _ref(g_pPlayer)->setConditionFlag(0, 0x100000);
         _ref(g_pPlayer)->setConditionFlag(0, 0x80);
@@ -1814,9 +1814,9 @@ void CCardBattle::transferPlayerEnchant(CPlayer* inPL) {
     if (inPL && m_cardEnchant[0].m_nKind >= 0x44) {
         setPlayerEnchant(m_cardEnchant[0].m_nKind);
         inPL->setDefAttr(PL::g_fDefAttr[0]);
-        inPL->m_iMaxCombo = 3;
-        inPL->m_fPrizeDraw = 5.0f;
-        inPL->m_fCardDraw = 5.0f;
+        inPL->setMaxCombo(3);
+        inPL->setDrawRadius(5.0f, 5.0f);
+
         inPL->setBanish(FALSE);
         inPL->setConditionFlag(0, 0x100000);
         inPL->setConditionFlag(0, 0x80);
@@ -1991,7 +1991,7 @@ void CCardBattle::exeDuel() {
         }
         break;
     case 2:
-        if (g_pPlayer->m_PlayerState != PL::DUEL) {
+        if (g_pPlayer->getPlayerState() != PL::DUEL) {
             setDuelEntry(0);
             return;
         }
@@ -2006,11 +2006,11 @@ void CCardBattle::exeDuel() {
             m_uiDuelState = 7;
             m_pDuelGauge->setResult(1);
             if (m_pRevolver[0]) m_pRevolver[0]->calcStockSkill();
-            g_pPlayer->m_uiBattleFlag |= 0x8000000;
+            g_pPlayer->setBattleFlag(0x8000000, 0);
         } else if (m_pDuelGauge->getTimer() == 0) {
             m_tqMainTimer = 0;
             m_uiDuelState = 6;
-            _ref(g_pPlayer)->m_uiBattleFlag |= 0x8000000;
+            _ref(g_pPlayer)->setBattleFlag(0x8000000, 0);
         }
         break;
     case 6:
@@ -2018,7 +2018,7 @@ void CCardBattle::exeDuel() {
             m_uiDuelState = 7;
             m_pDuelGauge->setResult(1);
             if (m_pRevolver[0]) m_pRevolver[0]->calcStockSkill();
-            g_pPlayer->m_uiBattleFlag |= 0x8000000;
+            g_pPlayer->setBattleFlag(0x8000000, 0);
         } else if (m_tqMainTimer >= 1000) {
             m_uiDuelState = 7;
             m_pDuelGauge->setResult(0);
@@ -2032,7 +2032,7 @@ void CCardBattle::exeDuel() {
         }
         break;
     case 8:
-        if (g_pPlayer->m_PlayerState != PL::DUEL) {
+        if (g_pPlayer->getPlayerState() != PL::DUEL) {
             m_iDuelSkill = 0;
             m_uiDuelState = 1;
         }
@@ -2098,7 +2098,7 @@ void CCardBattle::setDuelStart(INT inFlag) {
     if (KH_DW(DebugWork::g_dw.player.iDuelTime) > 0) time = KH_DW(DebugWork::g_dw.player.iDuelTime) * 3000;
     m_pDuelGauge->setStart(time, m_nDuelBreakCountMax);
     PLM::CPlayerManager* pPLM = (PLM::CPlayerManager*)CTaskMan::getSysTask(0x1F);
-    INT shiftID = (g_pPlayer->m_uiConditionFlag & 0x400000) ? 3 : 0;
+    INT shiftID = g_pPlayer->isConditionFlag(0x400000) ? 3 : 0;
     m_iDuelSkill = 0;
     switch (m_nDuelBreakCountMax) {
     case 3:

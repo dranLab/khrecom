@@ -244,7 +244,7 @@ BOOL CMapEnemy::initalize(INT inGroupID, INT inRsrcID) {
             break;
         case 0xa6:
             if (g_pPlayer) {
-                PL_PARAM* plParam = g_pPlayer->m_pParam;
+                PL_PARAM* plParam = g_pPlayer->getParam();
 #line 407
                 ASSERT(plParam);
                 FLOAT speed = plParam->MAX_RUN_SPEED / 60.0f * 0.9f;
@@ -1157,7 +1157,7 @@ BOOL CMapEnemy::checkEncont_() {
 }
 
 BOOL CMapEnemy::encount_(UBYTE inAttackType) {
-    if (g_pPlayer->m_bIsDead) return FALSE;
+    if (g_pPlayer->isDead()) return FALSE;
     CMapEnemyManager::setEncountEnemy((UINT)getID() % 10000, getUniqueID(), inAttackType, m_iAppearType);
     if (CSceneInfo::reqEnterBattle()) {
         g_pPlayer->cmdState_setEncountWait();

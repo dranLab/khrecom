@@ -84,6 +84,22 @@ struct GpuRegsInfoSep {
     ULONGLONG _nFRAME;
 };
 
+/* The original's free GS-packing inlines on its lines 117-128 (no ref entry: names ours; parameter names and types
+   x, y, z, v, p from the callers' .mdebug inline scopes, bodies from their code at these line markers) */
+#line 117
+inline FIX4 _gsX(FIX4 x) { return x + 0x8000; }
+inline FIX4 _gsY(FIX4 y) { return y + 0x8000; }
+
+inline FIX4 _gsZ(FIX4 z) { return z >> 4; }
+
+inline UINT _gsU(INT u) { return (u << 4) + 8; }
+inline UINT _gsV(INT v) { return (v << 4) + 8; }
+
+inline ULONGLONG _gsUV(const G_UV& t) { return (ULONGLONG)_gsU(t.u) | ((ULONGLONG)_gsV(t.v) << 16); }
+inline ULONGLONG _gsXYZ(const G_XYZ& p) { return (ULONGLONG)_gsX(p.x) | ((ULONGLONG)_gsY(p.y) << 16) | ((ULONGLONG)_gsZ(p.z) << 32); }
+inline ULONGLONG _gsXYZ(const IVECTOR& v) { return (ULONGLONG)v.x | ((ULONGLONG)v.y << 16) | ((ULONGLONG)v.z << 32); }
+inline ULONGLONG _gsRGBAQ(const G_RGBA& c) { return c.col; }
+
 class CPackMan {
 public:
     static void initialize();

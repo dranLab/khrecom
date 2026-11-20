@@ -165,19 +165,21 @@ One row per merge into main (`partials.py --summary` before and after).
 | 2026-11-10 | cleanup/cardkind-h: Game/CardKind.h on the original's lines (static cardDataTbl, CARD::init/getTexNo/getTexPos at 553-564); 23 local table copies and the card helpers in 22 units replaced; CardKind.h marker differences 80 -> 1 | 158 | 8 | 0 | 659 (0) | 1051 |
 | 2026-11-10 | cleanup/math3d-h: System/Math3D.h on the original's lines (isInit 59, _sqrtf 125-129, _fabsf 133-137); 38 local sqrt/fabs copies in 37 units replaced, builtin fabsf sites at 137 use the inline; Math3D.h marker differences 102 -> 1 | 158 | 8 | 0 | 659 (0) | 1046 |
 | 2026-11-20 | cleanup/System-Ctd-CtdMan: CtdMan.h on the original's lines (instance 49-52 with its reference local on 50, getText/getStr/getCtdBlock 57-59, the sprintf overloads 60-65), CCtd/CCtdList moved in from CtdMan.cpp (destructors at CtdMan.h:116/130-131); getStr where the original's marker is 58; 72 of 73 functions now carry the original's CtdMan.h markers (user request) | 157 | 7 | 0 | 658 (0) | 1116 |
+| 2026-11-20 | cleanup/Game-Player-Player: CPlayer as the ref class (ref member order and access, friends for PlayerSora/Riku/DRiku/CPlayerDebug and the m_pInstance accessor), GAME_PLAYER_PLAYER_CPP gate and padding dropped, m_JumpState with the ref's enum; outside readers on the ref's public accessors (user decision) | 125 | 7 | 0 | 652 (0) | 1115 |
+| 2026-11-20 | cleanup/System-Graphic-PackMan: PackMan.h's free GS-packing inlines on lines 117-128 (_gsX.._gsRGBAQ, names ours), local copies in Gprim, FrecFont, Model, ScreenMask, ShadowModel replaced, PackMan.cpp's invented constant locals gone; PackMan.h marker differences 33 -> 0 | 125 | 7 | 0 | 652 (0) | 1114 |
 
 <!-- partials:start -->
 ## Summary
 
 ```
-PARTIAL: 157 (131 in 45 headers, 26 in 14 .cpp); MATCH: 1116
-  by category: method 30, data member 9, type 12, fwd decl 2, #include 13, changed in place 40, padding 2, gate 5, guessed 8, header-level 22, stand-in 10, other 4
-stand-ins: 7 foreign in 5 files (6 names), 167 unattributed, 175 own
+PARTIAL: 125 (99 in 44 headers, 26 in 14 .cpp); MATCH: 1114
+  by category: method 8, data member 9, type 11, fwd decl 2, #include 12, changed in place 34, padding 2, gate 5, guessed 7, header-level 21, stand-in 10, other 4
+stand-ins: 7 foreign in 5 files (6 names), 164 unattributed, 175 own
 duplicate class names across headers: 0
-padding: 2 arrays, 0 accessors
-mechanisms: 658 sites (0 untagged); #line: 1410
+padding: 1 arrays, 0 accessors
+mechanisms: 652 sites (0 untagged); #line: 1411
 opt-out defines in .cpp: MAPENEMY_H_NO_COLL_ANIM 2
-classes: complete 1150, superset 18, partial 23, gated 5, missing 6, unattributed 8
+classes: complete 1151, superset 17, partial 23, gated 5, missing 6, unattributed 8
 ```
 
 ## Queue (top 20)
@@ -239,7 +241,6 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 | `Game/Movement.h` | 4 | 1/0/0/0 | 105 |
 | `Game/OsdDef.h` | 1 | 5/1/0/0 | 7 |
 | `Game/Player/DWTPlayer.h` | 2 | 0/0/0/0 | 5 |
-| `Game/Player/Player.h` | 32 | 3/1/0/0 | 72 |
 | `Game/Player/PlayerAnim.h` | 1 | 1/0/0/0 | 1 |
 | `Game/Player/PlayerAttack.h` | 1 | 1/0/0/0 | 26 |
 | `Game/Player/PlayerCamera.h` | 0 | 3/0/1/0 | 25 |
@@ -411,7 +412,6 @@ or `untagged`.
 | unit gate | `GAME_GIMMICK_BASEGIMMICK_CPP` | 1 | 1 | unit gate (its header gives this unit its own parts); without it the image differs (tested 2026-11-02) |
 | unit gate | `GAME_PLAYER_PLAYERGAUGE_CPP` | 1 | 1 | unit gate (its header gives this unit its own parts); without it the link fails (inlines this unit must emit) (tested 2026-11-02) |
 | unit gate | `GAME_PLAYER_PLAYERMANAGER_CPP` | 1 | 1 | unit gate (its header gives this unit its own parts); without it the image differs (tested 2026-11-02) |
-| unit gate | `GAME_PLAYER_PLAYER_CPP` | 1 | 1 | unit gate (its header gives this unit its own parts); without it the unit compiles only against its full header (tested 2026-11-02) |
 | unit gate site | `EFFECT_CPP` | 3 | 3 | EFFECT_CPP gate, only for its own unit (tested 2026-11-02) |
 | unit gate site | `FORM_MENU_JIMINYMEMO_CPP` | 3 | 3 | FORM_MENU_JIMINYMEMO_CPP gate (tested 2026-11-02): its own unit includes it as "JiminyMemo.h" (the full path) |
 | unit gate site | `FORM_MENU_SAVELOADCTRL_CPP` | 1 | 1 | FORM_MENU_SAVELOADCTRL_CPP gate, only for its own unit (tested 2026-11-02) |
@@ -422,7 +422,6 @@ or `untagged`.
 | unit gate site | `GAME_GIMMICK_BASEGIMMICK_CPP` | 1 | 1 | GAME_GIMMICK_BASEGIMMICK_CPP gate, only for its own unit (tested 2026-11-02) |
 | unit gate site | `GAME_PLAYER_PLAYERGAUGE_CPP` | 1 | 1 | not in the original class: the key unit would emit a weak copy |
 | unit gate site | `GAME_PLAYER_PLAYERMANAGER_CPP` | 1 | 1 | GAME_PLAYER_PLAYERMANAGER_CPP gate, only for its own unit (tested 2026-11-02) |
-| unit gate site | `GAME_PLAYER_PLAYER_CPP` | 5 | 5 | GAME_PLAYER_PLAYER_CPP gate, only for its own unit (tested 2026-11-02) |
 
 ## String evidence
 
