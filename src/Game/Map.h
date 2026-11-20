@@ -2,22 +2,7 @@
 #define GAME_MAP_H_STRUCTS
 
 #include "khtypes.h"
-#include "System/Coord.h" /* FVECTOR, IVECTOR: the structs' members */
-
-union ISVECTOR {
-    short int v[4];
-    struct {
-        SHORT x;
-        SHORT y;
-        SHORT z;
-        SHORT w;
-    };
-    ULONGLONG _u64;
-    LONGLONG _s64;
-
-    void set(/* parameters unknown */);
-    void init0(/* parameters unknown */);
-};
+#include "System/Coord.h" /* FVECTOR, IVECTOR, ISVECTOR: the structs' members */
 
 struct ZONEPARTS {
     SHORT modelIndex;
@@ -73,23 +58,6 @@ struct LIGHTDATA {
     void set(const ALF_DATA* pData);
 };
 
-struct FOGDATA { // 0xb0
-    IVECTOR color;
-    FLOAT fognear;
-    FLOAT fogfar;
-    FLOAT screenz;
-    INT skynum;
-    IVECTOR sky[5];
-    FLOAT fogmax;
-    FLOAT fogmin;
-    FLOAT dispfar;
-    unsigned int Pad0[1];
-    unsigned int Pad1[2];
-    FLOAT sdwColor;
-    FLOAT sdwAlpha;
-    IVECTOR ivdum1;
-    IVECTOR ivdum0;
-};
 struct ZONEDATA { // 0x20
     SHORT partsnum;
     SHORT skynum;
@@ -119,18 +87,26 @@ class CSky;
 class CMapLightUnit;
 class CTexAnm;
 class CMapModel;
+struct FOGDATA; /* defined after CSky, as in the original (.mdebug type order: CMap CSky FOGDATA) */
 
+/* The classes on the original's lines (line markers: CMapGrid's implicit dtor 28, CMapModel 39-46, CMap 68-80) */
+#line 25
 class CMapGrid : public CBBox {
 public:
     INT flg; /* 0x3c */
 };
 
 class CMapModel : public CModel {
-public:
-    CMapModel() : CModel(NULL) { setTestFlag(0x500FD); }
-    INT getGridID() { return m_nGridID; }
-    void setGridID(INT nInID) { m_nGridID = nInID; }
+private:
     INT m_nGridID; /* 0x120 */
+
+public:
+#line 39
+    CMapModel() : CModel(NULL) { setTestFlag(0x500FD); }
+#line 42
+    void setGridID(INT nInID) { m_nGridID = nInID; }
+    INT getGridID() { return m_nGridID; }
+#line 46
 };
 
 class CMap : public CTask {
@@ -160,17 +136,17 @@ public:
     void init(BOOL bUseMapUnit, BOOL bTexClampRepeat);
     virtual void main();
     virtual void disp();
+#line 68
     INT getMapID() const { return m_nRsrcGrpID; }
+#line 70
     FOGDATA* getFogData() { return m_pFog; }
     void setFogData(FOGDATA* pFogData) { m_pFog = pFogData; }
     void resetFog();
+#line 74
     LIGHTDATA* getLightData() { return &m_Light; }
     LIGHTDATA* getMapLightData() const { return (LIGHTDATA*)&m_MapLight; }
     CMapModel* getModel() { return m_pModelTbl; }
-    CMapModel* getModel(INT nIdx) {
-        if (nIdx >= 0 && nIdx < m_nModelMax) return &m_pModelTbl[nIdx];
-        return NULL;
-    }
+    CMapModel* getModel(INT nIdx) { if (nIdx >= 0 && nIdx < m_nModelMax) return &m_pModelTbl[nIdx]; return NULL; }
     INT getModelMax() { return m_nModelMax; }
     UINT getMapFlag() { return m_uiMapFlag; }
     void setMapFlag(UINT inOn, UINT inOff) { m_uiMapFlag = (m_uiMapFlag | inOn) & ~inOff; }
@@ -184,6 +160,42 @@ private:
     void _exclusiveSetup(BOOL bUseMapUnit);
     INT _checkEffId(ZONEPARTS* parts, BOOL bUseMapUnit);
     void _createEffIdProc(ZONEPARTS* parts, INT nEType);
+};
+
+class CSky : public CTaskSecondary {
+private:
+    FVECTOR m_vColor;       /* 0x40 */
+    CModelBG* m_pModel;     /* 0x50 */
+    INT m_modelSuu;         /* 0x54 */
+    FVECTOR* m_pRot;        /* 0x58 */
+    FVECTOR* m_pRotShift;   /* 0x5c */
+
+public:
+    CSky(CTask* pInParent, void* pAZF, ZONEDATA* pZone);
+    virtual ~CSky();
+    virtual void main();
+    virtual void disp();
+    void setColorScale(FVECTOR& inColorScale);
+private:
+    void scrollModeldata();
+};
+
+struct FOGDATA { // 0xb0
+    IVECTOR color;
+    FLOAT fognear;
+    FLOAT fogfar;
+    FLOAT screenz;
+    INT skynum;
+    IVECTOR sky[5];
+    FLOAT fogmax;
+    FLOAT fogmin;
+    FLOAT dispfar;
+    unsigned int Pad0[1];
+    unsigned int Pad1[2];
+    FLOAT sdwColor;
+    FLOAT sdwAlpha;
+    IVECTOR ivdum1;
+    IVECTOR ivdum0;
 };
 
 #endif /* GAME_MAP_H */

@@ -46,19 +46,19 @@ class CCMCSemiModelList : public CSJointListT<CMCSemiModel> {}; /* PARTIAL: stan
 void ApplyMatrix(FVECTOR& v0, const FMATRIX& m0, const FVECTOR& v1);
 
 
-class CSky : public CTaskSecondary {
-public:
-    FVECTOR m_vColor;       /* 0x40 */
-    CModelBG* m_pModel;     /* 0x50 */
-    INT m_modelSuu;         /* 0x54 */
-    FVECTOR* m_pRot;        /* 0x58 */
-    FVECTOR* m_pRotShift;   /* 0x5c */
-    CSky(CTask* pInParent, void* pAZF, ZONEDATA* pZone);
-    virtual ~CSky();
-    virtual void main();
-    virtual void disp();
-    void setColorScale(FVECTOR& inColorScale);
-};
+/* CSky: declared in Game/Map.h (the original's .mdebug type order: CMap CSky FOGDATA) */
+
+
+
+
+
+
+
+
+
+
+
+
 
 extern LIGHTDATA ALF_default;
 extern const FVECTOR ONE_VECTOR;
