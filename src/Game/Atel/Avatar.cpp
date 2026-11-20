@@ -400,7 +400,7 @@ INT CAvatar::onMove(INT nCmd, void* pParam, INT nID) {
     AvatarMoveParam* p = (AvatarMoveParam*)pParam;
     KH_DEBUG(if (!(p)) AssertApp(__FILE__, 779, "p", 0);)
     if (!m_pMoveStruct && !createMoveStruct()) return -1;
-    m_nState = ((m_nState | 0x10) & ~0x20) | 0x400;
+    setAvatarState(0x10, TRUE); setAvatarState(0x20, FALSE); setAvatarState(0x400, TRUE);
     FVECTOR vOrigin;
     FVECTOR vVel;
     vOrigin = vVel = getPos();
@@ -441,7 +441,7 @@ INT CAvatar::onMove(INT nCmd, void* pParam, INT nID) {
         break;
     case 9:
         clearSpeed();
-        m_nState &= ~0x10;
+        setAvatarState(0x10, FALSE);
         return -1;
     }
     calcAvatarMoveSpeed(vVel);
@@ -535,13 +535,13 @@ BOOL CAvatar::MoveAvatarMain() {
         bRes = isOverAvatarMoveTimeLimit();
         if (!bRes) {
             if (isAvatarRotAhead()) setRotAhead();
-            if (isOverAvatarMoveTimeLimit(nTQ)) m_nState &= ~0x400;
+            if (isOverAvatarMoveTimeLimit(nTQ)) setAvatarState(0x400, FALSE);
         }
         break;
     case 0:
         bRes = isArrivingTarget();
         if (!bRes) {
-            if (isArrivingTargetFuture()) m_nState &= ~0x400;
+            if (isArrivingTargetFuture()) setAvatarState(0x400, FALSE);
             calcAvatarMoveSpeed(v);
             m_pMove->setVel(v);
             if (isAvatarRotAhead()) setRotAhead();
@@ -650,11 +650,11 @@ INT CAvatar::onRotate(INT nCmd, void* pParam, INT nID) {
     if (nType == 7 || nType == 5 || nType == 9) {
         SubVector(vVel, getAvatarStartRot(), getAvatarTargetRot());
         if (vVel.y > 0.0f) vVel.y = -vVel.y;
-        else vVel.y = -6.2831855f - vVel.y;
+        else vVel.y = DEG2RAD(-360.0f) - vVel.y;
     } else if (nType == 8 || nType == 6 || nType == 10) {
         SubVector(vVel, getAvatarStartRot(), getAvatarTargetRot());
         if (vVel.y < 0.0f) vVel.y = -vVel.y;
-        else vVel.y = 6.2831855f - vVel.y;
+        else vVel.y = DEG2RAD(360.0f) - vVel.y;
     } else {
         SubVector(vVel, getAvatarTargetRot(), getAvatarStartRot());
     }
@@ -672,8 +672,8 @@ void CAvatar::setAvatarRotTimeLimit(TIMEQ nTime) {
     }
     m_pRotateStruct->_nRotTimeLimit = nTime;
     AvatarRotateStruct* pRot = m_pRotateStruct;
-    if (bEternal) pRot->_nRotateType |= 0x10;
-    else pRot->_nRotateType &= ~0x10;
+    SET_FLAG_BIT(pRot->_nRotateType, 0x10, bEternal);
+
 }
 BOOL CAvatar::RotateAvatarMain() {
     BOOL bRes = TRUE;
@@ -724,7 +724,7 @@ INT CAvatar::onFadeing(INT nCmd, void* pParam, INT nID) {
         else m_pModels[pFadeStruct->_ModelNo].setAlphaScale(0.0f);
     }
     getFade(pFadeStruct->_ModelNo, f);
-    INT t = p->_nTime * 50;
+    INT t = FRAME2TQ(p->_nTime);
     FLOAT fRate = 1.0f / t;
     f = (p->_fTarget - f) * fRate;
     setAvatarFadeSpeed(pFadeStruct, f);
@@ -769,7 +769,7 @@ INT CAvatar::onScaling(INT nCmd, void* pParam, INT nID) {
     if (!m_pScaleStruct && !createScaleStruct()) return -1;
     setAvatarTargetScale(p->_vTarget);
     getScale(v);
-    INT f = p->_nTime * 50;
+    INT f = FRAME2TQ(p->_nTime);
     FLOAT fRate = 1.0f / f;
     SubVector(v, p->_vTarget, v);
     ScaleVector(v, v, fRate);
@@ -959,10 +959,10 @@ INT CAvatar::onAvatarAttachEffect(INT nCmd, void* pParam, INT nID) {
     case 0:
         break;
     case 1:
-        rot.z = -1.5707964f;
+        rot.z = LIMIT_PI(-1.5707964f);
         break;
     case 2:
-        rot.set(0.0f, 4.712389f, 0.0f, 1.0f);
+        rot.set(0.0f, DEG2RAD(270.0f), 0.0f, 1.0f);
         Math3D::LimitPIVector(rot);
         break;
     }

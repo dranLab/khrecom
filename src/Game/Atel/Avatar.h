@@ -138,10 +138,10 @@ public:
     void getFade(INT nModel, FLOAT& fFade) const;
     FLOAT getDirection() const;
     virtual INT getTypeID() const;
-    void setAvatarState(INT nState, BOOL bOn) {
-        if (bOn) m_nState |= nState;
-        else m_nState &= ~nState;
-    }
+    void setAvatarState(INT nState, BOOL bOn) { SET_FLAG_BIT(m_nState, nState, bOn); }
+
+
+
     BOOL isAvatarBusy() const { return m_nState & 0x2; }
     BOOL isAvatarActive() const { return m_nState & 0x1; }
     BOOL isAvatarVisible() const { return !((m_nState >> 2) & 1); }
