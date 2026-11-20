@@ -7,7 +7,7 @@
 #include "System/Graphic/2d/2DSprObj.h"
 #include "include_asm.h"
 
-#include "System/Graphic/2d/2DSeqObj.h"
+
 
 
 #include "System/Math3D.h"

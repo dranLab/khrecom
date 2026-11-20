@@ -7,6 +7,18 @@ namespace D2 {
 
 struct LAY_SCREEN;
 
+
+
+
+
+
+
+
+
+
+
+
+
 class C2DLayObj : public C2DO {
     friend class C2DMan; // MATCH: System/Graphic/2d/2DMan resets the private m_uiID (no accessor in the ref; friends are not in the debug info)
 private:

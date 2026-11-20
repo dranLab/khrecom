@@ -6,6 +6,7 @@
 #include "System/MainApp.h"
 #include "System/HeapMan.h"
 #include "System/Task.h"
+#include "System/Graphic/2d/2DSeqObj.h" /* the original: C2DObj .. C2DSeqObj between SeqControl and C2DSeqCtrl in all 7 includers */
 #include "System/Graphic/2d/2DSeqCtrl.h"
 #include "System/Graphic/2d/2DFnt.h"
 /* __FILE__ of this header in the original differs per includer ("Form/Menu/SaveLoadCtrl.h" in
@@ -14,7 +15,6 @@
 #ifndef SAVELOADCTRL_H_PATH
 #define SAVELOADCTRL_H_PATH "Form/Menu/SaveLoadCtrl.h"
 #endif
-
 
 
 

@@ -5,6 +5,10 @@
 
 namespace D2 {
 
+
+
+
+
 class C2DSeqObj;
 struct SEQ_ANIMATION;
 struct LAY_SCREEN;
@@ -35,6 +39,8 @@ public:
     virtual TIMEQ getTime(HANDLE handle);
     virtual TIMEQ getTimeMax(HANDLE handle);
     virtual BOOL isEnd(HANDLE handle);
+
+
     static C2DSeqObj* getCurrent2DSeqObj() { return m_pCurrent2DSeqObj; }
 };
 

@@ -4,12 +4,12 @@
 #include "System/Task.h"
 #include "System/Graphic/Gprim.h"
 #include "System/Graphic/2d/2DMan.h"
-#include "System/Graphic/2d/2DSeqObj.h"
-#include "System/Graphic/2d/2DSeqCtrl.h"
-#include "System/Graphic/2d/2DSprObj.h"
-#include "System/Graphic/2d/2DFntObj.h"
 #include "System/Graphic/2d/2DSpr.h"
-#include "System/Graphic/2d/2DSeq.h"
+#include "System/Graphic/2d/2DFntObj.h"
+
+
+
+
 
 
 

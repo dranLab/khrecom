@@ -18,9 +18,9 @@
 #include "Game/SceneInfo.h"
 #include "Game/SceneEnv.h"
 #include "Form/Menu/Pause.h"
+#include "System/Graphic/2d/2DSeqObj.h"
 #include "Game/Player/PlayerManager.h"
 #include "Game/MinigameManager.h"
-
 /* The 100 Acre Wood minigames live in a DLL (../Dlls/Minigame100Acre/). Their headers leave statics in .data/.bss
  * and the strings of their inline functions' asserts in .rodata; the classes themselves are only constructed
  * here (the original calls address 0). */

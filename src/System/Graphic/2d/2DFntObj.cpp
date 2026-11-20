@@ -2,9 +2,9 @@
 #define D2MAN_H_PATH "c:/KHCOM/MainApp/System/Graphic/2d/2DMan.h" /* MATCH: this unit names 2DMan.h so (header default "System/Graphic/2D/2DMan.h") */
 #include "System/Graphic/Gprim.h"
 #include "System/Graphic/2d/2DMan.h"
-#include "System/Graphic/2d/2DFntObj.h"
 #include "System/Graphic/2d/2DFnt.h"
 #include "System/Graphic/2d/2DSeqCtrl.h"
+#include "System/Graphic/2d/2DFntObj.h"
 
 void ScaleVector(FVECTOR& v0, const FVECTOR& v1, FLOAT t);
 void MulMatrix(FMATRIX& res, const FMATRIX& m0, const FMATRIX& m1);

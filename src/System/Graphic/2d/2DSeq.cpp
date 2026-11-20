@@ -25,11 +25,11 @@ inline void _gprimCopy(_GPrimCopy<FVERTEX>* p) {
 }
 #line 19 "c:/KHCOM/MainApp/System/Graphic/2d/2DSeq.cpp"
 #include "System/Graphic/2d/2DMan.h"
-#include "System/Graphic/2d/2DSeq.h"
 #include "System/Graphic/2d/2DSeqObj.h"
 #include "System/Graphic/2d/2DFntObj.h"
 #include "System/Graphic/2d/2DFnt.h"
-#include "System/Graphic/2d/2DLay.h"
+#include "System/Graphic/2d/2DSeq.h"
+
 #include "System/Task.h"
 #include <string.h>
 

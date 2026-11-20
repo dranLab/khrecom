@@ -7,7 +7,7 @@
 #include "Game/CardBattle.h"
 #include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
-
+#include "System/Graphic/2d/2DSeqObj.h"
 #include "Form/Menu/GameOver.h"
 #include "System/HeapMan.h"
 #include "System/Graphic/2d/2DSeqCtrl.h"

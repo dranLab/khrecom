@@ -8,6 +8,7 @@
 #include "System/TaskMan.h"
 #include "System/Task.h"
 #include "System/Graphic/2d/2DMan.h"
+#include "System/Graphic/2d/2DSeqObj.h"
 #include "Game/CardBattle.h"
 #include "Game/Enemy/BattleEnemy.h"
 #include "System/Graphic/Str.h"
@@ -33,7 +34,6 @@ inline void _emptyStringPlaceholderPlayerGauge() { TRACE(""); }
 #include "System/Graphic/2d/2DFnt.h"
 #include "include_asm.h"
 #include "System/HeapMan.h"
-
 using namespace Gauge;
 
 
