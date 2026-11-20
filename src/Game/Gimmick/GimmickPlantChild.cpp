@@ -9,12 +9,6 @@
 #include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
 
-/* MATCH: Placeholder: an empty string follows CollUtil.h's strings in .rodata (as in GimmickBreakable); which
- * header it comes from is not known. */
-inline void _emptyStringPlaceholder() {
-    TRACE("");
-}
-
 #include "System/Graphic/Model.h"
 #include "Game/Movement.h"
 #include "Game/Gimmick/GimmickManager.h"

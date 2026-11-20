@@ -1,5 +1,4 @@
 #define GPRIM_H_PATH "System/Graphic/GPrim.h" // MATCH: the original spelled the include "GPrim.h"
-#define COLLOBJ_H_ENUMS_ONLY /* MATCH: the collision classes come later (their vtables follow CHumanBoss's) */
 #define BATTLEENEMY_H_PATH "c:/KHCOM/MainApp/Game/Enemy/BattleEnemy.h" // MATCH: the original included it by its full path
 #include "System/TaskMan.h"
 #include "System/Task.h"
@@ -12,18 +11,10 @@
 #include "Game/Collision/CollUtilA.h"
 #include "Game/Collision/CollUtil.h"
 #include "System/Graphic/Anim.h"
-#include "System/Graphic/Str.h"
-
-/* MATCH: placeholder - .rodata has an empty string literal after Str.h's strings (from an unidentified header). */
-inline void _humanBossEmptyString() {
-    TRACE("");
-}
+#include "Game/Player/Player.h"
 
 #include "System/Graphic/Effect/effect.h"
 #include "Game/BodyCollision.h"
-
-#undef COLLOBJ_H_ENUMS_ONLY
-#include "Game/Collision/CollObj.h"
 #include "Game/CardKind.h"
 #include "Game/Debug/DebugWork.h"
 #include "System/Math3D.h"
@@ -50,7 +41,6 @@ inline void _humanBossEmptyString() {
 
 void AddVector(FVECTOR& v0, const FVECTOR& v1, const FVECTOR& v2);
 
-extern CEntity* g_pPlayer; /* a CPlayer (Game/Player/Player.h) */
 /* CPlayer's HP: m_iHp (0x320), m_iHpMax (0x324) */
 static inline INT _playerHp(CEntity* p) { return *(INT*)((UBYTE*)p + KH_VER(0x320, 0x300)); }
 static inline INT _playerHpMax(CEntity* p) { return *(INT*)((UBYTE*)p + KH_VER(0x324, 0x304)); }

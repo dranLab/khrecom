@@ -10,17 +10,6 @@
 #include "Game/Collision/CollUtil.h"
 #include "Game/Collision/CollBody.h"
 
-/* MATCH: Placeholders: three empty strings, then System/TaskMan.h's container overflow message, follow
- * CollUtil.h's strings in .rodata (as in GimmickWarpPoint); which headers they come from is not known. */
-inline void _emptyStringPlaceholder0() {
-    TRACE("");
-}
-inline void _emptyStringPlaceholder1() { /* MATCH: placeholder: an inline function's strings, in the original .rodata order */
-    TRACE("");
-}
-inline void _emptyStringPlaceholder2() { /* MATCH: placeholder: an inline function's strings, in the original .rodata order */
-    TRACE("");
-}
 #include "System/TaskMan.h"
 
 

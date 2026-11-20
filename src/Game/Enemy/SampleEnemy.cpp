@@ -9,11 +9,6 @@
 #include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
 
-/* MATCH: Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). */
-inline void _sampleEnemyEmptyString() {
-    TRACE("");
-}
-
 #include "Game/Movement.h"
 
 CSampleEnemy::CSampleEnemy(CTask* inParent) : CHeartless(inParent, 0, 0) {

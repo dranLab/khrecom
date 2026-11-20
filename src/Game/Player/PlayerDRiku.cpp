@@ -448,7 +448,7 @@ void CPlayerDRiku::exeTransform() {
         setPlayerFlag(0, 1);
         m_pCam->changeNowPlayer(0, 0);
         m_pCam->changeCamMode(3, 0);
-        enableControl();
+        enableControl(1, 0);
         m_pMarker->on();
         m_pCB->disablePlayCard(0);
         break;

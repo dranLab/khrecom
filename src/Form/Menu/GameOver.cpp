@@ -7,16 +7,6 @@
 #include "Game/CardBattle.h"
 #include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
-/* MATCH: Placeholders: three empty strings follow CollUtil.h's strings in .rodata (as in FriendAladdin). */
-inline void _emptyStringPlaceholder0() {
-    TRACE("");
-}
-inline void _emptyStringPlaceholder1() { /* MATCH: placeholder: an inline function's strings, in the original .rodata order */
-    TRACE("");
-}
-inline void _emptyStringPlaceholder2() { /* MATCH: placeholder: an inline function's strings, in the original .rodata order */
-    TRACE("");
-}
 
 #include "Form/Menu/GameOver.h"
 #include "System/HeapMan.h"

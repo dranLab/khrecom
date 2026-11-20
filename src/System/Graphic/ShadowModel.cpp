@@ -11,14 +11,6 @@
 #include "Game/CardBattle.h"
 #include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
-/* MATCH: Placeholders: two empty strings follow CollUtil.h's strings in .rodata (as in Game/Enemy/MapEnemyShadow); which
- * headers they come from is not known. */
-inline void _emptyStringPlaceholder0() {
-    TRACE("");
-}
-inline void _emptyStringPlaceholder1() { /* MATCH: placeholder: an inline function's strings, in the original .rodata order */
-    TRACE("");
-}
 
 #include "System/Graphic/ShadowModel.h"
 #include "System/Graphic/WorldEnv.h"

@@ -13,7 +13,7 @@ enum Houkou {
 };
 
 class CPlayerPad : public CPadHandler {
-    friend class CPlayer; // MATCH: Game/Player/Player (enablePadControl) writes m_uiPadFlag (friends are not in the debug info)
+    friend class CPlayer; // MATCH: Game/Player/Player (initStartWait, setConfuse) writes m_uiPadFlag (friends are not in the debug info)
 private:
     UINT m_uiPadFlag;
     FLOAT m_fDir;
@@ -82,7 +82,7 @@ public:
     BOOL isTrgWarpStartPos();
     BOOL isDownDebugMode();
 #line 113
-    void enableControl() { MODIFY_FLAG(m_uiPadFlag, 1, 0); }
+    void enableControl(UINT inFlag, UINT bit) { MODIFY_FLAG(m_uiPadFlag, inFlag, bit); } /* sets inFlag, clears bit: chkAtelControl (0, 1) and (1, 0), enablePadControl (inFlag, inFlag ^ 1), enableDbgPadControl (inFlag << 1, ^ 2: the xor carries the caller's line); names from enablePadControl's .mdebug (the ref prints inline-only methods without parameters, as ALPHA::setZ()) */
     BOOL isControl() { return TEST_FLAG(m_uiPadFlag, 1); }
     BOOL isTrgAnyPad();
 };

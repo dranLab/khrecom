@@ -9,17 +9,6 @@
 #include "System/Graphic/2d/2DMan.h"
 #include "Game/CardBattle.h"
 #include "Game/Player/Player.h"
-/* MATCH: Placeholders: three empty strings follow Str.h's strings in .rodata (as in GimmickBell); which headers they
- * come from is not known. */
-inline void _emptyStringPlaceholder0() {
-    TRACE("");
-}
-inline void _emptyStringPlaceholder1() { /* MATCH: placeholder: an inline function's strings, in the original .rodata order */
-    TRACE("");
-}
-inline void _emptyStringPlaceholder2() { /* MATCH: placeholder: an inline function's strings, in the original .rodata order */
-    TRACE("");
-}
 
 #include "System/Graphic/modeldata.h"
 #include "System/Graphic/Effect/effect.h"

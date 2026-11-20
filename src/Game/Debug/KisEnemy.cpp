@@ -10,11 +10,6 @@
 #include "System/Graphic/Anim.h"
 #include "Game/Player/Player.h"
 
-/* MATCH: Placeholder: .rodata has an empty string literal after Str.h's strings (from an unidentified header). */
-inline void _kisEnemyEmptyString() {
-    TRACE("");
-}
-
 #include "System/Vector.h"
 
 #include "Game/Movement.h"
