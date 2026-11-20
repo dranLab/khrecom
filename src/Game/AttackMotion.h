@@ -4,22 +4,13 @@
 
 #include "khtypes.h"
 #include "System/Vector.h"
-#include "Game/CollParam.h"           // ATK_KIND
+#include "Game/AttackKind.h"
 #include "Game/Collision/CollObj.h"   // COLL_KIND
 
 union FVECTOR;
 class CEntity;
+struct ATK_COLL_PARAM;
 
-
-enum ATK_ATTR {
-    ATK_ATTR_PHYSICAL = 0,
-    ATK_ATTR_NONE = 1,
-    ATK_ATTR_FIRE = 2,
-    ATK_ATTR_ICE = 3,
-    ATK_ATTR_THUNDER = 4,
-    ATK_ATTR_SPECIAL = 5,
-    ATK_ATTR_MAX = 6
-};
 
 // PARTIAL: CAttachMotion moved to Game/AttachMotion.h for Game/EffectMotion
 #include "Game/AttachMotion.h"

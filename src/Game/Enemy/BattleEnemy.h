@@ -5,8 +5,8 @@
 #include "khtypes.h"
 #include "System/MainApp.h"
 #include "Game/Entity.h"
-#include "Game/CollParam.h"     // PARTIAL: added for Game/Enemy/EnemyBluerhapsody (ATK_KIND)
-#include "Game/AttackMotion.h" // PARTIAL: added for Game/Enemy/EnemyBluerhapsody (ATK_ATTR)
+#include "Game/AttackKind.h"
+
 #include "System/Fsm.h"
 #include "System/Graphic/Effect/ObjType.h"
 

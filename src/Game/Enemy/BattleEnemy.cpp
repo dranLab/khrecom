@@ -6,6 +6,7 @@
 #include "Game/Enemy/BattleEnemyManager.h"
 #include "Game/Collision/CollUtil.h"
 #include "Game/BodyCollision.h"
+#include "Game/AttackMotion.h"
 #include "System/Graphic/Gprim.h"
 #include "System/Graphic/2d/2DMan.h"
 #include "Game/CardBattle.h"
@@ -80,7 +81,6 @@ static inline INT _getEnchantKind(CardBattle::CCardBattle* p, INT inUser) {
     return ((CB_ENCHANT_VIEW*)p)->m_cardEnchant[inUser - 1].m_nKind < 0x44 ? 0 : ((CB_ENCHANT_VIEW*)p)->m_cardEnchant[inUser - 1].m_nKind - 0x43;
 }
 #include "Game/Prize.h"
-
 
 
 

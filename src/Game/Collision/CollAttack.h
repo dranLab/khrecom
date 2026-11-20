@@ -4,8 +4,7 @@
 #include "khtypes.h"
 #include <string.h>
 #include "Game/Collision/CollObj.h"
-#include "Game/CollParam.h"                  // ATK_KIND
-#include "Game/AttackMotion.h"               // ATK_ATTR
+#include "Game/AttackKind.h"
 #include "System/Graphic/Effect/EffectMan.h" // ObjType::eObjType
 
 class CCollBody;

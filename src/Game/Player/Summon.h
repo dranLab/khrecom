@@ -6,8 +6,7 @@
 #include "System/Vector.h"
 #include "Game/Entity.h"
 #include "System/PadHandler.h"
-#include "Game/CollParam.h"
-#include "Game/AttackMotion.h"
+#include "Game/AttackKind.h"
 #include "System/Fsm.h"
 
 class CPlayer;
