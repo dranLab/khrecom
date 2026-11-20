@@ -167,17 +167,18 @@ One row per merge into main (`partials.py --summary` before and after).
 | 2026-11-20 | cleanup/System-Ctd-CtdMan: CtdMan.h on the original's lines (instance 49-52 with its reference local on 50, getText/getStr/getCtdBlock 57-59, the sprintf overloads 60-65), CCtd/CCtdList moved in from CtdMan.cpp (destructors at CtdMan.h:116/130-131); getStr where the original's marker is 58; 72 of 73 functions now carry the original's CtdMan.h markers (user request) | 157 | 7 | 0 | 658 (0) | 1116 |
 | 2026-11-20 | cleanup/Game-Player-Player: CPlayer as the ref class (ref member order and access, friends for PlayerSora/Riku/DRiku/CPlayerDebug and the m_pInstance accessor), GAME_PLAYER_PLAYER_CPP gate and padding dropped, m_JumpState with the ref's enum; outside readers on the ref's public accessors (user decision) | 125 | 7 | 0 | 652 (0) | 1115 |
 | 2026-11-20 | cleanup/System-Graphic-PackMan: PackMan.h's free GS-packing inlines on lines 117-128 (_gsX.._gsRGBAQ, names ours), local copies in Gprim, FrecFont, Model, ScreenMask, ShadowModel replaced, PackMan.cpp's invented constant locals gone; PackMan.h marker differences 33 -> 0 | 125 | 7 | 0 | 652 (0) | 1114 |
+| 2026-11-20 | cleanup/drawable-types: _ALPHA/ALPHA/G_LAYER/CDrawable from Gprim.h into the original's System/Graphic/Drawable.h (.mdebug: 38 objects; inlines on 24-57 and 386-448 via #line), against the ref's owners (user decision); CDrawable::getNextDrawable with its body, called by DispList.h's _getNextDrawable | 124 | 7 | 0 | 652 (0) | 1114 |
 
 <!-- partials:start -->
 ## Summary
 
 ```
-PARTIAL: 125 (99 in 44 headers, 26 in 14 .cpp); MATCH: 1114
-  by category: method 8, data member 9, type 11, fwd decl 2, #include 12, changed in place 34, padding 2, gate 5, guessed 7, header-level 21, stand-in 10, other 4
+PARTIAL: 124 (98 in 43 headers, 26 in 14 .cpp); MATCH: 1114
+  by category: method 8, data member 9, type 10, fwd decl 2, #include 12, changed in place 34, padding 2, gate 5, guessed 7, header-level 21, stand-in 10, other 4
 stand-ins: 7 foreign in 5 files (6 names), 164 unattributed, 175 own
 duplicate class names across headers: 0
 padding: 1 arrays, 0 accessors
-mechanisms: 652 sites (0 untagged); #line: 1411
+mechanisms: 652 sites (0 untagged); #line: 1416
 opt-out defines in .cpp: MAPENEMY_H_NO_COLL_ANIM 2
 classes: complete 1151, superset 17, partial 23, gated 5, missing 6, unattributed 8
 ```
@@ -268,7 +269,6 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 | `System/Graphic/Effect/libppp/eiProg/pppChrYSclXYZMatrix.h` | 0 | 1/1/0/0 | 1 |
 | `System/Graphic/Effect/libppp/keProg/pppKeTh.h` | 0 | 6/0/1/0 | 1 |
 | `System/Graphic/Effect/libppp/pppPart.h` | 25 | 21/0/0/0 | 218 |
-| `System/Graphic/Gprim.h` | 1 | 56/0/0/0 | 232 |
 | `System/Graphic/HermitePathCamera.h` | 0 | 1/0/1/0 | 4 |
 | `System/Graphic/Model.h` | 2 | 8/0/0/0 | 70 |
 | `System/Graphic/PathData.h` | 0 | 4/0/2/0 | 8 |
