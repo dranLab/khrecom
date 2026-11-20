@@ -118,11 +118,6 @@ char* strcat(char*, const char*);
 }
 void AddVectorXYZ(FVECTOR& v0, const FVECTOR& v1, const FVECTOR& v2);
 
-class CFntLF : public CFntM2 {
-public:
-    LPTSTR text() { return (LPTSTR)m_pText; }
-};
-
 using namespace D2;
 
 template <class T> static inline T& _ref(T& v) { return v; }
@@ -3975,7 +3970,7 @@ INT CCamp::setDeckInfo(INT nSetCmd) {
                 m_pDeckInfoFnt[3]->allocText(pCardAttack);
                 m_pHelpFnt->allocText(pCardHelp);
                 {
-                    LPTSTR pText = ((CFntLF*)(CFntM2*)m_pHelpFnt)->text();
+                    LPTSTR pText = (LPTSTR)m_pHelpFnt->getText();
                     LPTSTR pLF;
                     if (pText && (pLF = strchr(pText, '\n'))) {
                         *pLF = 0;
@@ -6500,13 +6495,13 @@ INT CCamp::selectMainCmd(INT nSelect, BOOL bActive) {
     }
     UINT col = 0x80404040;
     m_pMainCmdCtrl[m_nMainCmdSel]->replaceSeq(0, m_pSeqName, 5);
-    m_pMainCmdFnt[m_nMainCmdSel]->m_C0.col = col;
+    m_pMainCmdFnt[m_nMainCmdSel]->setColor((G_RGBA&)col);
     m_pMainCmdCtrl[m_nMainCmdSel]->changeLayer(0xC);
     m_pHelpFnt->setText(pStrNull);
     if (bActive) {
         UINT col2 = 0x80C0C0C0;
         m_pMainCmdCtrl[nSelect]->replaceSeq(0, m_pSeqName, 3);
-        m_pMainCmdFnt[nSelect]->m_C0.col = col2;
+        m_pMainCmdFnt[nSelect]->setColor((G_RGBA&)col2);
         m_pMainCmdCtrl[nSelect]->changeLayer(0xD);
         setCursor(nSelect, 0);
         setLight(nSelect, 0);

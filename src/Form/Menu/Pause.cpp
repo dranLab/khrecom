@@ -238,9 +238,9 @@ void CPause::main() {
             CSound::playSE(1, -1, 64);
             m_pSelectCtrl->replaceSeq(0, pSeqName, selectSeqTbl[nPauseKind][m_nSelect]);
             rgba.col = 0x80707070;
-            m_pSelectFnt[m_nSelect]->m_C0 = rgba;
+            m_pSelectFnt[m_nSelect]->setColor(rgba);
             rgba.col = 0x80303030;
-            m_pSelectFnt[nSelectOld]->m_C0 = rgba;
+            m_pSelectFnt[nSelectOld]->setColor(rgba);
             FLOAT _y = m_fCursorBaseY + m_nSelect * 33.0f;
             m_vPosCursorTarget.set(350.0f, _y, 0.0f);
             m_fgCursorMove = 1;

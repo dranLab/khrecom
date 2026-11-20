@@ -787,7 +787,7 @@ void CText::init(CPointI& pos, CSizeI& size, const CHAR* pText, INT delay, UINT 
     m_pFnt->setText(pText);
     m_pFnt->setStyle(fontStyle);
     m_pFnt->m_Size = fontSize << 4;
-    m_pFnt->setSpace(fontSpace.m_w << 4, fontSpace.m_h << 4);
+    m_pFnt->m_Space.set(fontSpace.m_w << 4, fontSpace.m_h << 4);
     m_lines = m_pFnt->getSize(m_textSize, NULL, NULL);
 #line 1425
     m_pLineSize = new KH_AT("(1425)") G_XY[m_lines];
@@ -834,7 +834,7 @@ void CText::changeTextSub(const CHAR* pText) {
 }
 
 void CText::setExColor(UINT fontExColor) {
-    if (m_pFnt) m_pFnt->m_exC0.col = fontExColor;
+    if (m_pFnt) m_pFnt->setExColor((G_RGBA&)fontExColor);
 }
 
 void CText::setFontStyle(UINT fontStyle) {
