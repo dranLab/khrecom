@@ -4,6 +4,7 @@
 #include "System/Graphic/Effect/libppp/draw/md0_p3f.h"
 #include "System/Graphic/Effect/libppp/draw/draw_w.h"
 #include "System/Graphic/Effect/libppp/draw/global_w.h"
+#include "sdk/eekernel.h"
 
 
 float sqrtf(float x);

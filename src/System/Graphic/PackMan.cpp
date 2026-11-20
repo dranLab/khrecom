@@ -97,6 +97,7 @@ extern "C" int DIntr();
 extern "C" int EIntr();
 extern "C" {
 #include "System/Graphic/Effect/libppp/pppPart.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 }
 
 

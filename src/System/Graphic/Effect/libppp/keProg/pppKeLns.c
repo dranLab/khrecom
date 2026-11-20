@@ -1,4 +1,6 @@
 #include "pppKeLns.h"
+#include "System/Graphic/Effect/libppp/draw/global.h"
+#include "sdk/eekernel.h"
 
 #define VAL(type, i) ((type *)&pobj->val[ctbl->useVal[i]])
 

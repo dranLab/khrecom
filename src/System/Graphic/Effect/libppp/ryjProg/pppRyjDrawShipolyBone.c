@@ -4,6 +4,7 @@
 #include "System/Graphic/Effect/libppp/draw/md.h"
 #include "System/Graphic/Effect/libppp/draw/md0_p3f.h"
 #include "System/Debug.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 
 extern sceVu0FMATRIX ppvSCMatrix;
 void sceVu0SubVector(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2);

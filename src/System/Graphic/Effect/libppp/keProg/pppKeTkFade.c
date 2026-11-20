@@ -1,5 +1,8 @@
 #include "pppKeTkFade.h"
 #include "Ke.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
+#include "System/Graphic/Effect/libppp/draw/global.h"
+#include "sdk/eekernel.h"
 
 typedef union _tWrkCol {
     u_int i;

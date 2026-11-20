@@ -8,19 +8,6 @@
 
 int sprintf(char *buf, const char *fmt, ...);
 int sceDmaSync(sceDmaChan *d, int mode, int timeout);
-extern u_long128 *ppvPrimp;
-extern int ppvPrimpLen;
-extern void *ppvVertex;
-extern sceVu0FMATRIX ppvSWMatrixWood;
-extern sceVu0FMATRIX ppvCameraMatrixOld;
-extern sceVu0FMATRIX ppvCameraMatrixInv;
-extern sceVu0FMATRIX ppvSCMatrix;
-extern sceVu0FMATRIX ppvUnitMatrix;
-extern sceVu0FVECTOR ppvZeroVector;
-extern sceVu0FVECTOR ppvAt;
-extern sceVu0FVECTOR ppvEyeOld;
-extern sceVu0FVECTOR ppvAtOld;
-extern float ppvFov;
 
 float ppvFrameTime = 0.f;
 int ppvDispWidth = 0;

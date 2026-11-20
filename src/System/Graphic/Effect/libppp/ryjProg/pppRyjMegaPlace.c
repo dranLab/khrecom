@@ -4,6 +4,7 @@
 #include "System/Graphic/Effect/libppp/draw/md.h"
 #include "System/Graphic/Effect/libppp/draw/sin_t.h"
 #include "System/Graphic/Effect/libppp/stdProg/pppGetRotMatrixXYZ.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 
 extern sceVu0FMATRIX ppvSCMatrix;
 void *memset(void *s, int c, unsigned int n);

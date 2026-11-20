@@ -1,5 +1,6 @@
 #include "KeLns.h"
 #include "System/Graphic/Effect/libppp/keProg/Ke.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 
 void sceVu0SubVector(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2);
 

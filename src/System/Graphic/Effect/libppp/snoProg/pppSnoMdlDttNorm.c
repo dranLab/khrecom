@@ -5,6 +5,7 @@
 #include "System/Graphic/Effect/libppp/draw/draw_w.h"
 #include "System/Graphic/Effect/libppp/keProg/pppKeDMat.h"
 #include "System/Graphic/Effect/libppp/keProg/KeTh.h"
+#include "System/Graphic/Effect/libppp/draw/global.h"
 
 void pppSendGsPacket(u_long128 *pkt_top);
 

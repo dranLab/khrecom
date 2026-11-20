@@ -3,6 +3,8 @@
 #include "System/Graphic/Effect/libppp/draw/shape.h"
 #include "System/Graphic/Effect/libppp/eiProg/pppColor.h"
 #include "System/Graphic/Effect/libppp/draw/sin_t.h"
+#include "System/Graphic/Effect/libppp/draw/global.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 
 
 void *lmemset(void *dis, word code, int ln);

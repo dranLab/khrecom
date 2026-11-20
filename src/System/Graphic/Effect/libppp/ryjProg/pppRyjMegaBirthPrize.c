@@ -1,5 +1,6 @@
 #include "pppRyjMegaBirthPrize.h"
 #include "System/Graphic/Effect/libppp/draw/shape.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 
 typedef struct { /* 0x10 */
     float X;

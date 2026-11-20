@@ -2,6 +2,7 @@
 #include "Ke.h"
 #include "System/Graphic/Effect/libppp/eiProg/pppColor.h"
 #include "System/Graphic/Effect/libppp/draw/shape.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 
 void pppKeShpTail(pppPObject *pobj, PKeShpTail *dat, pppCtrlTable *ctbl) {
     VKeShpTail *pThis;

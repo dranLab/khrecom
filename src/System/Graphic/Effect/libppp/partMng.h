@@ -21,6 +21,20 @@ typedef struct { /* 0x8 */
     u_long CLD : 3;
 } sceGsTex0;
 
+/* libgraph (GIF tags and GS registers as plain 64-bit words) */
+typedef struct { /* 0x60 */
+    u_long giftag0[2];
+    u_long bitbltbuf;
+    u_long bitbltbufaddr;
+    u_long trxpos;
+    u_long trxposaddr;
+    u_long trxreg;
+    u_long trxregaddr;
+    u_long trxdir;
+    u_long trxdiraddr;
+    u_long giftag1[2];
+} sceGsLoadImage;
+
 typedef struct _DPD_SHAPE_HEADER { /* 0x10 */
     short shShpNo;
     short shTexpBase;
@@ -29,6 +43,26 @@ typedef struct _DPD_SHAPE_HEADER { /* 0x10 */
     int nPacketSize;
     u_char abRes1[4];
 } DPD_SHAPE_HEADER;
+
+typedef struct tagOANM_SEQ { /* 0x8 */
+    short sha;
+    short wait;
+    char flag;
+    char res[3];
+} OANM_SEQ;
+
+typedef struct tagOANM_HEADER { /* 0x18 */
+    char id;
+    char ver;
+    short flag;
+    short shc;
+    short seqc;
+    short x;
+    short y;
+    short res;
+    u_short size;
+    OANM_SEQ seq[1];
+} OANM_HEADER;
 
 typedef struct _DPD_MODEL_HEADER { /* 0x10 */
     short shRsdNo;
@@ -97,10 +131,14 @@ extern u_long ppvGsScissor;
 extern u_long ppvGsTest;
 extern u_long ppvGsDthe;
 extern u_long ppvGsColorClamp;
+extern int ppvMonochrome;
 extern void (*ppvErrorFunc)();
 extern int ppvWorkMemSize;
 extern int ppvPacketMemSize;
+extern long128 ppvDbgTemp[1];
 extern char *g_pchDpdTexCommon;
+extern sceVu0FVECTOR *ppvReferencePosList;
+extern int ppvReferencePosNum;
 extern sceVu0FMATRIX *ppvReferenceMatrixList;
 extern int ppvReferenceMatrixNum;
 extern u_char ppvVu1SprDbId;
@@ -127,6 +165,8 @@ void debugDpdCheckShapeData(int nShapeNum);
 void pppInitDpd(char *pchDpdData);
 void pppMoveDpd(char *pchDpdData, int nOffset);
 void pppInitTexCommon(char *pchDpdData);
+int sceGsSetDefLoadImage(sceGsLoadImage *lp, short dbp, short dbw, short dpsm, short x, short y, short w, short h);
+int sceGsExecLoadImage(sceGsLoadImage *lp, u_long128 *srcaddr); /* libgraph's, next to the sceGsLoadImage it takes */
 char *pppPrintProf(void *mng);
 char *pppPrintPerformance();
 void pppGetWorkMemoryInfo(int *memory_use, int *memory_size);
@@ -167,6 +207,7 @@ void *l128memcpy(void *dis, void *src, int ln);
 void *lmemset(void *dis, word code, int ln);
 void *l64memset(void *dis, long code, int ln);
 void *l128memset(void *dis, long128 code, int ln);
+void pppMemClear(void *dis, int bytes);
 void pppSetErrorFunc(void (*func)());
 void pppWaitVif1();
 void pppSendVu1Prog(int vu1prog);

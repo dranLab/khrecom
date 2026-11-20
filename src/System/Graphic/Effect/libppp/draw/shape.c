@@ -3,6 +3,7 @@
 #include "include_asm.h"
 #include "global_w.h"
 #include "System/Graphic/Effect/libppp/keProg/KeTh.h"
+#include "sdk/eekernel.h"
 
 typedef u_long128 u_qword;
 extern u_long128 ot1_mpg_table[];
