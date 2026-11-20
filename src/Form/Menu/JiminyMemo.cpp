@@ -1589,17 +1589,17 @@ void JiminyMemo::playSE(INT inSENo) {
 CHAR* JiminyMemo::getOpenCloseStringData(INT inCTNo, BOOL inIsFlag) {
     CHAR* rval;
     if (inIsFlag) {
-        rval = CCtdMan::getText(inCTNo);
+        rval = CCtdMan::getStr(inCTNo);
     } else {
         static CHAR* pDefaultStr = "\x81\x96\x81\x96\x81\x96\x81\x96\x81\x96\x81\x96\x81\x96\x81\x96\x81\x96\x81\x96";
-        CHAR* pCloseStr = CCtdMan::getText(0x700003);
+        CHAR* pCloseStr = CCtdMan::getStr(0x700003);
         if (!pCloseStr) pCloseStr = pDefaultStr;
         INT closeLen = strlen(pCloseStr);
         if (!closeLen) {
             pCloseStr = pDefaultStr;
             closeLen = strlen(pCloseStr);
         }
-        CHAR* pMessStr = CCtdMan::getText(inCTNo);
+        CHAR* pMessStr = CCtdMan::getStr(inCTNo);
         if (!pMessStr) {
             rval = pCloseStr + (closeLen - 2);
         } else {
@@ -1954,7 +1954,7 @@ void CMemo2DLayout::initialize() {
             pSeqParent = pSeq;
         } else if (pSeqParent) {
             D2::C2DFnt* pFnt = new KH_AT("(2945)")
-                D2::C2DFnt(0, 0, NULL, 15, CCtdMan::getText(m_pSeqNoTbl[i].CTCode), 0x40);
+                D2::C2DFnt(0, 0, NULL, 15, CCtdMan::getStr(m_pSeqNoTbl[i].CTCode), 0x40);
 
             if (pFnt) {
                 m_pSeqFntArray[i] = pFnt;
@@ -3169,7 +3169,7 @@ INT CJiminyMemo::getPlateState(INT inKind) {
 }
 void CJiminyMemo::setPlateText(INT inKind, INT inCTNo) {
     CHAR* pText;
-    if (inCTNo >= 0) { pText = CCtdMan::getText(inCTNo); if (!pText) pText = ""; } else pText = "";
+    if (inCTNo >= 0) { pText = CCtdMan::getStr(inCTNo); if (!pText) pText = ""; } else pText = "";
     CMemo2DLayout* seq = getTaskPointer<CMemo2DLayout*>(m_hLayout);
     if (seq) {
         switch (inKind) {
@@ -3506,7 +3506,7 @@ void CJiminyMemo::contentMenu() {
             pList->setInState(pList->getSideInId(getPrevContentMode() < 0));
             for (INT i = 0; i < listNum; i++) {
                 createListSequence(pList, 0x11, 0, 0xE + i, &m_ContentMenu.pSeqCtrl[i], &m_ContentMenu.pString[i],
-                                   0x807F7F7F, 16, 0x40, CCtdMan::getText(i + 0x700201));
+                                   0x807F7F7F, 16, 0x40, CCtdMan::getStr(i + 0x700201));
             }
         }
         m_ContentMenu.iCursorCurrent = getPrevContentMode() < 1 ? 0 : getPrevContentMode() - 1;
@@ -3566,7 +3566,7 @@ void CJiminyMemo::contentMenu() {
                     pTalk->setPosition();
                     no = m_ContentMenu.iCursorPosiNum;
                     fontRGB.col = 0x80000000;
-                    pFnt = new KH_AT("(5377)") D2::C2DFnt(0, 0, &fontRGB, 18, CCtdMan::getText(0x700206), 0x21002);
+                    pFnt = new KH_AT("(5377)") D2::C2DFnt(0, 0, &fontRGB, 18, CCtdMan::getStr(0x700206), 0x21002);
                     if (pFnt) {
                         if (m_ContentMenu.pString) m_ContentMenu.pString[no] = pFnt;
                         D2::C2DMan::getLayPosition(m_pLadFileName, 1, 0, posi1, 0);
@@ -3584,7 +3584,7 @@ void CJiminyMemo::contentMenu() {
         if (getContentTimer() <= 0.0f) {
             if (m_ContentMenu.pSeqCtrl) changeStateLoopSequence(m_ContentMenu.pSeqCtrl, m_ContentMenu.iSeqCtrlNum);
             if (m_ContentMenu.pTalk) m_ContentMenu.pTalk->enableDisp(1, TRUE);
-            setTelopMessage(CCtdMan::getText(m_ContentMenu.iTelopNo + m_ContentMenu.iCursorCurrent));
+            setTelopMessage(CCtdMan::getStr(m_ContentMenu.iTelopNo + m_ContentMenu.iCursorCurrent));
             setContentStep(40);
         }
         break;
@@ -3612,7 +3612,7 @@ void CJiminyMemo::contentMenu() {
         if (bCursorShift) {
             JiminyMemo::playSE(1);
             m_ContentMenu.pCursor->setPosiId(m_ContentMenu.iCursorCurrent);
-            setTelopMessage(CCtdMan::getText(m_ContentMenu.iTelopNo + m_ContentMenu.iCursorCurrent));
+            setTelopMessage(CCtdMan::getStr(m_ContentMenu.iTelopNo + m_ContentMenu.iCursorCurrent));
         }
         break;
     case 50: {
@@ -3728,7 +3728,7 @@ void CJiminyMemo::contentStory() {
             pList->setInState(pList->getSideInId(getPrevContentMode() == 0));
             for (INT i = 0; i < posiNum; i++) {
                 createListSequence(pList, 0x12, 0x10, i + 1, pSeqCtrl++, pString++, 0x8049481F, 16, 0x21000,
-                                   CCtdMan::getText(ctNo + i));
+                                   CCtdMan::getStr(ctNo + i));
             }
         }
         m_ContentStory.iCursorCurrent = getPrevContentMode() == 6 ? getContentParam(0) : 0;
@@ -3772,7 +3772,7 @@ void CJiminyMemo::contentStory() {
     case 30:
         if (getContentTimer() <= 0.0f) {
             if (m_ContentStory.pSeqCtrl) changeStateLoopSequence(m_ContentStory.pSeqCtrl, m_ContentStory.iSeqCtrlNum);
-            setTelopMessage(CCtdMan::getText(isModeJiminyMemo() ? 0x700106 : 0x70011A));
+            setTelopMessage(CCtdMan::getStr(isModeJiminyMemo() ? 0x700106 : 0x70011A));
             setContentStep(40);
         }
         break;
@@ -3950,7 +3950,7 @@ void CJiminyMemo::contentStoryView() {
             m_ContentStoryView.pSeqCtrl = pSeqCtrl;
         }
         splitMessage(&m_ContentStoryView.iTextLineNum, &m_ContentStoryView.pTextLineBuf,
-                     CCtdMan::getText(ctNo1 + m_ContentStoryView.iWorldNo), 14);
+                     CCtdMan::getStr(ctNo1 + m_ContentStoryView.iWorldNo), 14);
         pList = createSequence(JiminyMemo::StoryView::NoteSeqData, 0x10, 0xB, 0, NULL);
         if (pList) {
             m_ContentStoryView.pList = pList;
@@ -4209,9 +4209,9 @@ void CJiminyMemo::contentCollection() {
             createMarkSequence(0xD7, 2, 0x2A, 1, 0x12, pBase, pSeqCtrl);
             pSeqCtrl += 2;
             createListSequence(pBase, 0x12, 0x2A, 3, pSeqCtrl++, pString++, 0x807F7F7F, 0x10, 0x42,
-                               CCtdMan::getText(0x78000F));
+                               CCtdMan::getStr(0x78000F));
             createListSequence(pBase, 0x12, 0x2A, 5, pSeqCtrl++, pString++, 0x807F7F7F, 0x10, 0x40,
-                               CCtdMan::getText(0x700601));
+                               CCtdMan::getStr(0x700601));
         }
         m_ContentCollect.iCardNum = allCardNum;
         pCard = new KH_AT("(6280)") CMemo2DCard*[m_ContentCollect.iCardNum];
@@ -4262,7 +4262,7 @@ void CJiminyMemo::contentCollection() {
             FLOAT percentage = CJiminyMemoFlag::getCardCollectionPercentage(mode, FALSE);
             createListSequence(pBase, 0x12, 0x2A, 4, pSeqCtrl++, pString++, 0x807F7F7F, 0xC, 0x42,
                                CJiminyMemoFlag::getCollecterRankName(mode, percentage));
-            sprintf(m_ContentCollect.Percentage, "%3d%s", (INT)(percentage * 100.0f), CCtdMan::getText(0x700602));
+            sprintf(m_ContentCollect.Percentage, "%3d%s", (INT)(percentage * 100.0f), CCtdMan::getStr(0x700602));
             createListSequence(pBase, 0x12, 0x2A, 6, pSeqCtrl++, pString, 0x807F7F7F, 0x11, 0x41,
                                m_ContentCollect.Percentage);
         }
@@ -4337,7 +4337,7 @@ void CJiminyMemo::contentCollection() {
                 }
                 bCursorShift = TRUE;
             }
-            setTelopMessage(CCtdMan::getText(isModeJiminyMemo() ? 0x700107 : 0x70011B));
+            setTelopMessage(CCtdMan::getStr(isModeJiminyMemo() ? 0x700107 : 0x70011B));
             setPlateState(6, 0);
             setContentStep(40);
         }
@@ -5015,7 +5015,7 @@ void CJiminyMemo::contentCard() {
     case 30:
         if (getContentTimer() <= 0.0f) {
             if (m_ContentCard.pSeqCtrl) changeStateLoopSequence(m_ContentCard.pSeqCtrl, m_ContentCard.iSeqCtrlNum);
-            setTelopMessage(CCtdMan::getText(isModeJiminyMemo() ? 0x700108 : 0x70011C));
+            setTelopMessage(CCtdMan::getStr(isModeJiminyMemo() ? 0x700108 : 0x70011C));
             setContentStep(40);
         }
         break;
@@ -5188,7 +5188,7 @@ void CJiminyMemo::contentCardSelect() {
             pList->setInState(pList->getSideInId(getPrevContentMode() == 3));
             for (INT i = 0; i < m_ContentCardSelect.iCursorPosiNum; i++) {
                 createListSequence(pList, 0x11, 0x10, i + 1, pSeqCtrl++, pString++, 0x8049481F, 16, 0x21000,
-                                   CCtdMan::getText(JiminyMemo::getCT0014Code(m_ContentCardSelect.pCTCodeTbl[i])));
+                                   CCtdMan::getStr(JiminyMemo::getCT0014Code(m_ContentCardSelect.pCTCodeTbl[i])));
             }
         }
         m_ContentCardSelect.iCursorCurrent = getPrevContentMode() == 8 ? getContentParam(1) : 0;
@@ -5235,7 +5235,7 @@ void CJiminyMemo::contentCardSelect() {
                 changeStateLoopSequence(m_ContentCardSelect.pSeqCtrl, m_ContentCardSelect.iSeqCtrlNum);
             }
             setTelopMessage(
-                CCtdMan::getText((isModeJiminyMemo() ? m_ContentCardSelect.iKindNo + 0x700109 : m_ContentCardSelect.iKindNo + 0x70011D)));
+                CCtdMan::getStr((isModeJiminyMemo() ? m_ContentCardSelect.iKindNo + 0x700109 : m_ContentCardSelect.iKindNo + 0x70011D)));
             setContentStep(40);
         }
         break;
@@ -5389,7 +5389,7 @@ void CJiminyMemo::contentCardView() {
             bTextPositionChange = kindNo == 1;
         }
         m_ContentCardView.iCurrentTextLine = 0;
-        splitMessage(&m_ContentCardView.iTextLineNum, &m_ContentCardView.pTextLineBuf, CCtdMan::getText(cardManualNo),
+        splitMessage(&m_ContentCardView.iTextLineNum, &m_ContentCardView.pTextLineBuf, CCtdMan::getStr(cardManualNo),
                      0xF);
         m_ContentCardView.iStringNum = m_ContentCardView.iTextLineNum + 0x42;
         pString = new KH_AT("(7836)") D2::C2DFnt*[m_ContentCardView.iStringNum];
@@ -5788,7 +5788,7 @@ void CJiminyMemo::contentChara() {
             pList->setInState(pList->getSideInId(getPrevContentMode() == 0));
             for (INT i = 0; i < posiNum; i++) {
                 createListSequence(pList, 0x11, 0x10, i + 1, pSeqCtrl++, pString++, 0x8049481F, 16, 0x21000,
-                                   CCtdMan::getText(ctNo + i));
+                                   CCtdMan::getStr(ctNo + i));
             }
         }
         m_ContentChara.iCursorCurrent = getPrevContentMode() == 9 ? getContentParam(0) : 0;
@@ -5853,7 +5853,7 @@ void CJiminyMemo::contentChara() {
     case 30:
         if (getContentTimer() <= 0.0f) {
             if (m_ContentChara.pSeqCtrl) changeStateLoopSequence(m_ContentChara.pSeqCtrl, m_ContentChara.iSeqCtrlNum);
-            setTelopMessage(CCtdMan::getText(isModeJiminyMemo() ? 0x700112 : 0x700121));
+            setTelopMessage(CCtdMan::getStr(isModeJiminyMemo() ? 0x700112 : 0x700121));
             setContentStep(40);
         }
         break;
@@ -6026,7 +6026,7 @@ void CJiminyMemo::contentCharaSelect() {
             pList->setInState(pList->getSideInId(getPrevContentMode() == 4));
             for (INT i = 0; i < m_ContentCharaSelect.iCursorPosiNum; i++) {
                 createListSequence(pList, 0x11, 0x10, i + 1, pSeqCtrl++, pString++, 0x8049481F, 16, 0x21000,
-                                   CCtdMan::getText(JiminyMemo::getCT0014Code(ctTbl[i])));
+                                   CCtdMan::getStr(JiminyMemo::getCT0014Code(ctTbl[i])));
             }
         }
         m_ContentCharaSelect.iCursorCurrent = getPrevContentMode() == 10 ? getContentParam(1) : 0;
@@ -6073,7 +6073,7 @@ void CJiminyMemo::contentCharaSelect() {
                 changeStateLoopSequence(m_ContentCharaSelect.pSeqCtrl, m_ContentCharaSelect.iSeqCtrlNum);
             }
             setTelopMessage(
-                CCtdMan::getText(isModeJiminyMemo() ? 0x700113 : 0x700122));
+                CCtdMan::getStr(isModeJiminyMemo() ? 0x700113 : 0x700122));
             setContentStep(40);
         }
         break;
@@ -6248,7 +6248,7 @@ void CJiminyMemo::contentCharaView() {
             m_ContentCharaView.pSeqCtrl = pSeqCtrl;
         }
         splitMessage(&m_ContentCharaView.iTextLineNum, &m_ContentCharaView.pTextLineBuf,
-                     CCtdMan::getText(JiminyMemo::getCT0014Code(ctTbl[charaNo])), 0x18);
+                     CCtdMan::getStr(JiminyMemo::getCT0014Code(ctTbl[charaNo])), 0x18);
         pList = createSequence(kindNo == EnemyNoteKind ? JiminyMemo::CharaView::EnemyNoteSeqData
                                                        : JiminyMemo::CharaView::NoteSeqData,
                                0x10, 0xB, 0, NULL);
@@ -6265,7 +6265,7 @@ void CJiminyMemo::contentCharaView() {
             }
             if (kindNo == EnemyNoteKind) {
                 createListSequence(pList, 0x10, 0x23, 9, pSeqCtrl++, pString++, 0x807F7F7F, 0xC, 0x40,
-                                   CCtdMan::getText(0x702C01));
+                                   CCtdMan::getStr(0x702C01));
                 sprintf(m_ContentCharaView.DefeatEnemyStr, "%4d", CJiminyMemoFlag::getDownEnemyNum(EnemyDownNumId));
                 createListSequence(pList, 0x10, 0x23, 0xC, pSeqCtrl++, pString, 0x8000777F, 0xE, 0x41,
                                    m_ContentCharaView.DefeatEnemyStr);
@@ -6331,7 +6331,7 @@ void CJiminyMemo::contentCharaView() {
             if (m_ContentCharaView.pSeqCtrl) {
                 changeStateLoopSequence(m_ContentCharaView.pSeqCtrl, m_ContentCharaView.iSeqCtrlNum);
             }
-            setTelopMessage(CCtdMan::getText(isModeJiminyMemo() ? 0x700114 : 0x700123));
+            setTelopMessage(CCtdMan::getStr(isModeJiminyMemo() ? 0x700114 : 0x700123));
             setPlateState(5, 0);
             setContentStep(40);
         }
@@ -6662,7 +6662,7 @@ void CJiminyMemo::contentMinigame() {
             }
             for (INT i = 0; i < 2; i++) {
                 createListSequence(pList, 0x11, 0x11, i + 0x12, pSeqCtrl, pString, 0x807F7F7F, 16, 0x21000,
-                                   CCtdMan::getText(0x700307 + i));
+                                   CCtdMan::getStr(0x700307 + i));
                 pSeqCtrl++;
                 pString++;
             }
@@ -6672,11 +6672,11 @@ void CJiminyMemo::contentMinigame() {
             bFlag[3] = CGameWork::getByte(0, 7) != 0;
             bFlag[4] = CGameWork::getByte(0, 8) != 0;
             bFlag[5] = CJiminyMemoFlag::isContentOpen(0x18F);
-            pPoint = CCtdMan::getText(0x700309);
-            pMin = CCtdMan::getText(0x70030A);
-            pSec = CCtdMan::getText(0x70030B);
-            pTime = CCtdMan::getText(0x70030C);
-            pMask = CCtdMan::getText(0x70030D);
+            pPoint = CCtdMan::getStr(0x700309);
+            pMin = CCtdMan::getStr(0x70030A);
+            pSec = CCtdMan::getStr(0x70030B);
+            pTime = CCtdMan::getStr(0x70030C);
+            pMask = CCtdMan::getStr(0x70030D);
             bg = bFlag[0] == 1 ? CGameWork::getInt(0, 0x2E) : 0;
             wd = bFlag[1] == 1 ? CGameWork::getInt(0, 0x2F) : 0;
             eb = CGameWork::getInt(0, 0x30);
@@ -6748,7 +6748,7 @@ void CJiminyMemo::contentMinigame() {
             if (m_ContentMinigame.pSeqCtrl) {
                 changeStateLoopSequence(m_ContentMinigame.pSeqCtrl, m_ContentMinigame.iSeqCtrlNum);
             }
-            setTelopMessage(CCtdMan::getText(0x700115));
+            setTelopMessage(CCtdMan::getStr(0x700115));
             setContentStep(40);
         }
         break;

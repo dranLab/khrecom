@@ -97,12 +97,10 @@ BOOL CTechnic::isRikuValid(USHORT inKind) {
 
 LPCTSTR CTechnic::getName(INT nTechKind) {
     LPCTSTR pTechName;
-    UINT ctdID;
     if (nTechKind < 4 || nTechKind >= 110) {
         pTechName = CCtdMan::getText(0x80100);
     } else {
-        ctdID = 0x80100 + nTechKind;
-        pTechName = CCtdMan::getText(ctdID);
+        pTechName = CCtdMan::getText(0x80100 + nTechKind);
     }
     return pTechName;
 }

@@ -206,13 +206,13 @@ C2DSeqStrings* CWorldCardSeq::createSeq(INT in_SeqIndex, INT in_SeqType, INT in_
 void CWorldCardSeq::createGetWorldCardWnd() {
     switch (m_Type) {
     case 0:
-        WorldWndOne(0xBE, CCtdMan::getText(0x380000) ?: "");
+        WorldWndOne(0xBE, CCtdMan::getStr(0x380000) ?: "");
         CJiminyMemoFlag::checkEvent(4, 0xBE, 0);
         CGameWork::setByte(0, 11, 0);
         break;
     case 1: {
         int KindTable[5] = { 0xBF, 0xC0, 0xC1, 0xC2, 0xC3 };
-        WorldWndFive(KindTable, CCtdMan::getText(0x380001) ?: "");
+        WorldWndFive(KindTable, CCtdMan::getStr(0x380001) ?: "");
         CJiminyMemoFlag::checkEvent(4, 0xBF, 0);
         CJiminyMemoFlag::checkEvent(4, 0xC0, 0);
         CJiminyMemoFlag::checkEvent(4, 0xC1, 0);
@@ -223,7 +223,7 @@ void CWorldCardSeq::createGetWorldCardWnd() {
     }
     case 2: {
         int KindTable[4] = { 0xC4, 0xC5, 0xC6, 0xC7 };
-        WorldWndFour(KindTable, CCtdMan::getText(0x380002) ?: "");
+        WorldWndFour(KindTable, CCtdMan::getStr(0x380002) ?: "");
         CJiminyMemoFlag::checkEvent(4, 0xC4, 0);
         CJiminyMemoFlag::checkEvent(4, 0xC5, 0);
         CJiminyMemoFlag::checkEvent(4, 0xC6, 0);
@@ -232,12 +232,12 @@ void CWorldCardSeq::createGetWorldCardWnd() {
         break;
     }
     case 3:
-        WorldWndOne(0xC8, CCtdMan::getText(0x380003) ?: "");
+        WorldWndOne(0xC8, CCtdMan::getStr(0x380003) ?: "");
         CJiminyMemoFlag::checkEvent(4, 0xC8, 0);
         CGameWork::setByte(0, 11, 10);
         break;
     case 4:
-        WorldWndOne(0xC9, CCtdMan::getText(0x380004) ?: "");
+        WorldWndOne(0xC9, CCtdMan::getStr(0x380004) ?: "");
         CJiminyMemoFlag::checkEvent(4, 0xC9, 0);
         if (CGame::isSoraGame()) {
             CGameWork::setByte(0, 11, 11);
@@ -247,7 +247,7 @@ void CWorldCardSeq::createGetWorldCardWnd() {
         break;
     case 5:
         if (CGame::isRikuGame()) {
-            WorldWndOne(0xCA, CCtdMan::getText(0x380005) ?: "");
+            WorldWndOne(0xCA, CCtdMan::getStr(0x380005) ?: "");
             CJiminyMemoFlag::checkEvent(4, 0xCA, 0);
             CGameWork::setByte(0, 11, 11);
         } else {
@@ -255,13 +255,13 @@ void CWorldCardSeq::createGetWorldCardWnd() {
         }
         break;
     case 6:
-        WorldWndOne(0xC6, CCtdMan::getText(0x380006) ?: "");
+        WorldWndOne(0xC6, CCtdMan::getStr(0x380006) ?: "");
         CJiminyMemoFlag::checkEvent(4, 0xC6, 0);
         CGameWork::setByte(0, 11, 0);
         break;
     case 7: {
         int KindTable[4] = { 0xBE, 0xBF, 0xC2, 0xC5 };
-        WorldWndFour(KindTable, CCtdMan::getText(0x380007) ?: "");
+        WorldWndFour(KindTable, CCtdMan::getStr(0x380007) ?: "");
         CJiminyMemoFlag::checkEvent(4, 0xBE, 0);
         CJiminyMemoFlag::checkEvent(4, 0xBF, 0);
         CJiminyMemoFlag::checkEvent(4, 0xC2, 0);
@@ -271,7 +271,7 @@ void CWorldCardSeq::createGetWorldCardWnd() {
     }
     case 8: {
         int KindTable[4] = { 0xC0, 0xC1, 0xC3, 0xC4 };
-        WorldWndFour(KindTable, CCtdMan::getText(0x380008) ?: "");
+        WorldWndFour(KindTable, CCtdMan::getStr(0x380008) ?: "");
         CJiminyMemoFlag::checkEvent(4, 0xC0, 0);
         CJiminyMemoFlag::checkEvent(4, 0xC1, 0);
         CJiminyMemoFlag::checkEvent(4, 0xC3, 0);
