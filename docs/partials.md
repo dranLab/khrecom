@@ -196,18 +196,20 @@ One row per merge into main (`partials.py --summary` before and after).
 | 2026-11-20 | cleanup/com-unify-3: Com.h inlines at the remaining Game/ sites (CardRevolver 35 of 39, 26 enemies' DEG2RAD, VSME.h's setters, CModel setters in Prize/Entity/DominoPillar), invented constant locals gone; differing Com.h markers 189 -> 72 | 45 | 4 | 0 | 646 (0) | 1093 |
 | 2026-11-20 | cleanup/player-leftovers: Player.h in EnemyYellowopera/Wyvern/HumanBoss (HumanBoss's COLLOBJ_H_ENUMS_ONLY mechanism gone), 67 empty-string placeholder inlines in 52 files gone (CollAttack.h's string via Player.h), enableControl on PlayerControl.h 113 | 45 | 4 | 0 | 576 (0) | 1022 |
 | 2026-11-20 | cleanup/2d-headers-5: 2DSeqObj.h includes 2DSprObj.h, C2DObjList in 2DObj.h (.mdebug evidence, user decision), 2DSeqObj.h where the original had it; all 10 2D headers' includer sets equal the original's; 2D header line markers 120 -> 27 | 45 | 4 | 0 | 576 (0) | 1022 |
+| 2026-11-20 | cleanup/mapenemy-bem: MapEnemy in the original's include order (MAPENEMY_H_NO_COLL_ANIM opt-out gone), CollObj.h's COLLOBJ_H_ENUMS_ONLY gate gone, BattleEnemyManager.h at the original's position in 12 units (24 prize-message placeholders gone) | 44 | 4 | 0 | 547 (0) | 992 |
+| 2026-11-20 | cleanup/2d-headers-6: 2D includes at the original's positions in 10 more units (229 of 232 in the original's 2D type order), 2DCard.h's includes in its order, 2D line markers 27 -> 10 | 44 | 4 | 0 | 547 (0) | 992 |
 
 <!-- partials:start -->
 ## Summary
 
 ```
-PARTIAL: 45 (36 in 25 headers, 9 in 8 .cpp); MATCH: 1021
-  by category: method 3, data member 2, type 2, #include 5, changed in place 13, padding 1, gate 3, guessed 3, header-level 10, stand-in 2, other 1
+PARTIAL: 44 (35 in 25 headers, 9 in 8 .cpp); MATCH: 992
+  by category: method 3, data member 2, type 2, #include 5, changed in place 13, padding 1, gate 3, guessed 3, header-level 9, stand-in 2, other 1
 stand-ins: 4 foreign in 3 files (4 names), 160 unattributed, 171 own
 duplicate class names across headers: 0
 padding: 0 arrays, 0 accessors
-mechanisms: 576 sites (0 untagged); #line: 1467
-opt-out defines in .cpp: MAPENEMY_H_NO_COLL_ANIM 2
+mechanisms: 547 sites (0 untagged); #line: 1467
+opt-out defines in .cpp: none
 classes: complete 1171, superset 13, partial 23, gated 5, missing 4, unattributed 4
 ```
 
@@ -219,12 +221,10 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 
 | risk | benefit | item | state | counts | classes | why |
 |---|---:|---|---|---|---|---|
-| R1 | 2.0 | `Game/Enemy/MapEnemy.h` | ready | 0 stand-in files, 0 dup headers, 2 gate users |  () |  (gate) |
+| R1 | 2.0 | `Game/Collision/CollObj.h` | ready | 0 stand-in files, 0 dup headers, 2 gate users |  () |  (gate) |
 | R1 | 2.0 | `Game/Entity.h` | ready | 0 stand-in files, 0 dup headers, 2 gate users |  () |  (gate) |
 | R1 | 2.0 | `Game/SceneInfo.h` | ready | 0 stand-in files, 0 dup headers, 2 gate users |  () |  (gate) |
 | R1 | 2.0 | `System/Graphic/TexInfo.h` | ready | 0 stand-in files, 0 dup headers, 2 gate users |  () |  (gate) |
-| R1 | 1.0 | `Game/Collision/CollObj.h` | ready | 0 stand-in files, 0 dup headers, 1 gate users |  () |  (gate) |
-| R1 | 1.0 | `Game/Collision/CollUtil.h` | ready | 0 stand-in files, 0 dup headers, 1 gate users |  () |  (gate) |
 | R1 | 1.0 | `Game/Collision/CollUtilA.h` | ready | 0 stand-in files, 0 dup headers, 1 gate users |  () |  (gate) |
 | R2 | 6.0 | `System/Graphic/Anim.h` | ready | 0 stand-in files, 0 dup headers, 6 gate users |  () | gated strings: ANIM_H_GETFLAG_DECL_ONLY |
 | R2 | 6.0 | `System/Graphic/modeldata.h` | ready | 0 stand-in files, 0 dup headers, 6 gate users |  () | gated strings: MODELDATA_H_TEXINFO |
@@ -254,7 +254,7 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 | `Game/CardBattle.h` | 1 | 6/0/0/0 | 146 |
 | `Game/CardKindEnum.h` | 1 | 1/0/0/0 | 100 |
 | `Game/Collision/CollInfo.h` | 1 | 1/0/0/0 | 166 |
-| `Game/Collision/CollObj.h` | 2 | 13/0/0/0 | 163 |
+| `Game/Collision/CollObj.h` | 1 | 13/0/0/0 | 163 |
 | `Game/Collision/CollUtilA.h` | 1 | 11/0/0/0 | 26 |
 | `Game/Debug/DWTBGM.h` | 1 | 0/0/0/0 | 1 |
 | `Game/Debug/DebugPathData.h` | 0 | 0/0/0/2 | 4 |
@@ -267,7 +267,7 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 | `Game/Player/PlayerAttack.h` | 1 | 1/0/0/0 | 26 |
 | `Game/Player/PlayerCamera.h` | 0 | 3/0/1/0 | 130 |
 | `Game/Player/PlayerManager.h` | 0 | 1/0/1/0 | 130 |
-| `Game/SceneInfo.h` | 1 | 30/0/0/0 | 86 |
+| `Game/SceneInfo.h` | 1 | 30/0/0/0 | 89 |
 | `System/Component.h` | 0 | 1/0/1/0 | 6 |
 | `System/Coord.h` | 2 | 10/4/0/0 | 266 |
 | `System/Graphic/DeFocus.h` | 0 | 3/0/1/0 | 6 |
@@ -304,21 +304,17 @@ or `untagged`.
 | feature | `ANIM_H_GETFLAG_DECL_ONLY` | 4 | 4 | the original calls CAnim::getFlag out of line |
 | feature | `COLLOBJ_H_INFO_AS_INT` | 1 | 1 | getDetectInfo as INT (see CollObj.h) |
 | feature | `ENTITY_H_SETFLAG_DIRECT` | 2 | 2 | setEntityFlag(0, 0x1000) as a plain and (createAvatar) |
-| feature | `GAME_COLLISION_COLLOBJ_H` | 1 | 1 | Game/Collision/CollUtil.h tests it (collideMap, see below) |
 | feature | `MODELDATA_H_TEXINFO` | 6 | 6 | TexInfoStub (the original has its assert strings) |
 | feature | `MODELDATA_H_TEXINFO_CTOR` | 2 | 2 | RSRC_NEW(TexInfo) in _setupTexData runs the constructor (memset) |
 | feature site | `ANIM_H_GETFLAG_DECL_ONLY` | 2 | 2 | these units' originals call CAnim::getFlag out of line (Entity, EffectMotion, SEMotion, GimmickLotusLeaf) |
 | feature site | `COLLOBJ_H_INFO_AS_INT` | 1 | 1 | System/Graphic/TriangleIK was written against an INT result: with the union its else branch schedules the TRACE arguments differently |
 | feature site | `ENTITY_H_SETFLAG_DIRECT` | 2 | 2 | the plain form, for Game/Atel/Atel (createAvatar) and Game/Atel/Avatar (ctor, InitAvatar) |
-| feature site | `GAME_COLLISION_COLLOBJ_H` | 1 | 1 | the collision classes' collideMap, when Game/Collision/CollObj.h came first (see there) |
 | feature site | `MODELDATA_H_TEXINFO` | 1 | 1 | only includers whose original .rodata has TexInfoStub's assert strings |
 | feature site | `MODELDATA_H_TEXINFO_CTOR` | 1 | 1 | only System/RsrcData (new TexInfo) has the constructor; the other units memset their locals themselves |
 | guard pre-define | `SYSTEM_GRAPHIC_ANIM_H` | 2 | 2 | the original's includes don't bring in Anim.h (no "2 > idx" in .rodata) |
+| guard skip | `GAME_COLLISION_COLLOBJ_H` | 1 | 1 | the collision classes' collideMap, when Game/Collision/CollObj.h came first (see there) |
 | guard skip | `GAME_COLLISION_COLLUTILA_H` | 1 | 1 | the accessor only for includers that have the class (see above) |
 | guard skip | `GAME_SCENEINFO_H` | 2 | 2 | initCard takes WORLD_ID: declared only where SceneInfo.h is included |
-| opt-out | `MAPENEMY_H_NO_COLL_ANIM` | 2 | 2 | the original has no BodyCollision.h/Anim.h strings |
-| opt-out site | `MAPENEMY_H_NO_COLL_ANIM` | 1 | 1 | the .rodata of Game/Enemy/MapEnemyManager and Game/Enemy/CreateEnemy has no BodyCollision.h/Anim.h
- * strings: they define MAPENEMY_H_NO_COLL_ANIM before includ |
 | path override | `ANIM_H_PATH` | 2 | 2 | this unit names Anim.h so (header default "System/Graphic/Anim.h") |
 | path override | `ATELBLUR_H_PATH` | 2 | 2 | this unit names AtelBlur.h so (header default "c:/KHCOM/MainApp/Game/ATEL/AtelBlur.h") |
 | path override | `ATELCROSSFADE_H_PATH` | 3 | 3 | the original spelled the directory "ATEL" |
@@ -354,7 +350,7 @@ or `untagged`.
 | placeholder | `_collUtilCreate*` | 1 | 1 | placeholder: an inline function's strings, in the original .rodata order |
 | placeholder | `_createEnemyMotionName*` | 1 | 1 | Placeholder: .rodata has "e123_062" after Anim.h's strings (from an unidentified header). |
 | placeholder | `_emptyString*` | 1 | 1 | placeholder: an inline function's strings, in the original .rodata order |
-| placeholder | `_emptyStringPlaceholder*` | 146 | 146 | Placeholder: an empty string follows CardBattle.h's strings in .rodata (an unknown header's inline function). |
+| placeholder | `_emptyStringPlaceholder*` | 145 | 145 | Placeholder: an empty string follows CardBattle.h's strings in .rodata (an unknown header's inline function). |
 | placeholder | `_emptyStringPlaceholderCardRevolver*` | 1 | 1 | placeholder: an empty string follows CollUtil.h's strings in .rodata; which header it comes from is not known |
 | placeholder | `_emptyStringPlaceholderDebugPathData*` | 1 | 1 | placeholder: an empty string follows CardBattle.h's strings in .rodata; which header it comes from is not known |
 | placeholder | `_emptyStringPlaceholderPlayerGauge*` | 1 | 1 | placeholder: an empty string follows CollUtil.h's strings in .rodata (as in PlayerManager and CardRevolver) |
@@ -368,9 +364,7 @@ or `untagged`.
 | placeholder | `_modelCreate*` | 1 | 1 | placeholder: an inline function's strings, in the original .rodata order |
 | placeholder | `_monstroEventBattleEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
 | placeholder | `_oneVector*` | 1 | 1 | the lui in the asm (a constant operand is scheduled to the top of CModel's constructor) |
-| placeholder | `_premiumPrizeMessage*` | 12 | 12 | Placeholders for an unknown header's inline functions (prize messages) that come next in .rodata. |
 | placeholder | `_roPh*` | 1 | 1 | placeholder: an inline function's strings, in the original .rodata order |
-| placeholder | `_roulettePrizeMessage*` | 12 | 12 | placeholder: an inline function's strings, in the original .rodata order |
 | placeholder | `_saveLoadCtrlAlloc*` | 1 | 1 | placeholder: an inline function's strings, in the original .rodata order |
 | placeholder | `_statusEmptyString*` | 1 | 1 | Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). |
 | placeholder | `_vsmeMotionName*` | 1 | 1 | Placeholder: .rodata has "e123_062" after Anim.h's strings (from an unidentified header, as in Game/Enemy/CreateEnemy). |
