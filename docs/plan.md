@@ -39,19 +39,34 @@ every change that is merged without regenerating. Regenerating all four takes ab
   | `docs/partials.md` trend table | one row per cleanup merge (`partials.py --summary` before and after) |
   | `CLAUDE.md` | a tool, rule or toolchain fact changes |
 
-## Where things stand (2026-11-10)
+## Where things stand (2026-11-20)
 
-- **Progress (`tools/check.sh`):** 12265 functions decompiled in 662 files, 650 files complete; libraries 954 of 985
-  in 153 files, 147 complete. (Its totals count hand-written library units as done.)
-- **Game:** 7 functions still `INCLUDE_ASM` in 6 units, all parked (C draft under `#if 0` with a note): Camp 2,
-  DispList, shape, and the blocked WorldEnv, Rcf, RcfCD. 1 unit takes a data section from assembly
-  (sddrv_ee's `.bss`, blocked: see docs/asm-leftovers.md).
-- **Libraries:** 5 parked (memcpy, memset, memmove, graphdev sceGsSetDefDispEnv, kprintf2 _sceSnprintf), 0 not
-  attempted, 26 hand-written (stay assembly), no unit with data from assembly; details in `docs/sdk-leftovers.md`.
-- **Header cleanup:** PARTIAL 158 (131 in 45 headers, 27 in 15 .cpp), 8 foreign stand-ins in 5 files, 0
-  duplicate classes, 659 mechanism sites (0 untagged); classes complete 1177, superset 17 (IVECTOR/FVECTOR/FMATRIX's
-  ref conversion operators read as extra methods: a partials.py limit), partial 1, gated 3, missing 6.
-  `tools/partials.py --queue` has the ready items (the R1/R2 gate items there stay, see "Queue state").
+- **Progress (`tools/check.sh`):** 12270 functions decompiled in 666 files, 654 files complete; libraries 955 of 989
+  in 154 files, 148 complete. (Its totals count hand-written library units as done.)
+- **Game:** 7 functions still `INCLUDE_ASM` in 6 units, all parked: Camp setMapCardWin 7 (dead initialisers on the
+  ref's locals, user decision 2026-11-19; left: two spill slots, the outer loop's i needs pseudo >= 313) and setTechWin
+  27, DispList _drawOT 59, shape pppVu1ShapeDraw 4, and the blocked WorldEnv, Rcf, RcfCD (gcse hash order; RcfCD's
+  draft does not build: an extern/static clash). sddrv_ee's `.bss` stays blocked.
+- **Libraries:** graphdev sceGsSetDefDispEnv matched 2026-11-20 (unit complete); lib/nodebug/memcmp has a source
+  (four hand-written functions, `.bss` from source). Parked: memcpy, memset, memmove, kprintf2 _sceSnprintf.
+- **Header cleanup:** PARTIAL 44 (35 in 25 headers, 9 in 8 .cpp), 4 foreign stand-ins in 3 files, 0 duplicate
+  classes, 547 mechanism sites (0 untagged), no opt-out defines left. `tools/partials.py --queue` has only the R1/R2
+  gate items (see "Queue state"; HumanBoss's and MapEnemy's COLLOBJ_H_ENUMS_ONLY uses are gone, CollObj.h has one guard).
+- **2026-11-19/20: new machine (Ubuntu 26.04 WSL), pool runs, mostly header cleanup.** Setup: binutils 2.42 in
+  ~/opt (the distro's 2.45 reads `$t0`-`$t3` as `$12`-`$15` under eabi), a wibo watchdog (Ps2EeAs/ee-gcc deadlocks);
+  memory note local-toolchain-setup. The ~80 memory notes the levers index names are not on this machine. Merged
+  (each with the gate): CtdMan.h, Player.h (CPlayer as the ref class; outside readers on its accessors, user decision),
+  PackMan.h's GS inlines 117-128, Drawable.h, LightData.h and AttackKind.h (headers the original's .mdebug proves;
+  LightData/AttackKind names ours, user decisions), small-header batches 1-4, pppPart.h (25 -> 0 PARTIAL), the Map.h
+  structure, the Str.h unification (Str.h/StrPrim.h/Fnt.h on their lines, GraphDef.h, DebugProcInfo.h/StrPrim.h
+  includers as the original's), the Com.h unification (inlines on 59-139, TaskMainParam in Task.h, open-coded flag/angle
+  expressions replaced where code-identical: differing Com.h markers 705 -> 53; TEST_FLAG/MODIFY_FLAG templates), the 2D
+  headers (2DDef.h, C2DBaseList in 2DBase.h, Player.h with the original's 17 includes in 127 of its 130 units, all ten
+  2D headers' includer sets = the original's, 229 of 232 units in the original's 2D type order), PlayerGauge.h/
+  PlayerControl.h lines, 91 empty-string/prize-message placeholders gone. Open: TitleReportDllStarter and MainTaskFactory
+  (DLL/viewer headers we lack), CollBody.h's line layout (cbmap in build/progress/cleanup-collbody-detect.md),
+  CollAttack's three functions' local names, VSYNC2TQ's Camera/PadIO sites (left by the user), 10 2D line-marker
+  differences, the 6 Fnt.h sites and 53 Com.h ones that need more than an inline swap. Records: build/progress/cleanup-*.md.
 - **2026-11-10 (evening): pool run (3 workers, 7 parked units + 2 cleanups).** Matched: Game/Map init (82 -> 0: the
   original's line markers and block tree, the ref's xmin..zmax initialised, user decision) and disp (709 -> 0: laid
   out on lines 1250-1585 with the ref's variables, the bounding-box kick as an inline, a CMapGrid& reference), CSky

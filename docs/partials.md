@@ -198,6 +198,7 @@ One row per merge into main (`partials.py --summary` before and after).
 | 2026-11-20 | cleanup/2d-headers-5: 2DSeqObj.h includes 2DSprObj.h, C2DObjList in 2DObj.h (.mdebug evidence, user decision), 2DSeqObj.h where the original had it; all 10 2D headers' includer sets equal the original's; 2D header line markers 120 -> 27 | 45 | 4 | 0 | 576 (0) | 1022 |
 | 2026-11-20 | cleanup/mapenemy-bem: MapEnemy in the original's include order (MAPENEMY_H_NO_COLL_ANIM opt-out gone), CollObj.h's COLLOBJ_H_ENUMS_ONLY gate gone, BattleEnemyManager.h at the original's position in 12 units (24 prize-message placeholders gone) | 44 | 4 | 0 | 547 (0) | 992 |
 | 2026-11-20 | cleanup/2d-headers-6: 2D includes at the original's positions in 10 more units (229 of 232 in the original's 2D type order), 2DCard.h's includes in its order, 2D line markers 27 -> 10 | 44 | 4 | 0 | 547 (0) | 992 |
+| 2026-11-20 | cleanup/collbody-detect: TEST_FLAG/MODIFY_FLAG as function templates (the original's unsigned int flag, bit parameter), CollBody.h's flag inlines on them, CBodyCollision::detect in the original's block tree; differing Com.h markers 76 -> 53 | 44 | 4 | 0 | 547 (0) | 992 |
 
 <!-- partials:start -->
 ## Summary
@@ -208,7 +209,7 @@ PARTIAL: 44 (35 in 25 headers, 9 in 8 .cpp); MATCH: 992
 stand-ins: 4 foreign in 3 files (4 names), 160 unattributed, 171 own
 duplicate class names across headers: 0
 padding: 0 arrays, 0 accessors
-mechanisms: 547 sites (0 untagged); #line: 1467
+mechanisms: 547 sites (0 untagged); #line: 1469
 opt-out defines in .cpp: none
 classes: complete 1171, superset 13, partial 23, gated 5, missing 4, unattributed 4
 ```
