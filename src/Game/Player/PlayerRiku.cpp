@@ -408,7 +408,7 @@ void CPlayerRiku::exeTransform() {
         setPlayerFlag(0, 0x1000);
         m_pCam->changeNowPlayer(0, 0);
         m_pCam->changeCamMode(3, 0);
-        enableControl();
+        enableControl(1, 0);
         m_pMarker->on();
         m_iSubState = 0;
         setConditionFlag(0, 0x200000);
