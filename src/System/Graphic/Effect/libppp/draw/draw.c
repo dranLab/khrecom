@@ -1,4 +1,6 @@
 #include "draw.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
+#include "sdk/eekernel.h"
 OS_FOG OsFog; /* COMMON in the original (linker-placed) */
 /* The original builds its DMA/GS packets with small inline-asm store macros: each store is an asm statement
    (a scheduling barrier), and some tag values are passed in a fixed register (not hoisted out of loops). */

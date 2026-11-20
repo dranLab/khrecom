@@ -1,6 +1,7 @@
 #include "global.h"
 #include "global_w.h"
 #include "include_asm.h"
+#include "sdk/eekernel.h"
 
 int sceOpen(const char *filename, int flag, ...);
 int sceClose(int fd);
