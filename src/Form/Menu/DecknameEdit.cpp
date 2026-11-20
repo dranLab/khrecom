@@ -13,13 +13,13 @@
 #include "System/Vector.h"
 #include "System/Sound/SoundMan.h"
 #include "System/Graphic/2d/2DSeqCtrl.h"
+#include "System/Graphic/2d/2DSeqObj.h"
 #include "System/Graphic/2d/2DFnt.h"
 #include "include_asm.h"
 template <class T> static inline T& _ref(T& v) { return v; }
 extern INT SCREEN_HEIGHT;
 static inline INT& _screenHeight() { return SCREEN_HEIGHT; }
 void SubVectorXYZ(FVECTOR& v0, const FVECTOR& v1, const FVECTOR& v2);
-
 
 
 

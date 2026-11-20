@@ -17,7 +17,7 @@ inline void _emptyStringPlaceholder1() { /* MATCH: placeholder: an inline functi
 inline void _emptyStringPlaceholder2() { /* MATCH: placeholder: an inline function's strings, in the original .rodata order */
     TRACE("");
 }
-
+#include "System/Graphic/2d/2DSeqObj.h"
 #include "Form/Menu/GameOver.h"
 #include "System/HeapMan.h"
 #include "System/Graphic/2d/2DSeqCtrl.h"
