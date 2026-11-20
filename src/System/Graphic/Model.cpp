@@ -762,8 +762,7 @@ void CModel::setShadowMapModel() {
 void CModel::attachSemiModel(CSemiModel& inModel, BOOL bInManage) {
     if (m_pSemiModel && isManagedSemiModel()) delete m_pSemiModel;
     m_pSemiModel = &inModel;
-    if (bInManage) m_nFlag |= 1;
-    else m_nFlag &= ~1;
+    manageSemiModel(bInManage);
 }
 BOOL CModel::sendTexture(u_long* tex0) {
     u_long* tex;
@@ -860,12 +859,15 @@ void CModel::disp() { disp(m_pTask ? m_pTask->getFrameRate() * 0.020000001f : 1.
 void CModel::disp(FLOAT fR) {
     BOOL bUpdate = TRUE;
     m_BBoxFlag = 0;
-    m_nFlag &= ~0x200;
+    setWBBox(FALSE);
     dispUpdate(fR);
     if (checkBBox() < 0) bUpdate = FALSE;
     else if (!dispCheck()) bUpdate = FALSE;
     if (bUpdate) dispImpl();
-    else m_nFlag &= ~0x18;
+    else {
+        setDispFlag(FALSE);
+        setOTZFlag(FALSE);
+    }
 }
 void CModel::dispImpl() {
     setDispFlag(FALSE);
@@ -922,7 +924,7 @@ void CModel::dispImpl() {
             setDispFlag(TRUE);
         }
     }
-    m_nFlag &= ~0x10;
+    setOTZFlag(FALSE);
 }
 void CModel::makePkt() {
     CPackMan::pkCloseDirectCode();
@@ -1264,7 +1266,7 @@ void CSemiModel::initSemiZModel() {
         m_pModel->getWorldBBox(vMax, vMin);
         if (vMin.x < p.x && p.x < vMax.x && vMin.z < p.z && p.z < vMax.z && vMin.y - 0.1f <= p.y && p.y <= vMax.y + 0.1f
             && vMax.x - vMin.x > 3.0f && vMax.z - vMin.z > 3.0f) {
-            m_pModel->m_nFlag |= 0x2000;
+            m_pModel->setRootZSort(TRUE);
         }
     }
 }
@@ -1523,15 +1525,15 @@ void CModel::linkTexAnm(CTexAnm* pATbl, INT nANum) {
 }
 void CModel::setupUVScroll(INT bVal) {
     INT i;
-    m_nFlag &= ~0x80;
+    setUVScroll(FALSE);
     if (m_TexUV) delete m_TexUV;
     m_TexUV = NULL;
     for (i = 0; i < m_TransTexCount; i++) {
         if ((m_TexInfo[i].m_pTex[0x55] & 0x80) || bVal) {
-            m_nFlag |= 0x80;
+            setUVScroll(TRUE);
             bVal = m_TransTexCount;
             m_TexUV = new KH_AT("(4086)") _TEX_UV_OFFSET[bVal];
-            m_nFlag |= 0x40;
+            setClampRepeat(TRUE);
             break;
         }
     }

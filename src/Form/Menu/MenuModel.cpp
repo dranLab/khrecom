@@ -80,7 +80,7 @@ CMenuModel::CMenuModel(CTask* p, INT nRsrcID, CCoord* pParentCoord, INT iPosX, I
     for (INT i = 0; i < m_nModelCount; i++) {
         m_pModels[i].link(this, pModelTbl[i]);
         m_pModels[i].linkTexAnm(m_pTexAnm, m_nTexAnmNum);
-        m_pModels[i].m_nFlag |= 0x20;
+        m_pModels[i].fade2Path(TRUE);
         if (m_pParentCoord) {
             m_pModels[i].getCrd(0).setParent(m_pParentCoord);
         }
