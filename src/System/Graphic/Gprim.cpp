@@ -1316,11 +1316,8 @@ KH_DEBUG(FIX4 C3DPointLight2::calcZ() {)
     KH_DEBUG(return nRet;)
 KH_DEBUG(})
 #define PI 3.1415927f
-extern "C" {
-float atan2f(float, float);
-float cosf(float);
-float sinf(float);
-}
+#include <math.h> /* the original's stabs have math.h's types here, just before Math3D.h's */
+#line 1324
 namespace Math3D {
 FLOAT LimitPI(FLOAT pai);
 }
