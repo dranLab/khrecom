@@ -1,10 +1,10 @@
 // System/Com.h: the original's common inlines (System/Com.h, used by about 136 objects). The ref has no such file (no
 // types are defined in it); its inlines and their lines come from the original's .mdebug line markers, the names are
-// ours (LIMIT_RANGE's and its parameters' come from its weak copies). An inline starts on the line of its parameter
-// setup where the markers show one: 59-61 time conversions, 83-85 angles, 102-103 alignment, 111-113 a flag bit
-// switched by a BOOL, 121-122 flags set and masked, 127-128 a flag test, 137-139 LIMIT_RANGE (not inline: weak
-// copies in MinigameManager and DecknameEdit). The two-line inlines open their brace on the parameter line (121's
-// markers) and close it on the body line (a '}' on its own line adds a marker the original lacks).
+// ours (LIMIT_RANGE's and its parameters' from its weak copies, TEST_FLAG's flag and LIMIT_PI's r from the callers'
+// .mdebug locals). An inline starts on the line of its parameter setup where the markers show one: 59-61 time
+// conversions, 83-85 angles, 102-103 alignment, 111-113 a flag bit switched by a BOOL, 121-122 flags set and masked,
+// 127-128 a flag test, 137-139 LIMIT_RANGE (not inline: weak copies in MinigameManager and DecknameEdit). The two-line
+// inlines open their brace on the parameter line (121's markers) and close it on the body line (a '}' adds a marker).
 #ifndef SYSTEM_COM_H
 #define SYSTEM_COM_H
 
@@ -39,8 +39,8 @@ inline void MODIFY_FLAG(UINT& ioFlag, UINT inSet, UINT inMask) {
     ioFlag = (ioFlag | inSet) & ~inMask; }
 
 #line 127
-inline UINT TEST_FLAG(UINT inFlag, UINT inMask) {
-    return inFlag & inMask; }
+inline UINT TEST_FLAG(UINT flag, UINT inMask) {
+    return flag & inMask; }
 
 #line 137
 template <class T> void LIMIT_RANGE(T& a, T min, T max) {
