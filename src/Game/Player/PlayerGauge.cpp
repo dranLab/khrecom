@@ -14,7 +14,7 @@
 #include "Game/Collision/CollUtil.h"
 /* MATCH: placeholder: an empty string follows CollUtil.h's strings in .rodata (as in PlayerManager and CardRevolver) */
 inline void _emptyStringPlaceholderPlayerGauge() { TRACE(""); }
-#include "Game/Player/DWTPlayer.h"
+#include "Game/Debug/DWTPlayer.h"
 #include "Game/Player/PlayerGauge.h"
 #include "System/Graphic/2d/2DSeqCtrl.h"
 #include "Game/GameWork.h"

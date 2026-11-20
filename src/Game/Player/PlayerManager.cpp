@@ -70,7 +70,7 @@ inline void _roulettePrizeMessage() { /* MATCH: placeholder: an inline function'
 #include "System/Math3D.h"
 #include "System/Debug.h"
 #include "Form/DebugWindow.h"
-#include "Game/Player/DWTPlayer.h"
+#include "Game/Debug/DWTPlayer.h"
 
 extern "C" int sprintf(char* buf, const char* fmt, ...);
 extern "C" float atan2f(float y, float x);

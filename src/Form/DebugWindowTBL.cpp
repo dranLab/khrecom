@@ -304,7 +304,7 @@ static DEBUG_WINDOW_LINE debugWinNameLine[2] = {
 
 DEBUG_WINDOW_TBL debugWinName = {"\x96\xbc\x91O\x90\xdd\x92\xe8", -40, -72, 5, 1, 16, 0, 0, debugWinNameLine, NULL, NULL};
 
-#include "Game/Player/DWTPlayer.h"
+#include "Game/Debug/DWTPlayer.h"
 
 static void _stopSE() {
     if (DebugWork::g_dw.sound.iSE_Handle >= 0) {
