@@ -309,12 +309,4 @@ BOOL pppRunPartImpotent(pppMngSt *mng);
                          "\tqmfc2.ni %0, $vf1"           \
                          : "=r"(r) : : "$8")
 
-/* PARTIAL: added for System/Graphic/Effect/libppp/eiProg/pppMoveLoop */
-extern int ppvMonochrome;
-/* end PARTIAL pppMoveLoop */
-
-/* PARTIAL: added for System/Graphic/Effect/libppp/eiProg/pppRandFloat */
-extern long128 ppvDbgTemp[1];
-/* end PARTIAL pppRandFloat */
-
 #endif /* SYSTEM_GRAPHIC_EFFECT_LIBPPP_PPPPART_H */

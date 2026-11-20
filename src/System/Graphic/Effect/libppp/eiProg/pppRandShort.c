@@ -1,4 +1,5 @@
 #include "pppRandShort.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 
 void pppRandShort(pppPObject *pobj, PRandShort *p, pppCtrlTable *ctbl) {
     VRandShort *v;

@@ -1,4 +1,5 @@
 #include "pppRandUpInt.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 
 void pppRandUpInt(pppPObject *pobj, PRandUpInt *p, pppCtrlTable *ctbl) {
     VRandUpInt *v;

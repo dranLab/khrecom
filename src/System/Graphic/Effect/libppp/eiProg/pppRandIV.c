@@ -1,4 +1,5 @@
 #include "pppRandIV.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 
 static int randint(int rv, float r0) {
     return rv * r0 - rv;

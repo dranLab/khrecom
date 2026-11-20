@@ -1,4 +1,5 @@
 #include "pppSRandDownHCV.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 
 static char randshort(short int rv, float r0) {
     return rv * r0;
