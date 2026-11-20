@@ -185,6 +185,7 @@ One row per merge into main (`partials.py --summary` before and after).
 | 2026-11-20 | cleanup/cpp-markers-2: CMCSemiModel/CCMCSemiModelList into CollMapCamera.h (Map's stand-ins), CShadowMapModel into ShadowModel.h on its lines, FIVECTOR into Coord.h, tD_CHCR/sceDmaChan in include/sdk/libdma.h (PackMan), CRCFAliasData's ref methods (Rcf) | 45 | 4 | 0 | 646 (0) | 1105 |
 | 2026-11-20 | cleanup/str-unify-2: DebugProcInfo.h only where the original had it (18 -> 2 units), StrPrim.h in all 170 of the original's includers (JMemoFlag.h -> Camp.h -> StrPrim.h, user decision), CFntM2's inlines on Fnt.h 77-126 (differing markers 85 -> 18) | 45 | 4 | 0 | 646 (0) | 1105 |
 | 2026-11-20 | cleanup/com-unify-2a: TaskMainParam and the Com.h include on Task.h's lines (user decision), CTask's flag inlines on SET_FLAG_BIT (CBaseWnd friend gone), open-coded Com.h expressions in 20 System/Form units replaced where code-identical (user decision); SaveLoad's 3 asm barriers gone; differing Com.h markers 666 -> 553 | 45 | 4 | 0 | 646 (0) | 1100 |
+| 2026-11-20 | cleanup/2d-headers-1: CardBattle.h includes 2DSeqCtrl.h and MessageManager.h, PlayerGauge.h includes 2DFnt.h (the original's type order): CMessageManager 8 -> 147 units (= original), C2DSeqCtrl 44 -> 158, C2DFnt 28 -> 41 | 45 | 4 | 0 | 646 (0) | 1100 |
 
 <!-- partials:start -->
 ## Summary
