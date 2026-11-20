@@ -1,12 +1,12 @@
 #define GPRIM_H_PATH "System/Graphic/GPrim.h" /* MATCH: this unit names Gprim.h so (header default "System/Graphic/Gprim.h") */
 #include "System/Graphic/Gprim.h"
 #include "System/Graphic/2d/2DMan.h"
+#include "System/Graphic/2d/2DSeqCtrl.h"
+#include "System/Graphic/2d/2DSeqObj.h"
 #include "Form/Menu/MenuParts.h"
 #include "System/HeapMan.h"
 #include "System/Vector.h"
-#include "System/Graphic/2d/2DSeqCtrl.h"
 #include "System/Graphic/2d/2DFnt.h"
-
 
 
 

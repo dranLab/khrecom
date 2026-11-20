@@ -4,10 +4,10 @@
 #include "System/Graphic/2d/2DMan.h"
 #include "Game/Technic.h"
 #include "Form/Menu/TechHelp.h"
+#include "System/Graphic/2d/2DSeqObj.h"
+#include "System/Graphic/2d/2DSeqCtrl.h"
 #include "System/Graphic/2d/2DFnt.h"
 struct TexInfo;
-
-
 
 
 

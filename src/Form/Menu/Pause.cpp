@@ -8,9 +8,9 @@
 #include "System/Vector.h"
 #include "System/PadIO.h"
 #include "System/Graphic/2d/2DSeqCtrl.h"
+#include "System/Graphic/2d/2DSeqObj.h"
 #include "System/Graphic/2d/2DFnt.h"
 #include "Game/GameWork.h"
-
 
 
 
