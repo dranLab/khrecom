@@ -3,42 +3,18 @@
 
 #include "khtypes.h"
 #include "System/SJoint.h"
-#include "System/Graphic/2d/2DObj.h"
+#include "System/Graphic/2d/2DSprObj.h" /* the original: C2DObj C2DObjList C2DSprObj C2DO C2DSeqObj */
 
 struct G_UV;
 struct TexInfo;
-namespace D2 { struct SeqControl; } // in D2 as in the original
-namespace D2 {
-class C2DFnt;
-class C2DObj;
-struct SEQ_SEQUENCE;
-struct SEQ_ANIMATION;
-struct SPR_GROUP;
-struct SPR_PARTS;
-struct SPR_SPRITE;
-struct LAY_SCREEN;
-class C2DSprObj;
-
-
-}
-
 class CScissoring;
 class C2DCard;
-
 namespace D2 {
-class C2DObjList : public CSJointListT<C2DObj> {
-public:
-    ~C2DObjList() {
-        for (C2DObj *pEntry = getHead(), *__pn = pEntry ? pEntry->getNext() : NULL; pEntry;
-             pEntry = __pn, __pn = __pn ? __pn->getNext() : NULL) {
-            delete pEntry;
-        }
-        resetParam();
-    }
-};
-}
-
-namespace D2 {
+struct SeqControl; // in D2 as in the original
+class C2DFnt;
+class C2DObj;
+struct SEQ_SEQUENCE; struct SEQ_ANIMATION; struct SPR_GROUP;
+struct SPR_PARTS; struct SPR_SPRITE; struct LAY_SCREEN; class C2DSprObj;
 
 class C2DO {
 public:
@@ -48,18 +24,30 @@ public:
 
     C2DO() : m_hBaseHandle(0), m_hHandle(0) {}
     virtual ~C2DO() {}
+
     HANDLE getBaseHandle() { return m_hBaseHandle; }
-    HANDLE _getHandle() { return m_hHandle; }
+
+    HANDLE _getHandle() { return m_hHandle; } /* C2DSpr add/delete/replaceList use lines 30-33: this split is a guess */
+
     void _setHandle(HANDLE h) { m_hHandle = h; }
+
+
+
+
+
     virtual void _main() {}
     virtual void _disp() {}
+
     virtual void changeTimeExt(INT qTime) {}
     virtual void changeTexture(INT nIdx, CHAR* pName, G_UV* pStart, G_UV* pEnd) {}
+
     virtual void changeTexture(INT nIdx, INT nIdx2, CHAR* pName, G_UV* pStart, G_UV* pEnd) {}
     virtual void restart(INT nFlag) {}
     virtual void changeLayer(INT nLayer) {}
     virtual void enableDisp(INT bEnable) {}
 };
+
+
 
 class C2DSeqObj : public C2DO {
     friend class ::C2DCard; // MATCH: System/Graphic/2d/2DCard sets m_fgMainSkip (no accessor in the ref; (friends are not in the debug info))
@@ -92,8 +80,10 @@ public:
     HANDLE createFnt(HANDLE handle, C2DFnt* p2DFnt);
     TIMEQ getTime() { return m_qTime; }
     TIMEQ getTimeMax() { return m_qTimeMax; }
-    virtual void changeTexture(INT inSprIdx, CHAR* pTexName, G_UV* pStart, G_UV* pEnd);
-    virtual void changeTexture(INT inSeqIdx, INT inSprIdx, CHAR* pTexName, G_UV* pStart, G_UV* pEnd);
+    virtual void changeTexture(INT inSprIdx, CHAR* pTexName,
+                               G_UV* pStart, G_UV* pEnd);
+    virtual void changeTexture(INT inSeqIdx, INT inSprIdx, CHAR* pTexName,
+                               G_UV* pStart, G_UV* pEnd);
     virtual void enableDisp(BOOL bEnable) { m_bEnable = bEnable; }
     BOOL isDisp() { return m_bEnable; }
     virtual void changeTimeExt(TIMEQ qTimeExt);
@@ -106,6 +96,7 @@ public:
     void setFukidasiSize(FLOAT fSizeX, FLOAT fSizeY);
     INT getLoopTimes() { return m_nLoop; }
     void setLoopTimes(INT nLoopTimes) { m_nLoop = nLoopTimes; }
+
     C2DObjList* get2DObjList() { return m_p2DObjList; }
 
 private:
