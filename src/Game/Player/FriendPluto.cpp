@@ -90,7 +90,7 @@ void CFriendPluto::beginStateAction1() {
     m_vAimPos.init();
 
 
-    m_fRotDir = Math3D::LimitPI(RND::genrand_real1() * 360.0f * 0.017453292f);
+    m_fRotDir = Math3D::LimitPI(DEG2RAD(RND::genrand_real1() * 360.0f));
     m_fDist = m_pAtkData->RADIUS * 0.1f;
     calcCirclePos(m_vAimPos, m_fDist, m_fRotDir);
     AddVectorXYZ(m_vAimPos, m_vAimPos, getPos());
@@ -110,7 +110,7 @@ void CFriendPluto::stateAction1() {
             endTargetMoveXZ();
             m_iSubState = 2;
             changeMotion(6, 0, 1, -1, 0, 0, 0);
-            m_uiFlag |= 0x100000;
+            MODIFY_FLAG(m_uiFlag, 0x100000, 0);
             m_fBodyRviseCoefficient = 0.2f;
         }
         break;
@@ -144,10 +144,10 @@ void CFriendPluto::stateAction1() {
 
 void CFriendPluto::endAction1() {
     if (!m_pPlayer->isBattleFlag(4)) {
-        UINT flag = m_uiFlag;
-        if (flag & 0x100000) dropDiscovery();
+        if (TEST_FLAG(m_uiFlag, 0x100000)) dropDiscovery();
     }
 }
+
 
 void CFriendPluto::calcDiscovery() {
     INT n;
@@ -169,7 +169,7 @@ void CFriendPluto::dropDiscovery() {
     PRIZE_PARAM param;
     CardBattle::CCardRevolver* pRV;
 
-    m_uiFlag &= ~0x100000;
+    MODIFY_FLAG(m_uiFlag, 0, 0x100000);
     param.uiFlag = 0;
     param.uiPrizeFlag = 0;
     getWeaponTopPos(param.vPos);
@@ -190,16 +190,16 @@ void CFriendPluto::dropDiscovery() {
         param.PrizeKind = 211;
         param.iNumber = 0;
         for (i = 0; i < num; i++) {
-            FLOAT rx = (-70.0f - RND::genrand_real1() * 10.0f) * 0.017453292f;
-            FLOAT ry = RND::genrand_real1() * 360.0f * 0.017453292f;
+            FLOAT rx = DEG2RAD(-70.0f - RND::genrand_real1() * 10.0f);
+            FLOAT ry = DEG2RAD(RND::genrand_real1() * 360.0f);
             param.vRot.set(rx, ry, 0.0f);
             Math3D::LimitPIVector(param.vRot);
             CEntityFactory::getInstance()->createPrize(param, 0);
         }
         param.PrizeKind = 213;
         for (i = 0; i < num; i++) {
-            FLOAT rx = (-70.0f - RND::genrand_real1() * 10.0f) * 0.017453292f;
-            FLOAT ry = RND::genrand_real1() * 360.0f * 0.017453292f;
+            FLOAT rx = DEG2RAD(-70.0f - RND::genrand_real1() * 10.0f);
+            FLOAT ry = DEG2RAD(RND::genrand_real1() * 360.0f);
             param.vRot.set(rx, ry, 0.0f);
             Math3D::LimitPIVector(param.vRot);
             CEntityFactory::getInstance()->createPrize(param, 0);
@@ -242,8 +242,8 @@ void CFriendPluto::setDropBone() {
     param.pShadow = &g_ShadowInfo;
     param.uiFlag |= 0x40005c;
     param.tqHomingTime = 30000;
-    FLOAT rx = (-70.0f - RND::genrand_real1() * 10.0f) * 0.017453292f;
-    FLOAT ry = RND::genrand_real1() * 360.0f * 0.017453292f;
+    FLOAT rx = DEG2RAD(-70.0f - RND::genrand_real1() * 10.0f);
+    FLOAT ry = DEG2RAD(RND::genrand_real1() * 360.0f);
     param.vRot.set(rx, ry, 0.0f);
     Math3D::LimitPIVector(param.vRot);
     CEntityFactory::getInstance()->createBullet(param, 0);

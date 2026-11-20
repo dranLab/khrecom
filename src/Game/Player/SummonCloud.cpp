@@ -227,7 +227,7 @@ void CSummonCloud::beginStateAppear() {
     updateCoord();
     coordFix();
     if (m_pPlayer->getAttackID() != 147) {
-        m_uiFlag |= 0x100000;
+        MODIFY_FLAG(m_uiFlag, 0x100000, 0);
         setAppearEffect(0);
     }
     bodyCollOnBody(-1);
@@ -241,8 +241,8 @@ void CSummonCloud::stateAppear() {
     if (m_uiSkillID == 22) {
         m_tqSubTimer += getFrameRate();
         if (m_tqSubTimer < 400) return;
-        if (!(m_uiFlag & 0x100000)) {
-            m_uiFlag |= 0x100000;
+        if (!TEST_FLAG(m_uiFlag, 0x100000)) {
+            MODIFY_FLAG(m_uiFlag, 0x100000, 0);
             m_vStartPos = getPos();
             setAppearEffect(&m_vStartPos);
         }
@@ -408,7 +408,7 @@ void CSummonCloud::stateAction2() {
     case 1: {
         m_tqSubTimer += getFrameRate();
         if (m_pMove->getCollisionFlag() & 0xa) m_tqSubTimer += getFrameRate() * 2;
-        if (m_uiFlag & 0x20) m_tqSubTimer += getFrameRate();
+        if (TEST_FLAG(m_uiFlag, 0x20)) m_tqSubTimer += getFrameRate();
         m_hTarget = hTarget;
         m_vAimPos = aim;
         m_pMove->homingMoveXZ(m_vAimPos, m_fRotDir, m_fMoveSpdXZ);
@@ -444,7 +444,7 @@ void CSummonCloud::stateAction2() {
             vel.x = 0.0f;
             vel.z = 0.0f;
             m_pMove->setVel(vel);
-            m_uiFlag |= 0x800;
+            MODIFY_FLAG(m_uiFlag, 0x800, 0);
         } else if (calcDistanceXZSq(m_vAimPos) > m_fDist) {
             m_pMove->homingMoveXZ(m_vAimPos, m_fRotDir, m_fMoveSpdXZ);
         } else {
@@ -458,13 +458,13 @@ void CSummonCloud::stateAction2() {
                 changeCamera(hLockon, 4, 0);
             }
             isSucceedChain();
-            if (m_iAttackNo < m_pAtkData->TRG_FRAME && (m_uiFlag & 0x2000)) {
+            if (m_iAttackNo < m_pAtkData->TRG_FRAME && TEST_FLAG(m_uiFlag, 0x2000)) {
                 m_hLockon = hLockon;
                 changeCamera(hLockon, 4, 0);
                 setLockon(m_hLockon);
                 if (hLockon > 0) m_vAimPos = loc;
                 if (isMotionEnd()) {
-                    m_uiFlag &= 0xFFFF03FF;
+                    MODIFY_FLAG(m_uiFlag, 0, 0xFC00);
                     m_hTarget = m_hLockon;
                     setLockon(m_hLockon);
                     if (calcDistanceXZSq(pTarget) > m_fDist) {
@@ -523,7 +523,7 @@ void CSummonCloud::beginStateExit() {
     m_pMove->enableGravity(1);
     m_pMove->setMass(1.0f);
     m_iSubState = 0;
-    TIMEQ t = (m_uiFlag & 0x40) ? 0 : 3000;
+    TIMEQ t = TEST_FLAG(m_uiFlag, 0x40) ? 0 : 3000;
     m_tqTrgFrame = t;
     m_tqSubTimer = t;
     setTimer(t);

@@ -47,7 +47,7 @@ CSummonSinba::~CSummonSinba() {
 }
 
 void CSummonSinba::stateAppear() {
-    m_uiFlag |= 8;
+    MODIFY_FLAG(m_uiFlag, 8, 0);
     homingPlayerTargetXZ(0, 0.1f);
     if (m_fScale < 1.0f) {
         turnPlayerTargetY(0, 0.1f);
@@ -78,7 +78,7 @@ void CSummonSinba::stateAppear() {
     coll->setStartPos(vStart);
     coll->setEndPos(vEnd);
     if (coll->collideRide(0) || coll->collideMap()) {
-        m_uiFlag |= 0x20;
+        MODIFY_FLAG(m_uiFlag, 0x20, 0);
     } else {
         vStart = vEnd;
         vEnd.y -= fHeight;
@@ -88,8 +88,8 @@ void CSummonSinba::stateAppear() {
             fHeight = pos.y - coll->getDetectPos()->y;
         }
     }
-    if (fHeight > 0.1f) m_uiFlag |= 0x20;
-    if (m_uiFlag & 0x20) {
+    if (fHeight > 0.1f) MODIFY_FLAG(m_uiFlag, 0x20, 0);
+    if (TEST_FLAG(m_uiFlag, 0x20)) {
         changeMotion(1, 0, 0, -1, 0, 0, 0);
         changeState(1);
     } else if (getTimer() <= 0) {
@@ -144,15 +144,15 @@ void CSummonSinba::beginStateAction1() {
 void CSummonSinba::beginStateExit() {
     m_iState = 5;
     bodyCollOffBody(-1);
-    UINT flag = m_uiFlag;
     m_tqTrgFrame = 0;
     setTimer(0);
     m_iSubState = 0;
-    m_tqSubTimer = (flag & 0x40) ? 0 : 3000;
-    m_uiFlag = flag | 8;
+    m_tqSubTimer = TEST_FLAG(m_uiFlag, 0x40) ? 0 : 3000;
+    MODIFY_FLAG(m_uiFlag, 8, 0);
     m_pMove->enableGravity(0);
     clearSpeed();
 }
+
 
 void CSummonSinba::stateAction1() {
     if (exeSinbaAttack()) setExit(0);

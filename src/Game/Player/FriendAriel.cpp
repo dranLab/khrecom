@@ -126,7 +126,7 @@ INT CFriendAriel::exeArielAttack() {
             m_iSubState = 2;
             changeMotion(5, 0, 1, -1, 0, 0, 0);
             m_iAttackNo++;
-            m_uiFlag &= ~0x1fc00;
+            MODIFY_FLAG(m_uiFlag, 0, 0x1fc00);
             setTimer(6000);
             m_fMoveSpdXZ = 0.0f;
             break;
@@ -136,7 +136,7 @@ INT CFriendAriel::exeArielAttack() {
         if (getTimer() > 1500) {
             m_hTarget = hTarget;
             m_vAimPos = aim;
-            if (!(m_uiFlag & 0x800) && pTarget) m_pMove->homingY(m_vAimPos, 0.1f);
+            if (!TEST_FLAG(m_uiFlag, 0x800) && pTarget) m_pMove->homingY(m_vAimPos, 0.1f);
             m_fMoveSpdXZ = Movement::Approach(m_fMoveSpdXZ, m_pAtkData->MAX_SPEED / 60.0f, 0.4f, getFrameRateF());
             m_pMove->calcVelocity(m_fMoveSpdXZ);
         } else {
@@ -159,7 +159,7 @@ INT CFriendAriel::exeArielAttack() {
         setVel(vel);
         checkChainTrg();
         if (getTimer() <= 4500) {
-            m_uiFlag |= 0x800;
+            MODIFY_FLAG(m_uiFlag, 0x800, 0);
             INT mode = m_iAttackNo < m_pAtkData->WORK1 ? 1 : 3;
             if (entryChainTrg(mode)) {
                 m_hLockon = LockOnManager::CLockOnManager::getRandomLockOnObject();
@@ -168,12 +168,12 @@ INT CFriendAriel::exeArielAttack() {
             }
         }
         if (isSucceedChain()) goto succeed;
-        if ((m_uiFlag & 0x400) && (m_pMove->getCollisionFlag() & 0xa)) {
+        if (TEST_FLAG(m_uiFlag, 0x400) && (m_pMove->getCollisionFlag() & 0xa)) {
             m_iSubState = 3;
             changeMotion(1, 0, 1, -1, 0, 0, 0);
             return 0;
         }
-        if ((m_uiFlag & 0x40000) && (m_pMove->getCollisionFlag() & 0xa)) {
+        if (TEST_FLAG(m_uiFlag, 0x40000) && (m_pMove->getCollisionFlag() & 0xa)) {
             setTimer(getTimer() - getFrameRate());
         }
         goto timeout;
@@ -252,7 +252,7 @@ INT CFriendAriel::exeArielAttack() {
             changeMotion(7, 0, 1, -1, 0, 0, 0);
             m_fMoveSpdXZ = 0.0f;
             clearSpeed();
-            m_uiFlag &= ~0x1fc00;
+            MODIFY_FLAG(m_uiFlag, 0, 0x1fc00);
             break;
         }
         if (m_pMove->getCollisionFlag() & 0xa) {

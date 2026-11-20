@@ -158,12 +158,12 @@ void CSummon::updateBefore() {
 
 void CSummon::updateAfter() {
     MODIFY_FLAG(m_uiFlag, 0, 0x20);
-    if (m_uiFlag & 0x10) return;
+    if (TEST_FLAG(m_uiFlag, 0x10)) return;
     if (!m_pBodyColl) return;
     FVECTOR result;
     if (m_pBodyColl->collideBody(&result, NULL, NULL)) {
         MODIFY_FLAG(m_uiFlag, 0x20, 0);
-        if (!(m_uiFlag & 8)) {
+        if (!TEST_FLAG(m_uiFlag, 8)) {
             FVECTOR pos = getPos();
             setOldPos(pos);
             FVECTOR v;
@@ -219,7 +219,7 @@ void CSummon::endStateAppear() {}
 
 void CSummon::setAppear() {
     changeState(STATE_APPEAR);
-    m_uiFlag |= 0x80;
+    MODIFY_FLAG(m_uiFlag, 0x80, 0);
 }
 
 void CSummon::beginStateMain() {
@@ -258,14 +258,14 @@ void CSummon::beginStateExit() {
     }
     changeMotion(m_uiAnimID, 0, TRUE, -1, 0, 0, 0);
     bodyCollOffBody(-1);
-    UINT flag = m_uiFlag;
     m_iSubState = 0;
-    m_tqSubTimer = (flag & 0x40) ? 0 : 3000;
+    m_tqSubTimer = TEST_FLAG(m_uiFlag, 0x40) ? 0 : 3000;
     setTimer(m_tqTrgFrame);
-    m_uiFlag = flag | 8;
+    MODIFY_FLAG(m_uiFlag, 8, 0);
     m_pMove->enableGravity(FALSE);
     clearSpeed();
 }
+
 
 void CSummon::stateExit() {
     if (m_iSubState > 0) {
@@ -299,7 +299,7 @@ void CSummon::stateExit() {
 void CSummon::endStateExit() {}
 
 void CSummon::setExit(INT inFlag) {
-    if (inFlag) m_uiFlag |= 0x40;
+    if (inFlag) MODIFY_FLAG(m_uiFlag, 0x40, 0);
     if (m_iState == STATE_EXIT) {
         m_tqTrgFrame = 0;
         m_tqSubTimer = 0;
@@ -457,7 +457,7 @@ void CSummon::setLockon(HANDLE inHandle) {
 }
 
 void CSummon::resetLockon() {
-    if (g_pPlayer && (m_uiFlag & 0x80)) {
+    if (g_pPlayer && TEST_FLAG(m_uiFlag, 0x80)) {
         MODIFY_FLAG(m_uiFlag, 0, 0x80);
         m_pPlayer->setPlayerFlag(0, 0x10000);
         Gauge::CLockonMarker* pMarker = m_pPlayer->getLockonMarker();
@@ -495,44 +495,44 @@ void CSummon::setPushon(INT inFlag) {
 
 INT CSummon::entryChainTrg(INT inMode) {
     if (m_hTarget < 0) return FALSE;
-    UINT flag = m_uiFlag;
-    if (!(flag & 0x800)) return FALSE;
-    if (flag & 0x400) return FALSE;
-    if (flag & 0x40000) return FALSE;
+    if (!TEST_FLAG(m_uiFlag, 0x800)) return FALSE;
+    if (TEST_FLAG(m_uiFlag, 0x400)) return FALSE;
+    if (TEST_FLAG(m_uiFlag, 0x40000)) return FALSE;
     setPushon(inMode);
     MODIFY_FLAG(m_uiFlag, 0x400, 0x1000);
     return TRUE;
 }
 
+
 INT CSummon::checkChainTrg() {
-    UINT flag = m_uiFlag;
-    if (flag & 0x40000) return FALSE;
-    if (flag & 0x400) {
-        if (flag & 0x1000) return FALSE;
+    if (TEST_FLAG(m_uiFlag, 0x40000)) return FALSE;
+    if (TEST_FLAG(m_uiFlag, 0x400)) {
+        if (TEST_FLAG(m_uiFlag, 0x1000)) return FALSE;
         if (isButtonTrg(0x10, 0)) {
-            m_uiFlag |= 0x1000;
+            MODIFY_FLAG(m_uiFlag, 0x1000, 0);
             return TRUE;
         }
     } else {
         if (isButtonTrg(0x10, 0)) {
             if (KH_DW(DebugWork::g_dw.player.iRenda)) return FALSE;
-            m_uiFlag |= 0x40000;
+            MODIFY_FLAG(m_uiFlag, 0x40000, 0);
         }
     }
     return FALSE;
 }
 
+
 INT CSummon::isSucceedChain() {
-    UINT flag = m_uiFlag;
-    if (flag & 0x1000) {
-        if (!(flag & 0x2000)) {
-            m_uiFlag = flag | 0x2000;
+    if (TEST_FLAG(m_uiFlag, 0x1000)) {
+        if (!TEST_FLAG(m_uiFlag, 0x2000)) {
+            MODIFY_FLAG(m_uiFlag, 0x2000, 0);
             setPushon(0);
         }
         return TRUE;
     }
     return FALSE;
 }
+
 
 void CSummon::beginStateAppear_() {
     beginStateAppear();

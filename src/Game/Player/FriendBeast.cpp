@@ -87,7 +87,7 @@ void CFriendBeast::stateAction1() {
     INT frame = getMotionCurrentTime() / 100;
     if (m_iSubState == 0) {
         if (m_pAttack) m_pAttack->setEnemyPos(m_pPlayer->getPos());
-        if (m_uiFlag & 0x800) {
+        if (TEST_FLAG(m_uiFlag, 0x800)) {
             if (pTarget && _isCatchable(pTarget) && !pTarget->isBind()) {
                 setTimer(9000);
                 m_iSubState++;
@@ -95,7 +95,7 @@ void CFriendBeast::stateAction1() {
                 m_pPlayer->getPlayerCamera()->changeCamMode(4, 0);
                 return;
             }
-            m_uiFlag = (INT)m_uiFlag & ~0x800;
+            MODIFY_FLAG(m_uiFlag, 0, 0x800);
         }
         if (m_tqSubTimer <= m_pAtkData->MOVE_START_FRAME * 100 || m_pAtkData->MOVE_END_FRAME * 100 < m_tqSubTimer) {
             homingPlayerTargetY(m_hTarget, 0.3f);
@@ -122,13 +122,13 @@ void CFriendBeast::stateAction1() {
             m_pMove->homingY(m_vAimPos, 0.3f);
         }
         if (isSucceedChain()) {
-            if (m_uiFlag & 0x8000) {
+            if (TEST_FLAG(m_uiFlag, 0x8000)) {
                 setPushon(0);
                 setLockon(0);
                 setExit(0);
                 return;
             }
-            if (m_uiFlag & 0x4000) {
+            if (TEST_FLAG(m_uiFlag, 0x4000)) {
                 if (m_iAttackNo < m_uiLevel) {
                     changeState(3);
                 } else {
@@ -140,7 +140,7 @@ void CFriendBeast::stateAction1() {
     } else {
         m_pPlayer->setPlayerFlag(0, 0x20000);
         setPushon(0);
-        if (!(m_uiFlag & 0x400) && m_uiAnimID == 1) setTimer(0);
+        if (!TEST_FLAG(m_uiFlag, 0x400) && m_uiAnimID == 1) setTimer(0);
     }
     if (isMotionEnd() && m_uiAnimID != 1) changeMotion(1, 0, 1, -1, 0, 0, 0);
     if (getTimer() <= 0) {
@@ -155,11 +155,11 @@ void CFriendBeast::beginStateAction2() {
     m_iAttackPower = getPower(m_uiSkillID, 1) / 10;
     changeMotion(7, 0, 1, -1, 0, 0, 0);
     m_iAttackNo++;
-    m_uiFlag &= ~0x1fc00;
+    MODIFY_FLAG(m_uiFlag, 0, 0x1fc00);
     setLockon(m_hTarget);
     changeCamera(m_hTarget, 4, 0);
     m_tqSubTimer = 0;
-    m_uiFlag = (INT)m_uiFlag & ~8;
+    MODIFY_FLAG(m_uiFlag, 0, 8);
     m_iSubState = 0;
     setTimer(9000);
 }
@@ -169,7 +169,7 @@ void CFriendBeast::stateAction2() {
     if (pTarget) {
         pTarget->getLockOnPos(m_vAimPos);
         if (m_iSubState == 0) {
-            if (m_uiFlag & 0x800) {
+            if (TEST_FLAG(m_uiFlag, 0x800)) {
                 if (_isCatchable(pTarget) && !pTarget->isBind()) {
                     setTimer(9000);
                     m_iSubState++;
@@ -177,7 +177,7 @@ void CFriendBeast::stateAction2() {
                     m_pPlayer->getPlayerCamera()->changeCamMode(4, 0);
                     return;
                 }
-                m_uiFlag = (INT)m_uiFlag & ~0x800;
+                MODIFY_FLAG(m_uiFlag, 0, 0x800);
             }
             if (!(m_pAtkData->MOVE_START_FRAME * 100 < m_tqSubTimer)) m_pMove->homingY(m_vAimPos, 0.1f);
             if (m_pAttack) m_pAttack->setEnemyPos(m_pPlayer->getPos());
@@ -195,13 +195,13 @@ void CFriendBeast::stateAction2() {
             if (pTarget->getVel().y <= 0.0f && entryChainTrg(1)) setTimer(3000);
         }
         if (isSucceedChain()) {
-            if (m_uiFlag & 0x8000) {
+            if (TEST_FLAG(m_uiFlag, 0x8000)) {
                 setPushon(0);
                 setLockon(0);
                 setExit(0);
                 return;
             }
-            if (m_uiFlag & 0x4000) {
+            if (TEST_FLAG(m_uiFlag, 0x4000)) {
                 if (m_iAttackNo < m_uiLevel) {
                     changeState(3);
                 } else {
@@ -213,7 +213,7 @@ void CFriendBeast::stateAction2() {
     } else {
         m_pPlayer->setPlayerFlag(0, 0x20000);
         setPushon(0);
-        if (!(m_uiFlag & 0x400) && m_uiAnimID == 1) setTimer(0);
+        if (!TEST_FLAG(m_uiFlag, 0x400) && m_uiAnimID == 1) setTimer(0);
     }
     if (isMotionEnd() && m_uiAnimID != 1) changeMotion(1, 0, 1, -1, 0, 0, 0);
     if (getTimer() <= 0) {
@@ -228,11 +228,11 @@ void CFriendBeast::beginStateAction3() {
     m_iAttackPower = getPower(m_uiSkillID, 2) / 10;
     changeMotion(8, 0, 1, -1, 0, 0, 0);
     m_iAttackNo++;
-    m_uiFlag &= ~0x1fc00;
+    MODIFY_FLAG(m_uiFlag, 0, 0x1fc00);
     setLockon(m_hTarget);
     changeCamera(m_hTarget, 4, 0);
     m_tqSubTimer = 0;
-    m_uiFlag = (INT)m_uiFlag & ~8;
+    MODIFY_FLAG(m_uiFlag, 0, 8);
 }
 
 void CFriendBeast::stateAction3() {

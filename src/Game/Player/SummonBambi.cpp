@@ -108,7 +108,7 @@ void CSummonBambi::beginStateAction1() {
         break;
     }
     changeMotion(4, 0, 1, -1, 0, 0, 0);
-    m_uiFlag &= 0xFFFF03FF;
+    MODIFY_FLAG(m_uiFlag, 0, 0xFC00);
     m_iAttackNo++;
     homingPlayerTargetY(0, 0.1f);
     m_pPlayer->getPlayerCamera()->changeNowPlayer(m_pPlayer->getHandle(), getHandle());
@@ -116,8 +116,8 @@ void CSummonBambi::beginStateAction1() {
     clearSpeed();
     m_fMoveSpdXZ = 0.0f;
     m_pMove->enableGravity(0);
-    m_uiFlag = ((INT)m_uiFlag & ~4) | 0x80;
-    setTimer(9000);
+    MODIFY_FLAG(m_uiFlag, 0, 4);
+    setTimer(9000); MODIFY_FLAG(m_uiFlag, 0x80, 0);
 }
 
 void CSummonBambi::stateAction1() {
@@ -131,20 +131,20 @@ void CSummonBambi::stateAction1() {
             homingPlayerTargetY(0, 0.3f);
             break;
         }
-        if (!(m_uiFlag & 4)) {
+        if (!TEST_FLAG(m_uiFlag, 4)) {
             FLOAT& spd = m_fMoveSpdXZ;
             spd = m_pAtkData->MAX_SPEED / 60.0f;
             vel.y = PL::g_fAntiGravity * m_pAtkData->WORK0;
             m_pMove->setVel(vel);
             m_pMove->enableGravity(1);
-            m_uiFlag |= 4;
+            MODIFY_FLAG(m_uiFlag, 4, 0);
         }
         if (isMotionEnd()) changeMotion(5, 0, 1, -1, 0, 0, m_uiKind);
         break;
     case 5:
         if (isMotionEnd()) changeMotion(6, 0, 1, -1, 0, 0, m_uiKind);
     case 6:
-        if (m_uiFlag & 0x800) {
+        if (TEST_FLAG(m_uiFlag, 0x800)) {
             dropPrize();
             m_fMoveSpdXZ = 0.0f;
             vel.y = 0.0f;
@@ -174,7 +174,7 @@ void CSummonBambi::stateAction1() {
             }
             m_uiKind = 10;
             changeMotion(6, 0, 1, -1, 0, 0, m_uiKind);
-            m_uiFlag = (INT)m_uiFlag & ~0x800;
+            MODIFY_FLAG(m_uiFlag, 0, 0x800);
         }
         break;
     }
@@ -196,8 +196,8 @@ void CSummonBambi::dropPrize() {
     param.fSpeed = 0.25f;
     param.PrizeKind = m_pAtkData->EFFECT + 0xD1;
     for (i = 0; i < m_pAtkData->WORK1; i++) {
-        FLOAT rx = (-70.0f - RND::genrand_real1() * 10.0f) * 0.017453292f;
-        FLOAT ry = RND::genrand_real1() * 360.0f * 0.017453292f;
+        FLOAT rx = DEG2RAD(-70.0f - RND::genrand_real1() * 10.0f);
+        FLOAT ry = DEG2RAD(RND::genrand_real1() * 360.0f);
         param.vRot.set(rx, ry, 0.0f);
         Math3D::LimitPIVector(param.vRot);
         CEntityFactory::getInstance()->createPrize(param, 0);
@@ -215,7 +215,7 @@ void CSummonBambi::beginStateAction2() {
     m_uiKind = 2;
     CardBattle::CCardBattle::calcEnchant_AttackPoint(m_iAttackPower, m_AtkKind, m_AtkAttr, m_uiUpKind);
     changeMotion(4, 0, 1, -1, 0, 0, 0);
-    m_uiFlag &= 0xFFFF03FF;
+    MODIFY_FLAG(m_uiFlag, 0, 0xFC00);
     m_iAttackNo++;
     m_hTarget = LockOnManager::CLockOnManager::getRandomLockOnObject();
     homingPlayerTargetY(m_hTarget, 0.1f);
@@ -224,8 +224,8 @@ void CSummonBambi::beginStateAction2() {
     clearSpeed();
     m_fMoveSpdXZ = 0.0f;
     m_pMove->enableGravity(0);
-    m_uiFlag = ((INT)m_uiFlag & ~4) | 0x80;
-    setTimer(9000);
+    MODIFY_FLAG(m_uiFlag, 0, 4);
+    setTimer(9000); MODIFY_FLAG(m_uiFlag, 0x80, 0);
 }
 
 void CSummonBambi::stateAction2() {
@@ -239,12 +239,12 @@ void CSummonBambi::stateAction2() {
             homingPlayerTargetY(m_hTarget, 0.3f);
             break;
         }
-        if (!(m_uiFlag & 4)) {
+        if (!TEST_FLAG(m_uiFlag, 4)) {
             CEntity* pTarget = m_hTarget > 0 ? (CEntity*)CTaskMan::getTask(m_hTarget) : 0;
             if (pTarget && m_iAttackNo >= 2) {
                 pTarget->getLockOnPos(m_vAimPos);
                 m_fDist = calcDistance(m_vAimPos);
-                FLOAT theta = m_pAtkData->WORK1 * 0.017453292f;
+                FLOAT theta = DEG2RAD(m_pAtkData->WORK1);
                 FLOAT s = sinf(theta);
                 FLOAT c = cosf(theta);
                 vel.set(0.0f, s, c, 1.0f);
@@ -260,14 +260,14 @@ void CSummonBambi::stateAction2() {
                 m_pMove->setVel(vel);
             }
             m_pMove->enableGravity(1);
-            m_uiFlag |= 4;
+            MODIFY_FLAG(m_uiFlag, 4, 0);
         }
         if (isMotionEnd()) changeMotion(5, 0, 1, -1, 0, 0, m_uiKind);
         break;
     case 5:
         if (isMotionEnd()) changeMotion(6, 0, 1, -1, 0, 0, m_uiKind);
     case 6:
-        if (m_uiFlag & 0x800) {
+        if (TEST_FLAG(m_uiFlag, 0x800)) {
             clearSpeed();
             changeMotion(7, 0, 1, -1, 0, 0, 0);
         } else if (isGround()) {
@@ -293,7 +293,7 @@ void CSummonBambi::stateAction2() {
             }
             m_uiKind = 10;
             changeMotion(6, 0, 1, -1, 0, 0, m_uiKind);
-            m_uiFlag = (INT)m_uiFlag & ~0x800;
+            MODIFY_FLAG(m_uiFlag, 0, 0x800);
         }
         break;
     }
@@ -309,12 +309,12 @@ void CSummonBambi::beginStateExit() {
     m_iState = 5;
     changeMotion(3, 0, 1, -1, 0, 0, 0);
     bodyCollOffBody(-1);
-    UINT flag = m_uiFlag;
-    TIMEQ tq = (flag & 0x40) ? 0 : 1500;
+    TIMEQ tq = TEST_FLAG(m_uiFlag, 0x40) ? 0 : 1500;
     m_tqTrgFrame = tq;
     setTimer(tq);
-    m_tqSubTimer = (flag & 0x40) ? 0 : 3000;
+    m_tqSubTimer = TEST_FLAG(m_uiFlag, 0x40) ? 0 : 3000;
 }
+
 
 } // namespace Summon
 

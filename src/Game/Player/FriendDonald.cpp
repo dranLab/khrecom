@@ -92,7 +92,7 @@ void CFriendDonald::beginStateAppear() {
     changeMotion(1, 0, 1, -1, 0, 0, 0);
     if (m_pPlayer->getAttackID() == 104) {
         adjustPlayer(0);
-        m_uiFlag |= 8;
+        MODIFY_FLAG(m_uiFlag, 8, 0);
     }
     updateCoord();
     coordFix();
@@ -240,7 +240,7 @@ void CFriendDonald::beginStateAction2() {
     m_tqSubTimer = 0;
     m_fMoveSpdXZ = 0.0f;
     m_tqTrgFrame = m_pAtkData->TRG_FRAME * 100;
-    m_uiFlag &= ~0x1fc00;
+    MODIFY_FLAG(m_uiFlag, 0, 0x1fc00);
     homingPlayerTargetY(0, 0.1f);
     if (m_iAttackNo == 0) {
         setLockon(m_hTarget);
@@ -256,9 +256,9 @@ void CFriendDonald::beginStateAction2() {
     if (pTarget) {
         FLOAT r = LIMIT_PI(m_pPlayer->calcDirection(getPos()) - dir);
         if (r < 0.0f) {
-            dir = LIMIT_PI(dir - 0.7853982f);
+            dir = LIMIT_PI(dir - DEG2RAD(45.0f));
         } else {
-            dir = LIMIT_PI(dir + 0.7853982f);
+            dir = LIMIT_PI(dir + DEG2RAD(45.0f));
         }
     }
     m_fDist = m_pAtkData->RADIUS * 0.1f;
@@ -300,7 +300,7 @@ INT CFriendDonald::exeDonaldStardustBlitz() {
         m_hLockon = setBlitz();
         setLockon(m_hLockon);
         setTimer(15000);
-        m_uiFlag = (m_uiFlag | 0x800) & ~0x40000;
+        MODIFY_FLAG(m_uiFlag, 0x800, 0x40000);
         break;
     case 9:
         if (m_pPlayer->isBattleFlag(4)) {
@@ -317,7 +317,7 @@ INT CFriendDonald::exeDonaldStardustBlitz() {
             goto last;
         }
         if (pBlitz && !pBlitz->isGround()) {
-            if (!(m_uiFlag & 0x40000)) {
+            if (!TEST_FLAG(m_uiFlag, 0x40000)) {
                 FVECTOR vel = pBlitz->getVel();
                 FVECTOR ppos;
                 FVECTOR pos = pBlitz->getPos();
@@ -348,7 +348,7 @@ INT CFriendDonald::exeDonaldStardustBlitz() {
             if (isMotionEnd()) changeMotion(8, 0, 1, -1, 0, 0, 0);
             if (!isSucceedChain()) break;
             checkBlitzHit(1);
-            if (!(m_uiFlag & 0x10000)) break;
+            if (!TEST_FLAG(m_uiFlag, 0x10000)) break;
             setLockon(0);
             m_vAimPos = pBlitz->getPos();
             pBlitz->out();
@@ -397,10 +397,10 @@ HANDLE CFriendDonald::setBlitz() {
     param.AtkKind = m_pAtkData->DAMAGE;
     param.AtkAttr = m_AtkAttr;
     param.iAttackPoint = m_iAttackPower;
-    param.fSpeed = m_pMove->calcOrbitSpeedFromDistance(m_pAtkData->WORK1 * 0.017453292f, m_fDist);
+    param.fSpeed = m_pMove->calcOrbitSpeedFromDistance(DEG2RAD(m_pAtkData->WORK1), m_fDist);
     param.fMaxDist = 15.0f;
     param.vPos = apos;
-    param.vRot.set(-m_pAtkData->WORK1 * 0.017453292f, rot.y, 0.0f);
+    param.vRot.set(DEG2RAD(-m_pAtkData->WORK1), rot.y, 0.0f);
     param.pEffectTbl = PL::g_EffTbl_Skill[m_pAtkData->EFFECT];
     param.fCollRadius = m_pAtkData->COLL_START_FRAME * 0.01f;
     param.tqExplodeTime = 0;
@@ -417,7 +417,7 @@ INT CFriendDonald::checkBlitzHit(INT inFlag) {
     CBullet* pBlitz = m_hLockon > 0 ? (CBullet*)CTaskMan::getTask(m_hLockon) : 0;
     if (!pBlitz) return 0;
     if (inFlag > 0) {
-        if (m_uiFlag & 0x10000) return 1;
+        if (TEST_FLAG(m_uiFlag, 0x10000)) return 1;
         if (pBlitz->calcDistance(m_pPlayer->getCenterPos()) > 1.25f) return 0;
     } else {
         if (pBlitz->isGround()) return 0;
@@ -427,7 +427,7 @@ INT CFriendDonald::checkBlitzHit(INT inFlag) {
         ScaleVectorXYZ(wpos, wpos, 0.5f);
         if (pBlitz->calcDistance(wpos) > 1.25f) return 0;
     }
-    m_uiFlag |= 0x10802;
+    MODIFY_FLAG(m_uiFlag, 0x10802, 0);
     return 1;
 }
 
@@ -460,8 +460,8 @@ void CFriendDonald::setStardust(INT inNo) {
     switch (inNo) {
     case 0:
         for (i = 0; i < 3; i++) {
-            dir.x = (2 - (i * 2) % 3) * pAtkData->WORK2 * 0.1f * 0.017453292f;
-            dir.y = (pAtkData->WORK2 + i * pAtkData->WORK2 * 0.2f) * 0.017453292f;
+            dir.x = DEG2RAD((2 - (i * 2) % 3) * pAtkData->WORK2 * 0.1f);
+            dir.y = DEG2RAD(pAtkData->WORK2 + i * pAtkData->WORK2 * 0.2f);
             param.vRot.x = LIMIT_PI(rot.x - dir.x);
             param.vRot.y = LIMIT_PI(rot.y + dir.y);
             CEntityFactory::getInstance()->createBullet(param, this);
@@ -472,7 +472,7 @@ void CFriendDonald::setStardust(INT inNo) {
     case 1:
         for (i = 0; i < 6; i++) {
             dir.w = i * 6.2831855f / 6.0f;
-            FLOAT ofs = pAtkData->WORK2 * 0.5f * 0.017453292f;
+            FLOAT ofs = DEG2RAD(pAtkData->WORK2 * 0.5f);
             dir.x = sinf(dir.w) * pAtkData->WORK2 * 0.01f - ofs;
             dir.y = cosf(dir.w) * pAtkData->WORK2 * 0.01f;
             param.vRot.x = LIMIT_PI(rot.x + dir.x);
@@ -482,7 +482,7 @@ void CFriendDonald::setStardust(INT inNo) {
         break;
     case 2:
         for (i = 0; i < 3; i++) {
-            dir.y = ((FLOAT)pAtkData->WORK2 + i * pAtkData->WORK2) * 0.017453292f;
+            dir.y = DEG2RAD((FLOAT)pAtkData->WORK2 + i * pAtkData->WORK2);
             param.vRot.y = LIMIT_PI(rot.y + dir.y);
             CEntityFactory::getInstance()->createBullet(param, this);
             param.vRot.y = LIMIT_PI(rot.y - dir.y);
@@ -497,7 +497,7 @@ void CFriendDonald::beginStateAction3() {
     m_iSubState = 1;
     m_uiAttackID = 104;
     m_pAtkData = &PL::g_AttackDataList[m_uiAttackID];
-    m_uiFlag |= 8;
+    MODIFY_FLAG(m_uiFlag, 8, 0);
     setDispOffFlag(0xa, 0);
     m_pMove->enableGravity(0);
     clearSpeed();
@@ -514,7 +514,7 @@ INT CFriendDonald::exeDonaldWildCrusher() {
         if (m_pPlayer->isConditionFlag(0x80000)) {
             m_iSubState = 7;
             changeMotion(10, 0, 0, 0, 0, 0, 0);
-            m_uiFlag |= 8;
+            MODIFY_FLAG(m_uiFlag, 8, 0);
             userBodyCollOff(-1);
             userBodyCollOffBody(-1);
         }
@@ -529,7 +529,7 @@ INT CFriendDonald::exeDonaldWildCrusher() {
     case 8:
         if (!m_pPlayer->isConditionFlag(0x80000)) {
             m_iSubState = 10;
-            m_uiFlag = (INT)m_uiFlag & ~8;
+            MODIFY_FLAG(m_uiFlag, 0, 8);
             userBodyCollOn(-1);
             userBodyCollOnBody(-1);
             clearSpeed();

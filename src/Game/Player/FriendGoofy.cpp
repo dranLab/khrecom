@@ -71,7 +71,7 @@ void CFriendGoofy::beginStateAppear() {
     changeMotion(3, 0, 1, -1, 0, 0, 0);
     if (m_pPlayer->getAttackID() == 104) {
         adjustPlayer(0);
-        m_uiFlag |= 8;
+        MODIFY_FLAG(m_uiFlag, 8, 0);
     }
     updateCoord();
     coordFix();
@@ -166,15 +166,15 @@ INT CFriendGoofy::exeGoofyTornado() {
             m_vAimPos.init();
             m_hTarget = 0;
             FVECTOR pos = m_pPlayer->getPos();
-            FLOAT r = calcDirection(pos) + 3.1415927f;
-            FLOAT rot;
-            if (r < -3.1415927f) {
-                rot = r + 6.2831855f;
-            } else {
-                rot = r;
-                if (rot > 3.1415927f) rot -= 6.2831855f;
-            }
-            m_fRotDir = rot;
+            m_fRotDir = LIMIT_PI(calcDirection(pos) + 3.1415927f);
+
+
+
+
+
+
+
+
             m_fDist = m_pAtkData->RADIUS * 0.1f;
         }
         break;
@@ -238,7 +238,7 @@ INT CFriendGoofy::exeGoofySmash() {
     switch (m_iSubState) {
     case 1:
         if (m_pAttack) m_pAttack->setEnemyPos(m_pPlayer->getPos());
-        if (m_uiFlag & 0x800) {
+        if (TEST_FLAG(m_uiFlag, 0x800)) {
             if (pTarget && _isCatchable(pTarget) && !pTarget->isBind()) {
                 m_iSubState = 3;
                 setTimer(3000);
@@ -246,7 +246,7 @@ INT CFriendGoofy::exeGoofySmash() {
                 m_pPlayer->getPlayerCamera()->changeCamMode(4, 0);
                 return 0;
             }
-            m_uiFlag = (INT)m_uiFlag & ~0x800;
+            MODIFY_FLAG(m_uiFlag, 0, 0x800);
         }
         if (frame <= m_pAtkData->MOVE_START_FRAME) {
             homingPlayerTargetY(m_hTarget, 0.3f);
@@ -267,12 +267,12 @@ INT CFriendGoofy::exeGoofySmash() {
             FLOAT fMoveSpdY = vel.y;
             m_fMoveSpdXZ = Movement::Approach(m_fMoveSpdXZ, 0.0f, 0.4f, getFrameRateF());
             m_pMove->calcVelocity(m_fMoveSpdXZ);
-            if (!(m_uiFlag & 4)) {
+            if (!TEST_FLAG(m_uiFlag, 4)) {
                 vel = m_pMove->getVel();
                 vel.y = PL::g_fAntiGravity * m_pAtkData->WORK1;
                 m_pMove->setVel(vel);
                 m_pMove->enableGravity(1);
-                m_uiFlag |= 4;
+                MODIFY_FLAG(m_uiFlag, 4, 0);
             } else {
                 vel = m_pMove->getVel();
                 vel.y = fMoveSpdY;
@@ -293,40 +293,40 @@ INT CFriendGoofy::exeGoofySmash() {
                 if (pTarget->getVel().y > 0.0f && entryChainTrg(1)) setTimer(3000);
             }
             if (isSucceedChain()) {
-                if (m_uiFlag & 0x8000) {
+                if (TEST_FLAG(m_uiFlag, 0x8000)) {
                     setPushon(0);
                     setLockon(0);
                     return 1;
                 }
-                if (m_uiFlag & 0x4000) {
+                if (TEST_FLAG(m_uiFlag, 0x4000)) {
                     m_iSubState = 4;
                     setLockon(m_hTarget);
                     changeCamera(m_hTarget, 4, 0);
-                    m_uiFlag = (INT)m_uiFlag & ~4;
+                    MODIFY_FLAG(m_uiFlag, 0, 4);
                     setTimer(9000);
                     m_iAttackPower = getPower(m_uiSkillID, 1) / 10;
                     changeMotion(9, 0, 1, -1, 0, 0, 0);
-                    m_uiFlag &= ~0x1fc00;
+                    MODIFY_FLAG(m_uiFlag, 0, 0x1fc00);
                     return 0;
                 }
             }
         } else {
             m_pPlayer->setPlayerFlag(0, 0x20000);
             setLockon(0);
-            if (!(m_uiFlag & 0x400) && m_uiAnimID == 1) setTimer(0);
+            if (!TEST_FLAG(m_uiFlag, 0x400) && m_uiAnimID == 1) setTimer(0);
         }
         if (m_uiAnimID == 8) {
             FVECTOR vel = m_pMove->getVel();
             FLOAT fMoveSpdY = vel.y;
             m_fMoveSpdXZ = Movement::Approach(m_fMoveSpdXZ, 0.0f, 0.4f, getFrameRateF());
             m_pMove->calcVelocity(m_fMoveSpdXZ);
-            if (!(m_uiFlag & 4)) {
+            if (!TEST_FLAG(m_uiFlag, 4)) {
                 if (m_pAtkData->MOVE_END_FRAME < frame) {
                     vel = m_pMove->getVel();
                     vel.y = PL::g_fAntiGravity * m_pAtkData->WORK1;
                     m_pMove->setVel(vel);
                     m_pMove->enableGravity(1);
-                    m_uiFlag |= 4;
+                    MODIFY_FLAG(m_uiFlag, 4, 0);
                 }
             } else {
                 vel = m_pMove->getVel();
@@ -339,7 +339,7 @@ INT CFriendGoofy::exeGoofySmash() {
         if (isMotionEnd() && m_uiAnimID != 1) {
             changeMotion(1, 0, 1, -1, 0, 0, 0);
             clearSpeed();
-            m_uiFlag = (INT)m_uiFlag & ~4;
+            MODIFY_FLAG(m_uiFlag, 0, 4);
         }
         if (getTimer() > 0) return 0;
         setPushon(0);
@@ -363,13 +363,13 @@ INT CFriendGoofy::exeGoofySmash() {
             m_fMoveSpdXZ = Movement::Approach(m_fMoveSpdXZ, 0.0f, 0.4f, getFrameRateF());
         }
         m_pMove->calcVelocity(m_fMoveSpdXZ);
-        if (!(m_uiFlag & 4)) {
+        if (!TEST_FLAG(m_uiFlag, 4)) {
             vel = m_pMove->getVel();
             FLOAT distY = m_vAimPos.y - getPos().y;
             vel.y = PL::g_fAntiGravity * (m_pAtkData->WORK2 + distY * 10.0f);
             m_pMove->setVel(vel);
             m_pMove->enableGravity(1);
-            m_uiFlag |= 4;
+            MODIFY_FLAG(m_uiFlag, 4, 0);
         } else {
             vel = m_pMove->getVel();
             vel.y = fMoveSpdY;
@@ -379,7 +379,7 @@ INT CFriendGoofy::exeGoofySmash() {
             vel.y *= 0.85f;
             if (vel.y < 0.0f) vel.y = 0.0f;
             setVel(vel);
-            if (!(m_uiFlag & 0x800)) {
+            if (!TEST_FLAG(m_uiFlag, 0x800)) {
                 pos = pTarget->getOldPos();
                 pTarget->setPos(pos);
                 vel = pTarget->getVel();
@@ -392,12 +392,12 @@ INT CFriendGoofy::exeGoofySmash() {
         return 0;
     }
     case 5:
-        if (m_uiFlag & 4) {
+        if (TEST_FLAG(m_uiFlag, 4)) {
             if (m_uiAnimID == 9 && frame <= m_pAtkData->COLL_END_FRAME) clearSpeed();
             if (isGround()) {
                 changeMotion(3, 0, 1, -1, 0, 0, 0);
                 clearSpeed();
-                m_uiFlag = (INT)m_uiFlag & ~4;
+                MODIFY_FLAG(m_uiFlag, 0, 4);
             } else if (m_uiAnimID != 2 && isMotionEnd()) {
                 changeMotion(2, 0, 1, -1, 0, 0, 0);
             }
@@ -422,7 +422,7 @@ void CFriendGoofy::beginStateAction3() {
     m_iAttackPower = getPower(m_uiSkillID, 0) / 10;
     SS_PARAM*& ss = CardBattle::g_pStockSkillList;
     m_AtkAttr = ss[74].ATTR;
-    m_uiFlag |= 8;
+    MODIFY_FLAG(m_uiFlag, 8, 0);
     setDispOffFlag(0xc, 0);
     m_pMove->enableGravity(0);
     clearSpeed();
@@ -438,7 +438,7 @@ INT CFriendGoofy::exeGoofyWildCrusher() {
         adjustPlayer(1);
         if (m_pPlayer->isConditionFlag(0x80000)) {
             m_iSubState = 6;
-            m_uiFlag |= 8;
+            MODIFY_FLAG(m_uiFlag, 8, 0);
             userBodyCollOff(-1);
             userBodyCollOffBody(-1);
             changeMotion(10, 0, 0, 0, 0, 0, 0);
@@ -459,13 +459,13 @@ INT CFriendGoofy::exeGoofyWildCrusher() {
         }
         if (!m_pPlayer->isConditionFlag(0x80000)) {
             m_iSubState = 8;
-            m_uiFlag = (INT)m_uiFlag & ~8;
+            MODIFY_FLAG(m_uiFlag, 0, 8);
             userBodyCollOn(-1);
             userBodyCollOnBody(-1);
             clearSpeed();
             adjustPlayer(0);
             changeMotion(12, 0, 1, -1, 0, 0, 0);
-            m_uiFlag = (INT)m_uiFlag & ~8;
+            MODIFY_FLAG(m_uiFlag, 0, 8);
             setOldPos(m_pPlayer->getCenterPos());
         } else {
             adjustPlayer(1);

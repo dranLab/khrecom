@@ -59,7 +59,7 @@ INT CSummonDumbo::setSkill(INT inID) {
 void CSummonDumbo::beginStateAppear() {
     m_iState = 0;
     setEntityFlag(0, 1);
-    m_uiFlag |= 8;
+    MODIFY_FLAG(m_uiFlag, 8, 0);
     m_pMove->enableGravity(0);
     m_vStartPos.y += 0.75f;
     setPos(m_vStartPos);
@@ -84,7 +84,7 @@ void CSummonDumbo::stateAppear() {
         scale.y = m_fScale * 0.5f + 0.5f;
         setScale(scale);
     } else if (isMotionEnd()) {
-        m_uiFlag = (INT)m_uiFlag & ~8;
+        MODIFY_FLAG(m_uiFlag, 0, 8);
         changeMotion(1, 0, 1, -1, 0, 0, 0);
         changeState(1);
     }
@@ -145,8 +145,8 @@ void CSummonDumbo::stateAction1() {
     FLOAT x = getAnalogLX(0) * (1.0f / 4096.0f);
     FLOAT speed = m_pAtkData->MAX_SPEED * 0.01f;
     if (_fabsf(x) > 0.25f) {
-        if (x < 0.0f) x = (x + 0.25f) * m_pAtkData->WORK0 * 0.1f * getFrameRateF() * 0.017453292f;
-        else x = (x - 0.25f) * m_pAtkData->WORK0 * 0.1f * getFrameRateF() * 0.017453292f;
+        if (x < 0.0f) x = DEG2RAD((x + 0.25f) * m_pAtkData->WORK0 * 0.1f * getFrameRateF());
+        else x = DEG2RAD((x - 0.25f) * m_pAtkData->WORK0 * 0.1f * getFrameRateF());
         rot.y = LIMIT_PI(rot.y - x);
         speed *= 0.5f;
         m_pPlayer->getPlayerCamera()->setFlag(0x800, 0);
@@ -167,15 +167,15 @@ void CSummonDumbo::beginStateExit() {
     m_iState = 5;
     changeMotion(2, 0, 1, -1, 0, 0, 0);
     bodyCollOffBody(-1);
-    UINT flag = m_uiFlag;
     m_iSubState = 0;
-    m_tqTrgFrame = (flag & 0x40) ? 0 : 2000;
-    m_tqSubTimer = (flag & 0x40) ? 0 : 3000;
+    m_tqTrgFrame = TEST_FLAG(m_uiFlag, 0x40) ? 0 : 2000;
+    m_tqSubTimer = TEST_FLAG(m_uiFlag, 0x40) ? 0 : 3000;
     setTimer(m_tqTrgFrame);
-    m_uiFlag |= 8;
+    MODIFY_FLAG(m_uiFlag, 8, 0);
     m_pMove->enableGravity(0);
     clearSpeed();
 }
+
 
 } // namespace Summon
 
