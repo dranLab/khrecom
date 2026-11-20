@@ -168,19 +168,21 @@ One row per merge into main (`partials.py --summary` before and after).
 | 2026-11-20 | cleanup/Game-Player-Player: CPlayer as the ref class (ref member order and access, friends for PlayerSora/Riku/DRiku/CPlayerDebug and the m_pInstance accessor), GAME_PLAYER_PLAYER_CPP gate and padding dropped, m_JumpState with the ref's enum; outside readers on the ref's public accessors (user decision) | 125 | 7 | 0 | 652 (0) | 1115 |
 | 2026-11-20 | cleanup/System-Graphic-PackMan: PackMan.h's free GS-packing inlines on lines 117-128 (_gsX.._gsRGBAQ, names ours), local copies in Gprim, FrecFont, Model, ScreenMask, ShadowModel replaced, PackMan.cpp's invented constant locals gone; PackMan.h marker differences 33 -> 0 | 125 | 7 | 0 | 652 (0) | 1114 |
 | 2026-11-20 | cleanup/drawable-types: _ALPHA/ALPHA/G_LAYER/CDrawable from Gprim.h into the original's System/Graphic/Drawable.h (.mdebug: 38 objects; inlines on 24-57 and 386-448 via #line), against the ref's owners (user decision); CDrawable::getNextDrawable with its body, called by DispList.h's _getNextDrawable | 124 | 7 | 0 | 652 (0) | 1114 |
+| 2026-11-20 | cleanup/small-headers-1: System/SLContainer.h (SLContainerT as the ref's all-public struct, invented accessors and friend gone), Game/Enemy/EnemyParam.h (ENEMY_HAVE_CARD; ENEMY_ACT to its ref owner BattleEnemy.h), Game/Movement.h (the ref's namespace declarations, includes for its own types) | 113 | 7 | 0 | 652 (0) | 1113 |
+| 2026-11-20 | cleanup/libppp-pppPart: pppPart.h in the ref's form (5 types, externs, prototypes; 14 externs added), declarations moved to pppfunctbl.h, pppAlloc.h, partMng.h, draw/draw.h, draw/global.h, sdk/eekernel.h; 39 .c files include what they use; 4 markers left (ppvMonochrome/ppvDbgTemp) | 92 | 7 | 0 | 652 (0) | 1113 |
 
 <!-- partials:start -->
 ## Summary
 
 ```
-PARTIAL: 124 (98 in 43 headers, 26 in 14 .cpp); MATCH: 1114
-  by category: method 8, data member 9, type 10, fwd decl 2, #include 12, changed in place 34, padding 2, gate 5, guessed 7, header-level 21, stand-in 10, other 4
+PARTIAL: 92 (66 in 40 headers, 26 in 14 .cpp); MATCH: 1113
+  by category: method 5, data member 6, type 4, fwd decl 2, #include 10, changed in place 23, padding 2, gate 5, guessed 4, header-level 19, stand-in 10, other 2
 stand-ins: 7 foreign in 5 files (6 names), 164 unattributed, 175 own
 duplicate class names across headers: 0
 padding: 1 arrays, 0 accessors
 mechanisms: 652 sites (0 untagged); #line: 1416
 opt-out defines in .cpp: MAPENEMY_H_NO_COLL_ANIM 2
-classes: complete 1151, superset 17, partial 23, gated 5, missing 6, unattributed 8
+classes: complete 1154, superset 17, partial 23, gated 5, missing 6, unattributed 5
 ```
 
 ## Queue (top 20)
@@ -233,13 +235,11 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 | `Game/Collision/CollUtilA.h` | 1 | 11/0/0/0 | 26 |
 | `Game/Debug/DWTBGM.h` | 1 | 0/0/0/0 | 1 |
 | `Game/Debug/DebugPathData.h` | 0 | 0/0/0/2 | 4 |
-| `Game/Enemy/BattleEnemy.h` | 2 | 1/0/1/0 | 58 |
-| `Game/Enemy/EnemyParam.h` | 3 | 4/0/0/0 | 16 |
+| `Game/Enemy/BattleEnemy.h` | 2 | 2/0/1/0 | 58 |
 | `Game/Entity.h` | 2 | 1/0/1/0 | 150 |
 | `Game/EntityFactory.h` | 1 | 2/0/0/0 | 49 |
 | `Game/Gimmick/GimmickManager.h` | 0 | 6/0/1/0 | 42 |
 | `Game/Map.h` | 4 | 10/1/1/0 | 9 |
-| `Game/Movement.h` | 4 | 1/0/0/0 | 105 |
 | `Game/OsdDef.h` | 1 | 5/1/0/0 | 7 |
 | `Game/Player/DWTPlayer.h` | 2 | 0/0/0/0 | 5 |
 | `Game/Player/PlayerAnim.h` | 1 | 1/0/0/0 | 1 |
@@ -259,16 +259,16 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 | `System/Graphic/Effect/EffectMan.h` | 1 | 2/0/0/0 | 173 |
 | `System/Graphic/Effect/ObjType.h` | 1 | 1/0/0/0 | 177 |
 | `System/Graphic/Effect/effect.h` | 3 | 5/1/0/0 | 77 |
-| `System/Graphic/Effect/libppp/draw/draw_w.h` | 2 | 3/0/0/0 | 17 |
+| `System/Graphic/Effect/libppp/draw/draw_w.h` | 2 | 3/0/0/0 | 25 |
 | `System/Graphic/Effect/libppp/draw/global_w.h` | 1 | 0/0/0/0 | 10 |
-| `System/Graphic/Effect/libppp/draw/md.h` | 2 | 0/0/0/0 | 42 |
+| `System/Graphic/Effect/libppp/draw/md.h` | 2 | 0/0/0/0 | 60 |
 | `System/Graphic/Effect/libppp/eiProg/pppChrSclXYZMatrix.h` | 0 | 1/1/0/0 | 1 |
 | `System/Graphic/Effect/libppp/eiProg/pppChrSclXZMatrix.h` | 0 | 1/1/0/0 | 1 |
 | `System/Graphic/Effect/libppp/eiProg/pppChrSclYMatrix.h` | 0 | 1/1/0/0 | 1 |
 | `System/Graphic/Effect/libppp/eiProg/pppChrXSclXYZMatrix.h` | 0 | 1/1/0/0 | 1 |
 | `System/Graphic/Effect/libppp/eiProg/pppChrYSclXYZMatrix.h` | 0 | 1/1/0/0 | 1 |
 | `System/Graphic/Effect/libppp/keProg/pppKeTh.h` | 0 | 6/0/1/0 | 1 |
-| `System/Graphic/Effect/libppp/pppPart.h` | 25 | 21/0/0/0 | 218 |
+| `System/Graphic/Effect/libppp/pppPart.h` | 4 | 18/0/0/0 | 217 |
 | `System/Graphic/HermitePathCamera.h` | 0 | 1/0/1/0 | 4 |
 | `System/Graphic/Model.h` | 2 | 8/0/0/0 | 70 |
 | `System/Graphic/PathData.h` | 0 | 4/0/2/0 | 8 |
@@ -279,7 +279,6 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 | `System/MainApp.h` | 2 | 1/0/0/1 | 274 |
 | `System/Movie/MSVideo.h` | 0 | 10/1/0/0 | 4 |
 | `System/RsrcData.h` | 1 | 32/0/1/0 | 29 |
-| `System/SLContainer.h` | 4 | 0/0/0/0 | 245 |
 | `System/Task.h` | 0 | 2/0/1/0 | 240 |
 | `System/Vector.h` | 6 | 0/0/0/0 | 263 |
 
