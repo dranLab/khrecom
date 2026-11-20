@@ -137,6 +137,22 @@ union FVECTOR2 {
     void init0() { _u64 = 0; }
 };
 
+/* ISVECTOR: between FVECTOR2 and F_UL in all 274 units (the .mdebug type order; the ref puts it in Game/Map.h) */
+union ISVECTOR {
+    short int v[4];
+    struct {
+        SHORT x;
+        SHORT y;
+        SHORT z;
+        SHORT w;
+    };
+    ULONGLONG _u64;
+    LONGLONG _s64;
+
+    void set(/* parameters unknown */);
+    void init0(/* parameters unknown */);
+};
+
 /* The basic graphics types: in every original that has FVECTOR (274) they come right after the vector types and
  * before CCoord, in this order (the .mdebug type order; the ref spreads them over Fnt.h, Wnd.h, 2DSeqObj.h, Gprim.h
  * and VSME.h). Their set()s are one-liners on the original's lines (the line markers: 233, 245/246, 262/263, 274,
