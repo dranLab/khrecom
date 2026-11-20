@@ -311,64 +311,10 @@ BOOL pppRunPartImpotent(pppMngSt *mng);
 
 /* PARTIAL: added for System/Graphic/Effect/libppp/eiProg/pppMoveLoop */
 extern int ppvMonochrome;
-void pppMemClear(void *dis, int bytes);
 /* end PARTIAL pppMoveLoop */
 
 /* PARTIAL: added for System/Graphic/Effect/libppp/eiProg/pppRandFloat */
 extern long128 ppvDbgTemp[1];
 /* end PARTIAL pppRandFloat */
-
-extern sceVu0FVECTOR *ppvReferencePosList;
-extern int ppvReferencePosNum;
-/* end PARTIAL pppRyjMegaBirthUserCtrl */
-
-/* PARTIAL: added for System/Graphic/Effect/libppp/eiProg/pppDrawShape */
-typedef struct tagOANM_SEQ { /* 0x8 */
-    short sha;
-    short wait;
-    char flag;
-    char res[3];
-} OANM_SEQ;
-
-typedef struct tagOANM_HEADER { /* 0x18 */
-    char id;
-    char ver;
-    short flag;
-    short shc;
-    short seqc;
-    short x;
-    short y;
-    short res;
-    u_short size;
-    OANM_SEQ seq[1];
-} OANM_HEADER;
-
-/* end PARTIAL pppDrawShape */
-
-/* libgraph (GIF tags and GS registers as plain 64-bit words) */
-typedef struct { /* 0x60 */
-    u_long giftag0[2];
-    u_long bitbltbuf;
-    u_long bitbltbufaddr;
-    u_long trxpos;
-    u_long trxposaddr;
-    u_long trxreg;
-    u_long trxregaddr;
-    u_long trxdir;
-    u_long trxdiraddr;
-    u_long giftag1[2];
-} sceGsLoadImage;
-
-int sceGsSetDefLoadImage(sceGsLoadImage *lp, short dbp, short dbw, short dpsm, short x, short y, short w,
-                         short h);
-void op_ot_add_before(u_long128 *packet, int qsize, int otz, int pri);
-void op_ot_add(u_long128 *packet, int qsize, int otz, int pri); /* PARTIAL: added for System/Graphic/Effect/libppp/keProg/pppKeShpDtt */
-
-/* PARTIAL: added for System/Graphic/Effect/libppp/keProg/pppKeTkFade */
-void *op_spr_alloc(word mem);
-void op_spr_free(word mem);
-int sceGsExecLoadImage(sceGsLoadImage *lp, u_long128 *srcaddr);
-void FlushCache(int operation);
-/* end PARTIAL pppKeTkFade */
 
 #endif /* SYSTEM_GRAPHIC_EFFECT_LIBPPP_PPPPART_H */

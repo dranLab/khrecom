@@ -28,6 +28,7 @@ void ScaleVector(FVECTOR& v0, const FVECTOR& v1, FLOAT r);
 extern "C" {
 void FlushCache(int operation);
 #include "System/Graphic/Effect/libppp/pppPart.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 #include "System/Graphic/Effect/libppp/draw/draw_w.h"
 int sceGsSetDefStoreImage(sceGsStoreImage* sp, short sbp, short sbw, short spsm, short x, short y, short w, short h);
 int sceGsExecStoreImage(sceGsStoreImage* sp, u_long128* dstaddr);

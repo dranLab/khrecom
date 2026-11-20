@@ -1,6 +1,7 @@
 #include "pppDrawShape.h"
 #include "pppColor.h"
 #include "System/Graphic/Effect/libppp/draw/shape.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 
 void pppDrawShapeConstruct(pppPObject *pobj, pppCtrlTable *ctbl) {
     VDrawShape *vds = (VDrawShape *)&pobj->val[ctbl->useVal[0]];

@@ -1,4 +1,5 @@
 #include "pppSnoScaleAll.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 
 void pppSnoScaleAll(pppPObject *pobj, PSnoScaleAll *p, pppCtrlTable *ctbl) {
     VSnoScaleAll *v;

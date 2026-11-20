@@ -1,5 +1,6 @@
 #include "KeTh.h"
 #include "System/Graphic/Effect/libppp/keProg/Ke.h"
+#include "sdk/eekernel.h"
 
 typedef struct _sceDmaChan sceDmaChan;
 sceDmaChan *sceDmaGetChan(int id);

@@ -3,6 +3,7 @@
 #include "System/Graphic/Effect/libppp/eiProg/pppColor.h"
 #include "System/Graphic/Effect/libppp/keProg/pppKeZCrctShp.h"
 #include "System/Graphic/Effect/libppp/draw/shape.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 
 void pppKeShpTailX(pppPObject *pobj, PKeShpTailX *dat, pppCtrlTable *ctbl) {
     VKeShpTailX *pThis;
