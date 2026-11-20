@@ -407,7 +407,7 @@ public:
     INT getLV();
     void setEXP(INT inEXP);
     INT getEXP();
-    static INT calcNextEXP(INT inLv) __attribute__((const));
+    static INT calcNextEXP(INT inLv) __attribute__((const)); /* MATCH: getNowNextEXP keeps CStatus::m_pStatusInfo in a register across this call (without it V3 fails, 6 lines) */
     static INT getNowNextEXP();
     void setMP(INT inMP);
     INT getMP();
