@@ -7,7 +7,7 @@
 #include "Game/CardBattle.h"
 #include "Game/Enemy/Heartless.h"
 #include "System/Graphic/Anim.h"
-#include "System/Graphic/Str.h"
+#include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
 
 /* MATCH: Placeholder: .rodata has empty string literals after CollUtil.h's strings (from an unidentified header). */
@@ -33,7 +33,7 @@ inline void _roulettePrizeMessage() { /* MATCH: placeholder: an inline function'
 #include <math.h>
 extern "C" float atan2f(float y, float x);
 
-extern CEntity* g_pPlayer; /* a CPlayer (Game/Player/Player.h) */
+
 FVECTOR getPlayerPos(BOOL flag);
 void AddVectorXYZ(FVECTOR& v0, const FVECTOR& v1, const FVECTOR& v2);
 void SubVector(FVECTOR& v0, const FVECTOR& v1, const FVECTOR& v2);

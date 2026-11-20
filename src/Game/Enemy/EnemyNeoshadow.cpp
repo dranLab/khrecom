@@ -8,7 +8,7 @@
 #include "Game/Enemy/EnemyNeoshadow.h"
 
 #include "System/Graphic/Anim.h"
-#include "System/Graphic/Str.h"
+#include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
 
 /* MATCH: Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). */
@@ -26,7 +26,7 @@ extern "C" int rand();
 
 #define ASSERT(e) KH_DEBUG(if (!(e)) AssertApp(__FILE__, __LINE__, #e, 0))
 
-extern CEntity* g_pPlayer; /* a CPlayer (Game/Player/Player.h) */
+
 FVECTOR getPlayerPos(BOOL flag);
 void AddVectorXYZ(FVECTOR& v0, const FVECTOR& v1, const FVECTOR& v2);
 

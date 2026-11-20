@@ -6,7 +6,7 @@
 #include "Game/CardBattle.h"
 #include "Game/Enemy/EnemyWightnight.h"
 #include "System/Graphic/Anim.h"
-#include "System/Graphic/Str.h"
+#include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
 
 /* MATCH: Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). */
@@ -17,7 +17,7 @@ inline void _enemyWightnightEmptyString() {
 #include "Game/Movement.h"
 #include "System/Rnd.h"
 
-extern CEntity* g_pPlayer; /* a CPlayer (Game/Player/Player.h) */
+
 
 namespace Wightnight {
 static CHAR* IdlingMotion = "e012_001";
