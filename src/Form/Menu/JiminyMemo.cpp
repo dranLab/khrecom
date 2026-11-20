@@ -7,6 +7,7 @@
 #include "System/Graphic/LightUnit.h"
 #include "System/Graphic/Anim.h"
 #include "System/Graphic/2d/2DMan.h"
+#include "System/Graphic/2d/2DSeq.h"
 #define CTDMAN_H_PATH "System/Ctd/CtdMan.h" /* MATCH: this unit names CtdMan.h so (header default "System/CTD/CtdMan.h") */
 #include "System/Ctd/CtdMan.h"
 #include "System/Graphic/Effect/effect.h"
@@ -29,7 +30,6 @@
 #include "System/HeapMan.h"
 #include "System/Debug.h"
 #include "include_asm.h"
-
 
 
 
