@@ -94,9 +94,12 @@ public:
 private:
     void _initialize();
     void calcMarkerScale();
-    /* the ref inlines (Game/Player/PlayerGauge emits them with the key function, in ref definition order) */
+    /* the ref inlines (Game/Player/PlayerGauge emits them with the key function, in ref definition order),
+       on the original's PlayerGauge.h lines (181-228, from the line markers) */
+#line 181
     void setDistance(INT inDist) { m_iDist = inDist; }
 public:
+
     void on() { m_bFlag = TRUE; }
     void off() { m_bFlag = FALSE; }
     BOOL isFlag() { return m_bFlag; }
@@ -106,16 +109,13 @@ public:
     void setLockon(HANDLE inTarget, INT inDist);
     void cancelLockon(HANDLE& inTarget, INT inFlag);
     void chkLockon(HANDLE& inTarget);
-    void changeMode() {
-        m_iMode ^= 1;
-        m_bTrg = TRUE;
-        m_hLockon = 0;
-    }
+    void changeMode() { m_iMode ^= 1; m_bTrg = TRUE; m_hLockon = 0; }
     HANDLE getTarget() { return m_hTarget; }
     HANDLE getLockon() { return m_hLockon; }
     FVECTOR& getPos() { return m_vPos; }
     FVECTOR& getUseCardPos() { return m_vUseCardPos; }
     FVECTOR& getCameraTargetPos() { return m_vCameraTargetPos; }
+#line 227
     void changeMode(INT inMode) { m_iMode = inMode; m_hLockon = 0; m_bTrg = TRUE; } /* one line, the original's PlayerGauge.h:227; this store order gives the callers' (Player autoLockon) */
     INT getMode() { return m_iMode; }
     void onPush(INT inKind);
