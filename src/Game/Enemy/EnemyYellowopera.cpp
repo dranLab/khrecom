@@ -6,13 +6,13 @@
 #include "Game/CardBattle.h"
 #include "Game/Enemy/EnemyYellowopera.h"
 #include "System/Graphic/Anim.h"
-#include "System/Graphic/Str.h"
+#include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
 
-/* MATCH: Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). */
-inline void _enemyYellowoperaEmptyString() {
-    TRACE("");
-}
+
+
+
+
 
 #include "Game/Movement.h"
 #include "Game/Bullet/Bullet.h"
@@ -23,7 +23,7 @@ void SubVectorXYZ(FVECTOR& v0, const FVECTOR& v1, const FVECTOR& v2);
 void Normalize(FVECTOR& v0, const FVECTOR& v1);
 void ScaleVectorXYZ(FVECTOR& v0, const FVECTOR& v1, FLOAT t);
 
-extern CEntity* g_pPlayer; /* a CPlayer (Game/Player/Player.h) */
+
 
 namespace Yellowopera {
 static CHAR* IdlingMotion = "e003_001";
@@ -107,7 +107,7 @@ void CEnemyYellowopera::stateAttack2() {
             FVECTOR vel;
             changeMotionFileName(Yellowopera::RushAttackLoopMotion, 0, FALSE, -1, 0, 0);
             setTimer((TIMEQ)(getExtraParam(Yellowopera::RushAtkTimeParamName) * 60.0f * 50.0f));
-            CEntity*& rPlayer = g_pPlayer; /* through a reference: keeps the load after the timer store */
+            CPlayer*& rPlayer = g_pPlayer; /* through a reference: keeps the load after the timer store */
             rPlayer->getLockOnPos(vel);
             SubVectorXYZ(vel, vel, getPos());
             Normalize(vel, vel);

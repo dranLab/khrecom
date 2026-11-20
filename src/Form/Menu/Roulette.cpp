@@ -8,12 +8,6 @@
 #include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
 
-/* MATCH: Placeholder: an empty string follows CollUtil.h's strings in .rodata (as in WorldSelect); which header it comes
- * from is not known. */
-inline void _emptyStringPlaceholder() {
-    TRACE("");
-}
-
 #include "Game/Status.h"
 #include "Game/Technic.h"
 #include "System/Graphic/Model.h"

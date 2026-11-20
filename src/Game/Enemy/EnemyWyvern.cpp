@@ -6,19 +6,19 @@
 #include "Game/CardBattle.h"
 #include "Game/Enemy/EnemyWyvern.h"
 #include "System/Graphic/Anim.h"
-#include "System/Graphic/Str.h"
+#include "Game/Player/Player.h"
 #include "Game/Collision/CollUtil.h"
 
-/* MATCH: Placeholder: .rodata has an empty string literal after CollUtil.h's strings (from an unidentified header). */
-inline void _enemyWyvernEmptyString() {
-    TRACE("");
-}
+
+
+
+
 
 #include "Game/Movement.h"
 #include "System/Math3D.h"
 #include "System/Rnd.h"
 
-extern CEntity* g_pPlayer; /* a CPlayer (Game/Player/Player.h) */
+
 extern "C" float atan2f(float y, float x);
 void ApplyMatrix(FVECTOR& v0, const FMATRIX& m0, const FVECTOR& v1);
 
@@ -103,7 +103,7 @@ void CEnemyWyvern::stateMain() {
         if (isMotionEnd()) {
             clearSpeed();
             setTimer(RND::genrand_int31() % 3000 + 12000);
-            CEntity*& rPlayer = g_pPlayer; /* through a reference: loaded after the timer store */
+            CPlayer*& rPlayer = g_pPlayer; /* through a reference: loaded after the timer store */
             m_fRot = calcDirection(rPlayer);
             m_fRotDir = (RND::genrand_int31() & 1) ? 1.0f : -1.0f;
             m_iRotFlyStep = 2;
