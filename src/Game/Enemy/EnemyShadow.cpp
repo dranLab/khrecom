@@ -206,7 +206,7 @@ void CEnemyShadow::stateMain() {
         break;
     case 2:
         if (getMotionCurrentTime() >= 1000) {
-            FLOAT theta = Math3D::LimitPI(RND::genrand_real1() * 360.0f * 0.017453292f);
+            FLOAT theta = Math3D::LimitPI(DEG2RAD(RND::genrand_real1() * 360.0f));
             FLOAT len = RND::genrand_real1() + 2.0f;
             FLOAT x = len * sinf(theta);
             FLOAT z = len * cosf(theta);

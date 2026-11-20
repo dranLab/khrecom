@@ -66,7 +66,7 @@ void CSummonGenie::beginStateAppear() {
     HANDLE handle;
 
     m_iState = 0;
-    m_uiFlag |= 8;
+    MODIFY_FLAG(m_uiFlag, 8, 0);
     m_pMove->enableGravity(0);
     setPos(m_vStartPos);
     warp(m_vStartPos);
@@ -296,7 +296,7 @@ void CSummonGenie::setMagic(INT inID) {
         param.iAttackPoint = getPower(m_uiSkillID, m_uiKind) / 10;
         CardBattle::CCardBattle::calcEnchant_AttackPoint(param.iAttackPoint, (ATK_KIND&)param.AtkKind,
                                                          (ATK_ATTR)param.AtkAttr, m_uiUpKind);
-        rot.x = 1.5707964f;
+        rot.x = LIMIT_PI(1.5707964f);
         param.fSpeed = pAtkData->MAX_SPEED * 0.01f;
         param.fMaxDist = pAtkData->WORK0;
         param.tqHomingTime = 800;
@@ -324,7 +324,7 @@ void CSummonGenie::setMagic(INT inID) {
         param.iAttackPoint = getPower(m_uiSkillID, m_uiKind);
         CardBattle::CCardBattle::calcEnchant_AttackPoint(param.iAttackPoint, (ATK_KIND&)param.AtkKind,
                                                          (ATK_ATTR)param.AtkAttr, m_uiUpKind);
-        rot.x = 1.5707964f;
+        rot.x = LIMIT_PI(1.5707964f);
         param.fSpeed = pAtkData->MAX_SPEED * 0.01f;
         param.fMaxDist = pAtkData->WORK0;
         param.tqHomingTime = pAtkData->WORK2 * 100;

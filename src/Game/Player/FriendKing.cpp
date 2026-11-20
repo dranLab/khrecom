@@ -57,7 +57,7 @@ void CFriendKing::beginStateAppear() {
     case 118:
     case 119:
         adjustPlayer(0);
-        m_uiFlag |= 0x2000008;
+        MODIFY_FLAG(m_uiFlag, 0x2000008, 0);
         break;
     }
     updateCoord();
@@ -67,7 +67,7 @@ void CFriendKing::beginStateAppear() {
 }
 
 void CFriendKing::stateAppear() {
-    if (m_uiFlag & 0x2000000) {
+    if (TEST_FLAG(m_uiFlag, 0x2000000)) {
         adjustPlayer(0);
     } else {
         m_pMove->homingY(m_pPlayer, 0.1f);
@@ -127,7 +127,7 @@ void CFriendKing::beginStateAction1() {
     changeMotion(2, 0, 1, -1, 0, 0, 0);
     setDispOffFlag(0, 4);
     m_pMove->enableGravity(1);
-    m_uiFlag = (INT)m_uiFlag & ~8;
+    MODIFY_FLAG(m_uiFlag, 0, 8);
     m_fBodyRviseCoefficient = 0.25f;
 }
 
@@ -169,7 +169,7 @@ void CFriendKing::beginStateAction2() {
     m_uiKind = 0;
     BC_PARAM*& bc = CardBattle::g_pBattleCardList;
     m_AtkAttr = bc[56].ATTR;
-    m_uiFlag |= 8;
+    MODIFY_FLAG(m_uiFlag, 8, 0);
     setDispOffFlag(4, 0);
     m_pMove->enableGravity(0);
     clearSpeed();
@@ -186,7 +186,7 @@ INT CFriendKing::exeKingHolyBurst() {
         if (m_pPlayer->isConditionFlag(0x80000)) {
             m_iSubState = 4;
             changeMotion(11, 0, 0, 0, 0, 0, 0);
-            m_uiFlag |= 8;
+            MODIFY_FLAG(m_uiFlag, 8, 0);
             userBodyCollOff(-1);
             userBodyCollOffBody(-1);
         }
@@ -206,8 +206,8 @@ INT CFriendKing::exeKingHolyBurst() {
             setTimer(m_pAtkData->TRG_FRAME * 50);
         }
         if (!m_pPlayer->isConditionFlag(0x80000)) {
-            m_uiFlag = (INT)m_uiFlag & ~8;
             m_iSubState = 7;
+            MODIFY_FLAG(m_uiFlag, 0, 8);
             userBodyCollOn(-1);
             userBodyCollOnBody(-1);
             changeMotion(13, 0, 1, -1, 0, 0, 0);

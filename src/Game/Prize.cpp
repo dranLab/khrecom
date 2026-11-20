@@ -227,7 +227,7 @@ void CPrize::flyHigh(BOOL bAll) {
     if (m_PrizeKind >= 0xCB) return;
     if (m_bFlyHigh) return;
     FVECTOR rot;
-    rot.set((-45.0f - getRandF() * 15.0f) * 0.017453292f, getRandF() * 360.0f * 0.017453292f, 0.0f, 1.0f);
+    rot.set(DEG2RAD(-45.0f - getRandF() * 15.0f), DEG2RAD(getRandF() * 360.0f), 0.0f, 1.0f);
     Math3D::LimitPIVector(rot);
     FVECTOR v;
     v.set(0.0f, 0.0f, 1.0f, 1.0f);
@@ -947,7 +947,7 @@ void CPrize::findPosition_(const PRIZE_PARAM& inParam) {
     if (coll->collideMap()) pos = *coll->getOutPos();
     TRACE("================step2 ... (%.5f, %.5f, %.5f)\n", pos.x, pos.y, pos.z);
     for (FLOAT deg = 0.0f; deg < 360.0f; deg += 45.0f) {
-        FLOAT theta = Math3D::LimitPI(deg * 0.017453292f);
+        FLOAT theta = Math3D::LimitPI(DEG2RAD(deg));
         start = pos;
         start.x += sinf(theta);
         start.z += cosf(theta);

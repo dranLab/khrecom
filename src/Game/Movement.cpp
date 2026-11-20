@@ -847,7 +847,7 @@ INT CMovement::detectWall_() {
         FVECTOR pos;
         FVECTOR normal;
         FVECTOR diff;
-        FLOAT rad = Math3D::LimitPI(theta * 0.017453292f + m_vRot.y);
+        FLOAT rad = Math3D::LimitPI(DEG2RAD(theta) + m_vRot.y);
         vu0UnitMatrix(m);
         RotMatrixX(m, m, m_vRot.x);
         RotMatrixY(m, m, rad);
@@ -895,7 +895,7 @@ INT CMovement::detectWall_() {
         FVECTOR pos;
         FVECTOR normal;
         FVECTOR diff;
-        FLOAT rad = Math3D::LimitPI(theta * 0.017453292f + m_vRot.y);
+        FLOAT rad = Math3D::LimitPI(DEG2RAD(theta) + m_vRot.y);
         vu0UnitMatrix(m);
         RotMatrixX(m, m, m_vRot.x);
         RotMatrixY(m, m, rad);

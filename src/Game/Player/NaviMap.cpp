@@ -138,7 +138,7 @@ void CNaviMap::_initialize() {
     INT worldID = CSceneInfo::getCurrentWorldID(0);
     INT sceneID = CSceneInfo::getCurrentSceneNum();
     m_pCard = NULL;
-    m_uiDispFlag |= 0x1000000;
+    MODIFY_FLAG(m_uiDispFlag, 0x1000000, 0);
     if (worldID >= 14) {
         worldID = 13;
     }
@@ -159,10 +159,10 @@ void CNaviMap::_initialize() {
     INT nID = worldID + 0x32C8;
     if (!CRsrcDB::getFirstRsrc(12, nID, 1)) {
         m_uiState = 0;
-        m_uiDispFlag |= 0x800000;
+        MODIFY_FLAG(m_uiDispFlag, 0x800000, 0);
     } else {
         m_uiState = 1;
-        m_uiDispFlag |= 0x800000;
+        MODIFY_FLAG(m_uiDispFlag, 0x800000, 0);
     }
     m_nModelCount = CRsrcDB::getModelCount(nID);
     if (m_nModelCount) {
@@ -229,20 +229,20 @@ void CNaviMap::main() {
     }
     if (m_uiState == 1) {
         if (CGameWork::getFlag(1, 0x37)) {
-            m_uiDispFlag |= 0x2000000;
+            MODIFY_FLAG(m_uiDispFlag, 0x2000000, 0);
             CGameWork::setFlag(1, 0x37, 0);
         }
     } else if (m_uiState != 2) {
         if (CGameWork::getByte(0, 0x67) || (CGameWork::getInt(1, 0xE2) & 8)) {
-            if (!(m_uiDispFlag & 0x800000)) {
-                m_uiDispFlag |= 0x800000;
+            if (!TEST_FLAG(m_uiDispFlag, 0x800000)) {
+                MODIFY_FLAG(m_uiDispFlag, 0x800000, 0);
                 if (m_hBack > 0) {
                     C2DMan::enableDisp(m_hBack, FALSE);
                 }
             }
         } else {
-            if (m_uiDispFlag & 0x800000) {
-                m_uiDispFlag &= ~0x800000;
+            if (TEST_FLAG(m_uiDispFlag, 0x800000)) {
+                MODIFY_FLAG(m_uiDispFlag, 0, 0x800000);
                 if (m_hBack > 0) {
                     C2DMan::enableDisp(m_hBack, TRUE);
                 }
@@ -251,8 +251,8 @@ void CNaviMap::main() {
     }
     if (m_cardRoom.m_nKind) {
         if (CGameWork::getInt(1, 0xE2) & 8) {
-            if (!(m_uiDispFlag & 0x1000000)) {
-                m_uiDispFlag |= 0x1000000;
+            if (!TEST_FLAG(m_uiDispFlag, 0x1000000)) {
+                MODIFY_FLAG(m_uiDispFlag, 0x1000000, 0);
                 if (m_pRoomName) {
                     m_pRoomName->enableDisp(FALSE);
                     if (m_pCard) {
@@ -262,8 +262,8 @@ void CNaviMap::main() {
                 }
             }
         } else {
-            if (m_uiDispFlag & 0x1000000) {
-                m_uiDispFlag &= ~0x1000000;
+            if (TEST_FLAG(m_uiDispFlag, 0x1000000)) {
+                MODIFY_FLAG(m_uiDispFlag, 0, 0x1000000);
                 if (m_pRoomName) {
                     m_pRoomName->enableDisp(TRUE);
                     if (m_pCard) {
@@ -281,15 +281,15 @@ void CNaviMap::main() {
         if (!CGameWork::getByte(0, 0x67) && !(CGameWork::getInt(1, 0xE2) & 8)) {
             LPCSTR file = szNaviMap2DFile[m_nWorldID];
             C2DMan::setLayer(2);
-            if (m_uiDispFlag & 0x2000000) {
+            if (TEST_FLAG(m_uiDispFlag, 0x2000000)) {
                 m_uiState = 2;
                 m_hBack = C2DMan::create(file, 0);
             } else {
                 m_uiState = 3;
                 m_hBack = C2DMan::create(file, 1);
             }
-            m_uiDispFlag &= ~0x2000000;
-            m_uiDispFlag &= ~0x800000;
+            MODIFY_FLAG(m_uiDispFlag, 0, 0x2000000);
+            MODIFY_FLAG(m_uiDispFlag, 0, 0x800000);
         }
         break;
     case 2:
@@ -312,9 +312,9 @@ void CNaviMap::main() {
     case 0:
         break;
     case 1:
-        if (!(m_uiDispFlag & 0x800000) || CGameWork::getByte(0, 0x67)) {
-            m_uiDispFlag &= ~0x2000000;
-            m_uiDispFlag &= ~0x1000000;
+        if (!TEST_FLAG(m_uiDispFlag, 0x800000) || CGameWork::getByte(0, 0x67)) {
+            MODIFY_FLAG(m_uiDispFlag, 0, 0x2000000);
+            MODIFY_FLAG(m_uiDispFlag, 0, 0x1000000);
             if (m_cardRoom.m_nKind) {
                 LPCSTR file = szNaviMap2DFile[m_nWorldID];
                 m_uiRoomState = 2;
@@ -324,7 +324,7 @@ void CNaviMap::main() {
         }
         break;
     case 2:
-        if (!(m_uiDispFlag & 0x1000000) && m_cardRoom.m_nKind) {
+        if (!TEST_FLAG(m_uiDispFlag, 0x1000000) && m_cardRoom.m_nKind) {
             if (m_pRoomName && m_pRoomName->isEnd(0)) {
                 LPCSTR file = szNaviMap2DFile[m_nWorldID];
                 m_uiCardState = 3;
@@ -337,7 +337,7 @@ void CNaviMap::main() {
         }
         break;
     case 3:
-        if (!(m_uiDispFlag & 0x1000000) && m_cardRoom.m_nKind && m_uiCardState == 3 && m_pCard) {
+        if (!TEST_FLAG(m_uiDispFlag, 0x1000000) && m_cardRoom.m_nKind && m_uiCardState == 3 && m_pCard) {
             m_pCard->checkBack();
         }
         break;
@@ -378,7 +378,7 @@ void CNaviMap::disp() {
     if (CGameWork::getInt(1, 0xE2) & 8) {
         return;
     }
-    if (m_uiDispFlag & 0x800000) {
+    if (TEST_FLAG(m_uiDispFlag, 0x800000)) {
         return;
     }
     if (!KH_DW_ON(DebugWork::g_dw.sys.m_iFukidasiDisp)) {
@@ -391,7 +391,7 @@ void CNaviMap::disp() {
         m_pLight->calc();
     }
     for (INT i = 0; i < m_nModelCount; i++) {
-        if (m_uiDispFlag & (1 << i)) {
+        if (TEST_FLAG(m_uiDispFlag, (1 << i))) {
             m_pModels[i].disp();
         }
     }
@@ -423,9 +423,9 @@ void CNaviMap::changeLocalWS() {
 void CNaviMap::calcDispFlag() {
     m_uiDispFlag = (m_uiDispFlag & 0x800000) | 1;
     if (CGame::isSoraGame()) {
-        m_uiDispFlag |= 0x200000;
+        MODIFY_FLAG(m_uiDispFlag, 0x200000, 0);
     } else if (CGame::isRikuGame()) {
-        m_uiDispFlag |= 0x400000;
+        MODIFY_FLAG(m_uiDispFlag, 0x400000, 0);
     }
     for (INT i = 0; i < 4; i++) {
         DoorInfo* pDoorInfo = CSceneInfo::getDoorInfo((DOOR_ID)i, -1);

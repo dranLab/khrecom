@@ -94,13 +94,13 @@ void CFriendPan::stateAction1() {
     setRot(rot);
     FLOAT dir = 0.0f;
     if (pTarget) {
-        FLOAT r = calcDirection(pTarget->getPos()) - rot.y;
-        if (r < -3.1415927f) {
-            r += 6.2831855f;
-        } else if (r > 3.1415927f) {
-            r -= 6.2831855f;
-        }
-        dir = r;
+        dir = LIMIT_PI(calcDirection(pTarget->getPos()) - rot.y);
+
+
+
+
+
+
     }
     INT anim;
     INT cur = m_uiAnimID;
@@ -180,14 +180,13 @@ void CFriendPan::stateAction3() {
     if (pTarget && calcDistance(pTarget) > 1.0f) m_pMove->homing(pTarget, 0.1f);
     m_pMove->calcVelocity(m_fMoveSpdXZ);
     setRot(rot);
-    UINT flag = m_uiFlag;
-    if (!(flag & 0x400)) {
+    if (!TEST_FLAG(m_uiFlag, 0x400)) {
         if (m_uiAnimID == 5) {
             if (isMotionEnd()) {
                 changeMotion(6, 0, 1, -1, 0, 0, 0);
                 setAnimSpeed(m_pAtkData->WORK1 * 0.1f);
                 setPushon(2);
-                m_uiFlag &= ~0x1fc00;
+                MODIFY_FLAG(m_uiFlag, 0, 0x1fc00);
                 setTimer(m_pAtkData->MOVE_END_FRAME * 1000);
             }
             return;
@@ -196,7 +195,7 @@ void CFriendPan::stateAction3() {
             TIMEQ old = m_pTrgLog[m_nLogCount];
             m_pTrgLog[m_nLogCount] = getTimer();
             if (m_pAtkData->TRG_FRAME * 100 >= old - m_pTrgLog[m_nLogCount]) {
-                m_uiFlag |= 0x400;
+                MODIFY_FLAG(m_uiFlag, 0x400, 0);
                 setPushon(0);
                 changeMotion(5, 0, 1, -1, 1, 0, 0);
                 setAnimSpeed(m_pAtkData->WORK2 * 0.1f);
@@ -212,7 +211,7 @@ void CFriendPan::stateAction3() {
             }
             return;
         }
-        if (flag & 2) {
+        if (TEST_FLAG(m_uiFlag, 2)) {
             if (++m_iAttackNo < 4) {
                 PRIZE_PARAM param;
                 param.uiFlag = 0;
@@ -220,8 +219,8 @@ void CFriendPan::stateAction3() {
                 getWeaponTopPos(param.vPos);
                 param.PrizeKind = 212;
                 param.fSpeed = 0.25f;
-                FLOAT rx = (-70.0f - RND::genrand_real1() * 10.0f) * 0.017453292f;
-                FLOAT ry = RND::genrand_real1() * 360.0f * 0.017453292f;
+                FLOAT rx = DEG2RAD(-70.0f - RND::genrand_real1() * 10.0f);
+                FLOAT ry = DEG2RAD(RND::genrand_real1() * 360.0f);
                 param.vRot.set(rx, ry, 0.0f);
                 Math3D::LimitPIVector(param.vRot);
                 CEntityFactory::getInstance()->createPrize(param, 0);
@@ -238,6 +237,7 @@ void CFriendPan::stateAction3() {
         clearSpeed();
     }
 }
+
 
 } // namespace Friend
 

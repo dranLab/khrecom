@@ -213,9 +213,9 @@ BOOL CGimmickAngelArrow::loockAtPlayer() {
         ApplyMatrix(dir, tm, dir);
         rty = InnerProduct(dir, vec);
         if (rty > 4.0f || (errorcheck < 0.0f && rty >= 0.0f)) {
-            m_addRot += getFrameRateF() * 4.0f * 0.017453292f;
+            m_addRot += DEG2RAD(getFrameRateF() * 4.0f);
         } else if (rty < -4.0f || (errorcheck < 0.0f && rty < 0.0f)) {
-            m_addRot += getFrameRateF() * -4.0f * 0.017453292f;
+            m_addRot += DEG2RAD(getFrameRateF() * -4.0f);
         } else {
             FVECTOR target;
             ret = TRUE;

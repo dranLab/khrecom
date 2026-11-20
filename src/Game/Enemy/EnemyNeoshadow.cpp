@@ -175,7 +175,7 @@ void CEnemyNeoshadow::stateMain() {
     case 2:
         if (isMotionEnd()) {
             changeMotionFileName(Neoshadow::ShadowMoveMotion, 0, FALSE, -1, 0, 0);
-            FLOAT rot = Math3D::LimitPI(RND::genrand_real1() * 360.0f * 0.017453292f);
+            FLOAT rot = Math3D::LimitPI(DEG2RAD(RND::genrand_real1() * 360.0f));
             FLOAT len = RND::genrand_real1() + 2.0f;
             FLOAT x = len * sinf(rot);
             FLOAT z = len * cosf(rot);
@@ -251,7 +251,7 @@ void CEnemyNeoshadow::stateAttack2() {
         if (getTimer() > 0) break;
         FVECTOR pos = getPlayerPos(FALSE);
         FVECTOR target;
-        FLOAT rot = Math3D::LimitPI(RND::genrand_real1() * 360.0f * 0.017453292f);
+        FLOAT rot = Math3D::LimitPI(DEG2RAD(RND::genrand_real1() * 360.0f));
         target = pos;
         target.x += cosf(rot) * 2.0f;
         target.z += sinf(rot) * 2.0f;

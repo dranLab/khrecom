@@ -92,15 +92,15 @@ void CFriendAladdin::stateAction1() {
     PRIZE_PARAM param;
 
     homingPlayerTargetY(0, 0.1f);
-    if ((m_uiFlag & 2) && m_pAtkData->WORK0) {
+    if (TEST_FLAG(m_uiFlag, 2) && m_pAtkData->WORK0) {
         param.uiFlag = 0;
         param.uiPrizeFlag = 0;
         getWeaponTopPos(param.vPos);
         param.fSpeed = 0.25f;
         param.PrizeKind = m_pAtkData->WORK0 + 211;
         for (i = 0; i < m_pAtkData->WORK1; i++) {
-            FLOAT rx = (-70.0f - RND::genrand_real1() * 10.0f) * 0.017453292f;
-            FLOAT ry = RND::genrand_real1() * 360.0f * 0.017453292f;
+            FLOAT rx = DEG2RAD(-70.0f - RND::genrand_real1() * 10.0f);
+            FLOAT ry = DEG2RAD(RND::genrand_real1() * 360.0f);
             param.vRot.set(rx, ry, 0.0f);
             Math3D::LimitPIVector(param.vRot);
             CEntityFactory::getInstance()->createPrize(param, 0);

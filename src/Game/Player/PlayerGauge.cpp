@@ -142,7 +142,7 @@ void CPlayerGauge::_initialize() {
     if (CGame::isRikuGame() && CSceneInfo::isBattleScene()) {
         m_pSeqCtrlDP = new KH_AT("(206)") D2::C2DSeqCtrl[3];
         m_nMaxDP = 30;
-        if (CGameWork::getInt(0, 0x24) & 8) m_uiFlag |= 4;
+        if (CGameWork::getInt(0, 0x24) & 8) MODIFY_FLAG(m_uiFlag, 4, 0);
     }
     setDPGauge(m_iState);
 }
@@ -181,7 +181,7 @@ void CPlayerGauge::main() {
         if (!(CGameWork::getInt(1, 0xE2) & 1)) {
             *(USHORT*)&m_iState = 1; // MATCH: as above
             m_pSeqCtrl->replaceSeq(0, g_szSeqGauge, 0xE);
-            m_uiFlag = (INT)m_uiFlag & ~1;
+            MODIFY_FLAG(m_uiFlag, 0, 1);
             m_pSeqCtrl->enableDisp(0, TRUE);
             m_pSeqCtrl->enableDisp(1, TRUE);
             m_pSeqCtrl->enableDisp(3, TRUE);
@@ -192,8 +192,8 @@ void CPlayerGauge::main() {
         break;
     }
     if (m_nRedHP != m_nHP && m_iState != 7) {
-        if (!(m_uiFlag & 2)) {
-            m_uiFlag |= 2;
+        if (!TEST_FLAG(m_uiFlag, 2)) {
+            MODIFY_FLAG(m_uiFlag, 2, 0);
             m_pSeqCtrl->enableDisp(2, TRUE);
         }
         if (m_nRedHP < m_nHP) {
@@ -203,8 +203,8 @@ void CPlayerGauge::main() {
             m_nRedHP -= (m_nRedHP - m_nHP) / 10 + 1;
         }
         changeTimeHP(m_pSeqCtrl, 2, m_nRedHP);
-    } else if (m_uiFlag & 2) {
-        m_uiFlag = (INT)m_uiFlag & ~2;
+    } else if (TEST_FLAG(m_uiFlag, 2)) {
+        MODIFY_FLAG(m_uiFlag, 0, 2);
         m_pSeqCtrl->enableDisp(2, FALSE);
     }
     m_tqRed -= getFrameRate();
@@ -280,8 +280,8 @@ void CPlayerGauge::main() {
         }
         break;
     case 7:
-        if ((m_uiFlag & 1) == 0 && m_pSeqCtrl->isEnd(0)) {
-            m_uiFlag |= 1;
+        if (TEST_FLAG(m_uiFlag, 1) == 0 && m_pSeqCtrl->isEnd(0)) {
+            MODIFY_FLAG(m_uiFlag, 1, 0);
             m_pSeqCtrl->enableDispEach(FALSE);
         }
         break;
@@ -355,10 +355,10 @@ void CPlayerGauge::setDPGauge(INT inState) {
     D2::C2DSeqCtrl* pSeq;
     INT gauge;
     if (!m_pSeqCtrlDP) return;
-    if (!(m_uiFlag & 4)) return;
+    if (!TEST_FLAG(m_uiFlag, 4)) return;
     if (inState == m_nStateDP) return;
     dark = FALSE;
-    if (m_uiFlag & 8) dark = TRUE;
+    if (TEST_FLAG(m_uiFlag, 8)) dark = TRUE;
     switch (inState) {
     case 0:
     case 2:
@@ -371,7 +371,7 @@ void CPlayerGauge::setDPGauge(INT inState) {
         for (i = 0; i < 3; i++) m_pSeqCtrlDP[i].destroy();
         break;
     }
-    m_uiFlag = (INT)m_uiFlag & ~0x10;
+    MODIFY_FLAG(m_uiFlag, 0, 0x10);
     if (m_nMaxDP) gauge = m_nDP * 100 / m_nMaxDP;
     else gauge = 0;
     if (gauge > 100) gauge = 100;
@@ -392,7 +392,7 @@ void CPlayerGauge::setDPGauge(INT inState) {
         pSeq->addSeq(g_szSeqGauge, g_RikuSeqIDData[dark][1]);
         if (gauge == 100 && !dark && inState != 9) {
             pSeq->addSeq(g_szSeqGauge, 0x1D);
-            m_uiFlag |= 0x10;
+            MODIFY_FLAG(m_uiFlag, 0x10, 0);
         }
         pSeq->setParent(m_pSeqCtrl);
         pSeq->enableColorCtrl(TRUE);
@@ -421,7 +421,7 @@ void CPlayerGauge::setDP(INT inDP, INT inMax) {
     INT gauge;
     D2::C2DSeqCtrl* pSeq;
     if (!m_pSeqCtrlDP) return;
-    if (!(m_uiFlag & 4)) return;
+    if (!TEST_FLAG(m_uiFlag, 4)) return;
     if (m_nDP == inDP && m_nMaxDP == inMax) return;
     m_nMaxDP = inMax;
     if (m_nMaxDP > 99) m_nMaxDP = 99;
@@ -432,14 +432,14 @@ void CPlayerGauge::setDP(INT inDP, INT inMax) {
     if (gauge > 100) gauge = 100;
     pSeq = m_pSeqCtrlDP;
     pSeq->changeTime(1, gauge);
-    if (gauge == 100 && !(m_uiFlag & 8)) {
-        if (!(m_uiFlag & 0x10)) {
+    if (gauge == 100 && !TEST_FLAG(m_uiFlag, 8)) {
+        if (!TEST_FLAG(m_uiFlag, 0x10)) {
             pSeq->addSeq(g_szSeqGauge, 0x1D);
-            m_uiFlag |= 0x10;
+            MODIFY_FLAG(m_uiFlag, 0x10, 0);
         }
-    } else if (m_uiFlag & 0x10) {
+    } else if (TEST_FLAG(m_uiFlag, 0x10)) {
         pSeq->destroyIndexToLast(2);
-        m_uiFlag = (INT)m_uiFlag & ~0x10;
+        MODIFY_FLAG(m_uiFlag, 0, 0x10);
     }
     gauge = m_nDP % 10; // MATCH: gauge reused for the digits
     m_pSeqCtrlDP[1].changeTexture(1, 0, NULL, &g_uvNumberTex[0][gauge], &g_uvNumberTex[1][gauge]);
@@ -449,9 +449,9 @@ void CPlayerGauge::setDP(INT inDP, INT inMax) {
 void CPlayerGauge::setDMode(INT inMode, INT inDP, INT inMax) {
     D2::C2DSeqCtrl* pSeqDP = m_pSeqCtrlDP;
     if (!pSeqDP) return;
-    if (!(m_uiFlag & 4)) return;
+    if (!TEST_FLAG(m_uiFlag, 4)) return;
     if (inMode) {
-        *(UINT*)&m_uiFlag |= 8; // MATCH: not a struct-field store (stored before the face/HP loads)
+        MODIFY_FLAG(m_uiFlag, 8, 0);
         m_szSeqFace = g_szSeqDFace;
         INT max = m_nMaxHP; // MATCH: signed /4 (as setHP)
         if (m_nHP <= max / 4) {
@@ -468,7 +468,7 @@ void CPlayerGauge::setDMode(INT inMode, INT inDP, INT inMax) {
         setDP(inDP, inMax);
         if (!(CGameWork::getInt(1, 0xE2) & 1)) pSeqDP->addSeq(g_szSeqGauge, 0x2C);
     } else {
-        *(INT*)&m_uiFlag = (INT)m_uiFlag & ~8;
+        MODIFY_FLAG(m_uiFlag, 0, 8);
         m_szSeqFace = g_szSeqFace;
         INT max = m_nMaxHP;
         if (m_nHP <= max / 4) {
@@ -488,8 +488,8 @@ void CPlayerGauge::setDMode(INT inMode, INT inDP, INT inMax) {
 }
 void CPlayerGauge::exeDPGauge() {
     if (!m_pSeqCtrlDP) return;
-    if (!(m_uiFlag & 4)) {
-        if (CGame::isRikuGame() && (CGameWork::getInt(0, 0x24) & 8)) m_uiFlag |= 4;
+    if (!TEST_FLAG(m_uiFlag, 4)) {
+        if (CGame::isRikuGame() && (CGameWork::getInt(0, 0x24) & 8)) MODIFY_FLAG(m_uiFlag, 4, 0);
     } else {
         INT n = m_nStateDP;
         if (n >= 10) return;
@@ -538,7 +538,7 @@ void CLockonMarker::_initialize() {
     m_pSeqCtrlPush = new KH_AT("(856)") D2::C2DSeqCtrl(2);
     m_vDispPos.init();
     if (CSceneInfo::isBattleScene() || CSceneInfo::isMinigameScene()) {
-        m_uiFlag |= 4;
+        MODIFY_FLAG(m_uiFlag, 4, 0);
         m_pGauge = new KH_AT("(865)") CEnemyGauge(this);
     }
 }
@@ -556,7 +556,7 @@ void CLockonMarker::main() {
                 m_bDisp = TRUE;
             } else {
                 m_hTarget = 0;
-                m_uiFlag = (INT)m_uiFlag & ~0x10;
+                MODIFY_FLAG(m_uiFlag, 0, 0x10);
                 m_bTarget = FALSE;
                 m_bLockon = FALSE;
             }
@@ -565,10 +565,10 @@ void CLockonMarker::main() {
             if (m_pGauge) CEnemyGauge::resetHP();
         } else {
             if (m_bLockon) m_nSeqNo = 0x62;
-            else if (m_bTarget) m_nSeqNo = (m_uiFlag & 0x10) ? 0x92 : 0x63;
+            else if (m_bTarget) m_nSeqNo = TEST_FLAG(m_uiFlag, 0x10) ? 0x92 : 0x63;
             else goto hide;
-            if (m_uiFlag & 1) {
-                m_uiFlag = (INT)m_uiFlag & ~1;
+            if (TEST_FLAG(m_uiFlag, 1)) {
+                MODIFY_FLAG(m_uiFlag, 0, 1);
                 m_pSeqCtrl->enableDisp(0, TRUE);
                 m_pSeqCtrl->restart(0, 0.0f);
             }
@@ -584,19 +584,19 @@ void CLockonMarker::main() {
         }
     }
 hide:
-    if ((m_uiFlag & 1) == 0) {
-        m_uiFlag |= 1;
+    if (TEST_FLAG(m_uiFlag, 1) == 0) {
+        MODIFY_FLAG(m_uiFlag, 1, 0);
         m_pSeqCtrl->enableDisp(0, FALSE);
     }
 push:
-    if (m_uiFlag & 2) m_pSeqCtrlPush->set3DPos(m_vPos);
-    if (m_uiFlag & 0x20) {
-        if (m_uiFlag & 0x100) {
-            m_uiFlag = (INT)m_uiFlag & ~0x100;
+    if (TEST_FLAG(m_uiFlag, 2)) m_pSeqCtrlPush->set3DPos(m_vPos);
+    if (TEST_FLAG(m_uiFlag, 0x20)) {
+        if (TEST_FLAG(m_uiFlag, 0x100)) {
+            MODIFY_FLAG(m_uiFlag, 0, 0x100);
             m_pSeqCtrlPush->addSeq(_ref(g_szSeqCockpit), 0x91);
         }
         if (m_pSeqCtrlPush->isEnd(0)) {
-            m_uiFlag = (INT)m_uiFlag & ~0x20;
+            MODIFY_FLAG(m_uiFlag, 0, 0x20);
             m_pSeqCtrlPush->destroy();
         }
     }
@@ -617,7 +617,7 @@ void CLockonMarker::calcMarkerScale() {
     else m_fScale = 0.5f;
     if (m_fScale != old_sc) {
         m_pSeqCtrl->setScl(m_fScale);
-        if (m_uiFlag & 2) m_pSeqCtrlPush->setScl(m_fScale);
+        if (TEST_FLAG(m_uiFlag, 2)) m_pSeqCtrlPush->setScl(m_fScale);
     }
 }
 void CLockonMarker::setTarget(HANDLE inTarget) {
@@ -625,12 +625,12 @@ void CLockonMarker::setTarget(HANDLE inTarget) {
     m_bLockon = FALSE;
     m_bTarget = FALSE;
     m_iDist = 0;
-    if (!inTarget && (m_uiFlag & 1)) {
-        m_uiFlag = (INT)m_uiFlag & ~1;
+    if (!inTarget && TEST_FLAG(m_uiFlag, 1)) {
+        MODIFY_FLAG(m_uiFlag, 0, 1);
         m_pSeqCtrl->enableDisp(0, TRUE);
         m_pSeqCtrl->restart(0, 0.0f);
     }
-    m_uiFlag = (INT)m_uiFlag & ~0x10;
+    MODIFY_FLAG(m_uiFlag, 0, 0x10);
     if (m_hTarget > 0) {
         CEntity* pTarget = (CEntity*)CTaskMan::getTask(m_hTarget);
         if (pTarget) {
@@ -641,7 +641,7 @@ void CLockonMarker::setTarget(HANDLE inTarget) {
             case 0x2004:
             case 0x2005:
             case 0x4000:
-                if (!(m_uiFlag & 0x80)) m_uiFlag |= 0x10;
+                if (!TEST_FLAG(m_uiFlag, 0x80)) MODIFY_FLAG(m_uiFlag, 0x10, 0);
                 break;
             }
             m_bTarget = TRUE;
@@ -651,7 +651,7 @@ void CLockonMarker::setTarget(HANDLE inTarget) {
 void CLockonMarker::setLockon(HANDLE inTarget, INT inDist) {
     m_iDist = inDist;
     m_hTarget = inTarget;
-    m_uiFlag = (INT)m_uiFlag & ~0x10;
+    MODIFY_FLAG(m_uiFlag, 0, 0x10);
     m_bTarget = FALSE;
     m_bLockon = FALSE;
     if (inTarget > 0 && CTaskMan::getTask(inTarget)) m_bLockon = TRUE;
@@ -673,14 +673,14 @@ void CLockonMarker::chkLockon(HANDLE& inTarget) {
     if (m_iMode == 0) {
         if (!pTargetEntity) {
             if (inTarget > 0) pTargetEntity = (CEntity*)CTaskMan::getTask(inTarget);
-            if (m_uiFlag & 8) m_hHoldTarget = inTarget;
+            if (TEST_FLAG(m_uiFlag, 8)) m_hHoldTarget = inTarget;
             if (!pTargetEntity) goto reset;
         }
         pTargetEntity->getLockOnPos(m_vPos);
         SubVectorXYZ(v, getPlayerPos(FALSE), m_vPos);
         m_fDist = _sqrtf(InnerProduct(v, v));
-        if (m_uiFlag & 4) dist = 14.0f;
-        else if (m_uiFlag & 0x80) dist = 14.0f;
+        if (TEST_FLAG(m_uiFlag, 4)) dist = 14.0f;
+        else if (TEST_FLAG(m_uiFlag, 0x80)) dist = 14.0f;
         else dist = 3.0f;
         if (m_fDist > dist) goto reset;
         if (!pTargetEntity->isPermissionLockOn()) goto reset;
@@ -688,9 +688,9 @@ void CLockonMarker::chkLockon(HANDLE& inTarget) {
     } else {
         if (m_hLockon > 0) {
             pTargetEntity = (CEntity*)CTaskMan::getTask(m_hLockon);
-            if (m_uiFlag & 8) m_hHoldTarget = m_hLockon;
+            if (TEST_FLAG(m_uiFlag, 8)) m_hHoldTarget = m_hLockon;
             if (!pTargetEntity || !pTargetEntity->isPermissionLockOn()) {
-                if (m_uiFlag & 2) {
+                if (TEST_FLAG(m_uiFlag, 2)) {
                     m_hLockon = 0;
                 } else {
                     setTarget(0);
@@ -704,7 +704,7 @@ void CLockonMarker::chkLockon(HANDLE& inTarget) {
             m_hLockon = inTarget;
             if (!pTargetEntity) {
                 if (m_hLockon > 0) pTargetEntity = (CEntity*)CTaskMan::getTask(m_hLockon);
-                if (m_uiFlag & 8) m_hHoldTarget = m_hLockon;
+                if (TEST_FLAG(m_uiFlag, 8)) m_hHoldTarget = m_hLockon;
             }
             setLockon(m_hLockon, 0);
         }
@@ -715,7 +715,7 @@ void CLockonMarker::chkLockon(HANDLE& inTarget) {
             SubVectorXYZ(v, getPlayerPos(FALSE), m_vPos);
             dist = _sqrtf(InnerProduct(v, v));
             m_fDist = dist;
-            if (dist > ((m_uiFlag & 4) ? 30.0f : 3.0f) || (dist > 14.0f && m_bTrg)) {
+            if (dist > (TEST_FLAG(m_uiFlag, 4) ? 30.0f : 3.0f) || (dist > 14.0f && m_bTrg)) {
             reset:
                 setTarget(0);
                 inTarget = 0;
@@ -732,15 +732,15 @@ void CLockonMarker::chkLockon(HANDLE& inTarget) {
         }
     }
     m_bTrg = FALSE;
-    m_uiFlag = (INT)m_uiFlag & ~0x80;
+    MODIFY_FLAG(m_uiFlag, 0, 0x80);
 }
 void CLockonMarker::cancelLockon(HANDLE& ioHandle, INT inFlag) {
     if (!inFlag) {
         m_hTarget = 0;
         m_bLockon = FALSE;
         m_bTarget = FALSE;
-        m_uiFlag = (INT)m_uiFlag & ~0x10;
-        m_uiFlag = (INT)m_uiFlag & ~1;
+        MODIFY_FLAG(m_uiFlag, 0, 0x10);
+        MODIFY_FLAG(m_uiFlag, 0, 1);
         m_iDist = 0;
         ioHandle = 0;
         m_hLockon = 0;
@@ -753,8 +753,8 @@ void CLockonMarker::cancelLockon(HANDLE& ioHandle, INT inFlag) {
         m_hTarget = 0;
         m_bLockon = FALSE;
         m_bTarget = FALSE;
-        m_uiFlag = (INT)m_uiFlag & ~0x10;
-        m_uiFlag = (INT)m_uiFlag & ~1;
+        MODIFY_FLAG(m_uiFlag, 0, 0x10);
+        MODIFY_FLAG(m_uiFlag, 0, 1);
         m_iDist = 0;
         ioHandle = 0;
         m_hLockon = 0;
@@ -766,10 +766,10 @@ void CLockonMarker::cancelLockon(HANDLE& ioHandle, INT inFlag) {
     }
 }
 void CLockonMarker::onPush(INT inKind) {
-    if (m_uiFlag & 2) return;
+    if (TEST_FLAG(m_uiFlag, 2)) return;
     if (m_iMode != 1) changeMode();
     m_uiKind = inKind;
-    m_uiFlag |= 2;
+    MODIFY_FLAG(m_uiFlag, 2, 0);
     switch (inKind) {
     case 1:
         m_pSeqCtrlPush->addSeq(g_szSeqCockpit, 0x65);
@@ -794,23 +794,23 @@ void CLockonMarker::onPush(INT inKind) {
     }
 }
 void CLockonMarker::offPush() {
-    if (m_uiFlag & 2) {
-        UINT f = m_uiFlag;
-        m_uiFlag = (INT)f & ~2;
-        if (!(f & 0x20)) {
+    if (TEST_FLAG(m_uiFlag, 2)) {
+        MODIFY_FLAG(m_uiFlag, 0, 2);
+        if (!TEST_FLAG(m_uiFlag, 0x20)) {
             m_pSeqCtrlPush->destroy();
-            if (m_uiKind == 6) m_uiFlag |= 0x120;
+            if (m_uiKind == 6) MODIFY_FLAG(m_uiFlag, 0x120, 0);
         }
         m_uiKind = 0;
     }
 }
+
 void CLockonMarker::holdTarget(INT inFlag) {
     if (inFlag) {
-        m_uiFlag |= 8;
+        MODIFY_FLAG(m_uiFlag, 8, 0);
         m_hHoldTarget = m_hTarget;
     } else {
         m_hHoldTarget = 0;
-        m_uiFlag = (INT)m_uiFlag & ~8;
+        MODIFY_FLAG(m_uiFlag, 0, 8);
     }
 }
 CEnemyGauge::CEnemyGauge(CTask* p) : CTask(p, 0x4000) {
@@ -857,17 +857,17 @@ void CEnemyGauge::main() {
         resetHP();
         return;
     }
-    if (m_uiFlag & 1) {
-        m_uiFlag = (INT)m_uiFlag & ~1;
+    if (TEST_FLAG(m_uiFlag, 1)) {
+        MODIFY_FLAG(m_uiFlag, 0, 1);
         m_pSeqCtrl->enableDisp(1, TRUE);
         m_pSeqCtrl->enableDisp(3, TRUE);
-        if (m_uiFlag & 4) {
+        if (TEST_FLAG(m_uiFlag, 4)) {
             m_pSeqCtrl->enableDisp(4, TRUE);
             m_pSeqCtrl->enableDisp(6, TRUE);
         }
-        if (m_uiFlag & 2) m_pSeqCtrl->enableDisp(0, TRUE);
+        if (TEST_FLAG(m_uiFlag, 2)) m_pSeqCtrl->enableDisp(0, TRUE);
     }
-    if (!(m_uiFlag & 0x20)) {
+    if (!TEST_FLAG(m_uiFlag, 0x20)) {
         INT flag = 0;
         m_vPos.x -= getFrameRateF() * 8.0f;
         if (m_vPos.x < 0.0f) {
@@ -880,11 +880,11 @@ void CEnemyGauge::main() {
             flag++;
         }
         m_pSeqCtrl->setPos(m_vPos);
-        if (flag == 2) m_uiFlag |= 0x20;
+        if (flag == 2) MODIFY_FLAG(m_uiFlag, 0x20, 0);
     }
     if (m_nRedHP != m_nHP) {
-        if (!(m_uiFlag & 8)) {
-            m_uiFlag |= 8;
+        if (!TEST_FLAG(m_uiFlag, 8)) {
+            MODIFY_FLAG(m_uiFlag, 8, 0);
             m_pSeqCtrl->enableDisp(2, TRUE);
         }
         if (m_nRedHP < m_nHP) {
@@ -894,8 +894,8 @@ void CEnemyGauge::main() {
             m_nRedHP -= (m_nRedHP - m_nHP) / 10 + 1;
         }
         if (m_nMaxHPS > 0) {
-            if (!(m_uiFlag & 0x10)) {
-                m_uiFlag |= 0x10;
+            if (!TEST_FLAG(m_uiFlag, 0x10)) {
+                MODIFY_FLAG(m_uiFlag, 0x10, 0);
                 m_pSeqCtrl->enableDisp(5, TRUE);
             }
             m_nRedHPS = (m_nRedHP - 1) / 200;
@@ -907,12 +907,12 @@ void CEnemyGauge::main() {
             m_pSeqCtrl->changeTime(2, m_nRedHP);
         }
     } else {
-        if (m_uiFlag & 8) {
-            m_uiFlag = (INT)m_uiFlag & ~8;
+        if (TEST_FLAG(m_uiFlag, 8)) {
+            MODIFY_FLAG(m_uiFlag, 0, 8);
             m_pSeqCtrl->enableDisp(2, FALSE);
         }
-        if (m_uiFlag & 0x10) {
-            m_uiFlag = (INT)m_uiFlag & ~0x10;
+        if (TEST_FLAG(m_uiFlag, 0x10)) {
+            MODIFY_FLAG(m_uiFlag, 0, 0x10);
             m_pSeqCtrl->enableDisp(5, FALSE);
         }
     }
@@ -920,8 +920,8 @@ void CEnemyGauge::main() {
 }
 void CEnemyGauge::resetHP() {
     if (!m_pInstance) return;
-    if ((m_pInstance->m_uiFlag & 1) == 0) {
-        *(UINT*)&m_pInstance->m_uiFlag = (INT)(m_pInstance->m_uiFlag | 1) & ~0x1E; // MATCH: not a struct-field store, so m_pInstance is reloaded after it
+    if (!TEST_FLAG(m_pInstance->m_uiFlag, 1)) {
+        MODIFY_FLAG(m_pInstance->m_uiFlag, 1, 0x1E);
         m_pInstance->m_pSeqCtrl->enableDispEach(0);
     }
     m_pInstance->m_hTarget = 0;
@@ -940,10 +940,10 @@ void CEnemyGauge::setHP(HANDLE inHandle, INT inHP, INT inMaxHP) {
     _ref(m_pInstance)->m_nHPS = (_ref(m_pInstance)->m_nHP - 1) / 200;
     if (_ref(m_pInstance)->m_nHPS < 0) _ref(m_pInstance)->m_nHPS = 0;
     _ref(m_pInstance)->m_nRedHPS = _ref(m_pInstance)->m_nHPS;
-    _ref(m_pInstance)->m_uiFlag = (INT)_ref(m_pInstance)->m_uiFlag & ~2;
-    _ref(m_pInstance)->m_uiFlag = (INT)_ref(m_pInstance)->m_uiFlag & ~4;
+    MODIFY_FLAG(_ref(m_pInstance)->m_uiFlag, 0, 2);
+    MODIFY_FLAG(_ref(m_pInstance)->m_uiFlag, 0, 4);
     if (_ref(m_pInstance)->m_nMaxHPS > 0) {
-        _ref(m_pInstance)->m_uiFlag |= 4;
+        MODIFY_FLAG(_ref(m_pInstance)->m_uiFlag, 4, 0);
         if (_ref(m_pInstance)->m_nMaxHPS > 15) _ref(m_pInstance)->m_nMaxHPS = 15;
         if (_ref(m_pInstance)->m_nHPS > 15) _ref(m_pInstance)->m_nHPS = 15;
         _ref(m_pInstance)->m_pSeqCtrl->changeTime(4, _ref(m_pInstance)->m_nMaxHPS);
@@ -953,7 +953,7 @@ void CEnemyGauge::setHP(HANDLE inHandle, INT inHP, INT inMaxHP) {
         _ref(m_pInstance)->m_pSeqCtrl->enableDisp(5, TRUE);
         _ref(m_pInstance)->m_pSeqCtrl->enableDisp(6, TRUE);
         if (_ref(m_pInstance)->m_nHPS == _ref(m_pInstance)->m_nMaxHPS) {
-            _ref(m_pInstance)->m_uiFlag |= 2;
+            MODIFY_FLAG(_ref(m_pInstance)->m_uiFlag, 2, 0);
             _ref(m_pInstance)->m_pSeqCtrl->enableDisp(0, TRUE);
             _ref(m_pInstance)->m_pSeqCtrl->changeTime(1, _ref(m_pInstance)->m_nMaxHP - _ref(m_pInstance)->m_nMaxHPS * 200);
             _ref(m_pInstance)->m_pSeqCtrl->enableDisp(1, TRUE);
@@ -985,9 +985,9 @@ void CEnemyGauge::notifyHP(HANDLE inHandle, INT inHP, INT inMaxHP) {
     if (!m_pInstance) return;
     if (_ref(m_pInstance)->m_hTarget != inHandle) return;
     if (CGameWork::getInt(1, 0xE2) & 0x10) return;
-    _ref(m_pInstance)->m_uiFlag = (INT)_ref(m_pInstance)->m_uiFlag & ~2;
-    _ref(m_pInstance)->m_uiFlag = (INT)_ref(m_pInstance)->m_uiFlag & ~4;
-    _ref(m_pInstance)->m_uiFlag = (INT)_ref(m_pInstance)->m_uiFlag & ~8;
+    MODIFY_FLAG(_ref(m_pInstance)->m_uiFlag, 0, 2);
+    MODIFY_FLAG(_ref(m_pInstance)->m_uiFlag, 0, 4);
+    MODIFY_FLAG(_ref(m_pInstance)->m_uiFlag, 0, 8);
     pSeqCtrl = _ref(m_pInstance)->m_pSeqCtrl;
     pSeqCtrl->enableDisp(0, FALSE);
     pSeqCtrl->enableDisp(1, FALSE);
@@ -1012,13 +1012,13 @@ void CEnemyGauge::notifyHP(HANDLE inHandle, INT inHP, INT inMaxHP) {
         _ref(m_pInstance)->m_tqRed = 0;
     }
     if (_ref(m_pInstance)->m_nMaxHPS > 0) {
-        _ref(m_pInstance)->m_uiFlag |= 4;
+        MODIFY_FLAG(_ref(m_pInstance)->m_uiFlag, 4, 0);
         pSeqCtrl->changeTime(6, _ref(m_pInstance)->m_nHPS);
         pSeqCtrl->enableDisp(4, TRUE);
         pSeqCtrl->enableDisp(5, TRUE);
         pSeqCtrl->enableDisp(6, TRUE);
         if (_ref(m_pInstance)->m_nHPS == _ref(m_pInstance)->m_nMaxHPS) {
-            _ref(m_pInstance)->m_uiFlag |= 2;
+            MODIFY_FLAG(_ref(m_pInstance)->m_uiFlag, 2, 0);
             pSeqCtrl->enableDisp(0, TRUE);
             pSeqCtrl->changeTime(1, _ref(m_pInstance)->m_nMaxHP - _ref(m_pInstance)->m_nMaxHPS * 200);
             pSeqCtrl->enableDisp(1, TRUE);
@@ -1074,20 +1074,20 @@ void CCommonGauge::main() {
     INT i;
     if (CSceneEnv::isStopGauge()) return;
     if (CPlayer::isNowExterminate()) {
-        if (m_uiFlag & 0xCF6F) {
+        if (TEST_FLAG(m_uiFlag, 0xCF6F)) {
             for (i = 0; i < 7; i++) {
                 if (i == 4) continue;
-                if (m_uiFlag & (1 << i)) {
+                if (TEST_FLAG(m_uiFlag, (1 << i))) {
                     m_pSeqCtrls[i].restart(0, 0.0f);
                     m_pSeqCtrls[i].enableDisp(0, FALSE);
                 }
             }
-            m_uiFlag = (m_uiFlag | 0x10000) & ~0xCF6F;
+            MODIFY_FLAG(m_uiFlag, 0x10000, 0xCF6F);
         }
         dispSeqCtrl(4, 0x10, 0x1000);
         return;
     }
-    m_uiFlag &= ~0x10000;
+    MODIFY_FLAG(m_uiFlag, 0, 0x10000);
     dispSeqCtrl(0, 1, 0x100);
     dispSeqCtrl(1, 2, 0x200);
     dispSeqCtrl(2, 4, 0x400);
@@ -1100,31 +1100,31 @@ void CCommonGauge::dispSeqCtrl(INT inIndex, INT inFlag, INT inDisp) {
     D2::C2DSeqCtrl* pSeqCtrl;
     IVECTOR out;
     FVECTOR pos;
-    if (!(m_uiFlag & inFlag)) return;
+    if (!TEST_FLAG(m_uiFlag, inFlag)) return;
     pSeqCtrl = &m_pSeqCtrls[inIndex];
     if (pSeqCtrl->isEnd(0)) {
-        m_uiFlag &= ~(inFlag | inDisp);
+        MODIFY_FLAG(m_uiFlag, 0, inFlag | inDisp);
         pSeqCtrl->restart(0, 0.0f);
         pSeqCtrl->enableDisp(0, FALSE);
         return;
     }
-    if (inFlag == 0x10 && !(m_uiFlag & 0x2000)) return;
+    if (inFlag == 0x10 && !TEST_FLAG(m_uiFlag, 0x2000)) return;
     SetRotTransPersMatrix(CWorldEnv::getWorldScreenMatrix());
     RotTransPersClipW(out, m_vPos[inIndex]);
     if (out.w) {
-        if (m_uiFlag & inDisp) {
-            m_uiFlag &= ~inDisp;
+        if (TEST_FLAG(m_uiFlag, inDisp)) {
+            MODIFY_FLAG(m_uiFlag, 0, inDisp);
             pSeqCtrl->enableDisp(0, FALSE);
         }
         return;
     }
-    if (!(m_uiFlag & inDisp)) {
-        m_uiFlag |= inDisp;
+    if (!TEST_FLAG(m_uiFlag, inDisp)) {
+        MODIFY_FLAG(m_uiFlag, inDisp, 0);
         pSeqCtrl->enableDisp(0, TRUE);
     }
     pos.set((out.x >> 4) - 0x700, (out.y >> 4) - 0x740, 0.0f, 1.0f);
     pSeqCtrl->setPos(pos);
-    if (inFlag == 0x10) m_uiFlag = (INT)m_uiFlag & ~0x2000;
+    if (inFlag == 0x10) MODIFY_FLAG(m_uiFlag, 0, 0x2000);
 }
 void CCommonGauge::setDispSeq(HANDLE inHandle, INT inIndex) {
     CEntity* pEntity;
@@ -1145,25 +1145,25 @@ void CCommonGauge::setDispSeq(HANDLE inHandle, INT inIndex) {
     }
     switch (inIndex) {
     case 0:
-        _ref(m_pInstance)->m_uiFlag = (INT)(_ref(m_pInstance)->m_uiFlag | 0x1) & ~0x100;
+        MODIFY_FLAG(_ref(m_pInstance)->m_uiFlag, 0x1, 0x100);
         break;
     case 2:
-        _ref(m_pInstance)->m_uiFlag = (INT)(_ref(m_pInstance)->m_uiFlag | 0x4) & ~0x400;
+        MODIFY_FLAG(_ref(m_pInstance)->m_uiFlag, 0x4, 0x400);
         break;
     case 4:
-        _ref(m_pInstance)->m_uiFlag = (INT)(_ref(m_pInstance)->m_uiFlag | 0x2010) & ~0x1000;
+        MODIFY_FLAG(_ref(m_pInstance)->m_uiFlag, 0x2010, 0x1000);
         break;
     case 5:
-        _ref(m_pInstance)->m_uiFlag = (INT)(_ref(m_pInstance)->m_uiFlag | 0x20) & ~0x4000;
+        MODIFY_FLAG(_ref(m_pInstance)->m_uiFlag, 0x20, 0x4000);
         break;
     case 1:
-        _ref(m_pInstance)->m_uiFlag = (INT)(_ref(m_pInstance)->m_uiFlag | 0x2) & ~0x200;
+        MODIFY_FLAG(_ref(m_pInstance)->m_uiFlag, 0x2, 0x200);
         break;
     case 3:
-        _ref(m_pInstance)->m_uiFlag = (INT)(_ref(m_pInstance)->m_uiFlag | 0x8) & ~0x800;
+        MODIFY_FLAG(_ref(m_pInstance)->m_uiFlag, 0x8, 0x800);
         break;
     case 6:
-        _ref(m_pInstance)->m_uiFlag = (INT)(_ref(m_pInstance)->m_uiFlag | 0x40) & ~0x8000;
+        MODIFY_FLAG(_ref(m_pInstance)->m_uiFlag, 0x40, 0x8000);
         break;
     default:
         return;

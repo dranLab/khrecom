@@ -165,7 +165,7 @@ void CEnemyLoudness::stateAttack3() {
 #line 207
             ASSERT(coll);
             for (FLOAT deg = 0.0f; deg < 360.0f; deg += 45.0f) {
-                FLOAT theta = Math3D::LimitPI(deg * 0.017453292f);
+                FLOAT theta = Math3D::LimitPI(DEG2RAD(deg));
                 pos = target;
                 pos.x += sinf(theta) * -4.0f;
                 pos.z += cosf(theta) * -4.0f;

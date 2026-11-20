@@ -3,7 +3,7 @@
 
 #include "khtypes.h"
 #include "System/PadHandler.h"
-
+#include "System/Com.h"
 enum Houkou {
     HOUKOU_NUTRAL = 0,
     HOUKOU_UP = 1,
@@ -77,8 +77,8 @@ public:
     BOOL isTrgBattleChange();
     BOOL isTrgWarpStartPos();
     BOOL isDownDebugMode();
-    void enableControl() { UINT& f = m_uiPadFlag; f |= 1; } // MATCH: through a reference (Game/Player/PlayerRiku)
-    BOOL isControl() { return m_uiPadFlag & 1; }
+    void enableControl() { MODIFY_FLAG(m_uiPadFlag, 1, 0); }
+    BOOL isControl() { return TEST_FLAG(m_uiPadFlag, 1); }
     BOOL isTrgAnyPad();
 };
 

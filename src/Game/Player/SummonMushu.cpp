@@ -104,7 +104,7 @@ void CSummonMushu::beginStateAppear() {
     setEntityFlag(0, 1);
     m_uiStartAnimID = 2;
     changeMotion(2, 0, 1, 0, 0, 0, 0);
-    m_uiFlag |= 0x18;
+    MODIFY_FLAG(m_uiFlag, 0x18, 0);
     m_pMove->enableGravity(0);
 }
 
@@ -155,10 +155,10 @@ void CSummonMushu::stateAction1() {
     FLOAT x = getAnalogLX(0) * (1.0f / 4096.0f);
     FLOAT y = -(getAnalogLY(0) * (1.0f / 4096.0f));
     if (_fabsf(x) > 0.25f) {
-        rot.y = LIMIT_PI(rot.y - x * 3.0f * getFrameRateF() * 0.017453292f);
+        rot.y = LIMIT_PI(rot.y - DEG2RAD(x * 3.0f * getFrameRateF()));
     }
     if (_fabsf(y) > 0.25f) {
-        y = y * 1.5f * getFrameRateF() * 0.017453292f;
+        y = DEG2RAD(y * 1.5f * getFrameRateF());
         rot.x = LIMIT_PI(rot.x - y);
         FLOAT limit = 0.7853982f;
         y = _fabsf(rot.x);
@@ -175,16 +175,16 @@ void CSummonMushu::stateAction1() {
         if (isMotionEnd()) changeMotion(5, 0, 1, -1, 0, 0, 0);
         break;
     case 5:
-        if (!(m_uiFlag & 0x400)) {
+        if (!TEST_FLAG(m_uiFlag, 0x400)) {
             setFlare();
-            m_uiFlag |= 0x400;
+            MODIFY_FLAG(m_uiFlag, 0x400, 0);
         }
         if (m_iAttackNo >= m_uiKind || m_pPlayer->isBattleFlag(4) || getTimer() <= 0) {
             if (isMotionEnd()) setExit(0);
         } else {
             if (m_pAtkData->TRG_FRAME < frame && isButtonTrg(0x40, 0)) {
                 changeMotion(5, 0, 1, -1, 0, 0, 0);
-                m_uiFlag = (INT)m_uiFlag & ~0x400;
+                MODIFY_FLAG(m_uiFlag, 0, 0x400);
                 m_iAttackNo++;
             }
             if (isMotionEnd()) changeMotion(1, 0, 1, -1, 0, 0, 0);
@@ -193,7 +193,7 @@ void CSummonMushu::stateAction1() {
     case 1:
         if (isButtonTrg(0x40, 0)) {
             changeMotion(4, 0, 1, -1, 0, 0, 0);
-            m_uiFlag = (INT)m_uiFlag & ~0x400;
+            MODIFY_FLAG(m_uiFlag, 0, 0x400);
             m_iAttackNo++;
         } else if (getTimer() <= 0) {
             setExit(0);
@@ -214,7 +214,7 @@ void CSummonMushu::setFlare() {
     param.iAttackPoint = m_iAttackPower;
     getWeaponTopPos(param.vPos);
     calcDirection(param.vRot, pos);
-    param.vRot.x += m_pAtkData->WORK0 * 0.017453292f;
+    param.vRot.x += DEG2RAD(m_pAtkData->WORK0);
     param.fMaxDist = 15.0f;
     param.fSpeed = m_pAtkData->MAX_SPEED * 0.01f;
     param.fCollRadius = m_pAtkData->RADIUS * 0.01f;
@@ -228,15 +228,15 @@ void CSummonMushu::beginStateExit() {
     m_iState = 5;
     changeMotion(3, 0, 1, -1, 0, 0, 0);
     bodyCollOffBody(-1);
-    m_uiFlag |= 0x18;
+    MODIFY_FLAG(m_uiFlag, 0x18, 0);
     m_pMove->enableGravity(0);
-    UINT flag = m_uiFlag;
     m_iSubState = 0;
-    TIMEQ tq = (flag & 0x40) ? 0 : 1500;
+    TIMEQ tq = TEST_FLAG(m_uiFlag, 0x40) ? 0 : 1500;
     m_tqTrgFrame = tq;
     setTimer(tq);
-    m_tqSubTimer = (flag & 0x40) ? 0 : 3000;
+    m_tqSubTimer = TEST_FLAG(m_uiFlag, 0x40) ? 0 : 3000;
 }
+
 
 void CSummonMushu::getCameraTargetPos(FVECTOR& outPos) {
     getLockOnPos(outPos);

@@ -144,10 +144,10 @@ public: BOOL setEnemyDuelCard(HANDLE inHandle, INT inKind, INT inNumber); void s
     class CDuelGauge* m_pDuelGauge; /* 0x1e8 */
 #if defined(GAME_CARDBATTLE_CPP) || defined(GAME_BATTLECARD_CPP) /* MATCH: GAME_BATTLECARD_CPP gate (tested 2026-11-02): Game/BattleCard inlines the original members too */
     /* the original's inline members, in its definition order (Game/CardBattle emits them all with the key function) */
-    void disablePlayCard(UINT inSet) { m_uiFlag = (m_uiFlag | inSet) & ~(inSet ^ 0xC0000000); }
+    void disablePlayCard(UINT inSet) { MODIFY_FLAG(m_uiFlag, inSet, inSet ^ 0xC0000000); }
     static UINT isDisablePlayCard() { return m_pInstance ? m_pInstance->m_uiFlag & 0xC0000000 : 0; }
     static UINT isCardBattleEnd() { return m_pInstance ? m_pInstance->m_uiFlag & 0x4 : 0; }
-    void disableDuelEntry(UINT inSet) { m_uiFlag = (m_uiFlag | inSet) & ~(inSet ^ 0x400000); }
+    void disableDuelEntry(UINT inSet) { MODIFY_FLAG(m_uiFlag, inSet, inSet ^ 0x400000); }
     HANDLE getDuelEnemy() const { return m_hDuelEnemy; }
     USHORT getDuelBreakCountMax() const { return m_nDuelBreakCountMax; }
     INT isNowDuelEntry() const { return m_uiDuelState == 2; }
@@ -188,13 +188,13 @@ public: BOOL setEnemyDuelCard(HANDLE inHandle, INT inKind, INT inNumber); void s
     INT isNowSetEnemyPronounce() const { return m_uiState[1] == 15; }
     USHORT getDuelBreakCountMax() const { return m_nDuelBreakCountMax; }
     static INT getDuelSkill() { return m_pInstance ? m_pInstance->m_iDuelSkill : 0; }
-    void disableDuelEntry(UINT inSet) { m_uiFlag = (m_uiFlag | inSet) & ~(inSet ^ 0x400000); }
+    void disableDuelEntry(UINT inSet) { MODIFY_FLAG(m_uiFlag, inSet, inSet ^ 0x400000); }
     void setSubTimer(TIMEQ inTime) { m_tqSubTimer = inTime; }
     TIMEQ getSubTimer() const { return m_tqSubTimer; }
 
 
 
-    void disablePlayCard(UINT inSet) { m_uiFlag = (m_uiFlag | inSet) & ~(inSet ^ 0xC0000000); }
+    void disablePlayCard(UINT inSet) { MODIFY_FLAG(m_uiFlag, inSet, inSet ^ 0xC0000000); }
     static UINT isDisablePlayCard() { return m_pInstance ? m_pInstance->m_uiFlag & 0xC0000000 : 0; }
 #endif
     void destroyPlayCard(INT inFlag, INT inP1);

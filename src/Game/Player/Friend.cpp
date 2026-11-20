@@ -65,13 +65,13 @@ void (CFriend::*CFriend::m_pEndStateTbl[STATE_MAX])() = {
 
 CFriend::CFriend(CTask* inParent, INT inID, INT inEx)
     : CEntity(inParent, ObjType::OBJ_TYPE_FRIEND), m_uiCharaID(inID), m_uiAnimID(0), m_pPlayer(NULL), m_uiFlag(0) {
-    if (inEx) m_uiFlag |= 0x1000000;
+    if (inEx) MODIFY_FLAG(m_uiFlag, 0x1000000, 0);
     initalize();
 }
 
 CFriend::~CFriend() {
     if (PLM::CPlayerManager::getPLM()) {
-        PLM::CPlayerManager::getPLM()->notifyFriend(this, 0, m_uiFlag & 0x1000000);
+        PLM::CPlayerManager::getPLM()->notifyFriend(this, 0, TEST_FLAG(m_uiFlag, 0x1000000));
     }
     killChild(0.0f);
     resetLockon();
@@ -116,7 +116,7 @@ BOOL CFriend::initalize() {
     m_uiRCID = PLM::g_uiFriendRcid[m_uiCharaID];
     if (!CEntity::initalize(1, m_uiRCID)) return FALSE;
     initFSM_();
-    pPLM->notifyFriend(this, 1, m_uiFlag & 0x1000000);
+    pPLM->notifyFriend(this, 1, TEST_FLAG(m_uiFlag, 0x1000000));
     m_pPlayer = g_pPlayer;
     setEntityFlag(1, 0);
     FVECTOR scale = getScale();
@@ -167,12 +167,12 @@ void CFriend::updateBefore() {
 
 void CFriend::updateAfter() {
     MODIFY_FLAG(m_uiFlag, 0, 0x20);
-    if (m_uiFlag & 0x10) return;
+    if (TEST_FLAG(m_uiFlag, 0x10)) return;
     if (!m_pBodyColl) return;
     FVECTOR result;
     if (m_pBodyColl->collideBody(&result, NULL, NULL)) {
         MODIFY_FLAG(m_uiFlag, 0x20, 0);
-        if (!(m_uiFlag & 8)) {
+        if (!TEST_FLAG(m_uiFlag, 8)) {
             FVECTOR pos = getPos();
             setOldPos(pos);
             FVECTOR v;
@@ -239,7 +239,7 @@ void CFriend::endStateAppear() {}
 
 void CFriend::setAppear() {
     changeState(STATE_APPEAR);
-    m_uiFlag |= 0x80;
+    MODIFY_FLAG(m_uiFlag, 0x80, 0);
 }
 
 void CFriend::beginStateMain() {
@@ -255,13 +255,13 @@ void CFriend::beginStateExit() {
     changeMotion(1, 0, TRUE, -1, 0, 0, 0);
     setDisappearEffect();
     bodyCollOffBody(-1);
-    UINT flag = m_uiFlag;
     m_iSubState = 0;
-    m_tqSubTimer = (flag & 0x40) ? 0 : 1000;
-    m_uiFlag = flag | 8;
+    m_tqSubTimer = TEST_FLAG(m_uiFlag, 0x40) ? 0 : 1000;
+    MODIFY_FLAG(m_uiFlag, 8, 0);
     m_pMove->enableGravity(FALSE);
     clearSpeed();
 }
+
 
 void CFriend::stateExit() {
     if (m_iSubState > 0) {
@@ -292,7 +292,7 @@ void CFriend::stateExit() {
 void CFriend::endStateExit() {}
 
 void CFriend::setExit(INT inFlag) {
-    if (inFlag) m_uiFlag |= 0x40;
+    if (inFlag) MODIFY_FLAG(m_uiFlag, 0x40, 0);
     if (m_iState == STATE_EXIT) {
         m_tqTrgFrame = 0;
         m_tqSubTimer = 0;
@@ -522,7 +522,7 @@ void CFriend::setMagic(INT inID) {
         if (m_uiCharaID == 5) {
             _enchant(param);
         }
-        rot.x = 1.5707964f;
+        rot.x = LIMIT_PI(1.5707964f);
         param.fSpeed = pAtkData->MAX_SPEED * 0.01f;
         param.fMaxDist = pAtkData->WORK0;
         param.tqHomingTime = 800;
@@ -662,7 +662,7 @@ void CFriend::setLockon(HANDLE inHandle) {
 }
 
 void CFriend::resetLockon() {
-    if (g_pPlayer && (m_uiFlag & 0x80)) {
+    if (g_pPlayer && TEST_FLAG(m_uiFlag, 0x80)) {
         MODIFY_FLAG(m_uiFlag, 0, 0x80);
         Gauge::CLockonMarker* pMarker = m_pPlayer->getLockonMarker();
         m_pPlayer->setPlayerFlag(0, 0x10000);
@@ -700,44 +700,44 @@ void CFriend::setPushon(INT inFlag) {
 
 INT CFriend::entryChainTrg(INT inMode) {
     if (m_hTarget <= 0) return FALSE;
-    UINT flag = m_uiFlag;
-    if (!(flag & 0x800)) return FALSE;
-    if (flag & 0x400) return FALSE;
-    if (flag & 0x40000) return FALSE;
+    if (!TEST_FLAG(m_uiFlag, 0x800)) return FALSE;
+    if (TEST_FLAG(m_uiFlag, 0x400)) return FALSE;
+    if (TEST_FLAG(m_uiFlag, 0x40000)) return FALSE;
     setPushon(inMode);
     MODIFY_FLAG(m_uiFlag, 0x400, 0x1000);
     return TRUE;
 }
 
+
 INT CFriend::checkChainTrg() {
-    UINT flag = m_uiFlag;
-    if (flag & 0x40000) return FALSE;
-    if (flag & 0x400) {
-        if (flag & 0x1000) return FALSE;
+    if (TEST_FLAG(m_uiFlag, 0x40000)) return FALSE;
+    if (TEST_FLAG(m_uiFlag, 0x400)) {
+        if (TEST_FLAG(m_uiFlag, 0x1000)) return FALSE;
         if (isButtonTrg(0x10, 0)) {
-            m_uiFlag |= 0x1000;
+            MODIFY_FLAG(m_uiFlag, 0x1000, 0);
             return TRUE;
         }
     } else {
         if (isButtonTrg(0x10, 0)) {
             if (KH_DW(DebugWork::g_dw.player.iRenda)) return FALSE;
-            m_uiFlag |= 0x40000;
+            MODIFY_FLAG(m_uiFlag, 0x40000, 0);
         }
     }
     return FALSE;
 }
 
+
 INT CFriend::isSucceedChain() {
-    UINT flag = m_uiFlag;
-    if (flag & 0x1000) {
-        if (!(flag & 0x2000)) {
-            m_uiFlag = flag | 0x2000;
+    if (TEST_FLAG(m_uiFlag, 0x1000)) {
+        if (!TEST_FLAG(m_uiFlag, 0x2000)) {
+            MODIFY_FLAG(m_uiFlag, 0x2000, 0);
             setPushon(0);
         }
         return TRUE;
     }
     return FALSE;
 }
+
 
 void CFriend::beginStateAppear_() {
     beginStateAppear();

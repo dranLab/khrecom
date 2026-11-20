@@ -140,7 +140,7 @@ public:
     void setExit(INT inFlag);
     virtual INT setSkill(INT inID);
     CEntity* getTarget();
-    INT isCombo() { return m_uiFlag & 0x1000; }
+    INT isCombo() { return TEST_FLAG(m_uiFlag, 0x1000); }
     void setSuccess() { MODIFY_FLAG(m_uiFlag, 0x4000, 0x8000); }
     void setFailed() { MODIFY_FLAG(m_uiFlag, 0x8000, 0x4000); }
     void setBodyRviseCoefficient(FLOAT inValue) { m_fBodyRviseCoefficient = inValue; }

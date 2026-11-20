@@ -2177,7 +2177,7 @@ INT CVSM::execExt1Code(INT op, eATEL_REQ_RET& ret) {
                 case 4:
                     param._fCx = v.x;
                     param._fCz = v.z;
-                    param._fTargetRotY = v.y * 0.017453292f;
+                    param._fTargetRotY = DEG2RAD(v.y);
                     break;
                 default:
                     param._vTarget = v;

@@ -111,7 +111,7 @@ void CSummonTink::beginStateAppear() {
     setScale(scale);
     m_uiStartAnimID = 2;
     changeMotion(2, 0, 1, 0, 0, 0, 0);
-    m_uiFlag |= 0x18;
+    MODIFY_FLAG(m_uiFlag, 0x18, 0);
     m_pMove->enableGravity(0);
 }
 
@@ -145,16 +145,16 @@ void CSummonTink::beginStateAction1() {
     m_fAddRecover = hp_max * getPower(m_uiSkillID, 1) * 0.001f * rate;
     m_fOldRecover = 0.0f;
     m_fNowRecover = 0.0f;
-    /* separate result variable: the original copies x in the branch delay slot */
-    FLOAT x = RND::genrand_real1() * 3.1415927f;
-    FLOAT r;
-    if (x < -3.1415927f) {
-        r = x + 6.2831855f;
-    } else {
-        r = x;
-        if (r > 3.1415927f) r -= 6.2831855f;
-    }
-    m_fDir = r;
+    m_fDir = LIMIT_PI(RND::genrand_real1() * 3.1415927f);
+
+
+
+
+
+
+
+
+
 }
 
 void CSummonTink::stateAction1() {
@@ -223,20 +223,20 @@ void CSummonTink::beginStateExit() {
     m_iState = 5;
     changeMotion(3, 0, 1, -1, 0, 0, 0);
     bodyCollOffBody(-1);
-    m_uiFlag |= 0x18;
+    MODIFY_FLAG(m_uiFlag, 0x18, 0);
     m_pMove->enableGravity(0);
-    UINT flag = m_uiFlag;
     setTimer(0);
     m_tqTrgFrame = 0;
-    m_tqSubTimer = (flag & 0x40) ? 0 : 3000;
+    m_tqSubTimer = TEST_FLAG(m_uiFlag, 0x40) ? 0 : 3000;
 }
+
 
 void CSummonTink::stateExit() {
     if (m_iSubState > 0) {
         if (getTimer() <= 0) out();
     } else if (getTimer() <= 0) {
         fadeEffRecover(1);
-        if ((m_uiFlag & 0x40) || isMotionEnd()) {
+        if (TEST_FLAG(m_uiFlag, 0x40) || isMotionEnd()) {
             TIMEQ inTime = m_tqSubTimer;
             setTimer(inTime);
             m_iSubState = 1;
