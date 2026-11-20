@@ -1,6 +1,8 @@
 
 #define GPRIM_H_PATH "System/Graphic/GPrim.h" /* MATCH: this unit names Gprim.h so (header default "System/Graphic/Gprim.h") */
 #include "Game/Enemy/MapEnemyMushroom.h"
+#include "Game/BodyCollision.h"
+#include "System/Graphic/Anim.h"
 #include "System/Graphic/Gprim.h"
 #include "System/Graphic/2d/2DMan.h"
 #include "Game/CardBattle.h"
@@ -12,8 +14,6 @@
 #include "System/Graphic/Model.h"
 #include "Game/Movement.h"
 #include "System/Rnd.h"
-
-
 
 /* (original form unknown: written inline, the constants load in another order) */
 static inline FLOAT _frameRate(const CTask* inTask) {

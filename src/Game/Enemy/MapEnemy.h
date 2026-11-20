@@ -3,12 +3,12 @@
 #define GAME_ENEMY_MAPENEMY_H
 
 #include "khtypes.h"
-/* MATCH: the .rodata of Game/Enemy/MapEnemyManager and Game/Enemy/CreateEnemy has no BodyCollision.h/Anim.h
- * strings: they define MAPENEMY_H_NO_COLL_ANIM before including to leave these two out. */
-#ifndef MAPENEMY_H_NO_COLL_ANIM
-#include "Game/BodyCollision.h"
-#include "System/Graphic/Anim.h"
-#endif
+
+
+
+
+
+
 #include "Game/Entity.h"
 #include "System/Vector.h"
 

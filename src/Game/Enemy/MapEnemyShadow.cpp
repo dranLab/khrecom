@@ -1,12 +1,13 @@
 
 #define GPRIM_H_PATH "System/Graphic/GPrim.h" /* MATCH: this unit names Gprim.h so (header default "System/Graphic/Gprim.h") */
 #include "Game/Enemy/MapEnemyShadow.h"
+#include "Game/BodyCollision.h"
+#include "System/Graphic/Anim.h"
 #include "System/Graphic/Gprim.h"
 #include "System/Graphic/2d/2DMan.h"
 #include "Game/CardBattle.h"
 #include "System/Graphic/Str.h"
 #include "Game/Collision/CollUtil.h"
-
 /* MATCH: Placeholders: three empty strings follow CollUtil.h's strings in .rodata (as in GimmickSteamTrap); which
  * headers they come from is not known. */
 inline void _emptyStringPlaceholder0() {
@@ -18,7 +19,6 @@ inline void _emptyStringPlaceholder1() { /* MATCH: placeholder: an inline functi
 inline void _emptyStringPlaceholder2() { /* MATCH: placeholder: an inline function's strings, in the original .rodata order */
     TRACE("");
 }
-
 #include "System/Graphic/modeldata.h"
 #include "System/Graphic/Model.h"
 #include "Game/Movement.h"

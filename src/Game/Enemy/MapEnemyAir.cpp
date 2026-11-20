@@ -1,6 +1,8 @@
 
 #define GPRIM_H_PATH "System/Graphic/GPrim.h" /* MATCH: this unit names Gprim.h so (header default "System/Graphic/Gprim.h") */
 #include "Game/Enemy/MapEnemyAir.h"
+#include "Game/BodyCollision.h"
+#include "System/Graphic/Anim.h"
 #include "System/Graphic/Gprim.h"
 #include "System/Graphic/2d/2DMan.h"
 #include "Game/CardBattle.h"
@@ -14,8 +16,6 @@
 inline INT CEntity::getMotionCurrentID() {
     return m_pAnim->getAnimID();
 }
-
-
 
 /* (original form unknown: a plain -r folds into a subtraction) */
 static inline FLOAT _neg(FLOAT inValue) {
