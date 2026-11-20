@@ -1,6 +1,7 @@
 #include "pppKeTh.h"
 #include "System/Graphic/Effect/libppp/keProg/KeBornRnd.h"
 #include "System/Debug.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 
 void pppKeTh(pppPObject *pobj, PKeTh *dat, pppCtrlTable *ctbl) {
     sceVu0FMATRIX fm0;

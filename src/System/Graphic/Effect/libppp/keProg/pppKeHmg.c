@@ -1,4 +1,5 @@
 #include "pppKeHmg.h"
+#include "System/Graphic/Effect/libppp/partMng.h"
 
 void pppKeHmgEff(pppPObject *pobj, PKeHmgEff *dat, pppCtrlTable *ctbl) {
     sceVu0FVECTOR fv0;
