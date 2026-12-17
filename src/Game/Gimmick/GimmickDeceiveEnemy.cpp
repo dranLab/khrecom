@@ -108,7 +108,7 @@ void CGimmickDeceiveEnemy::BarrelSpider() {
         m_Step = 10;
         break;
     case 10:
-        m_WaitCounter += (FLOAT)getFrameRate() * 0.0200000014f;
+        m_WaitCounter += getFrameRateF();
         if (m_WaitCounter > 100.0f) {
             CMapEnemyManager::setEncountEnemy(0x1C, 0, m_DmgKind, 0);
             CGameWork::setFlag(1, 3, FALSE);
@@ -143,7 +143,7 @@ void CGimmickDeceiveEnemy::TresureEnemy() {
     case 5:
         for (INT i = 0; i < getModelCount(); i++) {
             FLOAT alpha = getModel()[i].getAlphaScale();
-            alpha += (FLOAT)getFrameRate() * 0.0200000014f * 0.05f;
+            alpha += getFrameRateF() * 0.05f;
             if (alpha >= 1.0f) {
                 alpha = 1.0f;
                 m_Step = 10;
@@ -152,7 +152,7 @@ void CGimmickDeceiveEnemy::TresureEnemy() {
         }
         break;
     case 10:
-        m_WaitCounter += (FLOAT)getFrameRate() * 0.0200000014f;
+        m_WaitCounter += getFrameRateF();
         if (m_WaitCounter > 20.0f) {
             switch (m_GimID) {
             case 6:

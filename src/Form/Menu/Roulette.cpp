@@ -360,7 +360,7 @@ INT CRoulette::menuMain() {
         m_fgSelect = 0;
         break;
     case 2:
-        m_fTimer += (FLOAT)getFrameRate() * 0.0200000014f;
+        m_fTimer += getFrameRateF();
         if (m_fTimer > 120.0f) {
 #line 371
             m_pCursorCtrl = new KH_AT("(371)") C2DSeqCtrl;
@@ -392,7 +392,7 @@ INT CRoulette::menuMain() {
         }
         break;
     case 3:
-        m_fSpeed = (FLOAT)getFrameRate() * 0.0200000014f;
+        m_fSpeed = getFrameRateF();
         if (_isTrgOK(0)) {
             m_fTimer = 0.0f;
             m_fgSelect = 1;
@@ -418,7 +418,7 @@ INT CRoulette::menuMain() {
         }
         break;
     case 4:
-        m_fTimer += (FLOAT)getFrameRate() * 0.0200000014f;
+        m_fTimer += getFrameRateF();
         if (m_fTimer > 60.0f) {
             m_nMenuStep = 5;
             m_fTimer = 0.0f;
@@ -449,7 +449,7 @@ INT CRoulette::menuMain() {
         }
         break;
     case 5:
-        m_fTimer += (FLOAT)getFrameRate() * 0.0200000014f;
+        m_fTimer += getFrameRateF();
         if (m_fTimer > 30.0f) {
             m_pCursorCtrl->enableDisp(FALSE);
             m_pEffectCtrl->replaceSeq(0, m_pSeqName, 0x21);
@@ -459,7 +459,7 @@ INT CRoulette::menuMain() {
         break;
     case 6:
     case 13:
-        m_fTimer += (FLOAT)getFrameRate() * 0.0200000014f;
+        m_fTimer += getFrameRateF();
         if (m_fTimer > 30.0f) {
             m_nMenuStep = (m_nMenuStep == 13) ? 14 : 7;
         } else {
@@ -506,7 +506,7 @@ INT CRoulette::menuMain() {
         m_nMenuStep = 9;
         break;
     case 9:
-        m_fTimer += (FLOAT)getFrameRate() * 0.0200000014f;
+        m_fTimer += getFrameRateF();
         if (m_fTimer > 180.0f) {
             m_pCardGetCtrl->replaceSeq(0, pSeqName2, m_fgRoulette ? 3 : 10);
             m_pGetCardCtrl->replaceSeq(0, pSeqName2, 1);
@@ -515,7 +515,7 @@ INT CRoulette::menuMain() {
         }
         break;
     case 8:
-        m_fTimer += (FLOAT)getFrameRate() * 0.0200000014f;
+        m_fTimer += getFrameRateF();
         if (m_fTimer > 30.0f) {
             if (!m_fgRoulette || m_pCard[m_nSelect]->m_card.m_nKind == 0xB9) {
                 m_nMenuStep = 14;
@@ -531,7 +531,7 @@ INT CRoulette::menuMain() {
         m_nMenuStep = 11;
         break;
     case 11:
-        m_fTimer += (FLOAT)getFrameRate() * 0.0200000014f;
+        m_fTimer += getFrameRateF();
         if (m_fTimer > 30.0f) {
             setCardInfo(4);
             m_fTimer = 0.0f;
@@ -539,7 +539,7 @@ INT CRoulette::menuMain() {
         }
         break;
     case 12:
-        m_fTimer += (FLOAT)getFrameRate() * 0.0200000014f;
+        m_fTimer += getFrameRateF();
         if (m_fTimer > 60.0f) {
             m_nMenuStep = 14;
         }

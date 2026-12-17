@@ -53,7 +53,7 @@ void CGimmickSteamTrap::beginStateMain() {}
 
 void CGimmickSteamTrap::stateMain() {
     if (m_MotWait != 0.0f) {
-        m_MotWait -= (FLOAT)getFrameRate() * 0.0200000014f;
+        m_MotWait -= getFrameRateF();
         if (isMotionEnd() && m_pAnim->getAnimID() != 1 && m_MotWait <= 0.0f) {
             m_MotWait = 0.0f;
             m_Step = 0;
@@ -65,7 +65,7 @@ void CGimmickSteamTrap::stateMain() {
         setGimmickFlag(1, FALSE);
     }
     if (m_Wait != 0.0f) {
-        m_Wait -= (FLOAT)getFrameRate() * 0.0200000014f;
+        m_Wait -= getFrameRateF();
         if (m_Wait <= 0.0f) {
             m_Wait = 0.0f;
             m_pAttack->updateAttackID();
@@ -78,7 +78,7 @@ void CGimmickSteamTrap::stateMain() {
             m_SteamWait = 240.0f;
             break;
         case 10:
-            m_SteamWait -= (FLOAT)getFrameRate() * 0.0200000014f;
+            m_SteamWait -= getFrameRateF();
             if (m_SteamWait <= 0.0f) {
                 changeMotion(0, 0, FALSE, 0, 0, 0);
                 setGimmickFlag(0x10, TRUE);
@@ -87,7 +87,7 @@ void CGimmickSteamTrap::stateMain() {
             }
             break;
         case 20:
-            m_SteamWait -= (FLOAT)getFrameRate() * 0.0200000014f;
+            m_SteamWait -= getFrameRateF();
             if (m_SteamWait <= 0.0f) {
                 changeMotion(1, 0, FALSE, 0, 0, 0);
                 m_Step = 0;
@@ -97,7 +97,7 @@ void CGimmickSteamTrap::stateMain() {
         }
     }
     if (m_AtkWait != 0.0f) {
-        m_AtkWait -= (FLOAT)getFrameRate() * 0.0200000014f;
+        m_AtkWait -= getFrameRateF();
         if (m_AtkWait <= 0.0f) {
             m_AtkWait = 0.0f;
             setGimmickFlag(0x10, FALSE);
