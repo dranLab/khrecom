@@ -585,8 +585,8 @@ INT CWorldWarp::menuMain() {
         ret = 1;
         break;
     }
-    moveCursorAndLight(0, (FLOAT)getFrameRate() * 0.0200000014f);
-    moveCursorAndLight(1, (FLOAT)getFrameRate() * 0.0200000014f);
+    moveCursorAndLight(0, getFrameRateF());
+    moveCursorAndLight(1, getFrameRateF());
     return ret;
 }
 

@@ -1426,7 +1426,7 @@ void CGame::enablePause(BOOL bEnable) {
 BOOL CGame::hasPauseRequest() { return FALSE; }
 void CGame::checkPause() {
     if (!s_pMain) return;
-    if (s_pMain->isInactive()) return;
+    if (!s_pMain->isActive()) return;
     if (s_pMain->checkExitPause()) return;
     if (CSceneInfo::hasAnyRequest()) return;
     if (CGameWork::getFlag(1, 0x33) && CGameWork::getFlag(1, 0x34)) return;
@@ -1454,7 +1454,7 @@ void CGame::resumeGameTask() {
 }
 BOOL CGame::isSuspended() {
     if (!s_pMain) return FALSE;
-    return CTaskMan::getSysTask(1)->isInactive();
+    return !CTaskMan::getSysTask(1)->isActive();
 }
 void CGame::playConstEnvSE(INT nSeq, INT nVol, BOOL bForce) {
     if (CSceneInfo::isMinigameScene() && !bForce) return;
@@ -1498,7 +1498,7 @@ void CGame::setWhite() {
     if (isFadeMaskAvailable()) s_pFadeMask->setWhite(1.0f);
 }
 void CGame::dispOffFadeMask() { s_pFadeMask->off(); }
-BOOL CGame::isFadeMaskActive() { return !s_pFadeMask->isInactive() && s_pFadeMask->isVisible(); }
+BOOL CGame::isFadeMaskActive() { return s_pFadeMask->isActive() && s_pFadeMask->isVisible(); }
 BOOL CGame::isFadeDone() {
     BOOL bRes = FALSE;
     if (!isFadeMaskActive() || s_pFadeMask->isFadeDone()) bRes = TRUE;

@@ -38,7 +38,7 @@ CDeFocus::~CDeFocus() {
     if (rInstance == this) rInstance = NULL;
 }
 void CDeFocus::main() {
-    _BlurUpdate(getFrameRate() * 0.020000001f);
+    _BlurUpdate(getFrameRateF());
 }
 void CDeFocus::disp() {
     m_DeFocusPrim.CGPrim::disp();

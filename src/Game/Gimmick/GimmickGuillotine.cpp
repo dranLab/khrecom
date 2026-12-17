@@ -53,7 +53,7 @@ void CGimmickGuillotine::stateMain() {
         m_WaitCounter = 120.0f;
         break;
     case 3:
-        m_WaitCounter -= (FLOAT)getFrameRate() * 0.0200000014f;
+        m_WaitCounter -= getFrameRateF();
         if (m_WaitCounter <= 0.0f) m_Step = 5;
         break;
     case 5: {
@@ -72,7 +72,7 @@ void CGimmickGuillotine::stateMain() {
         }
         break;
     case 15:
-        m_WaitCounter -= (FLOAT)getFrameRate() * 0.0200000014f;
+        m_WaitCounter -= getFrameRateF();
         if (m_WaitCounter <= 0.0f) {
             changeMotion(3, 0, FALSE, -1, 0, 0);
             m_Step = 20;

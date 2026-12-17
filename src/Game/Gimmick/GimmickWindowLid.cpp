@@ -53,7 +53,7 @@ void CGimmickWindowLid::stateMain() {
         if (isRideOnPlayer()) m_Step = 10;
         break;
     case 10:
-        m_WaitCounter += (FLOAT)getFrameRate() * 0.0200000014f;
+        m_WaitCounter += getFrameRateF();
         if (m_WaitCounter > 120.0f) {
             m_WaitCounter = 0.0f;
             m_Step = 20;
@@ -62,7 +62,7 @@ void CGimmickWindowLid::stateMain() {
         }
         break;
     case 20:
-        m_WaitCounter += (FLOAT)getFrameRate() * 0.0200000014f;
+        m_WaitCounter += getFrameRateF();
         if (m_WaitCounter > 120.0f) {
             m_WaitCounter = 0.0f;
             m_Step = 30;

@@ -147,7 +147,7 @@ void CGimmickHitReturn::stateMain() {
         setGimmickFlag(1, FALSE);
     }
     if (m_Wait != 0.0f) {
-        m_Wait -= (FLOAT)getFrameRate() * 0.0200000014f;
+        m_Wait -= getFrameRateF();
         if (m_Wait <= 0.0f) {
             m_Wait = 0.0f;
             m_pAttack->updateAttackID();

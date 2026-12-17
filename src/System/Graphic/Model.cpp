@@ -855,7 +855,7 @@ BOOL CModel::dispCheck() {
     if (m_ColorScale.w <= 0.0f) return FALSE;
     return !CPackMan::isOverFlow(getPacketSize());
 }
-void CModel::disp() { disp(m_pTask ? m_pTask->getFrameRate() * 0.020000001f : 1.0f); }
+void CModel::disp() { disp(m_pTask ? m_pTask->getFrameRateF() : 1.0f); }
 void CModel::disp(FLOAT fR) {
     BOOL bUpdate = TRUE;
     m_BBoxFlag = 0;

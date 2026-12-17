@@ -73,7 +73,7 @@ void CGimmickHitRepetition::stateMain() {
         m_ReloadFlag = 1;
         m_ReloadWaitCounter = 60.0f;
     }
-    if (m_ReloadWaitCounter != 0.0f) m_ReloadWaitCounter -= (FLOAT)getFrameRate() * 0.0200000014f;
+    if (m_ReloadWaitCounter != 0.0f) m_ReloadWaitCounter -= getFrameRateF();
     if (m_ReloadWaitCounter <= 0.0f && m_ReloadFlag) {
         m_ReloadFlag = 0;
         m_ReloadWaitCounter = 0.0f;

@@ -1272,7 +1272,7 @@ void CEntity::updateTimer_() {
     if (m_tqTimer > 0) m_tqTimer -= getFrameRate();
 }
 void CEntity::updateIK_() {
-    if (m_pAnim && !isDispOFF()) m_pAnim->updateIK(0, 1, getFrameRate() * 0.020000001f);
+    if (m_pAnim && !isDispOFF()) m_pAnim->updateIK(0, 1, getFrameRateF());
 }
 void CEntity::updateEffect_() {
     if (m_pEffect) m_pEffect->update();

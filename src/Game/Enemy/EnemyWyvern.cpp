@@ -22,11 +22,6 @@
 extern "C" float atan2f(float y, float x);
 void ApplyMatrix(FVECTOR& v0, const FMATRIX& m0, const FVECTOR& v1);
 
-/* (original form unknown: written inline, the constants load in another order) */
-static inline FLOAT _frameRate(const CTask* inTask) {
-    return inTask->getFrameRate() * 0.020000001f;
-}
-
 
 
 
@@ -115,7 +110,7 @@ void CEnemyWyvern::stateMain() {
         }
         break;
     case 2: {
-        m_fRot += DEG2RAD(m_fRotDir * 2.5f) * (getFrameRate() * 0.020000001f);
+        m_fRot += DEG2RAD(m_fRotDir * 2.5f) * getFrameRateF();
         m_fRot = Math3D::LimitPI(m_fRot);
         FMATRIX m;
         m.init();

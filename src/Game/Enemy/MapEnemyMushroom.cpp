@@ -15,11 +15,6 @@
 #include "Game/Movement.h"
 #include "System/Rnd.h"
 
-/* (original form unknown: written inline, the constants load in another order) */
-static inline FLOAT _frameRate(const CTask* inTask) {
-    return inTask->getFrameRate() * 0.020000001f;
-}
-
 CMapEnemyMushroom::CMapEnemyMushroom(CTask* inParent) : CMapEnemy(inParent) {}
 
 CMapEnemyMushroom::~CMapEnemyMushroom() {}
@@ -96,7 +91,7 @@ void CMapEnemyMushroom::stateMain() {
         }
         m_pMove->turnToTargetY(m_vTarget, DEG2RAD(20.0f));
         m_pMove->calcVelocityXZ(m_fWalkSpeed);
-        if (arriveTargetXZ(m_vTarget, m_fWalkSpeed * 2.0f * _frameRate(this)) || !checkGround() || getTimer() <= 0) {
+        if (arriveTargetXZ(m_vTarget, m_fWalkSpeed * 2.0f * getFrameRateF()) || !checkGround() || getTimer() <= 0) {
             m_iStep = 0;
             clearSpeed();
             setTimer(RND::genrand_int31() % 30 * 50 + 1500);

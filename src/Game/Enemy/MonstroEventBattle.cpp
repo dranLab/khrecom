@@ -269,7 +269,7 @@ void CMonstroEventBattle::gaugeUp() {
 
 void CMonstroEventBattle::gaugeDown() {
     TIMEQ tqFr = getFrameRate();
-    m_fGauge -= 1.0f / (m_tqGaugeDown / 50) * (tqFr * 0.020000001f);
+    m_fGauge -= 1.0f / (m_tqGaugeDown / 50) * TQ2FRAME(tqFr);
     m_tqGaugeDownTimer -= tqFr;
     if (m_tqGaugeDownTimer <= 0) {
         if (--m_iGauge < 0) m_iGauge = 0;

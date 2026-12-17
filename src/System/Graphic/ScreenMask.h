@@ -43,10 +43,10 @@ public:
     void on() { m_bSuspended = FALSE; setActive(TRUE); SET_FLAG_BIT(m_nInfo, TASK_INFO_INVISIBLE, FALSE); }
     void off() { setActive(FALSE); SET_FLAG_BIT(m_nInfo, TASK_INFO_INVISIBLE, TRUE); m_bSuspended = FALSE; }
     void suspend() {
-        if (!isInactive()) m_bSuspended = TRUE;
+        if (isActive()) m_bSuspended = TRUE;
     }
     void resume() {
-        if (!isInactive()) m_bSuspended = FALSE;
+        if (isActive()) m_bSuspended = FALSE;
     }
     BOOL isSuspended() const { return m_bSuspended; }
     virtual void main();
