@@ -38,11 +38,6 @@ static CHAR* MoveMotion = "e003_002";
 static CHAR* KealMotion = "e006_051";
 }
 
-/* (original form unknown: written inline, the constants load in another order) */
-static inline FLOAT _frameRate(const CTask* inTask) {
-    return inTask->getFrameRate() * 0.020000001f;
-}
-
 CEnemyGreenrequiem::CEnemyGreenrequiem(CTask* inParent) : CHeartless(inParent, 0, 0) {
     setEntityFlag(0x80, 0);
     setBattleEnemyFlag(0x100, 0);
@@ -81,7 +76,7 @@ void CEnemyGreenrequiem::stateAttack1() {
         recover_();
         m_iStep++;
     }
-    if (arriveTarget(m_vAimPos, (m_fSpeed + 0.1f) * 1.5f * _frameRate(this))) {
+    if (arriveTarget(m_vAimPos, (m_fSpeed + 0.1f) * 1.5f * getFrameRateF())) {
         CEntity* target = (CEntity*)CTaskMan::getTask(m_hCureTarget);
         if (target && target != this) {
             target->getLockOnPos(m_vAimPos);

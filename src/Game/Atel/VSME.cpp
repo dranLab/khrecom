@@ -1536,7 +1536,7 @@ void CVSM::checkEvents() {
             }
         }
     } else {
-        m_fEventTrapStartWait -= CTaskMan::getSysTask(0x1A)->getFrameRate() * 0.020000001f;
+        m_fEventTrapStartWait -= CTaskMan::getSysTask(0x1A)->getFrameRateF();
     }
     if (m_fTalkWait <= 0.0f) {
         if (!g_pPlayer) return;
@@ -1554,7 +1554,7 @@ void CVSM::checkEvents() {
             }
         }
     } else {
-        m_fTalkWait -= CTaskMan::getSysTask(0x1A)->getFrameRate() * 0.020000001f;
+        m_fTalkWait -= CTaskMan::getSysTask(0x1A)->getFrameRateF();
     }
 }
 INT CVSM::searchLockOnNpc() {

@@ -511,7 +511,7 @@ BOOL CAvatar::isArrivingTarget() {
 }
 BOOL CAvatar::isArrivingTargetFuture() {
     FVECTOR vel = m_pMove->getVel();
-    ScaleVector(vel, vel, getFrameRate() * 0.020000001f * 2.0f);
+    ScaleVector(vel, vel, getFrameRateF() * 2.0f);
     FVECTOR vpos = getPos();
     AddVector(vpos, vpos, vel);
     FLOAT fPrev = vel.x * vel.x + vel.y * vel.y + vel.z * vel.z;

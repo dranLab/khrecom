@@ -1128,7 +1128,7 @@ void CPlayer::stateField() {
     if (chkAtelHide(1)) return;
     chkAtelControl();
     m_tqFrameRate = getFrameRate();
-    m_fFrameRate = (FLOAT)m_tqFrameRate * 0.020000001f;
+    m_fFrameRate = TQ2FRAME(m_tqFrameRate);
     m_fGravity = *(FLOAT*)&PL::g_fGravity * m_fFrameRate;
     m_bAirCheck = FALSE;
     chkBodyRevise();
@@ -1309,7 +1309,7 @@ void CPlayer::stateBattle() {
     if (chkAtelHide(1)) return;
     chkAtelControl();
     m_tqFrameRate = getFrameRate();
-    m_fFrameRate = (FLOAT)m_tqFrameRate * 0.020000001f;
+    m_fFrameRate = TQ2FRAME(m_tqFrameRate);
     m_fGravity = *(FLOAT*)&PL::g_fGravity * m_fFrameRate;
     m_bAirCheck = FALSE;
     chkBodyRevise();

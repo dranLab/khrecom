@@ -730,7 +730,7 @@ void CMap::main() {
     if (CSceneEnv::getStopTypeBit() & 0x800) return;
     if (!m_pTexAnm) return;
     for (INT i = 0; i < m_nTexAnmNum; i++) {
-        m_pTexAnm[i].update(getFrameRate() * 0.020000001f);
+        m_pTexAnm[i].update(getFrameRateF());
     }
 }
 void setTransparency(const CCoord& crd, CModel& model) {

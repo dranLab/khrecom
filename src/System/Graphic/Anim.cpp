@@ -701,7 +701,7 @@ void CAnim::_setUpdate(int nSkl, TIMEQ tqFr, BOOL bClipped) {
         crd.setScale(vScale);
     }
     if (!isNowFirstRootMove()) {
-        _updateLookPosition((FLOAT)tqFr * 0.020000001f);
+        _updateLookPosition(TQ2FRAME(tqFr));
     }
     _exeRootMove();
 }
