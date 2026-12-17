@@ -29,7 +29,7 @@ Sorted by the instructions left. `parked`: functions with a C draft under `#if 0
 
 Units with all functions in C but data from asm: `System/Graphic/Effect/libppp/draw/draw_w` (.bss), `System/Sound/driver/sddrv_ee` (.bss).
 
-Units without a source file: `Game/Player/PlayerAnim`, `Game/Player/PlayerAttack`, `System/Graphic/Effect/libppp/draw/draw_ws`, `System/Graphic/Effect/libppp/draw/md1`, `System/Graphic/Effect/libppp/draw/sin_t`, `System/Graphic/Effect/libppp/keProg/KeDMat`, `System/Graphic/Effect/libppp/pppfunctbl`, `cod/004FF700`, `cod/2C2B00`, `cod/3FF680`, `common`.
+Units without a source file: `Game/Player/PlayerAnim`, `Game/Player/PlayerAttack`, `System/Graphic/Effect/libppp/draw/draw_ws`, `cod/004FF700`, `cod/2C2B00`, `cod/3FF680`, `common`.
 
 ### Parked functions
 
