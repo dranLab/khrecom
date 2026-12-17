@@ -56,54 +56,46 @@ protected:
         m_nAttribute = nABE | (nIIP << 1) | (nBackClip << 2);
     }
 public:
+
+
     CGPrim() {
-        m_iFlag = 0;
+        m_iFlag = 0; /* the original's CDrawable() stores these two (Drawable.h:386); ours keeps CDrawable() empty: CModel's matched constructor stores them itself */
         m_nZ = 0;
         initAttribute(0, 1, 0);
         CDrawable::setSemiTrans(ALPHA_OFF);
         setTestFlag(0x5000D);
-        setLayer(0, 0);
+
+
+
+
+
+        m_LayerInfo._nID = 0;
+        m_LayerInfo._nDepth = 0;
     }
+
+
     virtual ~CGPrim() {}
+
+
+
     void setSemiTrans(ALPHA nInAlpha) {
         CDrawable::setSemiTrans(nInAlpha);
-        if (nInAlpha != ALPHA_OFF) {
-            m_nAttribute |= 1;
-        } else {
-            m_nAttribute &= ~1;
-        }
+        if (nInAlpha != ALPHA_OFF) m_nAttribute |= 1; else m_nAttribute &= ~1;
     }
-    void setShading(UBYTE nIIP) {
-        if (nIIP) m_nAttribute |= 2;
-        else m_nAttribute &= ~2;
-    }
-    void setBackClip(UBYTE nBackClip) {
-        if (nBackClip) m_nAttribute |= 4;
-        else m_nAttribute &= ~4;
-    }
-    void setTexNearest(UBYTE nNearest) {
-        if (nNearest) m_nAttribute |= 8;
-        else m_nAttribute &= ~8;
-    }
+    void setShading(UBYTE nIIP) { if (nIIP) m_nAttribute |= 2; else m_nAttribute &= ~2; }
+    void setBackClip(UBYTE nBackClip) { if (nBackClip) m_nAttribute |= 4; else m_nAttribute &= ~4; }
+    void setTexNearest(UBYTE nNearest) { if (nNearest) m_nAttribute |= 8; else m_nAttribute &= ~8; }
+
     INT isSemiTrans() { return (m_nAttribute & 1) ? TRUE : FALSE; } /* the original's form: its larger RTL gives CBBox::makePkt (Model) the gcse table size of the original */
     INT isShading() { return ((INT)m_nAttribute >> 1) & 1; }
     INT isBackClip() { return ((INT)m_nAttribute >> 2) & 1; }
     INT isTexNearest() { return ((INT)m_nAttribute >> 3) & 1; }
+
+
     virtual void disp();
+
     virtual FIX4 calcZ() { return 0; }
 };
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -125,31 +117,31 @@ protected:
     static INT m_nTmpTexArea;
 
 public:
-    CGTexPrim() { m_pTexInfo = NULL; }
-    void setTPage(const TexInfo* pInInfo) { m_pTexInfo = (TexInfo*)pInInfo; }
+    CGTexPrim() :
+        m_pTexInfo(NULL) {}
+
     void setTPage(const CHAR* pTexName);
+    void setTPage(const TexInfo* pInInfo) { m_pTexInfo = (TexInfo*)pInInfo; }
     TexInfo* getTPage() const { return m_pTexInfo; }
     virtual UINT getPacketSize() const;
 protected:
-    ULONGLONG setTexture() { return setTexture(m_pTexInfo, FALSE); }
     ULONGLONG setTexture(const TexInfo* pInInfo, BOOL bOnly2D);
+
+
+
+    ULONGLONG setTexture() { return setTexture(m_pTexInfo, FALSE); }
 public:
+
+
     static void clearTexCache() { m_pTexCache = NULL; }
+
     static BOOL updateTexCache(const TexInfo* pInInfo) {
-        if (pInInfo == m_pTexCache) return FALSE;
-        m_pTexCache = (TexInfo*)pInInfo;
-        return TRUE;
+        if (pInInfo == m_pTexCache)
+            return FALSE;
+        m_pTexCache = (TexInfo*)pInInfo; return TRUE;
     }
     static void setTmpTexAreaForAllPrims(INT nArea) { m_nTmpTexArea = nArea; }
 };
-
-
-
-
-
-
-
-
 
 
 
@@ -168,40 +160,48 @@ protected:
     static TexInfo* m_pTexCache[28];
     static USHORT m_nCacheIdx;
     static USHORT m_nCacheIdxOld;
-
 public:
-    CGTexPrim2D() { m_pTexInfo = NULL; }
-    void setTPage(const TexInfo* pInInfo) { m_pTexInfo = (TexInfo*)pInInfo; }
+    CGTexPrim2D() :
+        m_pTexInfo(NULL) {}
+
     void setTPage(const CHAR* pTexName);
+    void setTPage(const TexInfo* pInInfo) { m_pTexInfo = (TexInfo*)pInInfo; }
     TexInfo* getTPage() const { return m_pTexInfo; }
     virtual UINT getPacketSize() const;
 protected:
-    ULONGLONG setTexture() { return setTexture(m_pTexInfo, FALSE); }
     ULONGLONG setTexture(const TexInfo* pInInfo, BOOL bOnly2D);
+
+
+
+    ULONGLONG setTexture() { return setTexture(m_pTexInfo, FALSE); }
 public:
+
+
+
     static void clearTexCache() {
         m_nCacheIdx = 0;
-        for (INT i = 27; i >= 0; i--) {
-            m_pTexCache[i] = NULL;
-        }
+        for (INT i = 27; i >= 0; i--) m_pTexCache[i] = NULL;
     }
-    static INT updateTexCache(const TexInfo* pInInfo) {
-        INT size;
+
+    static INT updateTexCache(const TexInfo* pInInfo) { INT size;
         for (INT i = 0; i < 28; i++) {
-            if (pInInfo == m_pTexCache[i]) return i;
+            if (pInInfo == m_pTexCache[i])
+            {
+                return i;
+            }
         }
         size = pInInfo->_TexInfo._nTransSize >> 6;
         if (size == 0) size = 1;
+
         m_nCacheIdxOld = m_nCacheIdx;
         m_nCacheIdx += size;
         if (m_nCacheIdx > 28) {
-            m_nCacheIdx = size;
             m_nCacheIdxOld = 0;
+            m_nCacheIdx = size;
         }
         m_pTexCache[m_nCacheIdxOld] = (TexInfo*)pInInfo;
-        for (INT i = m_nCacheIdxOld + 1; i < m_nCacheIdx; i++) {
+        for (INT i = m_nCacheIdxOld + 1; i < m_nCacheIdx; i++)
             m_pTexCache[i] = (TexInfo*)-1;
-        }
         return -1;
     }
 };
@@ -226,10 +226,9 @@ public:
     virtual UINT getPacketSize() const { return 3; }
 private:
     virtual void makePkt();
+
+
 };
-
-
-
 
 
 
@@ -270,11 +269,12 @@ private:
 class CZFill : public CGPrim {
 public:
     INT m_nZ;
-
     CZFill() { m_nZ = 0; }
     virtual UINT getPacketSize() const { return 32; }
 private:
     virtual void makePkt();
+
+
 };
 
 
@@ -290,15 +290,12 @@ public:
     G_XYZ m_P0;
     G_XYZ m_P1;
     G_RGBA m_C0;
-
     virtual UINT getPacketSize() const { return 3; }
+
 private:
     virtual FIX4 calcZ() { return m_P0.z; }
     virtual void makePkt();
 };
-
-
-
 
 
 
@@ -315,32 +312,23 @@ public:
     G_UV m_T0;
     G_UV m_T1;
 
-    CSprt() { m_C0.set(0x80, 0x80, 0x80, 0x80); }
-    void setUVWH(USHORT u, USHORT v, USHORT w, USHORT h) {
-        FIX4 _x = w << 4;
-        FIX4 _y = h << 4;
-        m_P1.set(m_P0.x + _x, m_P0.y + _y);
-
-        m_T0.set(u, v);
-        m_T1.set(u + w, v + h);
+    CSprt() {
+        m_C0.set(0x80, 0x80, 0x80, 0x80);
     }
+
+
+    void setUVWH(USHORT u, USHORT v, USHORT w, USHORT h) {
+        FIX4 _x = w << 4; FIX4 _y = h << 4;
+        m_P1.set(m_P0.x + _x, m_P0.y + _y);
+        m_T0.set(u, v); m_T1.set(u + w, v + h);
+    }
+
     virtual UINT getPacketSize() const { return CGTexPrim::getPacketSize() + 5; }
 private:
+
     virtual FIX4 calcZ() { return m_P0.z; }
     virtual void makePkt();
 };
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -361,15 +349,25 @@ public:
 
     CPolyGT4() {
         m_C0.set(0x80, 0x80, 0x80, 0x80);
+
+
+
+
+
         m_C3 = m_C2 = m_C1 = m_C0;
     }
+
+
+
+
+
+
     virtual UINT getPacketSize() const { return CGTexPrim::getPacketSize() + 8; }
 private:
+
     virtual FIX4 calcZ() { return (m_P0.bufferZ() + m_P1.bufferZ() + m_P2.bufferZ() + m_P3.bufferZ()) >> 2; }
     virtual void makePkt();
 };
-
-
 
 class CPolyGT4ST : public CGTexPrim2D {
 public:
@@ -387,8 +385,10 @@ public:
     G_ST m_T3;
 
     virtual UINT getPacketSize() const { return CGTexPrim2D::getPacketSize() + 12; }
+
 private:
     virtual void makePkt();
+
 };
 
 
@@ -404,8 +404,8 @@ public:
     G_XYZ m_P0;
     G_XYZ m_P1;
     G_RGBA m_C0;
-
     virtual UINT getPacketSize() const { return 3; }
+
 private:
     virtual FIX4 calcZ() { return (m_P0.bufferZ() + m_P1.bufferZ()) >> 1; }
     virtual void makePkt();
@@ -424,8 +424,8 @@ public:
     G_RGBA m_C1;
     G_RGBA m_C2;
     G_RGBA m_C3;
-
     virtual UINT getPacketSize() const { return 6; }
+
 private:
     virtual FIX4 calcZ() { return (m_P0.bufferZ() + m_P1.bufferZ() + m_P2.bufferZ() + m_P3.bufferZ()) >> 2; }
     virtual void makePkt();
@@ -445,8 +445,8 @@ public:
     G_RGBA m_C1;
     FIX4 m_RX;
     FIX4 m_RY;
-
     virtual UINT getPacketSize() const { return 104; }
+
 protected:
     virtual FIX4 calcZ() { return m_P0.z; }
     virtual void makePkt();
@@ -506,20 +506,20 @@ public:
 
 
 
-
 class C2DRot {
 protected:
     FMATRIX m_Matrix;
     FLOAT m_fRot;
     G_XYZ m_Center;
-
 public:
     void setCenter(/* parameters unknown */);
     G_XYZ& getCenter(/* parameters unknown */);
     void setRot(/* parameters unknown */);
     FLOAT getRot(/* parameters unknown */);
+
     void calcVert(IVECTOR& iv) {
         FVECTOR v;
+
         sceVu0ITOF4Vector(v.v, iv.v);
         ApplyMatrix(v, m_Matrix, v);
         sceVu0FTOI4Vector(iv.v, v.v);
@@ -530,15 +530,15 @@ public:
 
 
 
-
-
-
-
 class CRotSprt : public CSprt, public C2DRot {
 public:
 private:
     virtual FIX4 calcZ() { return m_Center.z; }
     virtual void makePkt();
+
+
+
+
 public:
     virtual UINT getPacketSize() const { return CGTexPrim::getPacketSize() + 7; }
 };
@@ -581,21 +581,20 @@ private:
 public:
     INT m_iMax;
     FVERTEX* m_V;
-
     CCPrim() { init(); }
     virtual ~CCPrim() { remove(); }
+#line 608 GPRIM_H_PATH
+
     void create(ULONGLONG iPrim, INT iVertexNum) {
         remove();
-        m_iMax = iVertexNum;
         m_PRIM = iPrim;
-#line 613 GPRIM_H_PATH
+        m_iMax = iVertexNum;
         m_V = (FVERTEX*)com_malloc_d(iVertexNum * sizeof(FVERTEX), __FILE__ "(613)", (UINT)-1);
         KH_DEBUG(if (!m_V) AssertApp(__FILE__, __LINE__, "m_V", 0);)
     }
 
     void remove() {
-        if (m_V) com_free(m_V);
-        m_V = NULL;
+        if (m_V) com_free(m_V); m_V = NULL;
         init();
     }
     void setTEST(ULONGLONG TEST) { m_TEST = TEST; }
@@ -603,33 +602,34 @@ public:
     void setCLAMP(ULONGLONG CLAMP) { m_CLAMP = CLAMP; }
     void setSCISSOR(ULONGLONG SCISSOR) { m_SCISSOR = SCISSOR; }
     BOOL isRect(INT i, const FVECTOR* vRect);
-    virtual UINT getPacketSize() const { return (UINT)(m_iMax * 16 + 0xD0) >> 4; }
+
+
+    virtual UINT getPacketSize() const {
+
+
+
+        UINT size = ALIGN(m_iMax * sizeof(FVERTEX), 16) + 0xD0;
+        return size >> 4;
+    }
+
 private:
-    inline void init();
-    inline virtual FIX4 calcZ();
+
+    void init() {
+        m_V = NULL;
+        m_iMax = 0;
+        m_PRIM = 0;
+        m_TEST = (UINT)-1;
+        m_ALPHA = (UINT)-1;
+        m_CLAMP = (ULONGLONG)-1;
+        m_SCISSOR = (ULONGLONG)-1;
+    }
+
+    virtual FIX4 calcZ() {
+        if (m_V && m_V->fP.z >= 0.0f) return (FIX4)m_V->fP.z << 4;
+        return 0;
+    }
     virtual void makePkt();
 };
-inline void CCPrim::init() {
-    m_V = NULL;
-    m_iMax = 0;
-    m_PRIM = 0;
-    m_TEST = (UINT)-1;
-    m_ALPHA = (UINT)-1;
-    m_CLAMP = (ULONGLONG)-1;
-    m_SCISSOR = (ULONGLONG)-1;
-}
-inline FIX4 CCPrim::calcZ() {
-    if (m_V && m_V->fP.z >= 0.0f) return (FIX4)m_V->fP.z << 4;
-    return 0;
-}
-
-
-
-
-
-
-
-
 
 
 
@@ -652,21 +652,20 @@ private:
 public:
     INT m_iMax;
     FTVERTEX* m_V;
-
     CTPrim() { init(); }
     virtual ~CTPrim() { remove(); }
+#line 679 GPRIM_H_PATH
+
     void create(ULONGLONG iPrim, INT iVertexNum) {
         remove();
-        m_iMax = iVertexNum;
         m_PRIM = iPrim;
-#line 684 GPRIM_H_PATH
+        m_iMax = iVertexNum;
         m_V = (FTVERTEX*)com_malloc_d(iVertexNum * sizeof(FTVERTEX), __FILE__ "(684)", (UINT)-1);
         KH_DEBUG(if (!m_V) AssertApp(__FILE__, __LINE__, "m_V", 0);)
     }
 
     void remove() {
-        if (m_V) com_free(m_V);
-        m_V = NULL;
+        if (m_V) com_free(m_V); m_V = NULL;
         init();
     }
     void setTEST(ULONGLONG TEST) { m_TEST = TEST; }
@@ -674,34 +673,35 @@ public:
     void setCLAMP(ULONGLONG CLAMP) { m_CLAMP = CLAMP; }
     void setSCISSOR(ULONGLONG SCISSOR) { m_SCISSOR = SCISSOR; }
     BOOL isRect(INT i, const FVECTOR* vRect);
+
+
     virtual UINT getPacketSize() const {
-        UINT size = (UINT)(((m_iMax * 24 + 0x3F) & ~0xF) + 0xA0) >> 4;
-        return size + CGTexPrim::getPacketSize();
+        INT iNum;
+
+
+        iNum = (ALIGN(m_iMax * 24 + 0x30, 16) + 0xA0) >> 4;
+        iNum += CGTexPrim::getPacketSize();
+        return iNum;
     }
+
 private:
-    inline void init();
-    inline virtual FIX4 calcZ();
+
+    void init() {
+        m_V = NULL;
+        m_iMax = 0;
+        m_PRIM = 0;
+        m_TEST = (UINT)-1;
+        m_ALPHA = (UINT)-1;
+        m_CLAMP = (ULONGLONG)-1;
+        m_SCISSOR = (ULONGLONG)-1;
+    }
+
+    virtual FIX4 calcZ() {
+        if (m_V && m_V->fP.z >= 0.0f) return (FIX4)m_V->fP.z << 4;
+        return 0;
+    }
     virtual void makePkt();
 };
-inline void CTPrim::init() {
-    m_V = NULL;
-    m_iMax = 0;
-    m_PRIM = 0;
-    m_TEST = (UINT)-1;
-    m_ALPHA = (UINT)-1;
-    m_CLAMP = (ULONGLONG)-1;
-    m_SCISSOR = (ULONGLONG)-1;
-}
-inline FIX4 CTPrim::calcZ() {
-    if (m_V && m_V->fP.z >= 0.0f) return (FIX4)m_V->fP.z << 4;
-    return 0;
-}
-
-
-
-
-
-
 
 
 
@@ -982,9 +982,9 @@ inline INT _getY(u_long128 x) {
 }
 
 
-
 inline INT _getZ(u_long128 x) {
     INT out32;
+
 
 
     __asm__ volatile("sll %0, %1, 0" : "=r"(out32) : "r"(_getHi64(x)));
@@ -1045,10 +1045,6 @@ inline FLOAT _getW(u_long128 x) {
 
 
 
-
-
-
-
 class C3DTile : public CGPrim {
 protected:
     IVECTOR p0;
@@ -1064,19 +1060,15 @@ public:
         m_P0.set(-0.5f, -0.5f, 0.0f);
         m_P1.set(0.5f, 0.5f, 0.0f);
     }
+
+
+
     virtual UINT getPacketSize() const { return 3; }
 private:
     virtual FIX4 calcZ();
     virtual void makePkt();
+
 };
-
-
-
-
-
-
-
-
 
 
 
@@ -1102,16 +1094,23 @@ public:
         m_P0.set(-0.5f, -0.5f, 0.0f);
         m_P1.set(0.5f, 0.5f, 0.0f);
     }
+
+
+
+
+
+
     void setUVWH(USHORT u, USHORT v, USHORT w, USHORT h) {
         m_T0.set(u, v);
         m_T1.set(u + w, v + h);
     }
+
     virtual UINT getPacketSize() const { return CGTexPrim::getPacketSize() + 5; }
 private:
     virtual FIX4 calcZ();
     virtual void makePkt();
-};
 
+};
 
 
 
@@ -1127,15 +1126,14 @@ protected:
     IVECTOR p01;
 public:
     TDEG m_Rot;
-
     C3DRotSprt() { m_Rot = 0; }
+
     virtual UINT getPacketSize() const { return CGTexPrim::getPacketSize() + 7; }
 private:
     virtual FIX4 calcZ();
     virtual void makePkt();
+
 };
-
-
 
 
 
@@ -1160,21 +1158,21 @@ public:
     G_ST m_S3;
     G_RGBA m_C0;
     CCoord* m_pCrd;
-
     C3DPolyFT4() {
         m_C0.col = 0x80808080;
+
         m_S0.set(0.0f, 0.0f);
         m_S1.set(1.0f, 0.0f);
         m_S2.set(0.0f, 1.0f);
         m_S3.set(1.0f, 1.0f);
     }
+
     virtual UINT getPacketSize() const { return CGTexPrim::getPacketSize() + 8; }
 private:
     virtual FIX4 calcZ();
     virtual void makePkt();
+
 };
-
-
 
 
 class C3DPolyGT4 : public CGTexPrim {
@@ -1197,24 +1195,24 @@ public:
     G_RGBA m_C2;
     G_RGBA m_C3;
     CCoord* m_pCrd;
-
     C3DPolyGT4() {
         m_C0.col = 0x80808080;
         m_C1.col = 0x80808080;
         m_C2.col = 0x80808080;
         m_C3.col = 0x80808080;
+
         m_S0.set(0.0f, 0.0f);
         m_S1.set(1.0f, 0.0f);
         m_S2.set(0.0f, 1.0f);
         m_S3.set(1.0f, 1.0f);
     }
+
     virtual UINT getPacketSize() const { return CGTexPrim::getPacketSize() + 8; }
 private:
     virtual FIX4 calcZ();
     virtual void makePkt();
+
 };
-
-
 
 
 
@@ -1237,20 +1235,20 @@ public:
     G_ST m_S2;
     G_RGBA m_C0;
     CCoord* m_pCrd;
-
     C3DPolyFT3() {
         m_C0.col = 0x80808080;
+
         m_S0.set(0.0f, 0.0f);
         m_S1.set(1.0f, 0.0f);
         m_S2.set(0.0f, 1.0f);
     }
+
     virtual UINT getPacketSize() const { return CGTexPrim::getPacketSize() + 7; }
 private:
     virtual FIX4 calcZ();
     virtual void makePkt();
+
 };
-
-
 
 
 
@@ -1273,19 +1271,21 @@ public:
     G_RGBA m_C1;
     G_RGBA m_C2;
     CCoord* m_pCrd;
-
     C3DPolyGT3() {
         m_C0.col = 0x80808080;
         m_C1.col = 0x80808080;
         m_C2.col = 0x80808080;
+
         m_S0.set(0.0f, 0.0f);
         m_S1.set(1.0f, 0.0f);
         m_S2.set(0.0f, 1.0f);
     }
+
     virtual UINT getPacketSize() const { return CGTexPrim::getPacketSize() + 7; }
 private:
     virtual FIX4 calcZ();
     virtual void makePkt();
+
 };
 
 
@@ -1302,7 +1302,6 @@ public:
     G_RGBA m_C0;
     G_RGBA m_C1;
     CCoord* m_pCrd;
-
     /* MATCH: declared, unlike the other derived destructors (the original's is at line 1334, the class end: implicit);
      * implicit, ~CAvatar's inlined copies for lineX/Y/Z take other registers (its gcse fillers were tuned to this) */
     virtual ~C3DLine() {}
@@ -1310,6 +1309,7 @@ public:
 private:
     virtual FIX4 calcZ();
     virtual void makePkt();
+
 };
 
 
@@ -1328,11 +1328,11 @@ public:
     G_RGBA m_C1;
     CCoord* m_pCrd0;
     CCoord* m_pCrd1;
-
     virtual UINT getPacketSize() const { return 4; }
 private:
     virtual FIX4 calcZ();
     virtual void makePkt();
+
 };
 
 
@@ -1349,8 +1349,8 @@ public:
 private:
     virtual FIX4 calcZ();
     virtual void makePkt();
-};
 
+};
 
 
 class C3DPolyG4 : public CGPrim {
@@ -1369,11 +1369,11 @@ public:
     G_RGBA m_C2;
     G_RGBA m_C3;
     CCoord* m_pCrd;
-
     virtual UINT getPacketSize() const { return 6; }
 private:
     virtual FIX4 calcZ();
     virtual void makePkt();
+
 };
 
 
@@ -1392,21 +1392,12 @@ public:
     G_RGBA m_C1;
     G_RGBA m_C2;
     CCoord* m_pCrd;
-
     virtual UINT getPacketSize() const { return 5; }
 private:
     virtual FIX4 calcZ();
     virtual void makePkt();
+
 };
-
-
-
-
-
-
-
-
-
 
 
 
@@ -1429,12 +1420,21 @@ public:
     FLOAT m_Zoffset;
     G_RGBA m_C0;
     G_RGBA m_C1;
-
     C3DCircle() {}
+
+
+
+
+
+
+
     virtual UINT getPacketSize() const { return 104; }
 protected:
     virtual FIX4 calcZ();
     virtual void makePkt();
+
+
+
 };
 
 
@@ -1450,10 +1450,10 @@ class C3DPointLight : public C3DCircle {
 public:
     FLOAT m_R00;
     INT m_Active;
-
     virtual UINT getPacketSize() const { return m_Active ? 308 : 204; }
 private:
     virtual void makePkt();
+
 };
 
 
@@ -1479,7 +1479,11 @@ private:
     virtual FIX4 calcZ();
     virtual void makePkt();
     BOOL _makePktSub(INT nIdx);
+
 };
+
+
+
 
 
 
@@ -1514,17 +1518,17 @@ protected:
     INT m_nType;
 
 public:
-    C3DStripBase() {
-        m_pCrd = NULL;
-        m_pObj = NULL;
-        m_fGeta = 0.0f;
-    }
+    C3DStripBase() { m_pCrd = NULL; m_pObj = NULL; m_fGeta = 0.0f; }
     virtual UINT getPacketSize() const { return ALIGN(m_vVERT.size() * 32 + 16, 16) >> 4; }
 private:
     virtual FIX4 calcZ();
     virtual void makePkt();
     virtual QWdata* makePktSub(QWdata* pQw) = 0;
 };
+
+
+
+
 
 
 
@@ -1541,19 +1545,15 @@ protected:
     INT m_nType;
 
 public:
-    C3DTexStripBase() {
-        m_pCrd = NULL;
-        m_pObj = NULL;
-        m_fGeta = 0.0f;
-    }
-    virtual UINT getPacketSize() const {
-        UINT size = m_vVERT.size() * 48 + 48;
-        return (size >> 4) + CGTexPrim::getPacketSize();
-    }
+    C3DTexStripBase() { m_pCrd = NULL; m_pObj = NULL; m_fGeta = 0.0f; }
+    virtual UINT getPacketSize() const { return (ALIGN(m_vVERT.size() * 48 + 48, 16) >> 4) + CGTexPrim::getPacketSize(); }
 private:
     virtual FIX4 calcZ();
     virtual void makePkt();
     virtual QWdata* makePktSub(QWdata* pQw) = 0;
+
+
+
 };
 
 
@@ -1787,29 +1787,47 @@ public:
 
     C3DCPrim() { _init(); }
     virtual ~C3DCPrim() { remove(); }
-    void create(ULONGLONG iPrim, INT iVertexNum, CCoord* pCParent, INT iRep) {
-        _create(iPrim, iVertexNum, pCParent, NULL, iRep);
-    }
-    void create(ULONGLONG iPrim, INT iVertexNum, CCoords* pOParent, INT iRep) {
-        _create(iPrim, iVertexNum, NULL, pOParent, iRep);
-    }
+
+
+    void create(ULONGLONG iPrim, INT iVertexNum, CCoord* pCParent, INT iRep) { _create(iPrim, iVertexNum, pCParent, NULL, iRep); }
+    void create(ULONGLONG iPrim, INT iVertexNum, CCoords* pOParent, INT iRep) { _create(iPrim, iVertexNum, NULL, pOParent, iRep); }
     void create(ULONGLONG iPrim, INT iVertexNum) { _create(iPrim, iVertexNum, NULL, NULL, 0); }
+
+
     void remove() {
-        if (m_V) com_free(m_V);
-        m_V = NULL;
+        if (m_V) com_free(m_V); m_V = NULL;
         _init();
     }
+
     void setTEST(ULONGLONG TEST) { m_TEST = TEST; }
+
     void setALPHA(ULONGLONG ALPHA) { m_ALPHA = (ALPHA >> 16) | ALPHA; }
+
     void setCLAMP(ULONGLONG CLAMP) { m_CLAMP = CLAMP; }
+
     void setSCISSOR(ULONGLONG SCISSOR) { m_SCISSOR = SCISSOR; }
+
     void setZBUF(ULONGLONG ZBUF) { m_ZBUF = ((ZBUF >> 2) & 0xF0000000) | ZBUF; }
+
     CCoord* getCoordPtr() const { return m_pCrd; }
     CCoords* getObjPtr() const { return m_pObj; }
+
     void setCalcZ(INT iZ) { m_iZ = iZ; }
+
+
     virtual UINT getPacketSize() const {
-        if (!m_PackReglist[m_PRIM & 7]) return (UINT)(((m_iMax * 32 + 0x1F) & ~0xF) + 0xA0) >> 4;
-        return (UINT)(((m_iMax * 16 + 0x3F) & ~0xF) + 0xA0) >> 4;
+        INT iNum;
+        if (m_PackReglist[m_PRIM & 7]) {
+
+
+            iNum = (ALIGN(m_iMax * 16 + 0x30, 16) + 0xA0) >> 4;
+
+        } else {
+
+
+            iNum = (ALIGN(m_iMax * 32 + 16, 16) + 0xA0) >> 4;
+        }
+        return iNum;
     }
 private:
     void _init();
@@ -1828,24 +1846,6 @@ private:
     QWdata* makePkt_TriangleStrip1(QWdata* pQw);
     QWdata* makePkt_TriangleFan1(QWdata* pQw);
 };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -1884,34 +1884,48 @@ public:
 
     C3DTPrim() { _init(); }
     virtual ~C3DTPrim() { remove(); }
-    void create(ULONGLONG iPrim, INT iVertexNum, CCoord* pCParent, INT iRep) {
-        _create(iPrim, iVertexNum, pCParent, NULL, iRep);
-    }
-    void create(ULONGLONG iPrim, INT iVertexNum, CCoords* pOParent, INT iRep) {
-        _create(iPrim, iVertexNum, NULL, pOParent, iRep);
-    }
+
+
+    void create(ULONGLONG iPrim, INT iVertexNum, CCoord* pCParent, INT iRep) { _create(iPrim, iVertexNum, pCParent, NULL, iRep); }
+    void create(ULONGLONG iPrim, INT iVertexNum, CCoords* pOParent, INT iRep) { _create(iPrim, iVertexNum, NULL, pOParent, iRep); }
     void create(ULONGLONG iPrim, INT iVertexNum) { _create(iPrim, iVertexNum, NULL, NULL, 0); }
+
+
     void remove() {
-        if (m_V) com_free(m_V);
-        m_V = NULL;
+        if (m_V) com_free(m_V); m_V = NULL;
         _init();
     }
+
     void setTEST(ULONGLONG TEST) { m_TEST = TEST; }
+
     void setALPHA(ULONGLONG ALPHA) { m_ALPHA = (ALPHA >> 16) | ALPHA; }
+
     void setCLAMP(ULONGLONG CLAMP) { m_CLAMP = CLAMP; }
+
     void setSCISSOR(ULONGLONG SCISSOR) { m_SCISSOR = SCISSOR; }
+
     void setZBUF(ULONGLONG ZBUF) { m_ZBUF = ((ZBUF >> 2) & 0xF0000000) | ZBUF; }
+
     CCoord* getCoordPtr() const { return m_pCrd; }
     CCoords* getObjPtr() const { return m_pObj; }
+
     void setCalcZ(INT iZ) { m_iZ = iZ; }
+
+
     virtual UINT getPacketSize() const {
-        UINT size;
+        INT iNum;
         if (m_PackReglist[m_PRIM & 7]) {
-            size = (UINT)(((m_iMax * 24 + 0x3F) & ~0xF) + 0xA0) >> 4;
+
+
+            iNum = (ALIGN(m_iMax * 24 + 0x30, 16) + 0xA0) >> 4;
+
         } else {
-            size = (UINT)(((m_iMax * 48 + 0x3F) & ~0xF) + 0xA0) >> 4;
+
+
+            iNum = (ALIGN(m_iMax * 48 + 0x30, 16) + 0xA0) >> 4;
         }
-        return size + CGTexPrim::getPacketSize();
+        iNum += CGTexPrim::getPacketSize();
+        return iNum;
     }
 private:
     void _init();
