@@ -121,8 +121,7 @@ void CGimmickRideDest::endStateMain() {}
 void CGimmickRideDest::beginStateHitAttack() {
     SHORT scene = CSceneInfo::getCurrentSceneNum();
     if (!(scene >= 1000 && scene < 2000)) {
-        ATK_KIND kind = m_pBodyColl->getHitCollBody()->getDamageKind();
-        if (kind == ATK_KIND_DMG_BIG || kind == ATK_KIND_GM_BIG_DAMAGE) {
+        if (m_pBodyColl->getHitCollBody()->getDamageKind() == ATK_KIND_DMG_BIG || m_pBodyColl->getHitCollBody()->getDamageKind() == ATK_KIND_GM_BIG_DAMAGE) {
             DropPrize prize;
             prize.StockKind = 0;
             prize.Kind = CARD_KIND_None;

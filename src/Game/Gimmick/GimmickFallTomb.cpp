@@ -150,8 +150,7 @@ void CGimmickFallTomb::endStateMain() {}
 void CGimmickFallTomb::beginStateHitAttack() {
     if (m_Stat == 0) {
         m_HP--;
-        ATK_KIND kind = m_pBodyColl->getHitCollBody()->getDamageKind();
-        if (kind == 2 || kind == 0x26) m_HP = 0;
+        if (m_pBodyColl->getHitCollBody()->getDamageKind() == 2 || m_pBodyColl->getHitCollBody()->getDamageKind() == 0x26) m_HP = 0;
         if (RND::genrand_int31() % 3 == 0) createPrize(0, 0);
         if (m_HP <= 0) {
             m_Step = 10;
