@@ -1,5 +1,6 @@
 /* System/Graphic/Effect/libppp/draw/draw_w.c: the draw library's work globals (a data-only unit). */
 #include "draw_w.h"
+#include "System/Graphic/Effect/libppp/partMng.h" /* sceGsLoadImage (libgraph) */
 
 typedef u_long128 u_qword; /* the debug info's 16-byte "long long unsigned int" */
 
@@ -14,7 +15,13 @@ u_qword ow_dtag_mdv1n[32];
 word ow_mpg_qsize[32];
 u_qword ow_dtag_shapev[16];
 
-/* The unit's other globals (os_gs2_register, os_gs2_register2, os_debug_draw, ogs_loadimage, ogs_storeimage,
-   ow_gs_zbuf, ow_gs_zbuf2: its .bss) still come from the original's assembly: a 0x200-byte gap follows them that
-   no symbol explains. The oa_dma* channel pointers are .sbss. */
-// SOURCE DATA: .data
+/* The unit's own .bss in the original, not COMMON (initialized into .bss so that gcc emits them in definition order,
+   as global_w.c). The oa_dma* channel pointers are .sbss. */
+OS_GS2_REGISTER os_gs2_register __attribute__((section(".bss"))) = {0};
+OS_GS2_REGISTER os_gs2_register2 __attribute__((section(".bss"))) = {0};
+OS_DEBUG_DRAW os_debug_draw __attribute__((section(".bss"))) = {0};
+sceGsLoadImage ogs_loadimage __attribute__((section(".bss"))) = {0};
+sceGsStoreImage ogs_storeimage __attribute__((section(".bss"))) = {0};
+long ow_gs_zbuf __attribute__((section(".bss"))) = 0;
+long ow_gs_zbuf2 __attribute__((section(".bss"))) = 0;
+// SOURCE DATA: .data .bss
