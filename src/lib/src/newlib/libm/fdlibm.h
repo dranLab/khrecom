@@ -101,6 +101,9 @@ struct exception {
 #define OVERFLOW 3
 #define UNDERFLOW 4
 
+/* REDHAT LOCAL: Default to XOPEN_MODE.  */
+#define _XOPEN_MODE
+
 typedef enum { __fdlibm_ieee = -1, __fdlibm_svid, __fdlibm_xopen, __fdlibm_posix } __fdlibm_version;
 extern const __fdlibm_version __fdlib_version;
 #define _LIB_VERSION __fdlib_version
