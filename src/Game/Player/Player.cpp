@@ -878,13 +878,13 @@ void CPlayer::getCaskPos(FVECTOR& inVec) {
 }
 void CPlayer::updateBodyColl() {
     updateBodyCollPos();
-    MODIFY_FLAG(m_collBody.m_uiFlag, 0, 8);
-    MODIFY_FLAG(m_collBody.m_uiFlag, 0, 0x20);
+    m_collBody.setGuardTrg(0);
+    m_collBody.setMutekiTrg(0);
     CCollBody& body = m_collBody;
     if (isPlayerFlag(1)) body.CCollBody::off();
     else body.CCollBody::on();
-    if (isPlayerFlag(0x1000)) m_collBody.m_enableBody = 0;
-    else m_collBody.m_enableBody = 1;
+    if (isPlayerFlag(0x1000)) m_collBody.offBody();
+    else m_collBody.onBody();
 }
 void CPlayer::updateBodyCollPos() {
     FVECTOR top;
@@ -6315,14 +6315,14 @@ void CPlayer::exeBanish() {
 void CPlayer::setReflectGuard(INT inFlag) {
     if (!inFlag) {
         setConditionFlag(0, 0x200);
-        m_collBody.m_GuardAttrFlag = 0;
-        MODIFY_FLAG(m_collBody.m_uiFlag, 0, 2);
+        m_collBody.setGuard(0, -1);
+
     } else {
         setConditionFlag(0x200, 0);
-        MODIFY_FLAG(m_collBody.m_uiFlag, 2, 0);
-        CCollBody& body = m_collBody;
-        body.setGuardDir(1.5707964f);
-        body.m_GuardAttrFlag |= 1;
+        m_collBody.setGuard(2, 0);
+        m_collBody.setGuardDir(1.5707964f);
+
+
     }
 }
 void CPlayer::setQuickBarrier(INT inFlag) {

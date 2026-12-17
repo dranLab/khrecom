@@ -218,8 +218,7 @@ void CGimmickWallHole::beginStateHitAttack() {
             break;
         case 517:
             if (m_Step < 100) {
-                ATK_KIND kind = m_pBodyColl->getHitCollBody()->getDamageKind();
-                if (kind == 2 || kind == 0x26) {
+                if (m_pBodyColl->getHitCollBody()->getDamageKind() == 2 || m_pBodyColl->getHitCollBody()->getDamageKind() == 0x26) {
                     m_Step = 100;
                     changeMotion(5, 0, FALSE, -1, 0, 0);
                     createPrize(0, 0);

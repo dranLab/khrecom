@@ -27,7 +27,7 @@ CCollision CCollBody::m_collTmp;
 CCollBody::CCollBody() {
     m_Damage = 0;
     m_DamageKind = ATK_KIND_NONE;
-    m_enableBody = 0;
+    offBody();
     clearDamagePlane();
     m_nPriority = 0;
     m_hEnemyTask = 0;
@@ -57,7 +57,7 @@ INT CCollBody::collideBody(INT iTargetType) {
     INT bodyType;
     INT ret1;
     FVECTOR vTmp;
-    if (!m_enableBody) return 0;
+    if (!isEnableBody()) return 0;
     pCollList[1] = NULL;
     pCollList[0] = NULL;
     switch (iTargetType) {
@@ -205,7 +205,7 @@ void CCollBody::setHitEffectParam(const CHAR* inName, INT inNo, ObjType::eObjTyp
 HANDLE CCollBody::setHitEffect() {
     if (m_iHitEffectNo < 0) return 0;
     FVECTOR vPos;
-    switch (m_DamageKind) {
+    switch (getDamageKind()) {
     case 10:
     case 11:
     case 19:

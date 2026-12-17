@@ -14,7 +14,6 @@
 
 
 class CCollBody : public CCollObj {
-    friend class CPlayer; // MATCH: Game/Player/Player stores m_uiFlag/m_GuardAttrFlag directly: setGuard() & co. on the embedded m_collBody keep a separate base pointer (offsets not folded)
 private:
     FVECTOR m_vEnemyPos;          /* 0x020 */
     FVECTOR m_DamagePlane;        /* 0x030 */
@@ -45,45 +44,37 @@ private:
     static CCollision m_collTmp;
 
 public:
+#line 75
     CCollBody();
     virtual ~CCollBody();
-    virtual void on() {
-        m_fgHit = 0;
-        m_Damage = 0;
-        CCollObj::on();
-        setCritical(0);
-    }
+    virtual void on() { m_fgHit = 0; m_Damage = 0; CCollObj::on(); setCritical(0); }
     void setDamage(INT damage) { m_Damage = damage; }
     INT getDamage();
+
     INT chkDamage() { return m_Damage; }
     void setDamageKind(ATK_KIND damageKind) { m_DamageKind = damageKind; }
     ATK_KIND getDamageKind() { return m_DamageKind; }
     void setDamageAttr(ATK_ATTR damageAttr) { m_DamageAttr = damageAttr; }
     ATK_ATTR getDamageAttr() { return m_DamageAttr; }
+    void setDamagePlane(FVECTOR& inPos0, FVECTOR& inPos1, FVECTOR& inPos2); // order: the original's markers put it before the norm overload (user decision 2026-12-17)
     void setDamagePlane(FVECTOR& inNorm) { m_DamagePlane = inNorm; }
-    void setDamagePlane(FVECTOR& inPos0, FVECTOR& inPos1, FVECTOR& inPos2);
     void clearDamagePlane() { m_DamagePlane.init0(); }
     BOOL isDamagePlane() { return m_DamagePlane.x != 0.0f || m_DamagePlane.y != 0.0f || m_DamagePlane.z != 0.0f; }
     FVECTOR& getDamagePlane() { return m_DamagePlane; }
-    void setDamagePos(FVECTOR& damegePosS, FVECTOR& damegePosE) {
-        m_DamagePosS = damegePosS;
-        m_DamagePosE = damegePosE;
-    }
+    void setDamagePos(FVECTOR& damegePosS, FVECTOR& damegePosE) { m_DamagePosS = damegePosS; m_DamagePosE = damegePosE; }
     FVECTOR& getDamagePosS() { return m_DamagePosS; }
     FVECTOR& getDamagePosE() { return m_DamagePosE; }
     INT collideBody(INT iTargetType);
     void setHit() { m_fgHit = 1; }
-    INT isHit() {
-        INT hit = m_fgHit;
-        m_fgHit = 0;
-        return hit;
-    }
+    INT isHit() { INT hit = m_fgHit; m_fgHit = 0; return hit; }
     INT checkDistancePlane();
     void onBody() { m_enableBody = 1; }
     void offBody() { m_enableBody = 0; }
     INT isEnableBody() { return m_enableBody; }
+
     void setPriority(SHORT priority) { m_nPriority = priority; }
     SHORT getPriority() { return m_nPriority; }
+
     HANDLE getEnemyHandle() { return m_hEnemyTask; }
     void setEnemyHandle(HANDLE hEnemyTask) { m_hEnemyTask = hEnemyTask; }
     void setFlag(UINT inSet, UINT inMask) { MODIFY_FLAG(m_uiFlag, inSet, inMask); }
@@ -92,44 +83,41 @@ public:
     INT isFlip() { return TEST_FLAG(m_uiFlag, 4); }
     void setEnemyPos(const FVECTOR& inPos) { m_vEnemyPos = inPos; }
     const FVECTOR& getEnemyPos() const { return m_vEnemyPos; }
-    void initEnemyPos() {
-        m_vEnemyPos.init0();
-        m_vEnemyPos.w = 1.0f;
-    }
+    void initEnemyPos() { m_vEnemyPos.init0(); m_vEnemyPos.w = 1.0f; }
     void setDir(const FLOAT& inDir) { m_fDir = inDir; }
     FLOAT getDir() { return m_fDir; }
+
     void setGuardTrg(UINT inSet) { MODIFY_FLAG(m_uiFlag, inSet, inSet ^ 8); }
     INT isGuardTrg() { return TEST_FLAG(m_uiFlag, 8); }
     void setCritical(UINT inSet) { MODIFY_FLAG(m_uiFlag, inSet, inSet ^ 0x10); }
     INT isCritical() { return TEST_FLAG(m_uiFlag, 0x10); }
+
+
     void setMutekiTrg(UINT inSet) { MODIFY_FLAG(m_uiFlag, inSet, inSet ^ 0x20); }
     INT isMutekiTrg() { return TEST_FLAG(m_uiFlag, 0x20); }
+
     void setAttackID(UINT inID);
     UINT getAttackID() const { return m_uiSaveAttackID[m_iSaveAttackIDPtr]; }
     BOOL checkAttackID(UINT inID);
-    void setGuard(UINT inSet, INT inAttr) {
-        MODIFY_FLAG(m_uiFlag, inSet, inSet ^ 2);
-        m_GuardAttrFlag = (inAttr >= 0) ? (m_GuardAttrFlag | (1 << inAttr)) : 0;
-    }
+
+    void setGuard(UINT inSet, INT inAttr) { MODIFY_FLAG(m_uiFlag, inSet, inSet ^ 2); m_GuardAttrFlag = (inAttr >= 0) ? (m_GuardAttrFlag | (1 << inAttr)) : 0; }
     UINT getGuardAttrFlag() const { return m_GuardAttrFlag; }
     void setGuardDir(FLOAT inDir) { m_fGuardDir = inDir; }
     FLOAT getGuardDir() const { return m_fGuardDir; }
-    void setMuteki(UINT inSet, INT inAttr) {
-        MODIFY_FLAG(m_uiFlag, inSet, inSet ^ 1);
-        m_MutekiAttrFlag = (inAttr >= 0) ? (m_MutekiAttrFlag | (1 << inAttr)) : 0;
-    }
+
+    void setMuteki(UINT inSet, INT inAttr) { MODIFY_FLAG(m_uiFlag, inSet, inSet ^ 1); m_MutekiAttrFlag = (inAttr >= 0) ? (m_MutekiAttrFlag | (1 << inAttr)) : 0; }
     UINT getMutekiAttrFlag() const { return m_MutekiAttrFlag; }
     void setMutekiDir(FLOAT inDir) { m_fMutekiDir = inDir; }
     FLOAT getMutekiDir() const { return m_fMutekiDir; }
+
     void setHp(INT inHp) { m_iHp = inHp; }
     INT getHp() const { return m_iHp; }
-    void setMaxHp(INT inHp) {
-        m_iMaxHp = inHp;
-        m_iHp = inHp;
-    }
+    void setMaxHp(INT inHp) { m_iMaxHp = inHp; setHp(inHp); }
     INT getMaxHp() const { return m_iMaxHp; }
+
     virtual BOOL collideBodyFunc(CCollBody* pEntry);
     virtual void init(COLL_KIND collKind, COLL_TYPE collType, HANDLE hTask, INT fgStatus);
+
     void setHitEffectParam(const CHAR* inName, INT inNo, ObjType::eObjType inType, const FVECTOR& inRot, FLOAT inWait);
     HANDLE setHitEffect();
     const CHAR* getHitEffectName() const { return m_strHitEffectName; }
