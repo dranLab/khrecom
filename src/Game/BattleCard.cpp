@@ -260,8 +260,8 @@ void CBattleCard::dispCard() {
         FVECTOR pos = {{m_Pos.x, m_Pos.y, 0.0f, 1.0f}};
         m_pCard->setPos(pos);
         if (TEST_FLAG(m_uiFlag, 0x8)) {
-            FVECTOR rot = {{m_vRot.x, m_vRot.y, m_vRot.z, 1.0f}};
             MODIFY_FLAG(m_uiFlag, 0, 0x8);
+            FVECTOR rot = {{m_vRot.x, m_vRot.y, m_vRot.z, 1.0f}};
             m_pCard->setRot(rot);
             m_pCard->setScl(m_vRot.w);
         }
@@ -270,8 +270,8 @@ void CBattleCard::dispCard() {
             m_pCard->setScl(m_vRot.w);
         }
         if (TEST_FLAG(m_uiFlag, 0x4000)) {
-            FVECTOR col = {{m_fBright, m_fBright, m_fBright, 1.0f}};
             MODIFY_FLAG(m_uiFlag, 0, 0x4000);
+            FVECTOR col = {{m_fBright, m_fBright, m_fBright, 1.0f}};
             m_pCard->enableColorCtrl(TRUE);
             m_pCard->setCol(col);
         }
@@ -435,17 +435,19 @@ void CBattleCard::destroy(INT inFlag) {
             m_pRevolver->exeTrapEffect(0);
             CCardBattle::addGimmickCount(-1);
             __asm__ volatile(""); /* MATCH: keeps this copy: jump2 would cross-jump it into case 6's */
+            MODIFY_FLAG(m_uiFlag, 0x20, 0);
             break;
         case 6:
             CCardBattle::addGimmickCount(-1);
+            MODIFY_FLAG(m_uiFlag, 0x20, 0);
             break;
         case 5:
-            if (m_cardData.m_nKind == 0x39) CCardBattle::addPlutoCount(-1);
+            if (m_cardData.m_nKind == 0x39) {
+                CCardBattle::addPlutoCount(-1);
+                setReloadNG();
+            } else MODIFY_FLAG(m_uiFlag, 0x20, 0);
             break;
-        default:
-            return;
         }
-        MODIFY_FLAG(m_uiFlag, 0x20, 0);
     } else {
         out();
     }
@@ -494,25 +496,25 @@ void CBattleCard::setPlayStock(INT inCount) {
         MODIFY_FLAG(m_uiFlag, 0, 0x10);
         m_pCard->enableColorCtrl(FALSE);
     }
-    if (m_pRevolver) {
+    if (!m_pRevolver) {
+        setReloadNG();
+    } else {
         struct _bits { u_long b0 : 28; u_long cat1 : 4; };
         if (!m_iStock) {
             CCardBattle* pCB = (CCardBattle*)CTaskMan::getSysTask(0x16);
             if (KH_DW(DebugWork::g_dw.player.iCardSpend)) return;
-            INT enchant = pCB->getEnchantKind(m_uiUser);
-            if (enchant == 0x2b) {
-                if (getCardCategory() < 4 && getCardCategory()) return;
-            } else if (((_bits*)&m_cardData)->cat1 == 1) {
-                if (m_pRevolver->getHave(1, 1, 1, 0, 0) == 1) return;
-            }
+            if (pCB->getEnchantKind(m_uiUser) == 0x2b) {
+                if (!(getCardCategory() < 4 && getCardCategory())) setReloadNG();
+            } else if (((_bits*)&m_cardData)->cat1 != 1 || m_pRevolver->getHave(1, 1, 1, 0, 0) != 1) setReloadNG();
         } else {
             if (KH_DW(DebugWork::g_dw.player.iCardSpend)) return;
             if (getCardCategory() >= 6) return;
             if (getCardCategory() < 4) return;
+            setReloadNG();
         }
     }
-    MODIFY_FLAG(m_uiFlag, 0x20, 0);
 }
+
 void CBattleCard::preStateStock() {
     CB_LAYOUT* pLayout;
     m_iState = 1;
@@ -974,8 +976,8 @@ void CBattleCard::setHandLocate(INT inNum, INT inMax) {
                 n = inNum * 35;
                 pLayout = &g_LayoutData[23];
             } else {
-                MODIFY_FLAG(m_uiFlag, 0, 0x1);
                 pLayout = &g_LayoutData[21];
+                MODIFY_FLAG(m_uiFlag, 0, 0x1);
             }
             m_vRot.y = 0.0f;
             m_fStartDir = 0.0f;
@@ -1582,8 +1584,8 @@ void CBattleCard::statePronounce() {
 void CBattleCard::setDiscard(INT inFlag) {
     m_uiMode = 20;
     if (inFlag) {
+        setReloadNG();
         m_uiOwner = 2;
-        MODIFY_FLAG(m_uiFlag, 0x20, 0);
         destroy(0);
     } else {
         outHand();

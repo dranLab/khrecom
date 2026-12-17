@@ -568,8 +568,8 @@ void CPlayer::initStartPos() {
     FVECTOR v;
     if (!m_bIsBattleScene) {
         if (m_pPLM) m_pPLM->calcFieldStartPos();
-        m_vStartPos.set(PL::g_vFieldPlayerPos.x, PL::g_vFieldPlayerPos.y, PL::g_vFieldPlayerPos.z);
-        m_fStartDir = DEG2RAD(PL::g_vFieldPlayerPos.w);
+        setStartPos(PL::g_vFieldPlayerPos.x, PL::g_vFieldPlayerPos.y, PL::g_vFieldPlayerPos.z);
+        setStartDir(DEG2RAD(PL::g_vFieldPlayerPos.w));
         setOldPos(m_vStartPos);
         setPos(m_vStartPos);
         m_fDir = m_fStartDir;
@@ -577,11 +577,11 @@ void CPlayer::initStartPos() {
         m_pMove->setFlag(2, 0);
     } else {
         if (m_bIsMinigameScene) {
-            m_vStartPos.set(-19.54f, 3.01f, -8.96f);
-            m_fStartDir = -1.2217305f;
+            setStartPos(-19.54f, 3.01f, -8.96f);
+            setStartDir(DEG2RAD(-70.0f));
         } else {
-            m_vStartPos.set(PL::g_vBattlePlayerPos.x, PL::g_vBattlePlayerPos.y, PL::g_vBattlePlayerPos.z);
-            m_fStartDir = DEG2RAD(PL::g_vBattlePlayerPos.w);
+            setStartPos(PL::g_vBattlePlayerPos.x, PL::g_vBattlePlayerPos.y, PL::g_vBattlePlayerPos.z);
+            setStartDir(DEG2RAD(PL::g_vBattlePlayerPos.w));
         }
         setOldPos(m_vStartPos);
         setPos(m_vStartPos);
@@ -5771,6 +5771,7 @@ void CPlayer::exeBadCondition() {
             setOldPos(m_vCenterPos);
             setAnimRsrcEx(0xFCB, 2, -1, 1, 0, 0, 0);
             initGimmickCard(0);
+            m_pCB->disableDuelEntry(0);
         } else if (isTrgFlag(0x8000)) {
             TRACE("CPlayer::exeBadCondition(); DARKPUNISHER : [TRG_CANCEL]\n");
             setConditionFlag(0, 0x8000000);
@@ -5778,15 +5779,14 @@ void CPlayer::exeBadCondition() {
             setOldPos(m_vCenterPos);
             m_iSubState = 12;
             setAnimRsrcEx(0xFCB, 2, -1, 1, 0, 0, 0);
+            m_pCB->disableDuelEntry(0);
         } else if (chkTrgAction(0, 0)) {
             TRACE("CPlayer::exeBadCondition(); DARKPUNISHER : chkTrgAction=OK! ...enableDuelEntry\n");
             setConditionFlag(0, 0x8000000);
             m_pMove->setFlag(0, 1);
             setOldPos(m_vCenterPos);
-        } else {
-            break;
+            m_pCB->disableDuelEntry(0);
         }
-        m_pCB->disableDuelEntry(0);
         break;
     case 11:
         if (getTimer() <= 0) {
@@ -5811,16 +5811,16 @@ void CPlayer::setConfuse(INT inFlag, TIMEQ inTime) {
         MODIFY_FLAG(m_uiPadFlag, 0, 4);
         fadeEffect(m_hEffBad, 0);
     } else if (m_tqConfuse <= 0) {
-        /* MATCH: the barriers and the two register locals keep the original's issue order and registers. */
-        register UINT uiCond asm("$3") = m_uiConditionFlag;
-        register TIMEQ tq asm("$2") = 21000;
-        __asm__ volatile("");
-        UINT uiPad = m_uiPadFlag;
-        if (inTime) tq = inTime;
-        __asm__ volatile("");
-        m_tqConfuse = tq;
-        m_uiConditionFlag = uiCond | 8;
-        m_uiPadFlag = uiPad | 4;
+        setConditionFlag(8, 0);
+        m_tqConfuse = inTime ? inTime : 21000;
+        MODIFY_FLAG(m_uiPadFlag, 4, 0);
+
+
+
+
+
+
+
         FVECTOR pos = {0.0f, 0.65f, 0.0f, 1.0f};
 
         m_hEffBad = attachEffect(PL::g_szDpxAbnormal, 2, &Crd(m_iBoneCenter), &pos, NULL, 0.0f);
@@ -6327,34 +6327,34 @@ void CPlayer::setReflectGuard(INT inFlag) {
 }
 void CPlayer::setQuickBarrier(INT inFlag) {
     if (m_tqBarrier > 0) {
-        MODIFY_FLAG(m_collBody.m_uiFlag, 0, 2);
-        m_tqBarrier = 0;
-        m_collBody.m_GuardAttrFlag = 0;
+        m_tqBarrier = 0; m_collBody.setGuard(0, -1);
+
+
     } else {
         m_tqBarrier = 6000;
-        CCollBody& body = m_collBody;
-        MODIFY_FLAG(m_collBody.m_uiFlag, 2, 0);
-        body.m_GuardAttrFlag |= 1;
-        MODIFY_FLAG(m_collBody.m_uiFlag, 2, 0);
-        body.m_GuardAttrFlag |= 2;
-        MODIFY_FLAG(m_collBody.m_uiFlag, 2, 0);
-        body.m_GuardAttrFlag |= 4;
-        MODIFY_FLAG(m_collBody.m_uiFlag, 2, 0);
-        body.m_GuardAttrFlag |= 8;
-        MODIFY_FLAG(m_collBody.m_uiFlag, 2, 0);
-        body.m_GuardAttrFlag |= 0x10;
-        MODIFY_FLAG(m_collBody.m_uiFlag, 2, 0);
-        body.setGuardDir(3.1415927f);
-        body.m_GuardAttrFlag |= 0x20;
+
+        m_collBody.setGuard(2, 0);
+        m_collBody.setGuard(2, 1);
+        m_collBody.setGuard(2, 2);
+        m_collBody.setGuard(2, 3);
+        m_collBody.setGuard(2, 4);
+        m_collBody.setGuard(2, 5);
+        m_collBody.setGuardDir(3.1415927f);
+
+
+
+
+
+
     }
 }
 void CPlayer::exeQuickBarrier() {
     if (m_tqBarrier) {
         m_tqBarrier -= m_tqFrameRate;
         if (m_tqBarrier <= 0) {
-            MODIFY_FLAG(m_collBody.m_uiFlag, 0, 2);
-            m_tqBarrier = 0;
-            m_collBody.m_GuardAttrFlag = 0;
+            m_tqBarrier = 0; m_collBody.setGuard(0, -1);
+
+
         }
     }
 }

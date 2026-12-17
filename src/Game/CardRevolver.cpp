@@ -298,7 +298,7 @@ void CCardRevolver::_initCounter() {
 }
 void CCardRevolver::exeWait() {
     UINT flag = (m_uiUser == 1) ? 2 : 4;
-    if (!(m_uiFlag & 0x40)) {
+    if (!TEST_FLAG(m_uiFlag, 0x40)) {
         INT i;
         CBattleCard* card;
         m_bActive = FALSE;
@@ -320,18 +320,18 @@ void CCardRevolver::exeWait() {
             if (card->getHand() != -1) continue;
             if (card->getStock() != -1) continue;
             if (card->isReloadNG()) continue;
-            if ((m_uiFlag & 0x100) && card->isDModeNG()) continue;
+            if (TEST_FLAG(m_uiFlag, 0x100) && card->isDModeNG()) continue;
             m_iMax++;
             card->setReloadSet();
         }
         m_tqTimer = 400;
-        m_uiFlag |= 0x40;
+        MODIFY_FLAG(m_uiFlag, 0x40, 0);
     }
     if (CGameWork::getInt(1, 0xE2) & flag) return;
-    if (m_uiFlag & 0x40) {
+    if (TEST_FLAG(m_uiFlag, 0x40)) {
+        MODIFY_FLAG(m_uiFlag, 0, 0x40);
         m_iState = 2;
-        m_uiFlag = (INT)m_uiFlag & ~0x40;
-        m_uiFlag = (INT)m_uiFlag & ~8;
+        MODIFY_FLAG(m_uiFlag, 0, 8);
         m_hPlaySE = CSound::playSE(m_iReloadSEID, -1, 0x40);
         INT j = m_nLimit - 1;
         for (INT i = 0; i < m_nLimit; i++, j--) {
@@ -1916,7 +1916,7 @@ void CCardRevolver::initAction() {
             if (card->getHand() != -1) {
                 m_nActive[0] = n;
                 if (category != 8) {
-                    if (category != 4 || !(m_uiFlag & 0x100)) {
+                    if (category != 4 || !TEST_FLAG(m_uiFlag, 0x100)) {
                         m_nRemain[0]++;
                     }
                 } else {
@@ -1955,7 +1955,7 @@ void CCardRevolver::initAction() {
                     TRACE("**** CAUTION!! **** initAction()\n");
                     break;
                 case 4:
-                    if (m_uiFlag & 0x100) break;
+                    if (TEST_FLAG(m_uiFlag, 0x100)) break;
                 default:
                     if (bReloadOC) {
                         if (!card->isReloadNG()) {
@@ -1970,7 +1970,7 @@ void CCardRevolver::initAction() {
         }
         n--;
     }
-    m_uiFlag = (INT)m_uiFlag & ~8;
+    MODIFY_FLAG(m_uiFlag, 0, 8);
     m_tqTimer = 400;
     m_iMax = m_nRemain[0] + m_nReloadCard;
 }
@@ -2650,8 +2650,8 @@ void CCardRevolver::setSnatch(HANDLE inHandle) {
     MODIFY_FLAG(m_uiFlag, 0x1000, 0);
 }
 INT CCardRevolver::exeSnatchCard() {
-    if (!(m_uiFlag & 0x1000)) return 0;
-    if (!(m_uiFlag & 0x20000)) return 0;
+    if (!TEST_FLAG(m_uiFlag, 0x1000)) return 0;
+    if (!TEST_FLAG(m_uiFlag, 0x20000)) return 0;
     TIMEQ tq = getFrameRate();
     m_tqSnatch -= tq;
     if (m_tqSnatch > 0) {
@@ -2667,9 +2667,9 @@ INT CCardRevolver::exeSnatchCard() {
         m_nSnatchCount--;
         return 0;
     }
-    m_tqSnatch = 0;
+    MODIFY_FLAG(m_uiFlag, 0, 0x1000);
     m_hSnatch = 0;
-    m_uiFlag = (INT)m_uiFlag & ~0x1000;
+    m_tqSnatch = 0;
     CPlayer* pPlayer = _ref(g_pPlayer);
     if (pPlayer) pPlayer->setCardSnatch(0);
     return 1;
@@ -2752,11 +2752,11 @@ INT CCardRevolver::exeReturnCard() {
     INT i;
     CBattleCard* card;
     CARD* cardData;
-    if (!(m_uiFlag & 0x4000)) return 0;
-    if (!(m_uiFlag & 0x20000)) return 0;
+    if (!TEST_FLAG(m_uiFlag, 0x4000)) return 0;
+    if (!TEST_FLAG(m_uiFlag, 0x20000)) return 0;
     count = m_nReturn + 8;
     if (count < 9) {
-        m_uiFlag = (INT)m_uiFlag & ~0x4000;
+        MODIFY_FLAG(m_uiFlag, 0, 0x4000);
         return 0;
     }
     if (m_iMode > 0) changeMode(0, 1);
@@ -2790,8 +2790,8 @@ INT CCardRevolver::exeReturnCard() {
             rollDeck(0, 1, 300);
             return 1;
         }
-        card->resetReloadNG();
         card->setCardOwner(1);
+        card->resetReloadNG();
         card->updateNumberEffect();
         card->testDisp();
     }

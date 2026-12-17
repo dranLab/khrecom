@@ -768,8 +768,8 @@ void CLockonMarker::cancelLockon(HANDLE& ioHandle, INT inFlag) {
 void CLockonMarker::onPush(INT inKind) {
     if (TEST_FLAG(m_uiFlag, 2)) return;
     if (getMode() != 1) changeMode();
-    m_uiKind = inKind;
     MODIFY_FLAG(m_uiFlag, 2, 0);
+    m_uiKind = inKind;
     switch (inKind) {
     case 1:
         m_pSeqCtrlPush->addSeq(g_szSeqCockpit, 0x65);
@@ -809,8 +809,8 @@ void CLockonMarker::holdTarget(INT inFlag) {
         MODIFY_FLAG(m_uiFlag, 8, 0);
         m_hHoldTarget = m_hTarget;
     } else {
-        m_hHoldTarget = 0;
         MODIFY_FLAG(m_uiFlag, 0, 8);
+        m_hHoldTarget = 0;
     }
 }
 CEnemyGauge::CEnemyGauge(CTask* p) : CTask(p, 0x4000) {
