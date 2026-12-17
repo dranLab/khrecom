@@ -39,19 +39,36 @@ every change that is merged without regenerating. Regenerating all four takes ab
   | `docs/partials.md` trend table | one row per cleanup merge (`partials.py --summary` before and after) |
   | `CLAUDE.md` | a tool, rule or toolchain fact changes |
 
-## Where things stand (2026-11-20)
+## Where things stand (2026-12-17)
 
-- **Progress (`tools/check.sh`):** 12270 functions decompiled in 666 files, 654 files complete; libraries 955 of 989
-  in 154 files, 148 complete. (Its totals count hand-written library units as done.)
+- **Progress (`tools/check.sh`):** 12270 functions decompiled in 678 files, 666 files complete; libraries 955 of 989
+  in 159 files, 153 complete. (Its totals count hand-written library units as done.)
 - **Game:** 7 functions still `INCLUDE_ASM` in 6 units, all parked: Camp setMapCardWin 7 (dead initialisers on the
   ref's locals, user decision 2026-11-19; left: two spill slots, the outer loop's i needs pseudo >= 313) and setTechWin
   27, DispList _drawOT 59, shape pppVu1ShapeDraw 4, and the blocked WorldEnv, Rcf, RcfCD (gcse hash order; RcfCD's
-  draft does not build: an extern/static clash). sddrv_ee's `.bss` stays blocked.
-- **Libraries:** graphdev sceGsSetDefDispEnv matched 2026-11-20 (unit complete); lib/nodebug/memcmp has a source
-  (four hand-written functions, `.bss` from source). Parked: memcpy, memset, memmove, kprintf2 _sceSnprintf.
-- **Header cleanup:** PARTIAL 44 (35 in 25 headers, 9 in 8 .cpp), 4 foreign stand-ins in 3 files, 0 duplicate
-  classes, 547 mechanism sites (0 untagged), no opt-out defines left. `tools/partials.py --queue` has only the R1/R2
-  gate items (see "Queue state"; HumanBoss's and MapEnemy's COLLOBJ_H_ENUMS_ONLY uses are gone, CollObj.h has one guard).
+  draft does not build: an extern/static clash). sddrv_ee's `.bss` stays blocked. Data-only game units without a
+  source: none left (the cod/* and common entries are not units).
+- **Libraries:** parked: memcpy, memset, memmove, kprintf2 _sceSnprintf. Data-only units left without a source:
+  errno and sn___infinity (globals: no owner provable), SN_LOADED_RELMODS and __CTOR_LIST__ (linker/libsn tables),
+  __FRAME_BEGIN__0 and _GLOBAL__F_0build.cppF7aaaa (EH frame tables: would need -fexceptions), __malloc_av_ (malloc's
+  .data, no source for malloc yet), impure_data's .data.
+- **Header cleanup:** PARTIAL 43 (34 in 24 headers, 9 in 8 .cpp), 4 foreign stand-ins in 3 files, 0 duplicate
+  classes, 548 mechanism sites (0 untagged). `tools/partials.py --queue` has only the R1/R2 gate items. Differing
+  Com.h markers 23 (Gprim getPacketSize x5/DeFocus need Gprim.h's class-body layout, Summon* Task.h getFrameRateF,
+  VSME, Model linksub; the rest code-less marker shifts), CollBody.h's line layout (needs the 3-arg setDamagePlane
+  before the norm one, against the ref order: ask), 10 2D markers and 6 Fnt.h sites (tried, records in
+  build/progress/cleanup-*.md).
+- **2026-12-17: pool run (data-only units, Com.h) and two tool changes (user decisions).** Data from source for the
+  data-only units: libppp sin_t, md1, KeDMat, pppfunctbl, draw_ws (hand-written .s), draw_w's .bss, Game/Player
+  PlayerAnim and PlayerAttack (.cpp), lib s_infconst, s_lib_ver, _ctype_, lib/table (libat3dec), impure_data's
+  .rodata. configure.py accepts data-only .cpp and .s sources. tools/split_objects.py: (1) unnamed .bss after a -g C
+  object belongs to a following hand-written asm object (draw_ws starts 0x200 earlier); (2) objects without debug
+  info own the local data symbols after their gcc2_compiled. marker (blanks.12/zeroes.13, lconv, huge,
+  __SN_Libsn_version_v26 into their objects; impure_data's .data split into 9 objects); retail split regenerated,
+  its starts re-measured with retail_units scan/switch. cleanup/com-unify-4: differing Com.h markers 53 -> 23
+  (MODIFY_FLAG's 121 marker only at a block's first statement: memory inline-form-from-markers). Pool workers can't
+  commit here: memory pool-commits-via-user. The usage gate has no data (no ~/.claude/usage-latest.json): fixed pool
+  of 3. .claude/agents/decomp-worker.md still names the old machine's paths (/home/alex/khrecom): briefs override them.
 - **2026-11-19/20: new machine (Ubuntu 26.04 WSL), pool runs, mostly header cleanup.** Setup: binutils 2.42 in
   ~/opt (the distro's 2.45 reads `$t0`-`$t3` as `$12`-`$15` under eabi), a wibo watchdog (Ps2EeAs/ee-gcc deadlocks);
   memory note local-toolchain-setup. The ~80 memory notes the levers index names are not on this machine. Merged
