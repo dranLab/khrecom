@@ -529,7 +529,7 @@ void CPlayerManager::procPlayerDead() {
             m_pPathCamera->out();
             m_pPathCamera = NULL;
             pPlayer->getPlayerCamera()->setFlag(0, 0x20);
-        } else {
+        } else if (!TEST_FLAG(m_uiFlag, 0x10)) {
             FVECTOR pos = {0.0f, 0.0f, 0.0f, 1.0f};
 
             pPlayer->warp(pos);
@@ -646,14 +646,14 @@ void CPlayerManager::calcFieldStartPos() {
         }
     }
     FMATRIX mat;
-    FLOAT r;
-    FLOAT rotY = ((const CEntity*)pDoor)->getRot().y;
-    if (rotY < -3.1415927f) {
-        r = rotY + 6.2831855f;
-    } else {
-        r = rotY;
-        if (3.1415927f < r) r -= 6.2831855f;
-    }
+    FLOAT r = LIMIT_PI(((const CEntity*)pDoor)->getRot().y);
+
+
+
+
+
+
+
     UnitMatrix(mat);
     RotMatrixY(mat, mat, r);
     ApplyMatrixXYZ(pos, mat, pos);
@@ -1265,9 +1265,9 @@ void CPlayerManager::notifyPlayer(CPlayer* inPlayer, INT inEx) {
 
 void CPlayerManager::notifyPlayerDead(INT inFlag) {
     if (inFlag) {
+        MODIFY_FLAG(m_uiFlag, 4, 0);
         m_iStep = 7;
         m_tqTimer = 50;
-        MODIFY_FLAG(m_uiFlag, 4, 0);
         CGameWork::setInt(1, 0xE2, -1);
         MODIFY_FLAG(m_uiFlag, 0, 8);
         if (!g_pPlayer->isConditionFlag(0x20000)) MODIFY_FLAG(m_uiFlag, 8, 0);

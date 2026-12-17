@@ -41,7 +41,7 @@ public:
     void setLayer(USHORT nLayerDepth);
     void enableZbufClear(BOOL bSet) { SET_FLAG_BIT(m_Prim.m_nFlag, 1, bSet); }
     void on() { m_bSuspended = FALSE; setActive(TRUE); SET_FLAG_BIT(m_nInfo, TASK_INFO_INVISIBLE, FALSE); }
-    void off() { m_bSuspended = FALSE; setActive(FALSE); SET_FLAG_BIT(m_nInfo, TASK_INFO_INVISIBLE, TRUE); }
+    void off() { setActive(FALSE); SET_FLAG_BIT(m_nInfo, TASK_INFO_INVISIBLE, TRUE); m_bSuspended = FALSE; }
     void suspend() {
         if (!isInactive()) m_bSuspended = TRUE;
     }

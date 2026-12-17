@@ -2219,29 +2219,16 @@ void CBattleEnemy::killBadStatusEffect() {
 void CBattleEnemy::setupFlick() {
     FVECTOR vel;
     if (!m_pEnemyParam) return;
+    FLOAT fAngle = DEG2RAD(30.0f);
     if (checkHitPos() & 1) {
         changeDamageMotion(m_pEnemyParam->iDamageMotionIndex[6], 0, 0, -1);
         m_pMove->getRot().y = calcDirection(g_pPlayer);
-        /* MATCH: the original reloads the angle before each call; in a plain local cse keeps it in f20 */
-        FLOAT fSin;
-        {
-            register FLOAT fA asm("$f12") = 0.5235988f;
-            fSin = sinf(fA);
-        }
-        FLOAT fCos;
-        {
-            register FLOAT fA asm("$f12") = 0.5235988f;
-            fCos = cosf(fA);
-        }
-        vel.set(0.0f, fSin, -fCos);
-        {
-            register FLOAT fA asm("$f12") = 0.5235988f;
-            m_pMove->calcVelocity(m_pMove->calcOrbitSpeedFromDistance(fA, 4.0f), vel);
-        }
+        vel.set(0.0f, sinf(fAngle), -cosf(fAngle));
+        m_pMove->calcVelocity(m_pMove->calcOrbitSpeedFromDistance(fAngle, 4.0f), vel);
     } else {
         changeDamageMotion(m_pEnemyParam->iDamageMotionIndex[8], 0, 0, -1);
         m_pMove->getRot().y = g_pPlayer->calcDirection(*this);
-        m_pMove->calcOrbitVelocityFromDistance(0.5235988f, 4.0f);
+        m_pMove->calcOrbitVelocityFromDistance(fAngle, 4.0f);
     }
 }
 void CBattleEnemy::commonBeginAttack() {

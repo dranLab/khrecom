@@ -360,11 +360,11 @@ void CPlayerCamera::initCamera(INT inMode, INT inReset, FVECTOR* inDir) {
             if (inDir) {
                 dir = *inDir;
             } else {
-                dir.x = 0.0f;
-                dir.y = 0.7853982f;
-                dir.z = 0.0f;
-                dir.w = 1.0f;
+                dir.set(0.0f, LIMIT_PI(0.7853982f), 0.0f, 1.0f);
             }
+
+
+
             UnitMatrix(mat);
             RotMatrixX(mat, mat, dir.x);
             RotMatrixY(mat, mat, dir.y);

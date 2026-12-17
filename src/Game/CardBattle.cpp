@@ -331,14 +331,14 @@ void CCardBattle::calcPlayingCard() {
         m_mesCardInfo[0].m_nBreak = 0;
         m_mesCardInfo[0].m_nBonus = 0;
     }
-    m_uiFlag = (INT)m_uiFlag & ~0x300;
-    m_uiFlag &= ~0x100000;
+    MODIFY_FLAG(m_uiFlag, 0, 0x300);
+    MODIFY_FLAG(m_uiFlag, 0, 0x100000);
     for (i = 0; i < 2; i++) {
         switch (m_cardEnchant[i].m_nKind) {
         case 0x58:
             for (j = 0; j < m_iCount[i]; j++) {
                 if (m_cardData[i][j].m_nCategory21 == 4) {
-                    m_uiFlag |= 0x100 << i;
+                    MODIFY_FLAG(m_uiFlag, 0x100 << i, 0);
                     break;
                 }
             }
@@ -346,7 +346,7 @@ void CCardBattle::calcPlayingCard() {
         case 0x60:
             for (j = 0; j < m_iCount[i]; j++) {
                 if (m_cardData[i][j].m_nKind == 0x1D) {
-                    m_uiFlag |= 0x100 << i;
+                    MODIFY_FLAG(m_uiFlag, 0x100 << i, 0);
                     break;
                 }
             }
@@ -354,7 +354,7 @@ void CCardBattle::calcPlayingCard() {
         case 0x69:
             for (j = 0; j < m_iCount[i]; j++) {
                 if (m_cardData[i][j].m_nCategory21 == 1) {
-                    m_uiFlag |= 0x100 << i;
+                    MODIFY_FLAG(m_uiFlag, 0x100 << i, 0);
                     break;
                 }
             }
@@ -363,7 +363,7 @@ void CCardBattle::calcPlayingCard() {
             if (i == 0) MODIFY_FLAG(m_uiFlag, 0x100000, 0);
             break;
         }
-        if (m_cardData[i][0].m_nCategory20 == 6) m_uiFlag |= 0x100 << i;
+        if (m_cardData[i][0].m_nCategory20 == 6) MODIFY_FLAG(m_uiFlag, 0x100 << i, 0);
     }
 }
 
@@ -1382,19 +1382,19 @@ void CCardBattle::initPlayingEnemy(HANDLE inHandle) {
     m_pSeqCtrlEnemy->setPos(pos);
 }
 void CCardBattle::dispPlayingEnemy() {
+    CEntity* pEntity;
+    FVECTOR pos;
     if (TEST_FLAG(m_uiFlag, 1)) {
-        CEntity* pEntity;
-        if (m_pSeqCtrlEnemy->isEnd(0) || CGameWork::getInt(1, 0xE2) || !m_hOwner[1] ||
-            !(pEntity = (CEntity*)CTaskMan::getTask(m_hOwner[1]))) {
-            MODIFY_FLAG(m_uiFlag, 0, 1);
-            m_pSeqCtrlEnemy->destroy();
-        } else {
-            FVECTOR pos;
-            pEntity->getUseCardPos(pos);
-            m_pSeqCtrlEnemy->set3DPos(pos);
-        }
+        if (m_pSeqCtrlEnemy->isEnd(0)) { MODIFY_FLAG(m_uiFlag, 0, 1); m_pSeqCtrlEnemy->destroy(); return; }
+        if (CGameWork::getInt(1, 0xE2)) { MODIFY_FLAG(m_uiFlag, 0, 1); m_pSeqCtrlEnemy->destroy(); return; }
+        if (!m_hOwner[1]) { MODIFY_FLAG(m_uiFlag, 0, 1); m_pSeqCtrlEnemy->destroy(); return; }
+        pEntity = (CEntity*)CTaskMan::getTask(m_hOwner[1]);
+        if (!pEntity) { MODIFY_FLAG(m_uiFlag, 0, 1); m_pSeqCtrlEnemy->destroy(); return; }
+        pEntity->getUseCardPos(pos);
+        m_pSeqCtrlEnemy->set3DPos(pos);
     }
 }
+
 
 void CCardBattle::initCardBreak(HANDLE inHandle, UINT inUser) {
     m_vBreakPos.init();

@@ -336,9 +336,9 @@ void CPlayerWeapon::onWeapon(INT inEffect) {
     if (!isDispOFF()) return;
     setEntityFlag(0, 1);
     if (inEffect) {
-        FVECTOR rot;
-        FVECTOR r = { { 0.0f, 0.0f, -1.5707964f, 1.0f } };
-        rot = r;
+        FVECTOR rot = { { 0.0f, 0.0f, LIMIT_PI(-1.5707964f), 1.0f } };
+
+
         attachEffect(g_szDpxKBAppear, 0, &Crd(2), 0, &rot, 0.0f);
     }
     setupFade(0.0f, 1.0f, 2000, -1);

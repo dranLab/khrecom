@@ -161,8 +161,8 @@ void CDebugWindow::init(const DEBUG_WINDOW_TBL& data) {
     if (data.iFlags & 0x40) {
         iCurY = data.iCurY;
     }
-    m_pWinData = &data;
     ignorePause(TRUE);
+    m_pWinData = &data;
     ignorePlaySpeed(TRUE);
     m_pWinLineData = data.pLineTbl;
     m_pWinLine = NULL;

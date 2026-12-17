@@ -419,6 +419,7 @@ INT CFriendDonald::checkBlitzHit(INT inFlag) {
     if (inFlag > 0) {
         if (TEST_FLAG(m_uiFlag, 0x10000)) return 1;
         if (pBlitz->calcDistance(m_pPlayer->getCenterPos()) > 1.25f) return 0;
+        MODIFY_FLAG(m_uiFlag, 0x10802, 0); return 1;
     } else {
         if (pBlitz->isGround()) return 0;
         FVECTOR wpos;
@@ -430,7 +431,6 @@ INT CFriendDonald::checkBlitzHit(INT inFlag) {
     MODIFY_FLAG(m_uiFlag, 0x10802, 0);
     return 1;
 }
-
 void CFriendDonald::setStardust(INT inNo) {
     FVECTOR pos = m_vAimPos;
     FVECTOR rot = m_pPlayer->getRot();
