@@ -151,9 +151,7 @@ CShader* createDummyShader() { return NULL; }
 CModel::CModel(const MODELDATA* pData) {
     m_pData = (MODELDATA*)pData;
     _ZeroInitializer = 0;
-    m_iFlag = 0;
     _ZeroInitializer2 = 0;
-    m_nZ = 0;
     m_pCrds = NULL;
     m_TexUV = NULL;
     m_pTexAnm = NULL;

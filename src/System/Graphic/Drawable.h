@@ -83,7 +83,7 @@ protected:
     G_LAYER m_LayerInfo;
 public:
 #line 386
-    CDrawable() {}
+    CDrawable() { m_iFlag = 0; m_nZ = 0; }
     virtual void disp();
     virtual UINT getPacketSize() const = 0;
 private:

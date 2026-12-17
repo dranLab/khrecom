@@ -48,8 +48,6 @@ protected:
 
 public:
     CSemiModel() {
-        m_iFlag = 0;
-        m_nZ = 0;
         m_pModel = NULL;
         m_pSemiZ = NULL;
         m_nOldZ = 0;
@@ -57,6 +55,8 @@ public:
         m_SemiDraw = TRUE;
         reset();
     }
+
+
     virtual ~CSemiModel() { releaseSemiZModel(); }
     void reset() {
         setDefaultSemiTrans();

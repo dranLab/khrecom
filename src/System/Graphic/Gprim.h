@@ -59,8 +59,8 @@ public:
 
 
     CGPrim() {
-        m_iFlag = 0; /* the original's CDrawable() stores these two (Drawable.h:386); ours keeps CDrawable() empty: CModel's matched constructor stores them itself */
-        m_nZ = 0;
+
+
         initAttribute(0, 1, 0);
         CDrawable::setSemiTrans(ALPHA_OFF);
         setTestFlag(0x5000D);
