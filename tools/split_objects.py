@@ -337,6 +337,24 @@ def split_data(section, lo, hi, order, files, owner, refs, elf_named, sizes=None
             stats["header-only objects given their strings"] += len(between)
         cuts.sort()
 
+    # A C/C++ object compiled with -g has no unnamed .bss: every item is a symbol of its .mdebug. Unreferenced
+    # .bss after its last symbol belongs to the next object when that is hand-written assembly, whose .space need
+    # no label (draw_ws.s: 0x200 guard bytes before ow_ot_before, which split as draw_w.c's trailing data).
+    if section == ".bss" and sizes is not None:
+        pos = {o.name: i for i, o in enumerate(order)}
+        source = lambda nm: files[order[pos[nm]].fdr].name if nm in pos and order[pos[nm]].fdr is not None else ""
+        for k in range(1, len(cuts)):
+            (_, prev_name, last), (start, name, cur_last) = cuts[k - 1], cuts[k]
+            if not source(prev_name).endswith((".c", ".cpp")) or not source(name).endswith(".s"):
+                continue
+            mine = own.get(pos[prev_name], set())
+            if last not in mine or last not in sizes:
+                continue  # its last item is no symbol of known size
+            end = last + sizes[last]
+            if end < start:
+                cuts[k] = (end, name, cur_last)
+                stats["asm objects given the unnamed .bss before them"] += 1
+
     # Named symbols nobody claims come from objects without debug info: give them a unit of their own when they
     # come after everything known about the object in front of them.
     unclaimed = sorted((a, n) for a, n in elf_named if lo <= a < hi and a not in claimed)

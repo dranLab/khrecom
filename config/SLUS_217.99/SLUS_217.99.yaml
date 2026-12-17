@@ -1382,7 +1382,7 @@ segments:
       - { type: bss, vram: 0x00636980, name: System/Graphic/Effect/libppp/partMng }
       - { type: bss, vram: 0x00636C40, name: System/Graphic/Effect/libppp/pppPart }
       - { type: bss, vram: 0x0063F030, name: System/Graphic/Effect/libppp/draw/draw_w }
-      - { type: bss, vram: 0x0063F450, name: System/Graphic/Effect/libppp/draw/draw_ws }
+      - { type: bss, vram: 0x0063F250, name: System/Graphic/Effect/libppp/draw/draw_ws }
       - { type: bss, vram: 0x00640850, name: System/Graphic/Effect/libppp/draw/global_w }
       - { type: bss, vram: 0x00640A90, name: System/Graphic/Effect/libppp/draw/shape }
       - { type: bss, vram: 0x00645050, name: System/Graphic/Effect/libppp/eiProg/pppEiDrawShipoly }
