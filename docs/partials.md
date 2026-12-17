@@ -201,6 +201,7 @@ One row per merge into main (`partials.py --summary` before and after).
 | 2026-11-20 | cleanup/collbody-detect: TEST_FLAG/MODIFY_FLAG as function templates (the original's unsigned int flag, bit parameter), CollBody.h's flag inlines on them, CBodyCollision::detect in the original's block tree; differing Com.h markers 76 -> 53 | 44 | 4 | 0 | 547 (0) | 992 |
 | 2026-12-17 | cleanup/com-unify-4: Com.h inlines at the original's marker sites in Player, CardBattle, BattleCard, CardRevolver, DebugWindow, BattleEnemy, NaviMap; ScreenMask.h off() calls setActive first; Player setConfuse and BattleEnemy setupFlick mechanisms gone; differing Com.h markers 53 -> 23 | 43 | 4 | 0 | 548 (0) | 991 |
 | 2026-12-17 | cleanup/collbody-lines: CollBody.h's inlines on the original's lines 77-153 (the 3-arg setDamagePlane before the norm one, user decision), CollBody/Gimmick/Player callers on the inlines the markers show (user decision), friend class CPlayer gone; differing CollBody.h markers 134 -> 3 (fixed hcmp: the .mdebug's file state carries over between functions) | 43 | 4 | 0 | 548 (0) | 990 |
+| 2026-12-17 | cleanup/task-h-inlines: System/Task.h on the original's lines (9 #line), the free inline TQ2FRAME at 26-30 (name ours) and getFrameRateF on it, Task.cpp and ~25 units on getFrameRateF/TQ2FRAME/isActive/isVisible where the markers show them, three local _frameRate helpers gone; differing Task.h markers 612 -> 24, Com.h 21 -> 20 (fixed hcmp) | 43 | 4 | 0 | 548 (0) | 990 |
 
 <!-- partials:start -->
 ## Summary
@@ -211,7 +212,7 @@ PARTIAL: 43 (34 in 24 headers, 9 in 8 .cpp); MATCH: 990
 stand-ins: 4 foreign in 3 files (4 names), 160 unattributed, 171 own
 duplicate class names across headers: 0
 padding: 0 arrays, 0 accessors
-mechanisms: 548 sites (0 untagged); #line: 1470
+mechanisms: 548 sites (0 untagged); #line: 1478
 opt-out defines in .cpp: none
 classes: complete 1171, superset 13, partial 23, gated 5, missing 4, unattributed 3
 ```
