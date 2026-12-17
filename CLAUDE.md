@@ -170,7 +170,8 @@ The plan for all remaining work (state, work order, per-function loop, validatio
 - COMMON symbols (uninitialized globals) are placed by `tools/commons.py` from the objects' COMMON records, in the
   original order: declare them in their unit's C with the original type (and `aligned(...)` where the original had
   it); the build refuses if the result doesn't land every one on its original address. A data-only unit may have a
-  source when it lists its data in `// SOURCE DATA:` (draw_w.c, global_w.c).
+  source when it lists its data in `// SOURCE DATA:`: `.c` (draw_w.c, global_w.c), `.cpp` (PlayerAnim) or hand-written
+  `.s` (draw_ws.s, `# SOURCE DATA: .bss`). Own (non-COMMON) `.bss`: `T x __attribute__((section(".bss"))) = {0};`.
 
 ## Pitfalls
 

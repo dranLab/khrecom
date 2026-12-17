@@ -25,11 +25,28 @@ from pathlib import Path
 import ninja_syntax
 import yaml
 from splat.scripts import split
+from splat.segtypes.common import data as splat_data
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "tools"))
 from versions import default_version, versions  # noqa: E402
 CROSS = "mips-linux-gnu-"
+
+
+def _implied_data_source(self):
+    """splat's source of a data-only unit (data subsegments switched to `.data` etc. without a code subsegment) is
+    always src/<unit>.c. Take the unit's existing source instead: a C++ one (PlayerAnim's tables need C++ names) or
+    hand-written assembly (draw_ws.s)."""
+    path = _splat_data_out_path(self)
+    if self.type.startswith(".") and not self.sibling and path is not None and not path.exists():
+        for suffix in SOURCE_SUFFIXES:
+            if path.with_suffix(suffix).exists():
+                return path.with_suffix(suffix)
+    return path
+
+
+_splat_data_out_path = splat_data.CommonSegData.out_path
+splat_data.CommonSegData.out_path = _implied_data_source
 AS_FLAGS = "-EL -march=r5900 -mabi=eabi -no-pad-sections -I include"
 
 
@@ -232,13 +249,14 @@ def source_config(splat_yaml: Path, opts: dict, build_cfg: dict) -> tuple[Path, 
                               flags=re.MULTILINE)
         marker = source_data_marker(Path(opts["basename"]).name).search(path.read_text(encoding="latin-1"))
         sections = marker.group(1).split() if marker else []
-        # A data-only unit (no code, e.g. libppp/draw/draw_w) may have a source too, if it gives its data from it.
+        # A data-only unit (no code, e.g. libppp/draw/draw_w) may have a source too, if it gives its data from it
+        # (.c, .cpp or hand-written .s: _implied_data_source).
         # A version with a `sources:` filter (not the reference) may lack the unit (debug code the retail ELF
         # doesn't have, lib/nodebug/vprintf): its source doesn't apply there.
         if count == 0 and "sources" in build_cfg and (not sections or
                                                       not re.search(rf", {name}\]| name: {name} \}}", text)):
             continue  # (a data-only unit without this version's data marker: nothing from source)
-        if count != 1 and not (count == 0 and sections and kind != "asm"):
+        if count != 1 and not (count == 0 and sections):
             sys.exit(f"error: {path.relative_to(ROOT)}: no code subsegment named {unit} in {splat_yaml.name}"
                      + (" (a data-only unit needs SOURCE DATA)" if count == 0 else ""))
         for section in sections:
