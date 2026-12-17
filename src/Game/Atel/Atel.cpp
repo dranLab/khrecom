@@ -263,7 +263,7 @@ void CAtel::skipEvent() {
     if (p && p->m_pVSM) p->m_pVSM->AtelEventSkip();
 }
 
-static inline BOOL _isActive(CFadeIOMask* p) { return p && !p->isInactive() && !p->isInvisible(); }
+static inline BOOL _isActive(CFadeIOMask* p) { return p && p->isActive() && p->isVisible(); }
 
 void CAtel::setScreenFader(INT nKind, FLOAT fRate, INT nLayer) {
     /* MATCH: TRUE and default written out alike; jump2 cross-jumps them after reload, which leaves the
@@ -353,11 +353,11 @@ BOOL CAtel::isFadeActive() {
 }
 
 static inline BOOL _isFadeBlack(CFadeIOMask* p) {
-    return p && !p->isInactive() && !p->isInvisible() && p->isBlack();
+    return p && p->isActive() && p->isVisible() && p->isBlack();
 }
 
 static inline BOOL _isFadeWhite(CFadeIOMask* p) {
-    return p && !p->isInactive() && !p->isInvisible() && p->isWhite();
+    return p && p->isActive() && p->isVisible() && p->isWhite();
 }
 
 BOOL CAtel::isFadeActiveBlack() {

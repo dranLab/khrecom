@@ -30,7 +30,7 @@ void CComponentObj::main() {
         CTask* p = getParent();
         if (p) {
             if (p->getTypeID() == 0x100) {
-                if (p->isInactive() || p->isInvisible()) {
+                if (!p->isActive() || !p->isVisible()) {
                     return;
                 }
             }
@@ -47,7 +47,7 @@ void CComponentObj::disp() {
         CTask* p = getParent();
         if (p) {
             if (p->getTypeID() == 0x100) {
-                if (p->isInvisible()) {
+                if (!p->isVisible()) {
                     return;
                 }
             }
