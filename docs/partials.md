@@ -204,14 +204,14 @@ One row per merge into main (`partials.py --summary` before and after).
 ## Summary
 
 ```
-PARTIAL: 44 (35 in 25 headers, 9 in 8 .cpp); MATCH: 992
-  by category: method 3, data member 2, type 2, #include 5, changed in place 13, padding 1, gate 3, guessed 3, header-level 9, stand-in 2, other 1
+PARTIAL: 43 (34 in 24 headers, 9 in 8 .cpp); MATCH: 993
+  by category: method 3, data member 2, type 2, #include 4, changed in place 13, padding 1, gate 3, guessed 3, header-level 9, stand-in 2, other 1
 stand-ins: 4 foreign in 3 files (4 names), 160 unattributed, 171 own
 duplicate class names across headers: 0
 padding: 0 arrays, 0 accessors
-mechanisms: 547 sites (0 untagged); #line: 1469
+mechanisms: 548 sites (0 untagged); #line: 1469
 opt-out defines in .cpp: none
-classes: complete 1171, superset 13, partial 23, gated 5, missing 4, unattributed 4
+classes: complete 1171, superset 13, partial 23, gated 5, missing 4, unattributed 3
 ```
 
 ## Queue (top 20)
@@ -251,32 +251,31 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 | `Game/Atel/CommandAccepter.h` | 1 | 1/0/0/0 | 15 |
 | `Game/Atel/EventTrap.h` | 0 | 1/1/3/0 | 3 |
 | `Game/AttackMotion.h` | 1 | 2/0/0/0 | 26 |
-| `Game/Bullet/Bullet.h` | 0 | 4/0/1/0 | 133 |
+| `Game/Bullet/Bullet.h` | 0 | 4/0/1/0 | 134 |
 | `Game/CardBattle.h` | 1 | 6/0/0/0 | 146 |
 | `Game/CardKindEnum.h` | 1 | 1/0/0/0 | 100 |
-| `Game/Collision/CollInfo.h` | 1 | 1/0/0/0 | 166 |
-| `Game/Collision/CollObj.h` | 1 | 13/0/0/0 | 163 |
+| `Game/Collision/CollInfo.h` | 1 | 1/0/0/0 | 167 |
+| `Game/Collision/CollObj.h` | 1 | 13/0/0/0 | 164 |
 | `Game/Collision/CollUtilA.h` | 1 | 11/0/0/0 | 26 |
 | `Game/Debug/DWTBGM.h` | 1 | 0/0/0/0 | 1 |
 | `Game/Debug/DebugPathData.h` | 0 | 0/0/0/2 | 4 |
 | `Game/Enemy/BattleEnemy.h` | 0 | 2/0/1/0 | 58 |
-| `Game/Entity.h` | 2 | 1/0/1/0 | 160 |
+| `Game/Entity.h` | 2 | 1/0/1/0 | 161 |
 | `Game/Gimmick/GimmickManager.h` | 0 | 6/0/1/0 | 42 |
 | `Game/Map.h` | 0 | 6/0/1/0 | 9 |
 | `Game/OsdDef.h` | 0 | 6/1/0/0 | 7 |
-| `Game/Player/PlayerAnim.h` | 1 | 1/0/0/0 | 1 |
-| `Game/Player/PlayerAttack.h` | 1 | 1/0/0/0 | 26 |
+| `Game/Player/PlayerAttack.h` | 1 | 1/0/0/0 | 27 |
 | `Game/Player/PlayerCamera.h` | 0 | 3/0/1/0 | 130 |
 | `Game/Player/PlayerManager.h` | 0 | 1/0/1/0 | 130 |
 | `Game/SceneInfo.h` | 1 | 30/0/0/0 | 89 |
 | `System/Component.h` | 0 | 1/0/1/0 | 6 |
-| `System/Coord.h` | 2 | 10/4/0/0 | 266 |
+| `System/Coord.h` | 2 | 10/4/0/0 | 268 |
 | `System/Graphic/DeFocus.h` | 0 | 3/0/1/0 | 6 |
 | `System/Graphic/DispList.h` | 0 | 9/0/1/0 | 2 |
-| `System/Graphic/Effect/ObjType.h` | 1 | 2/0/0/0 | 180 |
+| `System/Graphic/Effect/ObjType.h` | 1 | 2/0/0/0 | 181 |
 | `System/Graphic/Effect/libppp/draw/draw_w.h` | 2 | 3/0/0/0 | 25 |
 | `System/Graphic/Effect/libppp/draw/global_w.h` | 1 | 0/0/0/0 | 10 |
-| `System/Graphic/Effect/libppp/draw/md.h` | 2 | 0/0/0/0 | 99 |
+| `System/Graphic/Effect/libppp/draw/md.h` | 2 | 0/0/0/0 | 100 |
 | `System/Graphic/Effect/libppp/eiProg/pppChrSclXYZMatrix.h` | 0 | 1/1/0/0 | 1 |
 | `System/Graphic/Effect/libppp/eiProg/pppChrSclXZMatrix.h` | 0 | 1/1/0/0 | 1 |
 | `System/Graphic/Effect/libppp/eiProg/pppChrSclYMatrix.h` | 0 | 1/1/0/0 | 1 |
@@ -287,13 +286,13 @@ users + 0.5 x the header's PARTIAL. Items whose owner unit is in progress are de
 | `System/Graphic/Model.h` | 1 | 8/0/0/0 | 70 |
 | `System/Graphic/PathData.h` | 0 | 4/0/2/0 | 8 |
 | `System/Graphic/PathDataCamera.h` | 0 | 0/0/1/0 | 3 |
-| `System/Graphic/TexInfo.h` | 1 | 1/0/1/0 | 235 |
+| `System/Graphic/TexInfo.h` | 1 | 1/0/1/0 | 236 |
 | `System/Graphic/modeldata.h` | 2 | 3/0/0/1 | 82 |
-| `System/MainApp.h` | 0 | 1/0/0/1 | 274 |
+| `System/MainApp.h` | 0 | 1/0/0/1 | 276 |
 | `System/Movie/MSVideo.h` | 0 | 10/1/0/0 | 4 |
 | `System/RsrcData.h` | 1 | 32/0/1/0 | 29 |
-| `System/Task.h` | 0 | 3/0/1/0 | 239 |
-| `System/Vector.h` | 6 | 0/0/0/0 | 262 |
+| `System/Task.h` | 0 | 3/0/1/0 | 240 |
+| `System/Vector.h` | 6 | 0/0/0/0 | 264 |
 
 ## Mechanisms
 
@@ -333,7 +332,7 @@ or `untagged`.
 | path override | `DEBUGPATHDATA_H_PATH` | 3 | 3 | the original includes it under this name |
 | path override | `EFFECT_H_PATH` | 5 | 5 | this unit names effect.h so (header default "System/Graphic/Effect/effect.h") |
 | path override | `FSM_H_PATH` | 1 | 1 | this unit names Fsm.h so (header default "System/Fsm.h") |
-| path override | `GPRIM_H_PATH` | 161 | 161 | this unit names Gprim.h so (header default "System/Graphic/Gprim.h") |
+| path override | `GPRIM_H_PATH` | 162 | 162 | this unit names Gprim.h so (header default "System/Graphic/Gprim.h") |
 | path override | `LINKEDBUF_H_PATH` | 4 | 4 | __FILE__ as in the original .rodata |
 | path override | `MAPUNIT_H_PATH` | 1 | 1 | this unit names MapUnit.h so (header default "System/Graphic/MapUnit.h") |
 | path override | `MODELDATA_H_PATH` | 8 | 8 | __FILE__ as in the original .rodata |
@@ -396,7 +395,7 @@ than our includers (units with a source only). A heuristic: stand-ins and opt-ou
 | `Form/Menu/JiminyMemo.h` | 3 | 2 | 1: System/MainTaskFactory | 0:  |
 | `Game/Card.h` | 25 | 64 | 0:  | 39: Form/Menu/GameOver, Form/Menu/JMemoFlag, Form/Menu/JiminyMemo, Form/Menu/LevelUp, ... (+35) |
 | `Game/OsdDef.h` | 8 | 7 | 1: System/MainTaskFactory | 0:  |
-| `System/Graphic/Anim.h` | 149 | 149 | 0:  | 2: Game/Gimmick/CreateGimmick, Game/Gimmick/SampleGimmick |
+| `System/Graphic/Anim.h` | 149 | 151 | 0:  | 2: Game/Gimmick/CreateGimmick, Game/Gimmick/SampleGimmick |
 
 Generated by `tools/partials.py --update docs/partials.md`.
 <!-- partials:end -->
