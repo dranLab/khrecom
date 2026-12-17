@@ -15,6 +15,6 @@ typedef struct { /* 0x28 */
     void *desFunc;
 } pppProg;
 
-extern pppProg pppProgTbl[0];
+extern pppProg pppProgTbl[];
 
 #endif /* SYSTEM_GRAPHIC_EFFECT_LIBPPP_PPPFUNCTBL_H */
