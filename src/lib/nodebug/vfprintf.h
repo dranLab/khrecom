@@ -184,11 +184,11 @@ int vfprintf(FILE *fp, const char *fmt0, va_list ap)
 #define FPT 0x100 /* Floating point number */
 #define GROUPING 0x200 /* ' flag: digit groups (SN) */
 
-#ifdef INTEGER_ONLY
-/* the original's are in .rodata before this object's (the split puts them in strround's) */
-extern const char blanks[PADSIZE] __asm__("blanks.12");
-extern const char zeroes[PADSIZE] __asm__("zeroes.13");
-#endif
+
+
+
+
+
 
 #ifdef INTEGER_ONLY
 int _vfiprintf_r(struct _reent *data, FILE *fp, const char *fmt0, va_list ap)
@@ -220,10 +220,10 @@ int _vfprintf_r(struct _reent *data, FILE *fp, const char *fmt0, va_list ap)
     char buf[BUF]; /* space for %c, %[diouxX], %[eEfgG] */
     char ox[2]; /* space for 0x hex-prefix */
     int state = 0; /* mbtowc calls from library must not change state */
-#ifndef INTEGER_ONLY
+
     static const char blanks[PADSIZE] = { ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ' };
     static const char zeroes[PADSIZE] = { '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0' };
-#endif
+
 
     fmt = (char *)fmt0;
     ret = 0;

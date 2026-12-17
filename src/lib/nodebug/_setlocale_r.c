@@ -11,7 +11,27 @@ struct _reent {
     int _current_category;
     const char *_current_locale;
 };
-struct lconv;
+struct lconv {
+    char *decimal_point;
+    char *thousands_sep;
+    char *grouping;
+    char *int_curr_symbol;
+    char *currency_symbol;
+    char *mon_decimal_point;
+    char *mon_thousands_sep;
+    char *mon_grouping;
+    char *positive_sign;
+    char *negative_sign;
+    char int_frac_digits;
+    char frac_digits;
+    char p_cs_precedes;
+    char p_sep_by_space;
+    char n_cs_precedes;
+    char n_sep_by_space;
+    char p_sign_posn;
+    char n_sign_posn;
+};
+#define CHAR_MAX 127
 
 extern struct _reent *_impure_ptr;
 #define _REENT _impure_ptr
@@ -20,21 +40,16 @@ extern int strcmp(const char *, const char *);
 extern char *strcpy(char *, const char *);
 extern size_t strlen(const char *);
 
-
-/* stands in for the original's static struct lconv (its .data is in the nodebug data block):
-   its strings come first in .rodata */
-static inline const char *__lconv_strings(int i)
-{
-    return i ? "" : ".";
-}
-
-/* statics of the original, in the nodebug data block */
-extern struct lconv lconv __asm__("lconv");
-extern char lc_ctype[] __asm__("lc_ctype.3");
-extern char last_lc_ctype[] __asm__("last_lc_ctype.4");
+static const struct lconv lconv = {
+    ".", "", "", "", "", "", "", "", "", "",
+    CHAR_MAX, CHAR_MAX, CHAR_MAX, CHAR_MAX, CHAR_MAX, CHAR_MAX, CHAR_MAX, CHAR_MAX,
+};
 
 char *_setlocale_r(struct _reent *p, int category, const char *locale)
 {
+    static char lc_ctype[8] = "C";
+    static char last_lc_ctype[8] = "C";
+
     if (locale) {
         if (category != LC_CTYPE) {
             if (strcmp(locale, "C") && strcmp(locale, ""))
@@ -89,5 +104,5 @@ struct lconv *localeconv(void)
 
 /* Hand-written: MMI (128-bit compares) */
 INCLUDE_ASM("asm/SLUS_217.99/nonmatchings/lib/nodebug/_setlocale_r", memchr);
-// SOURCE DATA: .rodata
-// SOURCE DATA SLUS_217.99_retail: .rodata
+// SOURCE DATA: .data .rodata
+// SOURCE DATA SLUS_217.99_retail: .data .rodata

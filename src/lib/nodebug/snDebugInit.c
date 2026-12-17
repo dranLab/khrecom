@@ -8,7 +8,8 @@ extern int __snIsDebuggerRunning;
 extern int SetVCommonHandler(int, void *);
 void snTeq(void);
 
-static u_int bootparams[4];
+static int __SN_Libsn_version_v26; /* SN's library version marker */
+static u_int bootparams[4] __attribute__((aligned(8)));
 
 int snDebugInit(void)
 {
