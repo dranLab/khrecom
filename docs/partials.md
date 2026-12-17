@@ -200,17 +200,18 @@ One row per merge into main (`partials.py --summary` before and after).
 | 2026-11-20 | cleanup/2d-headers-6: 2D includes at the original's positions in 10 more units (229 of 232 in the original's 2D type order), 2DCard.h's includes in its order, 2D line markers 27 -> 10 | 44 | 4 | 0 | 547 (0) | 992 |
 | 2026-11-20 | cleanup/collbody-detect: TEST_FLAG/MODIFY_FLAG as function templates (the original's unsigned int flag, bit parameter), CollBody.h's flag inlines on them, CBodyCollision::detect in the original's block tree; differing Com.h markers 76 -> 53 | 44 | 4 | 0 | 547 (0) | 992 |
 | 2026-12-17 | cleanup/com-unify-4: Com.h inlines at the original's marker sites in Player, CardBattle, BattleCard, CardRevolver, DebugWindow, BattleEnemy, NaviMap; ScreenMask.h off() calls setActive first; Player setConfuse and BattleEnemy setupFlick mechanisms gone; differing Com.h markers 53 -> 23 | 43 | 4 | 0 | 548 (0) | 991 |
+| 2026-12-17 | cleanup/collbody-lines: CollBody.h's inlines on the original's lines 77-153 (the 3-arg setDamagePlane before the norm one, user decision), CollBody/Gimmick/Player callers on the inlines the markers show (user decision), friend class CPlayer gone; differing CollBody.h markers 134 -> 3 (fixed hcmp: the .mdebug's file state carries over between functions) | 43 | 4 | 0 | 548 (0) | 990 |
 
 <!-- partials:start -->
 ## Summary
 
 ```
-PARTIAL: 43 (34 in 24 headers, 9 in 8 .cpp); MATCH: 991
+PARTIAL: 43 (34 in 24 headers, 9 in 8 .cpp); MATCH: 990
   by category: method 3, data member 2, type 2, #include 4, changed in place 13, padding 1, gate 3, guessed 3, header-level 9, stand-in 2, other 1
 stand-ins: 4 foreign in 3 files (4 names), 160 unattributed, 171 own
 duplicate class names across headers: 0
 padding: 0 arrays, 0 accessors
-mechanisms: 548 sites (0 untagged); #line: 1469
+mechanisms: 548 sites (0 untagged); #line: 1470
 opt-out defines in .cpp: none
 classes: complete 1171, superset 13, partial 23, gated 5, missing 4, unattributed 3
 ```
