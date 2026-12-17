@@ -53,11 +53,18 @@ every change that is merged without regenerating. Regenerating all four takes ab
   __FRAME_BEGIN__0 and _GLOBAL__F_0build.cppF7aaaa (EH frame tables: would need -fexceptions), __malloc_av_ (malloc's
   .data, no source for malloc yet), impure_data's .data.
 - **Header cleanup:** PARTIAL 43 (34 in 24 headers, 9 in 8 .cpp), 4 foreign stand-ins in 3 files, 0 duplicate
-  classes, 548 mechanism sites (0 untagged). `tools/partials.py --queue` has only the R1/R2 gate items. Differing
-  Com.h markers 23 (Gprim getPacketSize x5/DeFocus need Gprim.h's class-body layout, Summon* Task.h getFrameRateF,
-  VSME, Model linksub; the rest code-less marker shifts), CollBody.h's line layout (needs the 3-arg setDamagePlane
-  before the norm one, against the ref order: ask), 10 2D markers and 6 Fnt.h sites (tried, records in
-  build/progress/cleanup-*.md).
+  classes, 548 mechanism sites (0 untagged). `tools/partials.py --queue` has only the R1/R2 gate items. Line markers
+  that differ from the original's (build/com-scripts/hcmp.py, fixed 2026-12-17: the .mdebug's file state carries over
+  between functions; it matches header names case-sensitively, 6 units spell "GPrim.h"): Task.h 24, CollBody.h 3,
+  Gprim.h 26, Drawable.h 45, Com.h 18. Open: DeFocus.h as a whole (63), ALIGN's Com.h:102/103 (2 functions; the
+  original names its parameter `value`), CModel's and CAtWaterPrim's constructors (direct layer stores in the
+  original, Drawable.h:413), Gprim.cpp's makePkt 969/110 counts, 10 2D markers and 6 Fnt.h sites (tried).
+- **2026-12-17 (later): header cleanup run (user decisions).** CollBody.h on the original's lines 77-153 (the 3-arg
+  setDamagePlane before the norm one), its callers on the inlines (friend class CPlayer gone): 134 -> 3. Task.h on the
+  original's lines with the free inline TQ2FRAME (26-30, name ours) and getFrameRateF on it, ~25 units on
+  getFrameRateF/TQ2FRAME/isActive/isVisible: 612 -> 24. Gprim.h's class bodies on the original's lines and CDrawable()
+  storing m_iFlag/m_nZ (CGPrim, CSemiModel, CModel drop theirs): Gprim.h 331 -> 26, Drawable.h 132 -> 45. Levers in
+  memory inline-form-from-markers.
 - **2026-12-17: pool run (data-only units, Com.h) and two tool changes (user decisions).** Data from source for the
   data-only units: libppp sin_t, md1, KeDMat, pppfunctbl, draw_ws (hand-written .s), draw_w's .bss, Game/Player
   PlayerAnim and PlayerAttack (.cpp), lib s_infconst, s_lib_ver, _ctype_, lib/table (libat3dec), impure_data's
