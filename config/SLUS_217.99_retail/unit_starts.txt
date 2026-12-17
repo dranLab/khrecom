@@ -489,12 +489,13 @@ lib/mpeg .rodata 0x00433A10 0x183
 lib/nodebug/Tim2CheckFileHeader .rodata 0x00434600 0x470
 lib/nodebug/__assert .rodata 0x004361E8 0x30
 lib/nodebug/_mbtowc_r .rodata 0x004367C0 0x40
-lib/nodebug/_setlocale_r .rodata 0x004366E0 0x30
+lib/nodebug/_setlocale_r .data 0x00347580 0x10
+lib/nodebug/_setlocale_r .rodata 0x004366B0 0x60
 lib/nodebug/_vfwrite .bss 0x005C76F8 0x80
-lib/nodebug/_vfwrite .rodata 0x004364E0 0x1d0
+lib/nodebug/_vfwrite .rodata 0x004364C0 0x1f0
 lib/nodebug/check_dll .rodata 0x00432F40 0x60
-lib/nodebug/snDebugInit .bss 0x005BF598 0x10
-lib/nodebug/sn_floor .rodata 0x00436718 0xa0
+lib/nodebug/snDebugInit .bss 0x005BF590 0x18
+lib/nodebug/sn_floor .rodata 0x00436710 0xa8
 lib/nodebug/strround .bss 0x005C75D0 0x128
 lib/nodebug/strround .rodata 0x00436220 0x2a0
 lib/output .data 0x00343AA8 0x40

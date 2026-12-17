@@ -938,6 +938,9 @@ segments:
       - [0x2B2AF4, data, lib/src/gcc/libgcc2___default_terminate]
       - [0x2B30EC, data, lib/src/gcc/frame]
       - [0x2B30F0, data, lib/nodebug/SN_LOADED_RELMODS]
+      - [0x2B60FC, data, lib/nodebug/check_dll]
+      - [0x2B6100, data, lib/nodebug/sceGsResetPath]
+      - [0x2B6120, data, lib/nodebug/__snIsDebuggerRunning]
       - [0x2B6130, data, lib/graphdev_sceGsResetGraph]
       - [0x2B6150, data, lib/graphdev_sceGsExecStoreImage]
       - [0x2B6160, data, lib/libdma]
@@ -955,6 +958,12 @@ segments:
       - [0x2B7FE0, data, lib/libmc]
       - [0x2B8100, data, lib/libat3dec]
       - [0x2B94F0, data, lib/nodebug/impure_data]
+      - [0x2B97E0, data, lib/nodebug/__malloc_lock]
+      - [0x2B97E8, data, lib/nodebug/strround]
+      - [0x2B9818, data, lib/nodebug/_vfwrite]
+      - [0x2B9820, data, lib/nodebug/__malloc_av_]
+      - [0x2B9C80, data, lib/nodebug/_setlocale_r]
+      - [0x2B9C90, data, lib/nodebug/_mbtowc_r]
       - [0x2B9FF0, data, lib/klib]
       - [0x2BA000, data, lib/glue]
       - [0x2BA008, data, lib/thread]
@@ -1330,12 +1339,9 @@ segments:
       - [0x3FE5A0, rodata, lib/nodebug/impure_data]
       - [0x3FE5A8, rodata, lib/nodebug/__assert]
       - [0x3FE5E0, rodata, lib/nodebug/strround]
-      - [0x3FE880, rodata, lib/nodebug/blanks.12]
-      - [0x3FE8A0, rodata, lib/nodebug/_vfwrite]
-      - [0x3FEA70, rodata, lib/nodebug/lconv]
-      - [0x3FEAA0, rodata, lib/nodebug/_setlocale_r]
-      - [0x3FEAD0, rodata, lib/nodebug/huge]
-      - [0x3FEAD8, rodata, lib/nodebug/sn_floor]
+      - [0x3FE880, rodata, lib/nodebug/_vfwrite]
+      - [0x3FEA70, rodata, lib/nodebug/_setlocale_r]
+      - [0x3FEAD0, rodata, lib/nodebug/sn_floor]
       - [0x3FEB78, rodata, lib/nodebug/sn___infinity]
       - [0x3FEB80, rodata, lib/nodebug/_mbtowc_r]
       - [0x3FEBC0, rodata, lib/thread]
@@ -1435,8 +1441,7 @@ segments:
       - { type: bss, vram: 0x0068C498, name: lib/fp-bit }
       - { type: bss, vram: 0x0068C4A8, name: lib/src/gcc/libgcc2___default_terminate }
       - { type: bss, vram: 0x0068C4C8, name: lib/src/gcc/frame }
-      - { type: bss, vram: 0x0068C4D0, name: lib/nodebug/__SN_Libsn_version_v26 }
-      - { type: bss, vram: 0x0068C4D8, name: lib/nodebug/snDebugInit }
+      - { type: bss, vram: 0x0068C4D0, name: lib/nodebug/snDebugInit }
       - { type: bss, vram: 0x0068C4E8, name: lib/libdma }
       - { type: bss, vram: 0x0068C500, name: lib/libpad2 }
       - { type: bss, vram: 0x0068F840, name: lib/mpc }

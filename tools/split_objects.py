@@ -246,15 +246,20 @@ def is_text(data: bytes) -> bool:
     return len(data) >= 4 and all(c.isprintable() or c in "\t\n\r" for c in text)
 
 
-def split_data(section, lo, hi, order, files, owner, refs, elf_named, sizes=None, read=None, text_range=(0, 0)
-               ) -> tuple[list[tuple[int, str]], dict]:
-    """Returns ([(start, name)], stats)."""
+def split_data(section, lo, hi, order, files, owner, refs, elf_named, sizes=None, read=None, text_range=(0, 0),
+               elf_locals=None) -> tuple[list[tuple[int, str]], dict]:
+    """Returns ([(start, name)], stats). elf_locals: object name -> its local data symbols (nodebug_locals)."""
     sc = DATA_SECTIONS[section]
     own: dict[int, set[int]] = {}
     for sf in files:
         for s in sf.symbols + sf.externals:
             if s.sc == sc and s.st in (mdebug.ST_GLOBAL, mdebug.ST_STATIC) and lo <= s.value < hi and sf.index in owner:
                 own.setdefault(owner[sf.index], set()).add(s.value)
+    for i, o in enumerate(order):
+        if o.fdr is None:
+            mine = {a for a in (elf_locals or {}).get(o.name, ()) if lo <= a < hi}
+            if mine:
+                own.setdefault(i, set()).update(mine)
     claimed = set().union(*own.values()) if own else set()
 
     # A referenced label can only be the object's own if it lies before every later object's first symbol
@@ -374,6 +379,31 @@ def split_data(section, lo, hi, order, files, owner, refs, elf_named, sizes=None
     return result, stats
 
 
+def nodebug_locals(elf_syms, units) -> dict[str, set[int]]:
+    """Object name -> addresses of its local data symbols, for objects without debug info (no .mdebug symbols).
+
+    The linker writes each object's local symbols after its compiler marker (gcc2_compiled.), which sits at the
+    object's first code address: blanks.12 follows _vfwrite's marker, lconv _setlocale_r's. An object without code
+    has its marker at the next object's code address, before that object's own: of several markers at one address
+    only the last group is the code object's (the others' locals stay unattributed)."""
+    by_start = {u.start: u.name for u in units if u.fdr is None}
+    groups: list[tuple[int, list[int]]] = []
+    for s in elf_syms:
+        if s["st_info"]["bind"] != "STB_LOCAL":
+            continue
+        if s.name == "gcc2_compiled.":
+            groups.append((s["st_value"], []))
+        elif groups and s["st_info"]["type"] in ("STT_OBJECT", "STT_NOTYPE") and not isinstance(s["st_shndx"], str):
+            groups[-1][1].append(s["st_value"])
+    result: dict[str, set[int]] = {}
+    for k, (addr, addrs) in enumerate(groups):
+        if k + 1 < len(groups) and groups[k + 1][0] == addr:
+            continue  # an object without code
+        if addr in by_start and addrs:
+            result.setdefault(by_start[addr], set()).update(addrs)
+    return result
+
+
 def common_start(files, owner, lo, hi) -> int:
     """Start of the COMMON area: the first .bss symbol that breaks link order (only globals may follow)."""
     syms = sorted((s.value, owner[sf.index], s.st) for sf in files for s in sf.symbols + sf.externals
@@ -478,11 +508,12 @@ def main() -> None:
         image = (ROOT / opts["target_path"]).read_bytes()
         read = lambda vram, size: image[rom(vram):rom(vram) + size]
         sizes = {s["st_value"]: s["st_size"] for s in elf_syms if s["st_size"]}
+        elf_locals = nodebug_locals(elf_syms, units)
         for section in DATA_SECTIONS:
             lo, hi = ranges[section]
             common = common_start(files, owner, lo, hi) if section == ".bss" else hi
             cuts, stats = split_data(section, lo, common, order, files, owner, refs, elf_named, sizes, read,
-                                     (text_start, text_end))
+                                     (text_start, text_end), elf_locals)
             if common < hi:
                 cuts.append((common, "common"))
                 stats["units"] += 1

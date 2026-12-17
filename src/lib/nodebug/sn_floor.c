@@ -1,6 +1,8 @@
 /* SN Systems libsn math: fdlibm's s_floor.c, e_fmod.c, e_log.c and e_log10.c as sn_floor, sn_fmod, sn_log, sn_log10 */
 #include "lib/src/newlib/libm/fdlibm.h"
 
+static const double huge = 1.0e300;
+
 double sn_floor(double x)
 {
     __int32_t i0, i1, j0;
@@ -9,7 +11,7 @@ double sn_floor(double x)
     j0 = ((i0 >> 20) & 0x7ff) - 0x3ff;
     if (j0 < 20) {
         if (j0 < 0) { /* raise inexact if x != 0 */
-            if (1.0e300 + x > 0.0) { /* return 0*sign(x) if |x|<1 */
+            if (huge + x > 0.0) { /* return 0*sign(x) if |x|<1 */
                 if (i0 >= 0) {
                     i0 = i1 = 0;
                 } else if (((i0 & 0x7fffffff) | i1) != 0) {
@@ -21,7 +23,7 @@ double sn_floor(double x)
             i = (0x000fffff) >> j0;
             if (((i0 & i) | i1) == 0)
                 return x; /* x is integral */
-            if (1.0e300 + x > 0.0) { /* raise inexact flag */
+            if (huge + x > 0.0) { /* raise inexact flag */
                 if (i0 < 0)
                     i0 += (0x00100000) >> j0;
                 i0 &= (~i);
@@ -37,7 +39,7 @@ double sn_floor(double x)
         i = ((__uint32_t)(0xffffffff)) >> (j0 - 20);
         if ((i1 & i) == 0)
             return x; /* x is integral */
-        if (1.0e300 + x > 0.0) { /* raise inexact flag */
+        if (huge + x > 0.0) { /* raise inexact flag */
             if (i0 < 0) {
                 if (j0 == 20)
                     i0 += 1;
