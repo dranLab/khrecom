@@ -2331,9 +2331,9 @@ void CMemo2DCursor::main() {
 FLOAT CMemo2DCursor::getFrameRateF() {
     if (m_hParent) {
         CTask* pTask = CTaskMan::getTask(m_hParent);
-        if (pTask && !pTask->isOut()) return pTask->getFrameRate() * 0.020000001f;
+        if (pTask && !pTask->isOut()) return pTask->getFrameRateF();
     }
-    return FRAME2TQ(1) * 0.020000001f;
+    return TQ2FRAME(FRAME2TQ(1));
 }
 void CMemo2DCursor::setLimitPosi(CursorPosition& inPosi, INT inId) {}
 CursorPosition* CMemo2DCursor::getLimitPosi(INT inId) {

@@ -48,12 +48,12 @@ CTask::~CTask() {
 
 void CTask::invokeMain(TaskMainParam& param) {
     if ((param._nFlag & 1) && !(m_nInfo & TASK_INFO_IGNOREPAUSE)) {
-        clearTimeLag();
+        m_nTimeLag = 0;
         return;
     }
     TIMEQ nLag = isIgnorePlaySpeed() ? param._nSysLag : param._nLag;
     if (nLag <= 0) {
-        clearTimeLag();
+        m_nTimeLag = 0;
         return;
     }
     m_nLagStock += nLag;
@@ -86,7 +86,7 @@ void CTask::invokeSweepChildren() {
         CTask* pTask = pContainer->getValue();
         if (pTask) {
             if (pTask->isOut()) {
-                pTask->setParent(NULL);
+                pTask->m_pParent = NULL;
                 pContainer->_pValue = NULL;
                 delete pTask;
             } else {
@@ -102,13 +102,13 @@ BOOL CTask::canProcMain(TaskMainParam& param) {
     if (nPrio & PRI_BIT_ALWAYS) {
         return TRUE;
     }
-    if (isForceProcNextMain()) {
+    if (m_nInfo & TASK_INFO_FORCEPROC) {
         m_nInfo &= ~TASK_INFO_FORCEPROC;
         return TRUE;
     }
     if (nPrio & PRI_BIT_DEFAULT) {
-        if (m_pParent) {
-            return !m_pParent->m_cFrameSkip;
+        if (getParent()) {
+            return !getParent()->m_cFrameSkip;
         }
         nPrio = PRI_BIT_SOMETIMES;
     }

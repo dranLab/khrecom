@@ -11,6 +11,19 @@ class CCoords;
 class CCoord;
 union FMATRIX;
 class CTask;
+struct TaskMainParam;
+
+/* The inlines sit on the original's Task.h lines (the .mdebug line markers of Task.cpp's weak copies and of every
+   caller). TQ2FRAME (name ours; the ref shows no free functions) is the original's Task.h:26-30 conversion from time
+   quanta (FRAME2TQ(1) = 50) to frames: its declarator line 26 shows as a code-less marker in the callers, the body on
+   29, its '}' on 30 where the result is returned directly (JiminyMemo's CMemo2DCursor::getFrameRateF);
+   CTask::getFrameRateF (100) calls it. */
+#line 26
+inline FLOAT TQ2FRAME(TIMEQ inTQ) {
+
+
+    return (FLOAT)inTQ * 0.020000001f;
+}
 
 enum TASK_PRIORITY {
     PRI_BIT_ALWAYS = 32768,
@@ -42,8 +55,6 @@ enum TASK_PRIORITY {
     PRI_ENEMY_LV3 = 8202,
     PRI_EFFECT_D = 16384
 };
-
-struct TaskMainParam;
 
 /* m_nInfo bits */
 #define TASK_INFO_SYSTASK 0x0001
@@ -81,15 +92,27 @@ private:
     KH_DEBUG(CHAR* m_pszDebugInfo;) /* retail: no debug info (docs/retail.md) */
 
 public:
+#line 64
     CTask(CTask* pParent, INT nProcPrio);
     virtual ~CTask();
     virtual void main() {}
+
     virtual void disp() {}
+
     virtual void after() {}
+
+
     virtual void onOut() {}
+
+
     virtual INT getTypeID() const { return 0; }
+
+
     CTask* getParent() { return m_pParent; }
+
     const CTask* getParent() const { return m_pParent; }
+
+
     HANDLE getHandle() { return m_hThis; }
     HANDLE addChild(CTask& inTask);
     BOOL removeChild(CTask& inTask);
@@ -97,8 +120,10 @@ public:
     BOOL deleteChild(CTask& inTask);
     BOOL deleteChild(HANDLE hTask);
     void deleteAllChildren();
+
+#line 99
     TIMEQ getFrameRate() const { return m_nTimeLag; }
-    FLOAT getFrameRateF() const { return (FLOAT)getFrameRate() * 0.020000001f; }
+    FLOAT getFrameRateF() const { return TQ2FRAME(m_nTimeLag); }
     TIMEQ getDispFrameRate() const;
     void addCoord(UINT nNum);
     void addCoord(UINT nNum, CCoord* pParent);
@@ -108,57 +133,105 @@ public:
     void createCoords();
     CCoord& Crd(UINT nIndex);
     const CCoord& Crd(UINT nIndex) const;
+
+
+
+
     CCoords* getCoords() { return m_pCrds; }
     const CCoords* getCoords() const { return m_pCrds; }
     void adjustCoord();
     void adjustSelfCoord();
     FMATRIX& getLocal(UINT nIndex);
     const FMATRIX& getWorld(UINT nIndex) const;
-    void setPriority(TASK_PRIORITY pri) { m_nProcPrio = pri; }
+
+
+
+
+
     /* MATCH: callers pass plain ints (System/Graphic/PathCamera, TexCtrl, Camera); a member template is
-     * not emitted here. */
-    template <class T> void setPriority(T pri) { setPriority((TASK_PRIORITY)pri); }
+     * not emitted here. On setPriority's line: the callers' markers show one line (127). */
+    void setPriority(TASK_PRIORITY pri) { m_nProcPrio = pri; } template <class T> void setPriority(T pri) { setPriority((TASK_PRIORITY)pri); }
+
     TASK_PRIORITY getPriority() const { return (TASK_PRIORITY)m_nProcPrio; }
+
+
+
     void out() {
         if (!(m_nInfo & TASK_INFO_OUT)) {
             m_nInfo |= TASK_INFO_OUT;
             onOut();
-        }
-    }
+        } }
+
+
     BOOL isClippedLastTime() const { return m_cLastClip < 0; }
+
     void setLastClip(INT c);
+
+
     BOOL isOut() const { return (m_nInfo & TASK_INFO_OUT) != 0; }
+
     BOOL isSysTask() const { return (m_nInfo & TASK_INFO_SYSTASK) != 0; }
+
     BOOL isMainTask() const { return (m_nInfo & TASK_INFO_MAINTASK) != 0; }
+
     BOOL isSecondaryObj() const { return (m_nInfo & TASK_INFO_SECONDARY) != 0; }
+
     BOOL isCoordManaged() const { return (m_nInfo & TASK_INFO_COORDMANAGED) != 0; }
+
     BOOL isIgnorePause() const { return (m_nInfo & TASK_INFO_IGNOREPAUSE) != 0; }
+
     BOOL isIgnorePlaySpeed() const { return (m_nInfo & TASK_INFO_IGNOREPLAYSPEED) != 0; }
+
     BOOL isIgnoreClipOut() const { return (m_nInfo & TASK_INFO_IGNORECLIPOUT) != 0; }
+
+
     void dontSkipMainOnce() { SET_FLAG_BIT(m_nInfo, TASK_INFO_FORCEPROC, TRUE); }
+
     BOOL isForceProcNextMain() const { return (USHORT)m_nInfo & TASK_INFO_FORCEPROC; }
+
+
     void setActive(BOOL bFlag) { SET_FLAG_BIT(m_nInfo, TASK_INFO_INACTIVE | TASK_INFO_INACTIVETRG, !bFlag); }
+
     BOOL isActive() const { return !(m_nInfo & (TASK_INFO_OUT | TASK_INFO_INACTIVE)); }
+
     BOOL isInactive() const { return (m_nInfo & (TASK_INFO_OUT | TASK_INFO_INACTIVE)) != 0; }
+
     BOOL isInactiveTrg() const { return (m_nInfo & TASK_INFO_INACTIVETRG) != 0; }
+
+
     void setVisible(BOOL bFlag) { SET_FLAG_BIT(m_nInfo, TASK_INFO_INVISIBLE, !bFlag); }
+
     BOOL isVisible() const { return !(m_nInfo & (TASK_INFO_OUT | TASK_INFO_INVISIBLE)); }
+
     BOOL isInvisible() const { return (m_nInfo & (TASK_INFO_OUT | TASK_INFO_INVISIBLE)) != 0; }
+
+#line 187
     void enableCoordCalc(BOOL bFlag);
+
+
     BOOL isEnableCoordCalc() const { return !(m_nInfo & TASK_INFO_NOCOORDCALC); }
+
+
     void ignorePause(BOOL bFlag) { SET_FLAG_BIT(m_nInfo, TASK_INFO_IGNOREPAUSE, bFlag); }
+
+
     void ignorePlaySpeed(BOOL bFlag) { SET_FLAG_BIT(m_nInfo, TASK_INFO_IGNOREPLAYSPEED, bFlag); }
 
 protected:
-    CTask* getSysTask(UINT nID);
     BOOL addToParent(CTask& inParent);
     BOOL removeFromParent();
     BOOL declareSysTask(UINT nID);
     BOOL removeFromSystem();
+    CTask* getSysTask(UINT nID);
     void removeMainTask();
+#line 214
     void manageCoord(BOOL bFlag) { SET_FLAG_BIT(m_nInfo, TASK_INFO_COORDMANAGED, bFlag); }
+#line 224
     void ignoreClipOut(BOOL bFlag) { SET_FLAG_BIT(m_nInfo, TASK_INFO_IGNORECLIPOUT, bFlag); }
+
+
     CTaskSLCList& getChildren() { return m_listChildren; }
+
     const CTaskSLCList& getChildren() const { return m_listChildren; }
     friend class CTaskSecondary; // MATCH: System/Graphic/Camera reads m_nInfo (friends are not in the debug info)
     friend class CFadeIOMask;    // MATCH: System/Graphic/ScreenMask reads m_nInfo
@@ -171,22 +244,32 @@ private:
     BOOL canProcMain(TaskMainParam& param);
     void calcCoord(TIMEQ nTQ);
     void calcCoordAll(TIMEQ nTQ);
+#line 262
     void clearLastClip() { m_cLastClip = 0; }
     void clearTimeLag() { m_nTimeLag = 0; }
     void clearInactiveTrg() { SET_FLAG_BIT(m_nInfo, TASK_INFO_INACTIVETRG, FALSE); }
+
     void setParent(CTask* pTask) { m_pParent = pTask; }
     void setHandle(HANDLE hTask) { m_hThis = hTask; }
+
     SHORT getInfo() { return m_nInfo; }
     void setInfo(SHORT nInfo) { m_nInfo = nInfo; }
 
 public:
+
+
+
+
     CHAR* getDebugInfo() const { return KH_DEBUG(m_pszDebugInfo) KH_RELEASE(""); }
 };
 typedef CTask CBfObj;
 
+#line 289
 class CTaskSecondary : public CTask {
 public:
-    CTaskSecondary(CTask* pParent, INT nProcPrio = 0x4000) : CTask(pParent, nProcPrio) { m_nInfo |= 2; }
+
+    CTaskSecondary(CTask* pParent, INT nProcPrio = 0x4000) : CTask(pParent, nProcPrio) {
+        m_nInfo |= 2; }
 };
 
 template <class T> class CVector;
