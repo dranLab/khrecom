@@ -71,11 +71,11 @@ using namespace D2;
 
 
 
-static inline FLOAT _deg2rad(FLOAT r) { return r * 3.1415927f / 180.0f; }
 
-static inline FLOAT _roundRot(FLOAT fInRot) {
-    return (fInRot < -3.1415927f) ? fInRot + 6.2831855f : (3.1415927f < fInRot) ? fInRot - 6.2831855f : fInRot;
-}
+
+
+
+
 
 namespace Gauge {
 
@@ -227,13 +227,24 @@ void CNaviMap::main() {
     if (CSceneEnv::isStopGauge()) {
         return;
     }
-    if (m_uiState == 1) {
+    switch (m_uiState) {
+    case 1:
         if (CGameWork::getFlag(1, 0x37)) {
             MODIFY_FLAG(m_uiDispFlag, 0x2000000, 0);
             CGameWork::setFlag(1, 0x37, 0);
         }
-    } else if (m_uiState != 2) {
-        if (CGameWork::getByte(0, 0x67) || (CGameWork::getInt(1, 0xE2) & 8)) {
+        break;
+    case 2:
+        break;
+    default:
+        if (CGameWork::getByte(0, 0x67)) {
+            if (!TEST_FLAG(m_uiDispFlag, 0x800000)) {
+                MODIFY_FLAG(m_uiDispFlag, 0x800000, 0);
+                if (m_hBack > 0) {
+                    C2DMan::enableDisp(m_hBack, FALSE);
+                }
+            }
+        } else if (CGameWork::getInt(1, 0xE2) & 8) {
             if (!TEST_FLAG(m_uiDispFlag, 0x800000)) {
                 MODIFY_FLAG(m_uiDispFlag, 0x800000, 0);
                 if (m_hBack > 0) {
@@ -350,11 +361,11 @@ void CNaviMap::main() {
         CCoord& crd = Crd(0);
         vu0UnitMatrix(crd.m_Local);
         FVECTOR rot;
-        rot.x = _roundRot(_deg2rad(55.0f));
+        rot.x = LIMIT_PI(55.0f * 3.1415927f / 180.0f);
         rot.y = 0.0f;
         if (2 == KH_DW(DebugWork::g_dw.player.iTemp)) {
             rot = DebugWork::g_dw.player.vTemp;
-            rot.x = _roundRot(_deg2rad(rot.x * 100.0f));
+            rot.x = LIMIT_PI(rot.x * 100.0f * 3.1415927f / 180.0f);
         }
         RotMatrixY(crd.m_Local, crd.m_Local, rot.y);
         RotMatrixX(crd.m_Local, crd.m_Local, rot.x);
@@ -363,7 +374,7 @@ void CNaviMap::main() {
         if (m_nModelCount >= 22) {
             CCoord& crd1 = Crd(1);
             vu0UnitMatrix(crd1.m_Local);
-            rot.y = _roundRot(g_pPlayer->getRot().y - 0.7853982f + m_fRotOfs);
+            rot.y = LIMIT_PI(g_pPlayer->getRot().y - 0.7853982f + m_fRotOfs);
             RotMatrixY(crd1.m_Local, crd1.m_Local, rot.y);
             crd1.m_Local.setTrans(m_vPos);
             Crd(1).touch();
